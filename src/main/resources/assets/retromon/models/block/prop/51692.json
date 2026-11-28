@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/pot_white","pot_white":"retromon:block/interior/pot_white"},"elements":[{"from":[4.8,0.0,16],"to":[8.0,0.32,16],"faces":{"north":{"uv":[1.6667,0.0,8.3333,1.2],"texture":"#pot_white"}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/gold","gold":"retromon:block/interior/gold"},"elements":[{"from":[15.52,16,7.52],"to":[16.0,16,16.0],"faces":{"down":{"uv":[0,0,16,16],"texture":"#gold","tintindex":144064064}}}]}

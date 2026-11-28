@@ -36,11 +36,16 @@
   // How far down each part is (the way up or down between them).
   const LEVEL = { goldenrod_underground_north: 0, goldenrod_underground_south: 0, goldenrod_underground: -1, goldenrod_underground_basement: -1,
     goldenrod_underground_switch_room: -2, goldenrod_underground_warehouse: -2, goldenrod_dept_store_b1f: -1 };
-  const WALK = new Set([".", "X", "u"]);
-  /** Where you come out by a way in another room (its step tx, tz): the floor beside it, facing away. */
+  const WALK = new Set([".", "X", "u", "P"]);
+  // ((0.84) A tower's floors: how high each is, by its floor's name.)
+  const fno = f => { const m = /^(B?)(\d+)F/.exec(f || ""); return !m ? 0 : m[1] ? -+m[2] : +m[2]; };
+  const levelOf = id => id in LEVEL ? LEVEL[id] : J[id] ? fno(J[id].floor) : 0;
+  /** Where you come out by a way in another room (its step tx, tz): on it, if it's just floor (where you land, falling
+   *  through a hole); else the floor beside it, facing away. */
   function outBy(to, tx, tz) {
     const T = J[to];
     const free = (x, z) => x >= 0 && z >= 0 && x < T.W && z < T.D && T.rows[z][x] === ".";
+    if (free(tx, tz)) return { x: (tx + 0.5) * S, z: (tz + 0.5) * S, yaw: FACE.n };
     for (const [dx, dz, f] of [[0, 1, "s"], [0, -1, "n"], [1, 0, "e"], [-1, 0, "w"]]) if (free(tx + dx, tz + dz)) return { x: (tx + dx + 0.5) * S, z: (tz + dz + 0.5) * S, yaw: FACE[f] };
     return { x: (tx + 0.5) * S, z: (tz + 0.5) * S, yaw: FACE.s };
   }
@@ -52,8 +57,20 @@
     if (!spawn) return;
     let box;
     const c = F.rows[z][xa];
-    if (c === "u") {
-      const up = (LEVEL[w.to] || 0) > (LEVEL[id] || 0);
+    if (c === "p") {
+      // ((0.84) A hole: you drop through it, or (the GYM's) fall back to the start.)
+      const dep = o.pitDepth == null ? 1.6 : o.pitDepth;
+      G.box(x0, -dep - 0.1, z0, x1, -dep, z1, { top: o.pitFloor || "jdsWell", all: "jdsWell", bottom: null });
+      if (dep > 0.6) { G.box(x0, -dep, z0 - 0.02, x1, 0, z0, { s: "jdsWell", all: null }); G.box(x0, -dep, z1, x1, 0, z1 + 0.02, { n: "jdsWell", all: null });
+        G.box(x0 - 0.02, -dep, z0, x0, 0, z1, { e: "jdsWell", all: null }); G.box(x1, -dep, z0, x1 + 0.02, 0, z1, { w: "jdsWell", all: null }); }
+      box = { x0: x0 + 0.2, z0: z0 + 0.2, x1: x1 - 0.2, z1: z1 - 0.2 };
+    } else if (c === "P") {
+      // ((0.84) A warp panel (the TIN TOWER's): step on it and you're on its partner.)
+      G.box(x0 + 0.1, 0, z0 + 0.1, x1 - 0.1, 0.06, z1 - 0.1, { top: o.padMat || "jttPad", all: "steel", bottom: null });
+      box = { x0: x0 + 0.3, z0: z0 + 0.3, x1: x1 - 0.3, z1: z1 - 0.3 };
+      R.item("Warp panels", "Panels in the floor: step on one and you're on its partner.");
+    } else if (c === "u") {
+      const up = levelOf(w.to) > levelOf(id);
       if (up) {
         for (let i = 0; i < 4; i++) G.box(x0, 0, z1 - (i + 1) * S / 4, x1, (i + 1) * 0.28, z1 - i * S / 4, { top: "jdsStep", s: "jdsRiser", all: "jdsRiser", bottom: null });
         G.box(x0 - 0.08, 0, z0 - 0.12, x1 + 0.08, 2.9, z0, { s: "jdsWell", all: o.wall });
@@ -101,7 +118,7 @@
     C.kinds = kinds;
     R.solid(-5, -5, W + 5, 0); R.solid(-5, -5, 0, D + 5); R.solid(W, -5, W + 5, D + 5); R.solid(-5, D, W + 5, D + 5);
     // The floor, a row's run of one material at a time (none under stairs down).
-    const downAt = new Set(F.warps.filter(w => w.to && F.rows[w.z][w.x] === "u" && (LEVEL[w.to] || 0) < (LEVEL[id] || 0)).map(w => w.x + "," + w.z));
+    const downAt = new Set(F.warps.filter(w => w.to && (F.rows[w.z][w.x] === "u" && levelOf(w.to) < levelOf(id) || F.rows[w.z][w.x] === "p")).map(w => w.x + "," + w.z));
     for (let z = 0; z < F.D; z++) {
       let a = 0, m = null;
       for (let x = 0; x <= F.W; x++) {
@@ -132,6 +149,8 @@
         G.box(x0, 0, z0, x1, o.stallH || 1.05, z1, { all: "jugStall", top: o.stallTop || "jdsTop" }); R.solid(x0, z0, x1, z1);
       } else if (k === "pillar") {
         G.box(x0 + 0.12, 0, z0 + 0.12, x1 - 0.12, 1.25, z1 - 0.12, { all: "jugStone", top: "jugStone" }); R.solid(x0 + 0.12, z0 + 0.12, x1 - 0.12, z1 - 0.12);
+      } else if (o.draw && o.draw(k, R, x0, z0, x1, z1, x, z)) {
+        // (the room's own)
       } else if (k === "crate") {
         G.box(x0 + 0.06, 0, z0 + 0.06, x1 - 0.06, 1.4, z1 - 0.06, "jdsCrate"); R.solid(x0 + 0.06, z0 + 0.06, x1 - 0.06, z1 - 0.06);
       }
@@ -146,8 +165,22 @@
     }
     // The ways out and through.
     const groups = {};
-    for (const w of F.warps) { if (!w.to) continue; const k = w.to + ":" + w.z; (groups[k] = groups[k] || []).push(w); }
-    for (const ws of Object.values(groups)) wayTo(C, ws, o);
+    // ((0.84) Only a way you can walk onto: stairs, a ladder, a hole, a door, a panel, a mat at the edge. Crystal's other
+    // warps are only where you land.)
+    for (const w of F.warps) {
+      if (!w.to) continue;
+      const c = F.rows[w.z][w.x];
+      if (!"uXpSP".includes(c) && w.z !== F.D - 1) continue;
+      const k = w.to + ":" + w.z + ":" + (c === "P" ? w.x : "");
+      (groups[k] = groups[k] || []).push(w);
+    }
+    // (Each run of steps side by side, one way: a row of holes with floor between them is that many holes.)
+    for (const ws of Object.values(groups)) {
+      ws.sort((a, b) => a.x - b.x);
+      let run = [ws[0]];
+      for (const w of ws.slice(1)) { if (w.x === run[run.length - 1].x + 1) run.push(w); else { wayTo(C, run, o); run = [w]; } }
+      wayTo(C, run, o);
+    }
     const ex = F.warps.filter(w => !w.to && w.side === "s").map(w => w.x);
     if (ex.length) doormat(R, Math.min(...ex) * S, (Math.max(...ex) + 1) * S, { to: "town", mat: "matGate" });
     // Crystal's signs: a hidden item (look there), a switch, a sign on a wall.
@@ -180,6 +213,7 @@
     return { R, C };
   }
   window.J84_SW = window.J84_SW || {};
+  window.J84 = { ugRoom, outBy, cell };
 
   // ----- The ways in: pink tiles, a blue floor round the stairs down, planters (and the north one's stone pillars) -----
   const ENTRANCE = {

@@ -736,5 +736,5 @@
     return R;
   };
   // (0.82: for the next batches' rooms, rooms82.js.)
-  window.J80H = { people, signs, jHouse, HX, HZ, HOUSE_DOOR };
+  window.J80H = { people, signs, jHouse, jTrad, HX, HZ, HOUSE_DOOR };
 })();

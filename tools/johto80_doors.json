@@ -897,5 +897,335 @@
    0
   ],
   "place": "goldenrod_city"
+ },
+ "burned_tower_1f": {
+  "room": "burned_tower_1f",
+  "door": [
+   [
+    -2067,
+    24,
+    364
+   ],
+   [
+    -2066,
+    24,
+    364
+   ],
+   [
+    -2065,
+    24,
+    364
+   ],
+   [
+    -2064,
+    24,
+    364
+   ],
+   [
+    -2063,
+    24,
+    364
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   24896,
+   64,
+   0
+  ],
+  "place": "ecruteak_city"
+ },
+ "burned_tower_b1f": {
+  "room": "burned_tower_b1f",
+  "door": null,
+  "inside": "burned_tower_1f",
+  "origin": [
+   24960,
+   64,
+   0
+  ],
+  "place": "ecruteak_city"
+ },
+ "dance_theater": {
+  "room": "dance_theater",
+  "door": [
+   [
+    -2023,
+    22,
+    401
+   ],
+   [
+    -2022,
+    22,
+    401
+   ],
+   [
+    -2021,
+    22,
+    401
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   25024,
+   64,
+   0
+  ],
+  "place": "ecruteak_city"
+ },
+ "ecruteak_gym": {
+  "room": "ecruteak_gym",
+  "door": [
+   [
+    -2065,
+    22,
+    417
+   ],
+   [
+    -2064,
+    22,
+    417
+   ],
+   [
+    -2063,
+    22,
+    417
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   25088,
+   64,
+   0
+  ],
+  "place": "ecruteak_city"
+ },
+ "ecruteak_lugia_house": {
+  "room": "ecruteak_lugia_house",
+  "door": [
+   [
+    -2063,
+    22,
+    401
+   ],
+   [
+    -2062,
+    22,
+    401
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   25152,
+   64,
+   0
+  ],
+  "place": "ecruteak_city"
+ },
+ "ecruteak_itemfinder_house": {
+  "room": "ecruteak_itemfinder_house",
+  "door": [
+   [
+    -2043,
+    22,
+    416
+   ],
+   [
+    -2042,
+    22,
+    416
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   25216,
+   64,
+   0
+  ],
+  "place": "ecruteak_city"
+ },
+ "tin_tower_1f": {
+  "room": "tin_tower_1f",
+  "door": [
+   [
+    -1980,
+    25,
+    357
+   ],
+   [
+    -1979,
+    25,
+    357
+   ],
+   [
+    -1978,
+    25,
+    357
+   ],
+   [
+    -1977,
+    25,
+    357
+   ],
+   [
+    -1976,
+    25,
+    357
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   25280,
+   64,
+   0
+  ],
+  "place": "ecruteak_city"
+ },
+ "tin_tower_2f": {
+  "room": "tin_tower_2f",
+  "door": null,
+  "inside": "tin_tower_1f",
+  "origin": [
+   25344,
+   64,
+   0
+  ],
+  "place": "ecruteak_city"
+ },
+ "tin_tower_3f": {
+  "room": "tin_tower_3f",
+  "door": null,
+  "inside": "tin_tower_1f",
+  "origin": [
+   25408,
+   64,
+   0
+  ],
+  "place": "ecruteak_city"
+ },
+ "tin_tower_4f": {
+  "room": "tin_tower_4f",
+  "door": null,
+  "inside": "tin_tower_1f",
+  "origin": [
+   25472,
+   64,
+   0
+  ],
+  "place": "ecruteak_city"
+ },
+ "tin_tower_5f": {
+  "room": "tin_tower_5f",
+  "door": null,
+  "inside": "tin_tower_1f",
+  "origin": [
+   25536,
+   64,
+   0
+  ],
+  "place": "ecruteak_city"
+ },
+ "tin_tower_6f": {
+  "room": "tin_tower_6f",
+  "door": null,
+  "inside": "tin_tower_1f",
+  "origin": [
+   25600,
+   64,
+   0
+  ],
+  "place": "ecruteak_city"
+ },
+ "tin_tower_7f": {
+  "room": "tin_tower_7f",
+  "door": null,
+  "inside": "tin_tower_1f",
+  "origin": [
+   25664,
+   64,
+   0
+  ],
+  "place": "ecruteak_city"
+ },
+ "tin_tower_8f": {
+  "room": "tin_tower_8f",
+  "door": null,
+  "inside": "tin_tower_1f",
+  "origin": [
+   25728,
+   64,
+   0
+  ],
+  "place": "ecruteak_city"
+ },
+ "tin_tower_9f": {
+  "room": "tin_tower_9f",
+  "door": null,
+  "inside": "tin_tower_1f",
+  "origin": [
+   25792,
+   64,
+   0
+  ],
+  "place": "ecruteak_city"
+ },
+ "route39_farmhouse": {
+  "room": "route39_farmhouse",
+  "door": [
+   [
+    -2313,
+    23,
+    386
+   ],
+   [
+    -2312,
+    23,
+    386
+   ],
+   [
+    -2311,
+    23,
+    386
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   25856,
+   64,
+   0
+  ],
+  "place": "route_39"
+ },
+ "route39_barn": {
+  "room": "route39_barn",
+  "door": [
+   [
+    -2326,
+    23,
+    386
+   ],
+   [
+    -2325,
+    23,
+    386
+   ],
+   [
+    -2324,
+    23,
+    386
+   ],
+   [
+    -2323,
+    23,
+    386
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   25920,
+   64,
+   0
+  ],
+  "place": "route_39"
  }
 }

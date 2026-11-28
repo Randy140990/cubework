@@ -204,6 +204,55 @@ public final class JohtoRooms {
 						: List.of("Sorry. Authorized personnel only beyond this point.", "It wasn't that way before. There's something wrong with the Director..."));
 				return true;
 			}
+			case "dance_theater_surf_guy" -> {
+				// (0.84) The DANCE THEATER's gentleman: HM03 SURF once you've beaten all five KIMONO GIRLS.
+				List<String> lines = new ArrayList<>(words("DanceTheater", "SurfGuyNeverLeftAScratchText"));
+				if (d.statics.contains("gift:" + key)) lines.addAll(words("DanceTheater", "SurfGuyElegantKimonoGirlsText"));
+				else if (KIMONO.stream().allMatch(k -> d.beaten.contains("dance_theater_kimono_girl_" + k))) {
+					d.statics.add("gift:" + key);
+					d.give("hm_surf", 1);
+					Game.sync(p);
+					lines.addAll(words("DanceTheater", "SurfGuyLikeADanceText"));
+					lines.add("{player} received HM03 SURF!");
+					lines.addAll(words("DanceTheater", "SurfGuySurfExplanationText"));
+				} else lines.addAll(words("DanceTheater", "SurfGuyLadGiftText"));
+				Game.dialogue(p, n, "talk", Game.fill(p, lines));
+				return true;
+			}
+			case "ecruteak_itemfinder_house_ecruteak_itemfinder_guy" -> {
+				// (0.84) The ITEMFINDER, for a trainer who's out for treasure (his question).
+				if (d.statics.contains("gift:" + key)) Game.dialogue(p, n, "talk", words("EcruteakItemfinderHouse", "ItemfinderExplanationText"));
+				else Game.dialogue(p, n, "itemfinder", words("EcruteakItemfinderHouse", "EcruteakItemfinderAdventureText"), Game.yesNo());
+				return true;
+			}
+			case "route39_farmhouse_pokefan_m__dairy_farmer" -> {
+				// (0.84) MOOMOO FARM's farmer: his sick MILTANK; once it's well, a MOOMOO MILK for ¥500 (if you've none).
+				if (!d.statics.contains("moomoo_healed")) {
+					d.statics.add("moomoo_talked");
+					Game.dialogue(p, n, "talk", words("Route39Farmhouse", "FarmerMText_SickCow"));
+				} else if (d.count("moomoo_milk") > 0) Game.dialogue(p, n, "talk", words("Route39Farmhouse", "FarmerMText_Milking"));
+				else Game.dialogue(p, n, "milk", words("Route39Farmhouse", "FarmerMText_BuyMilk"), Game.yesNo());
+				return true;
+			}
+			case "route39_farmhouse_pokefan_f__snore_farmer" -> {
+				// (0.84) His wife: TM13 SNORE once their MILTANK's well (Crystal's; HeartGold's is a TM the mod hasn't).
+				List<String> lines = new ArrayList<>();
+				if (d.statics.contains("gift:" + key)) lines.addAll(words("Route39Farmhouse", "FarmerFText_SnoreSpeech"));
+				else if (d.statics.contains("moomoo_healed")) {
+					d.statics.add("gift:" + key);
+					d.give("tm_snore", 1);
+					Game.sync(p);
+					lines.addAll(words("Route39Farmhouse", "FarmerFText_HealedMiltank"));
+					lines.add("{player} received TM13 SNORE!");
+					lines.addAll(words("Route39Farmhouse", "FarmerFText_SnoreSpeech"));
+				} else lines.addAll(words("Route39Farmhouse", "FarmerFText_InTrouble"));
+				Game.dialogue(p, n, "talk", Game.fill(p, lines));
+				return true;
+			}
+			case "route39_barn_twin1", "route39_barn_twin2" -> {
+				Game.dialogue(p, n, "talk", words("Route39Barn", d.statics.contains("moomoo_healed") ? "Route39BarnTwinWereFeedingMoomooText" : "Route39BarnTwinMoomooIsSickText"));
+				return true;
+			}
 			case "goldenrod_underground_bargain_merchant" -> {
 				// (0.83) The UNDERGROUND's BARGAIN SHOP (Crystal's stock and prices, HeartGold's words): one of each a day.
 				CompoundTag t = new CompoundTag();
@@ -236,6 +285,36 @@ public final class JohtoRooms {
 				return false;
 			}
 		}
+	}
+
+	private static final List<String> KIMONO = List.of("naoko", "sayo", "zuki", "kuni", "miki");
+
+	/** (0.84) The rooms' scripted words (tools/johto80.py, data/johto_texts.tsv): by Crystal's map and text label. */
+	private static final Map<String, List<String>> WORDS = new java.util.HashMap<>();
+	static {
+		for (String[] r : com.insidethecube.retromon.engine.Species.table("johto_texts.tsv"))
+			if (r.length > 1) WORDS.put(r[0], List.of(r[1].split(" \\| ")));
+	}
+
+	static List<String> words(String map, String label) {
+		return WORDS.getOrDefault(map + ":" + label, List.of("..."));
+	}
+
+	/** (0.84) MOOMOO, the barn's sick MILTANK: a BERRY for it? Seven and it's well (Crystal's). */
+	public static void moomoo(ServerPlayer p) {
+		PlayerData d = Game.data(p);
+		if (d.statics.contains("moomoo_healed")) {
+			Game.message(p, words("Route39Barn", "MoomooHappyMooText"));
+			return;
+		}
+		List<String> lines = new ArrayList<>(words("Route39Barn", "MoomooWeakMooText"));
+		lines.addAll(words("Route39Barn", "Route39BarnItsCryIsWeakText"));
+		if (!d.statics.contains("moomoo_talked")) {
+			Game.message(p, lines);
+			return;
+		}
+		lines.addAll(words("Route39Barn", "Route39BarnAskGiveBerryText"));
+		Game.dialogue(p, null, "moomoo", Game.fill(p, lines), Game.yesNo());
 	}
 
 	/** (0.83) A clerk's own words before their shop opens (the UNDERGROUND's HERB SHOP: HeartGold's), or null. */
@@ -318,6 +397,54 @@ public final class JohtoRooms {
 				Game.sync(p);
 				Game.dialogue(p, n, "talk", List.of(older ? "OK! Watch it become beautiful!" : "OK! I hope I do a good job!", older ? "There! All done!" : "There we go! All done!",
 						m.name() + (r == 0 ? " looks a little happier." : r == 1 ? " looks happy." : " looks delighted!")));
+				return true;
+			}
+			case "itemfinder" -> {
+				if (answered && c == 0 && d.statics.add("gift:ecruteak_itemfinder_house_ecruteak_itemfinder_guy")) {
+					d.give("itemfinder", 1);
+					Game.sync(p);
+					List<String> lines = new ArrayList<>(words("EcruteakItemfinderHouse", "EcruteakItemfinderTrueSpiritText"));
+					lines.add("{player} received ITEMFINDER!");
+					lines.addAll(words("EcruteakItemfinderHouse", "ItemfinderExplanationText"));
+					Game.dialogue(p, n, "talk", Game.fill(p, lines));
+				} else Game.dialogue(p, n, "talk", words("EcruteakItemfinderHouse", "EcruteakItemfinderToEachHisOwnText"));
+				return true;
+			}
+			case "milk" -> {
+				if (!(answered && c == 0)) Game.dialogue(p, n, "talk", words("Route39Farmhouse", "FarmerMText_NoSale"));
+				else if (d.money < 500) Game.dialogue(p, n, "talk", words("Route39Farmhouse", "FarmerMText_NoMoney"));
+				else {
+					d.money -= 500;
+					d.give("moomoo_milk", 1);
+					Game.sync(p);
+					List<String> lines = new ArrayList<>(words("Route39Farmhouse", "FarmerMText_GotMilk"));
+					lines.add("{player} received MOOMOO MILK!");
+					Game.dialogue(p, n, "talk", Game.fill(p, lines));
+				}
+				return true;
+			}
+			case "moomoo" -> {
+				if (!(answered && c == 0)) {
+					Game.message(p, Game.fill(p, words("Route39Barn", "Route39BarnRefusedBerryText")));
+					return true;
+				}
+				if (d.count("berry") <= 0) {
+					Game.message(p, Game.fill(p, words("Route39Barn", "Route39BarnNoBerriesText")));
+					return true;
+				}
+				d.give("berry", -1);
+				int fed = 1;
+				while (d.statics.contains("moomoo_fed:" + fed)) fed++;
+				d.statics.add("moomoo_fed:" + fed);
+				List<String> lines = new ArrayList<>(words("Route39Barn", "Route39BarnGaveBerryText"));
+				if (fed == 3) lines.addAll(words("Route39Barn", "Route39BarnLittleHealthierText"));
+				if (fed == 5) lines.addAll(words("Route39Barn", "Route39BarnQuiteHealthyText"));
+				if (fed >= 7) {
+					lines.addAll(words("Route39Barn", "Route39BarnTotallyHealthyText"));
+					d.statics.add("moomoo_healed");
+				}
+				Game.sync(p);
+				Game.message(p, Game.fill(p, lines));
 				return true;
 			}
 			case "ugswitch" -> {

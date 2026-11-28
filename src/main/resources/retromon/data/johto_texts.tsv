@@ -1,0 +1,31 @@
+# map:label	words (| between boxes); written by tools/johto80.py
+DanceTheater:SurfGuyNeverLeftAScratchText	Not only are the Kimono Girls great dancers, they're also skilled at POKéMON. | But they battle only for good reasons. | I don't know if you could defeat them if they showed what they can do...
+DanceTheater:SurfGuyLadGiftText	Lad! If you can defeat all the KIMONO GIRLS, I'll give you a gift.
+DanceTheater:SurfGuyLikeADanceText	Wonderful! You were so courageous for your age! | It was a rare sight to see! I want you to have this. | Don't be shy--take it!
+DanceTheater:SurfGuySurfExplanationText	That's Surf. It's a move that lets POKéMON swim across water with ease.
+DanceTheater:SurfGuyElegantKimonoGirlsText	I wish my POKéMON were as elegant as the KIMONO GIRLS...
+EcruteakItemfinderHouse:EcruteakItemfinderAdventureText	Ah. You're on an adventure with your POKéMON? | Well, what's an adventure without treasure hunting? | Am I right, or am I right?
+EcruteakItemfinderHouse:EcruteakItemfinderTrueSpiritText	Good! You understand the true spirit of adventure. | I like that! Take this with you.
+EcruteakItemfinderHouse:ItemfinderExplanationText	There are many items lying about that aren't obvious. | Use ITEMFINDER to check if there is an item on the ground near you. | It doesn't show the exact spot, so you'll have to look yourself. | Oh yeah--I heard there are items in ECRUTEAK's BURNED TOWER.
+EcruteakItemfinderHouse:EcruteakItemfinderToEachHisOwnText	Oh... To each his own, I suppose...
+Route39Farmhouse:FarmerMText_SickCow	My MILTANK ain't givin' me milk n'more. | This here FARM's got famous milk. | Most everyone wants a drink. | It'll give me lots o' milk if'n I feed it lots o' BERRIES, I reckon.
+Route39Farmhouse:FarmerMText_BuyMilk	How'd you like my Moomoo Milk? | It's my pride and joy, there. | Give it to POKéMON to restore HP! | I'll give it to ya fer just $500.
+Route39Farmhouse:FarmerMText_GotMilk	Here ya go! Drink up'n enjoy!
+Route39Farmhouse:FarmerMText_NoMoney	Sorry, there. No cash, no sale!
+Route39Farmhouse:FarmerMText_NoSale	You don't want it? Come again, hear?
+Route39Farmhouse:FarmerMText_Milking	I best go do my milkin'.
+Route39Farmhouse:FarmerFText_InTrouble	Our milk even goes out to KANTO. | So if our own MILTANK won't give us any milk, we're in trouble.
+Route39Farmhouse:FarmerFText_HealedMiltank	You fixed our MILTANK, hon. Now it gives Moomoo Milk again. | Here's somethin' fer your trouble.
+Route39Farmhouse:FarmerFText_SnoreSpeech	That there's SNORE. | It's a rare move that only works while the POKéMON is asleep. | You best think how you ought to use it, hon.
+Route39Barn:MoomooWeakMooText	...Moo...
+Route39Barn:Route39BarnItsCryIsWeakText	Its cry is weak...
+Route39Barn:MoomooHappyMooText	Mooo!
+Route39Barn:Route39BarnAskGiveBerryText	Give a BERRY to MILTANK?
+Route39Barn:Route39BarnGaveBerryText	{player} gave a BERRY to MILTANK.
+Route39Barn:Route39BarnLittleHealthierText	MILTANK became a little healthier!
+Route39Barn:Route39BarnQuiteHealthyText	MILTANK became quite healthy!
+Route39Barn:Route39BarnTotallyHealthyText	MILTANK became totally healthy!
+Route39Barn:Route39BarnNoBerriesText	{player} has no BERRIES...
+Route39Barn:Route39BarnRefusedBerryText	{player} wouldn't give a BERRY. | MILTANK looks sad.
+Route39Barn:Route39BarnTwinMoomooIsSickText	MOOMOO is sick... | She needs lots of BERRIES.
+Route39Barn:Route39BarnTwinWereFeedingMoomooText	We're feeding MOOMOO!

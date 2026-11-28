@@ -233,3 +233,16 @@ goldenrod_underground_switch_room_full_heal	goldenrod_underground_switch_room	fu
 goldenrod_underground_warehouse_max_ether	goldenrod_underground_warehouse	max_ether	-1	-1
 goldenrod_underground_warehouse_tm_sleep_talk	goldenrod_underground_warehouse	tm_sleep_talk	-1	-1
 goldenrod_underground_warehouse_ultra_ball	goldenrod_underground_warehouse	ultra_ball	-1	-1
+burned_tower_1f_hp_up	burned_tower_1f	hp_up	-1	-1
+burned_tower_b1f_tm_endure	burned_tower_b1f	tm_endure	-1	-1
+tin_tower_3f_full_heal	tin_tower_3f	full_heal	-1	-1
+tin_tower_4f_ultra_ball	tin_tower_4f	ultra_ball	-1	-1
+tin_tower_4f_pp_up	tin_tower_4f	pp_up	-1	-1
+tin_tower_4f_escape_rope	tin_tower_4f	escape_rope	-1	-1
+tin_tower_5f_rare_candy	tin_tower_5f	rare_candy	-1	-1
+tin_tower_6f_max_potion	tin_tower_6f	max_potion	-1	-1
+tin_tower_7f_max_revive	tin_tower_7f	max_revive	-1	-1
+tin_tower_8f_nugget	tin_tower_8f	nugget	-1	-1
+tin_tower_8f_max_elixer	tin_tower_8f	max_elixer	-1	-1
+tin_tower_8f_full_restore	tin_tower_8f	full_restore	-1	-1
+tin_tower_9f_hp_up	tin_tower_9f	hp_up	-1	-1

@@ -3878,6 +3878,11 @@ public final class Game {
 			dialogue(p, null, "vending", List.of("A vending machine!", "What does it have?"), t);
 			return;
 		}
+		// (0.84) MOOMOO, MOOMOO FARM's sick MILTANK: a BERRY for it?
+		if (use.equals("moomoo")) {
+			JohtoRooms.moomoo(p);
+			return;
+		}
 		// (0.83) The switch room's switches, under GOLDENROD.
 		if (use.startsWith("ugswitch:") && r.id().equals(JohtoRooms.SWITCH_ROOM)) {
 			JohtoRooms.ugSwitch(p, use.substring(9));

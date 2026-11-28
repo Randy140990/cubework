@@ -267,20 +267,22 @@ def main():
     ec = "Ecruteak City"
     add(J_, ec, "Pokémon Center", "", "Pokémon Center", IN, "center", mod("center", "ecruteak_city_center"))
     add(J_, ec, "Poké Mart", "", "Poké Mart", IN, "mart", mod("mart", "ecruteak_city_mart"))
-    add(J_, ec, "Burned Tower", "1F", "Tower", NEW, "burned_tower_1f", blocks(-2067, -2063, 24, 364), "Your black doorway.")
-    add(J_, ec, "Burned Tower", "B1F", "Tower", NEW, "burned_tower_b1f", "(downstairs)", "The three legendary beasts.")
+    add(J_, ec, "Burned Tower", "1F", "Tower", NEW, "burned_tower_1f", blocks(-2067, -2063, 24, 364), "Your black doorway. Its hole drops you to B1F.")
+    add(J_, ec, "Burned Tower", "B1F", "Tower", NEW, "burned_tower_b1f", "(downstairs)",
+        "Without the three legendary beasts, EUSINE and your rival: that's Johto's story, not in the mod.")
     add(J_, ec, "Dance Theater", "The Kimono Girls", "Theater", NEW, "dance_theater", hg("MAP_ECRUTEAK_DANCE_THEATER"), "HM SURF.")
     add(J_, ec, "Ecruteak Gym", "Morty", "Gym", NEW, "ecruteak_gym", hg("MAP_ECRUTEAK_GYM"), "FOGBADGE: the hidden path.")
     add(J_, ec, "Southwest house", "Talk of the legend", "House", NEW, "ecruteak_lugia_house", hg("MAP_ECRUTEAK_SOUTHWEST_HOUSE"))
     add(J_, ec, "Itemfinder house", "", "House", NEW, "ecruteak_itemfinder_house", hg("MAP_ECRUTEAK_DOWSING_MACHINE_HOUSE"), "HeartGold's Dowsing Machine; Gen 2's ITEMFINDER.")
     add(J_, ec, "Ecruteak City gate", "To the Tin Tower", "Gate", IN, "jgate_ecruteak", door_of("jgate_ecruteak"))
-    add(J_, ec, "Tin Tower", "1F", "Tower", NEW, "tin_tower_1f", blocks(-1980, -1976, 25, 357), "Your black doorway. Later in the story.")
+    add(J_, ec, "Tin Tower", "1F", "Tower", NEW, "tin_tower_1f", blocks(-1980, -1976, 25, 357), "Your black doorway. Without SUICUNE and the WISE TRIO's scene.")
     for f in "23456789": add(J_, ec, "Tin Tower", f + "F", "Tower", NEW, "tin_tower_%sf" % f, "(upstairs)")
     add(J_, ec, "Tin Tower", "Roof", "Outdoors", CAVE, "", "", "Ho-Oh's roof is outdoors, on top of your tower: say if you'd like it as a room.")
     add(J_, ec, "Wise Trio's room", "", "House", LEFT, "", "", "Gen 2's; HeartGold has no room for them.")
     add(J_, ec, "Route 38 gate", "Ecruteak City to Route 38", "Gate", IN, "jgate_r38", door_of("jgate_r38"))
     add(J_, "Route 39", "Moomoo Farm house", "", "Farm", NEW, "route39_farmhouse", blocks(-2313, -2311, 23, 386), "Your blue glass doorway.")
-    add(J_, "Route 39", "Moomoo Farm barn", "", "Farm", NEW, "route39_barn", blocks(-2326, -2323, 23, 386), "Your black doorway. The sick MILTANK.")
+    add(J_, "Route 39", "Moomoo Farm barn", "", "Farm", NEW, "route39_barn", blocks(-2326, -2323, 23, 386),
+        "Your black doorway. Feed the sick MILTANK seven BERRIES: then MOOMOO MILK, and TM13 SNORE from the farmer's wife.")
     ol = "Olivine City"
     add(J_, ol, "Pokémon Center", "", "Pokémon Center", IN, "center", mod("center", "olivine_city_center"))
     add(J_, ol, "Poké Mart", "", "Poké Mart", IN, "mart", mod("mart", "olivine_city_mart"))
@@ -358,6 +360,9 @@ BUILT = {
     "0.82.0": ["goldenrod_pp_speech_house", "goldenrod_dept_store_1f", "goldenrod_dept_store_2f", "goldenrod_dept_store_3f", "goldenrod_dept_store_4f",
                "goldenrod_dept_store_5f", "goldenrod_dept_store_6f", "goldenrod_dept_store_elevator", "goldenrod_dept_store_b1f", "radio_tower_1f", "radio_tower_2f",
                "radio_tower_3f", "radio_tower_4f", "radio_tower_5f"],
+    "0.84.0": ["burned_tower_1f", "burned_tower_b1f", "dance_theater", "ecruteak_gym", "ecruteak_lugia_house", "ecruteak_itemfinder_house", "tin_tower_1f",
+               "tin_tower_2f", "tin_tower_3f", "tin_tower_4f", "tin_tower_5f", "tin_tower_6f", "tin_tower_7f", "tin_tower_8f", "tin_tower_9f", "route39_farmhouse",
+               "route39_barn"],
     "0.83.0": ["goldenrod_underground_north", "goldenrod_underground_south", "goldenrod_underground", "goldenrod_underground_basement",
                "goldenrod_underground_switch_room", "goldenrod_underground_warehouse"],
 }

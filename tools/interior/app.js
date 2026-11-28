@@ -729,7 +729,10 @@ const MENU_ORDER = [
     "goldenrod_dept_store_elevator", "goldenrod_dept_store_b1f", "goldenrod_underground_north", "goldenrod_underground_south", "goldenrod_underground",
     "goldenrod_underground_basement", "goldenrod_underground_switch_room", "goldenrod_underground_warehouse", "goldenrod_magnet_train_station", "jgate_r35"]],
   ["Johto: the National Park", ["route_35_national_park_gate", "route_36_national_park_gate"]],
-  ["Johto: Ecruteak City", ["jgate_ecruteak", "jgate_r38", "jgate_r42"]],
+  ["Johto: Ecruteak City", ["burned_tower_1f", "burned_tower_b1f", "dance_theater", "ecruteak_gym", "ecruteak_lugia_house", "ecruteak_itemfinder_house",
+    "jgate_ecruteak", "tin_tower_1f", "tin_tower_2f", "tin_tower_3f", "tin_tower_4f", "tin_tower_5f", "tin_tower_6f", "tin_tower_7f", "tin_tower_8f", "tin_tower_9f",
+    "jgate_r38", "jgate_r42"]],
+  ["Johto: Route 39", ["route39_farmhouse", "route39_barn"]],
   ["Johto: Mahogany Town and the Lake of Rage", ["jgate_r43s", "jgate_r43n"]],
   ["Johto: Mt. Silver", ["silver_cave_room_1", "silver_cave_room_2", "silver_cave_room_3", "silver_cave_item_rooms"]],
 ];

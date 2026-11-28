@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/elm_gear","elm_gear":"retromon:block/interior/elm_gear"},"elements":[{"from":[0.0,16,13.208],"to":[1.4,16,16.0],"faces":{"down":{"uv":[12.0,12.0,12.35,12.698],"texture":"#elm_gear"}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/gym_sand","gym_sand":"retromon:block/interior/gym_sand"},"elements":[{"from":[0.0,0,0],"to":[16,0,16.0],"faces":{"up":{"uv":[0,0,16,16],"texture":"#gym_sand","tintindex":144064064}}}]}

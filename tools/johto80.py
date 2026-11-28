@@ -132,13 +132,42 @@ ROOMS = [
                  (6, 12, 0x2d), (18, 12, 0x2d)]),
     dict(id="goldenrod_underground_warehouse", map="GoldenrodUndergroundWarehouse", name="Goldenrod Underground", floor="The warehouse", group="Goldenrod City",
          build="ug", hg="MAP_GOLDENROD_TUNNEL_WAREHOUSE", inside="goldenrod_underground_north", no_trainers=True),
+    # --- Batch 5: Ecruteak (the BURNED TOWER, the DANCE THEATER, the GYM, its houses, the TIN TOWER), Route 39's farm ---
+    dict(id="burned_tower_1f", map="BurnedTower1F", crop=(0, 0, 20, 16), name="Burned Tower", floor="1F", group="Ecruteak City", build="cave", hg="MAP_BURNED_TOWER_1F",
+         door=dict(x0=-2067, x1=-2063, y=24, z=364), face="s"),
+    dict(id="burned_tower_b1f", map="BurnedTowerB1F", name="Burned Tower", floor="B1F", group="Ecruteak City", build="cave", hg="MAP_BURNED_TOWER_B1F",
+         inside="burned_tower_1f"),
+    dict(id="dance_theater", map="DanceTheater", name="Dance Theater", floor="Ecruteak City", group="Ecruteak City", build="custom", hg="MAP_ECRUTEAK_DANCE_THEATER",
+         texts=["SurfGuyNeverLeftAScratchText", "SurfGuyLadGiftText", "SurfGuyLikeADanceText", "SurfGuySurfExplanationText", "SurfGuyElegantKimonoGirlsText"]),
+    dict(id="ecruteak_gym", map="EcruteakGym", name="Ecruteak Gym", floor="Ecruteak City", group="Ecruteak City", build="grid", hg="MAP_ECRUTEAK_GYM"),
+    dict(id="ecruteak_lugia_house", map="EcruteakLugiaSpeechHouse", name="Ecruteak house", floor="Talk of the legend", group="Ecruteak City", build="trad",
+         hg="MAP_ECRUTEAK_SOUTHWEST_HOUSE"),
+    dict(id="ecruteak_itemfinder_house", map="EcruteakItemfinderHouse", name="Ecruteak house", floor="The ITEMFINDER", group="Ecruteak City", build="trad",
+         hg="MAP_ECRUTEAK_DOWSING_MACHINE_HOUSE",
+         texts=["EcruteakItemfinderAdventureText", "EcruteakItemfinderTrueSpiritText", "ItemfinderExplanationText", "EcruteakItemfinderToEachHisOwnText"],
+         crystal=["ItemfinderExplanationText"]),
+    dict(id="tin_tower_1f", map="TinTower1F", crop=(0, 0, 20, 16), name="Tin Tower", floor="1F", group="Ecruteak City", build="tin", hg="MAP_BELL_TOWER_1F",
+         door=dict(x0=-1980, x1=-1976, y=25, z=357), face="s"),
+] + [dict(id="tin_tower_%df" % f, map="TinTower%dF" % f, crop=(0, 0, 20, 16), name="Tin Tower", floor="%dF" % f, group="Ecruteak City", build="tin", hg="MAP_BELL_TOWER_%dF" % f,
+          inside="tin_tower_1f") for f in range(2, 10)] + [
+    dict(id="route39_farmhouse", map="Route39Farmhouse", name="Moomoo Farm", floor="The farmhouse", group="Route 39", build="house",
+         hg="MAP_ROUTE_39_MOOMOO_FARM_HOUSE", door=dict(x0=-2313, x1=-2311, y=23, z=386), face="s",
+         texts=["FarmerMText_SickCow", "FarmerMText_BuyMilk", "FarmerMText_GotMilk", "FarmerMText_NoMoney", "FarmerMText_NoSale", "FarmerMText_Milking",
+                "FarmerFText_InTrouble", "FarmerFText_HealedMiltank", "FarmerFText_SnoreSpeech"], crystal=["FarmerFText_SnoreSpeech", "FarmerMText_SickCow"]),
+    dict(id="route39_barn", map="Route39Barn", name="Moomoo Farm", floor="The barn", group="Route 39", build="custom", hg="MAP_ROUTE_39_MOOMOO_FARM_STABLE",
+         door=dict(x0=-2326, x1=-2323, y=23, z=386), face="s", mons={"TAUROS": "miltank"},
+         texts=["MoomooWeakMooText", "Route39BarnItsCryIsWeakText", "MoomooHappyMooText", "Route39BarnAskGiveBerryText", "Route39BarnGaveBerryText",
+                "Route39BarnLittleHealthierText", "Route39BarnQuiteHealthyText", "Route39BarnTotallyHealthyText", "Route39BarnNoBerriesText",
+                "Route39BarnRefusedBerryText", "Route39BarnTwinMoomooIsSickText", "Route39BarnTwinWereFeedingMoomooText"],
+         crystal=["Route39BarnAskGiveBerryText", "Route39BarnGaveBerryText", "Route39BarnLittleHealthierText", "Route39BarnQuiteHealthyText",
+                  "Route39BarnTotallyHealthyText", "Route39BarnNoBerriesText", "Route39BarnRefusedBerryText", "Route39BarnTwinMoomooIsSickText"]),
 ]
 BY_MAP = {r["map"]: r for r in ROOMS}
 # Where each place's rooms go in the interiors (past every other place: the MAGNET TRAIN's ride ends at x 21568).
 ORIGIN0, ORIGIN_STEP = 22016, 64
 PLACE_OF = {"Route 28": "route_28", "Route 26": "route_26", "Route 27": "route_27", "New Bark Town": "new_bark_town", "Cherrygrove City": "cherrygrove_city",
             "Route 30": "route_30", "Violet City": "violet_city", "Ruins of Alph": "ruins_of_alph_outside", "Azalea Town": "azalea_town", "Route 34": "route_34",
-            "Goldenrod City": "goldenrod_city"}
+            "Goldenrod City": "goldenrod_city", "Ecruteak City": "ecruteak_city", "Route 39": "route_39"}
 
 SKIN = {"YOUNGSTER": "youngster", "LASS": "lass", "TEACHER": "teacher", "GRANNY": "granny", "GRAMPS": "gramps", "POKEFAN_M": "pokefan", "POKEFAN_F": "pokefan_f",
         "COOLTRAINER_F": "cooltrainer_f", "COOLTRAINER_M": "cooltrainer_m", "BUG_CATCHER": "bug_catcher", "GENTLEMAN": "mr_pokemon", "OAK": "oak",
@@ -153,11 +182,16 @@ NAME = {"YOUNGSTER": "Youngster", "LASS": "Lass", "TEACHER": "Woman", "GRANNY": 
 # What's a POKéMON among Crystal's people (their sprite), as our creatures.
 MON = {"BIRD": "pidgey", "MOLTRES": "fearow", "MONSTER": "rhydon", "FAIRY": "clefairy", "OMANYTE": "omanyte", "SLOWPOKE": "slowpoke", "GROWLITHE": "growlithe",
        "JIGGLYPUFF": "jigglypuff", "TAUROS": "tauros", "MILTANK": "miltank", "MAGIKARP": "magikarp", "ODDISH": "oddish", "SQUIRTLE": "squirtle",
-       "MACHOP": "machop", "WEIRD_TREE": None, "POKEDEX": None, "PAPER": None}
+       "MACHOP": "machop", "RHYDON": "rhydon", "WEIRD_TREE": None, "POKEDEX": None, "PAPER": None}
 GYM_STATUE = {"VioletGym": ("VIOLET CITY", "FALKNER"), "AzaleaGym": ("AZALEA TOWN", "BUGSY"), "GoldenrodGym": ("GOLDENROD CITY", "WHITNEY"),
               "EcruteakGym": ("ECRUTEAK CITY", "MORTY"), "CianwoodGym": ("CIANWOOD CITY", "CHUCK"), "OlivineGym": ("OLIVINE CITY", "JASMINE"),
               "MahoganyGym": ("MAHOGANY TOWN", "PRYCE"), "BlackthornGym1F": ("BLACKTHORN CITY", "CLAIR")}
-SKIP_EVENTS = {"EVENT_RADIO_TOWER_ROCKET_TAKEOVER", "EVENT_RIVAL_GOLDENROD_UNDERGROUND"}
+SKIP_EVENTS = {"EVENT_RADIO_TOWER_ROCKET_TAKEOVER", "EVENT_RIVAL_GOLDENROD_UNDERGROUND",
+               # (0.84) Ecruteak's: EUSINE and MORTY on the trail of SUICUNE, the three beasts asleep under the BURNED TOWER
+               # and your rival there, the old man who keeps you out of the GYM till then; SUICUNE and the WISE TRIO at the
+               # TIN TOWER.
+               "EVENT_BURNED_TOWER_1F_EUSINE", "EVENT_BURNED_TOWER_MORTY", "EVENT_BURNED_TOWER_B1F_BEASTS_1", "EVENT_EUSINE_IN_BURNED_TOWER",
+               "EVENT_RIVAL_BURNED_TOWER", "EVENT_ECRUTEAK_GYM_GRAMPS", "EVENT_TIN_TOWER_1F_SUICUNE", "EVENT_TIN_TOWER_1F_EUSINE"}
 FACE = {"STANDING_DOWN": "s", "STANDING_UP": "n", "STANDING_LEFT": "w", "STANDING_RIGHT": "e", "SPINRANDOM_FAST": "s", "SPINRANDOM_SLOW": "s", "WANDER": "s",
         "STILL": "s", "WALK_LEFT_RIGHT": "e", "WALK_UP_DOWN": "s", "POKEMON": "s"}
 
@@ -310,7 +344,7 @@ def classify(steps):
         r = ""
         for x in range(W):
             c = steps[z][x]["c"]
-            r += K.get(c, "X" if c.startswith("WARP") else "w")
+            r += K.get(c, "P" if c == "WARP_PANEL" else "X" if c.startswith("WARP") else "w")
         rows.append(r)
     return rows
 
@@ -422,7 +456,7 @@ def main():
             # (Who's only there in a part of Johto's story that isn't in the mod: TEAM ROCKET's RADIO TOWER.)
             if o["event"] in SKIP_EVENTS or o["kind"] == "TRAINER" and R.get("no_trainers"): continue
             if o["kind"] == "ITEMBALL":
-                it = re.sub(r"^([th])_m_", r"\1m_", snake(sc.replace(m, "")).strip("_"))
+                it = re.sub(r"^([th])_m_", r"\1m_", snake(sc.replace(m, "")).strip("_")).replace("h_p_up", "hp_up").replace("p_p_up", "pp_up")
                 key = "%s_%s" % (rid, it)
                 if key not in have_i: new_i.append([key, rid, it, "-1", "-1"]); have_i.add(key)
                 out.append({"kind": "item", "key": key, "x": o["x"], "z": o["z"]})
@@ -437,6 +471,8 @@ def main():
             if o["kind"] == "TRAINER":
                 body = script_body(src, sc)
                 tm = re.search(r"trainer (\w+), (\w+), \w+, (\w+), (\w+), \w+, \.(\w+)", body)
+                # (A trainer of a scene of the story's, your rival's: not one that stands and waits.)
+                if not tm: continue
                 cls, who, seen_l, beat_l, after_lab = tm.groups()
                 rest = src.split(sc + ":", 1)[1]
                 am = re.search(r"\." + after_lab + r":(.*?)(?:\n\w|\Z)", rest, re.S)
@@ -516,6 +552,17 @@ def main():
             face = R.get("face", "s")
             doors[rid] = {"room": rid, "door": [[x, d["y"], d["z0"] if "z0" in d else d["z"]] for x in range(d["x0"], d["x1"] + 1)], "face": face,
                           "origin": [ORIGIN0 + ORIGIN_STEP * i, 64, 0], "place": PLACE_OF.get(R["group"], snake(R["group"]).replace(" ", "_"))}
+    # ((0.84) What the rooms' people say at each turn of their scripts (a gift, a question), by map and text label,
+    # for the game (JohtoRooms.words): HeartGold's words where it has the same line.)
+    with open(os.path.join(DATA, "johto_texts.tsv"), "w", encoding="utf-8") as f:
+        f.write("# map:label\twords (| between boxes); written by tools/johto80.py\n")
+        for R in ROOMS:
+            if not R.get("texts"): continue
+            T = texts(R["map"]); pages = hg_pages(R.get("hg"))
+            for lab in R["texts"]:
+                # (Crystal's words where HeartGold's are about something else: its ORAN BERRY for the BERRY, its DOWSING
+                # MACHINE for the ITEMFINDER, its TM83 for TM13.)
+                if lab in T: f.write("%s:%s\t%s\n" % (R["map"], lab, " | ".join(tidy(T[lab]) if lab in R.get("crystal", ()) else heartgold(T[lab], pages))))
     js = "// Written by tools/johto80.py from pret/pokecrystal (the layouts, people and trainers) and pret/pokeheartgold (the words).\nconst J80 = " + \
          json.dumps(rooms, separators=(",", ":"), ensure_ascii=False) + ";\n"
     open(OUT_JS, "w", encoding="utf-8").write(js)
