@@ -1,0 +1,2056 @@
+[
+ {
+  "code": "T20",
+  "place": "new_bark_town",
+  "hgss": "MAP_NEW_BARK_ELMS_LAB_1F",
+  "hx": 684,
+  "hz": 393,
+  "fit": [
+   -1450.9,
+   753.5
+  ],
+  "mod_door": "elms_lab",
+  "door": {
+   "x0": -1450,
+   "x1": -1448,
+   "y": 20,
+   "z0": 751,
+   "z1": 751,
+   "kind": "glass",
+   "block": "light_blue_stained_glass",
+   "facing": "?",
+   "dist": 8.1
+  }
+ },
+ {
+  "code": "T20",
+  "place": "new_bark_town",
+  "hgss": "MAP_NEW_BARK_PLAYER_HOUSE_1F",
+  "hx": 695,
+  "hz": 396,
+  "fit": [
+   -1428.4,
+   758.5
+  ],
+  "mod_door": "nb_home",
+  "door": {
+   "x0": -1427,
+   "x1": -1425,
+   "y": 20,
+   "z0": 758,
+   "z1": 758,
+   "kind": "glass",
+   "block": "light_blue_stained_glass",
+   "facing": "?",
+   "dist": 7.9
+  }
+ },
+ {
+  "code": "T20",
+  "place": "new_bark_town",
+  "hgss": "MAP_NEW_BARK_SOUTHWEST_HOUSE",
+  "hx": 679,
+  "hz": 405,
+  "fit": [
+   -1461.1,
+   773.4
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1465,
+   "x1": -1464,
+   "y": 20,
+   "z0": 777,
+   "z1": 777,
+   "kind": "door",
+   "block": "waxed_oxidized_copper_door",
+   "facing": "north",
+   "dist": 5.0
+  }
+ },
+ {
+  "code": "T20",
+  "place": "new_bark_town",
+  "hgss": "MAP_NEW_BARK_RIVAL_HOUSE_1F",
+  "hx": 690,
+  "hz": 407,
+  "fit": [
+   -1438.6,
+   776.7
+  ],
+  "mod_door": "nb_rival",
+  "door": {
+   "x0": -1436,
+   "x1": -1434,
+   "y": 20,
+   "z0": 780,
+   "z1": 780,
+   "kind": "glass",
+   "block": "light_blue_stained_glass",
+   "facing": "?",
+   "dist": 10.6
+  }
+ },
+ {
+  "code": "T20",
+  "place": "new_bark_town",
+  "hgss": "MAP_NEW_BARK_ELMS_LAB_2F",
+  "hx": 688,
+  "hz": 392,
+  "fit": [
+   -1442.7,
+   751.9
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1428,
+   "x1": -1427,
+   "y": 20,
+   "z0": 754,
+   "z1": 754,
+   "kind": "glass",
+   "block": "light_blue_stained_glass",
+   "facing": "?",
+   "dist": 20.9
+  }
+ },
+ {
+  "code": "T21",
+  "place": "cherrygrove_city",
+  "hgss": "MAP_CHERRYGROVE_POKECENTER_1F",
+  "hx": 564,
+  "hz": 391,
+  "fit": [
+   -1698.1,
+   759.0
+  ],
+  "mod_door": "cherrygrove_city_center",
+  "door": null
+ },
+ {
+  "code": "T21",
+  "place": "cherrygrove_city",
+  "hgss": "MAP_CHERRYGROVE_POKEMART",
+  "hx": 555,
+  "hz": 391,
+  "fit": [
+   -1716.5,
+   759.0
+  ],
+  "mod_door": "cherrygrove_city_mart",
+  "door": {
+   "x0": -1712,
+   "x1": -1711,
+   "y": 20,
+   "z0": 771,
+   "z1": 771,
+   "kind": "glass",
+   "block": "light_blue_stained_glass",
+   "facing": "?",
+   "dist": 18.7
+  }
+ },
+ {
+  "code": "T21",
+  "place": "cherrygrove_city",
+  "hgss": "MAP_CHERRYGROVE_SOUTHWEST_HOUSE",
+  "hx": 547,
+  "hz": 399,
+  "fit": [
+   -1732.9,
+   772.2
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1734,
+   "x1": -1733,
+   "y": 20,
+   "z0": 772,
+   "z1": 772,
+   "kind": "door",
+   "block": "mangrove_door",
+   "facing": "north",
+   "dist": 0.3
+  }
+ },
+ {
+  "code": "T21",
+  "place": "cherrygrove_city",
+  "hgss": "MAP_CHERRYGROVE_GUIDE_GENT_HOUSE",
+  "hx": 558,
+  "hz": 401,
+  "fit": [
+   -1710.4,
+   775.5
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1714,
+   "x1": -1713,
+   "y": 20,
+   "z0": 775,
+   "z1": 775,
+   "kind": "door",
+   "block": "mangrove_door",
+   "facing": "north",
+   "dist": 2.6
+  }
+ },
+ {
+  "code": "T21",
+  "place": "cherrygrove_city",
+  "hgss": "MAP_CHERRYGROVE_SOUTHEAST_HOUSE",
+  "hx": 567,
+  "hz": 405,
+  "fit": [
+   -1692.0,
+   782.1
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1693,
+   "x1": -1692,
+   "y": 20,
+   "z0": 783,
+   "z1": 783,
+   "kind": "door",
+   "block": "mangrove_door",
+   "facing": "north",
+   "dist": 1.4
+  }
+ },
+ {
+  "code": "T22",
+  "place": "violet_city",
+  "hgss": "MAP_ROUTE_31_VIOLET_GATEHOUSE",
+  "hx": 511,
+  "hz": 269,
+  "fit": [
+   -1797.6,
+   559.8
+  ],
+  "mod_door": "jgate_r31_w",
+  "door": null
+ },
+ {
+  "code": "T22",
+  "place": "violet_city",
+  "hgss": "MAP_VIOLET_GYM",
+  "hx": 479,
+  "hz": 257,
+  "fit": [
+   -1863.1,
+   540.0
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1860,
+   "x1": -1858,
+   "y": 23,
+   "z0": 541,
+   "z1": 541,
+   "kind": "glass",
+   "block": "cyan_stained_glass",
+   "facing": "?",
+   "dist": 9.8
+  }
+ },
+ {
+  "code": "T22",
+  "place": "violet_city",
+  "hgss": "MAP_VIOLET_ROUTE_36_GATEHOUSE",
+  "hx": 454,
+  "hz": 246,
+  "fit": [
+   -1914.2,
+   521.8
+  ],
+  "mod_door": "jgate_r36_e",
+  "door": null
+ },
+ {
+  "code": "T22",
+  "place": "violet_city",
+  "hgss": "MAP_SPROUT_TOWER_1F",
+  "hx": 487,
+  "hz": 228,
+  "fit": [
+   -1846.7,
+   492.0
+  ],
+  "mod_door": "sprout_tower",
+  "door": null
+ },
+ {
+  "code": "T22",
+  "place": "violet_city",
+  "hgss": "MAP_VIOLET_POKEMON_SCHOOL",
+  "hx": 495,
+  "hz": 257,
+  "fit": [
+   -1830.4,
+   540.0
+  ],
+  "mod_door": "earls_academy",
+  "door": {
+   "x0": -1831,
+   "x1": -1831,
+   "y": 23,
+   "z0": 539,
+   "z1": 541,
+   "kind": "glass",
+   "block": "light_blue_stained_glass",
+   "facing": "?",
+   "dist": 5.5
+  }
+ },
+ {
+  "code": "T22",
+  "place": "violet_city",
+  "hgss": "MAP_VIOLET_POKECENTER_1F",
+  "hx": 497,
+  "hz": 271,
+  "fit": [
+   -1826.3,
+   563.2
+  ],
+  "mod_door": "violet_city_center",
+  "door": null
+ },
+ {
+  "code": "T22",
+  "place": "violet_city",
+  "hgss": "MAP_VIOLET_NORTHWEST_HOUSE",
+  "hx": 459,
+  "hz": 254,
+  "fit": [
+   -1904.0,
+   535.0
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1902,
+   "x1": -1901,
+   "y": 23,
+   "z0": 532,
+   "z1": 532,
+   "kind": "door",
+   "block": "warped_door",
+   "facing": "north",
+   "dist": 3.9
+  }
+ },
+ {
+  "code": "T22",
+  "place": "violet_city",
+  "hgss": "MAP_VIOLET_BELLSPROUT_ONYX_TRADE_HOUSE",
+  "hx": 484,
+  "hz": 277,
+  "fit": [
+   -1852.9,
+   573.1
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1854,
+   "x1": -1853,
+   "y": 23,
+   "z0": 572,
+   "z1": 572,
+   "kind": "door",
+   "block": "warped_door",
+   "facing": "north",
+   "dist": 0.6
+  }
+ },
+ {
+  "code": "T22",
+  "place": "violet_city",
+  "hgss": "MAP_VIOLET_POKEMART",
+  "hx": 469,
+  "hz": 257,
+  "fit": [
+   -1883.5,
+   540.0
+  ],
+  "mod_door": "violet_city_mart",
+  "door": null
+ },
+ {
+  "code": "T23",
+  "place": "azalea_town",
+  "hgss": "MAP_AZALEA_GYM_ENTRANCE",
+  "hx": 405,
+  "hz": 471,
+  "fit": [
+   -2016.2,
+   879.4
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2015,
+   "x1": -2013,
+   "y": 21,
+   "z0": 878,
+   "z1": 878,
+   "kind": "glass",
+   "block": "cyan_stained_glass",
+   "facing": "?",
+   "dist": 7.9
+  }
+ },
+ {
+  "code": "T23",
+  "place": "azalea_town",
+  "hgss": "MAP_AZALEA_POKECENTER_1F",
+  "hx": 410,
+  "hz": 460,
+  "fit": [
+   -2006.0,
+   861.2
+  ],
+  "mod_door": "azalea_town_center",
+  "door": null
+ },
+ {
+  "code": "T23",
+  "place": "azalea_town",
+  "hgss": "MAP_AZALEA_CHARCOAL_KILN",
+  "hx": 419,
+  "hz": 468,
+  "fit": [
+   -1987.6,
+   874.5
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1994,
+   "x1": -1993,
+   "y": 21,
+   "z0": 876,
+   "z1": 876,
+   "kind": "door",
+   "block": "dark_oak_door",
+   "facing": "north",
+   "dist": 5.8
+  }
+ },
+ {
+  "code": "T23",
+  "place": "azalea_town",
+  "hgss": "MAP_AZALEA_POKEMART",
+  "hx": 419,
+  "hz": 457,
+  "fit": [
+   -1987.6,
+   856.3
+  ],
+  "mod_door": "azalea_town_mart",
+  "door": null
+ },
+ {
+  "code": "T23",
+  "place": "azalea_town",
+  "hgss": "MAP_AZALEA_KURT_HOUSE",
+  "hx": 399,
+  "hz": 454,
+  "fit": [
+   -2028.5,
+   851.3
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2030,
+   "x1": -2029,
+   "y": 21,
+   "z0": 855,
+   "z1": 855,
+   "kind": "door",
+   "block": "dark_oak_door",
+   "facing": "north",
+   "dist": 4.2
+  }
+ },
+ {
+  "code": "T24",
+  "place": "cianwood_city",
+  "hgss": "MAP_CIANWOOD_GYM",
+  "hx": 172,
+  "hz": 357,
+  "fit": [
+   -2543.9,
+   760.6
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2546,
+   "x1": -2544,
+   "y": 19,
+   "z0": 762,
+   "z1": 762,
+   "kind": "glass",
+   "block": "cyan_stained_glass",
+   "facing": "?",
+   "dist": 6.9
+  }
+ },
+ {
+  "code": "T24",
+  "place": "cianwood_city",
+  "hgss": "MAP_CIANWOOD_POKECENTER_1F",
+  "hx": 187,
+  "hz": 369,
+  "fit": [
+   -2513.2,
+   780.5
+  ],
+  "mod_door": "cianwood_city_center",
+  "door": {
+   "x0": -2527,
+   "x1": -2525,
+   "y": 19,
+   "z0": 779,
+   "z1": 779,
+   "kind": "glass",
+   "block": "light_blue_stained_glass",
+   "facing": "?",
+   "dist": 17.3
+  }
+ },
+ {
+  "code": "T24",
+  "place": "cianwood_city",
+  "hgss": "MAP_CIANWOOD_PHARMACY",
+  "hx": 179,
+  "hz": 370,
+  "fit": [
+   -2529.6,
+   782.2
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2530,
+   "x1": -2529,
+   "y": 19,
+   "z0": 779,
+   "z1": 779,
+   "kind": "door",
+   "block": "waxed_copper_door",
+   "facing": "north",
+   "dist": 2.7
+  }
+ },
+ {
+  "code": "T24",
+  "place": "cianwood_city",
+  "hgss": "MAP_CIANWOOD_KIRKS_HOUSE",
+  "hx": 170,
+  "hz": 367,
+  "fit": [
+   -2548.0,
+   777.2
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2549,
+   "x1": -2548,
+   "y": 19,
+   "z0": 779,
+   "z1": 779,
+   "kind": "door",
+   "block": "waxed_copper_door",
+   "facing": "north",
+   "dist": 2.3
+  }
+ },
+ {
+  "code": "T24",
+  "place": "cianwood_city",
+  "hgss": "MAP_CIANWOOD_CENTRAL_HOUSE",
+  "hx": 181,
+  "hz": 362,
+  "fit": [
+   -2525.5,
+   768.9
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2528,
+   "x1": -2527,
+   "y": 19,
+   "z0": 775,
+   "z1": 775,
+   "kind": "glass",
+   "block": "light_blue_stained_glass",
+   "facing": "?",
+   "dist": 11.7
+  }
+ },
+ {
+  "code": "T24",
+  "place": "cianwood_city",
+  "hgss": "MAP_CIANWOOD_CAMERONS_HOUSE",
+  "hx": 181,
+  "hz": 354,
+  "fit": [
+   -2525.5,
+   755.7
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2516,
+   "x1": -2515,
+   "y": 19,
+   "z0": 762,
+   "z1": 762,
+   "kind": "door",
+   "block": "waxed_copper_door",
+   "facing": "north",
+   "dist": 12.5
+  }
+ },
+ {
+  "code": "T24",
+  "place": "cianwood_city",
+  "hgss": "MAP_CLIFF_EDGE_GATE",
+  "hx": 171,
+  "hz": 347,
+  "fit": [
+   -2546.0,
+   744.1
+  ],
+  "mod_door": null,
+  "door": null
+ },
+ {
+  "code": "T24",
+  "place": "cianwood_city",
+  "hgss": "MAP_CIANWOOD_NORTH_HOUSE",
+  "hx": 167,
+  "hz": 335,
+  "fit": [
+   -2554.1,
+   724.3
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2559,
+   "x1": -2558,
+   "y": 19,
+   "z0": 722,
+   "z1": 722,
+   "kind": "door",
+   "block": "waxed_copper_door",
+   "facing": "north",
+   "dist": 4.2
+  }
+ },
+ {
+  "code": "T25",
+  "place": "goldenrod_city",
+  "hgss": "MAP_ROUTE_35_GOLDENROD_GATEHOUSE",
+  "hx": 358,
+  "hz": 325,
+  "fit": [
+   -2103.9,
+   651.9
+  ],
+  "mod_door": "jgate_r35_s",
+  "door": null
+ },
+ {
+  "code": "T25",
+  "place": "goldenrod_city",
+  "hgss": "MAP_GOLDENROD_GYM",
+  "hx": 366,
+  "hz": 334,
+  "fit": [
+   -2087.5,
+   666.7
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2090,
+   "x1": -2088,
+   "y": 21,
+   "z0": 663,
+   "z1": 663,
+   "kind": "glass",
+   "block": "cyan_stained_glass",
+   "facing": "?",
+   "dist": 8.4
+  }
+ },
+ {
+  "code": "T25",
+  "place": "goldenrod_city",
+  "hgss": "MAP_GOLDENROD_BIKE_SHOP",
+  "hx": 370,
+  "hz": 374,
+  "fit": [
+   -2079.3,
+   732.9
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2093,
+   "x1": -2092,
+   "y": 21,
+   "z0": 737,
+   "z1": 737,
+   "kind": "door",
+   "block": "dark_oak_door",
+   "facing": "south",
+   "dist": 13.5
+  }
+ },
+ {
+  "code": "T25",
+  "place": "goldenrod_city",
+  "hgss": "MAP_GOLDENROD_FLOWER_SHOP",
+  "hx": 371,
+  "hz": 332,
+  "fit": [
+   -2077.3,
+   663.4
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2076,
+   "x1": -2074,
+   "y": 21,
+   "z0": 663,
+   "z1": 663,
+   "kind": "glass",
+   "block": "cyan_stained_glass",
+   "facing": "?",
+   "dist": 7.8
+  }
+ },
+ {
+  "code": "T25",
+  "place": "goldenrod_city",
+  "hgss": "MAP_GOLDENROD_POKECENTER_1F",
+  "hx": 352,
+  "hz": 368,
+  "fit": [
+   -2116.1,
+   723.0
+  ],
+  "mod_door": "goldenrod_city_center",
+  "door": {
+   "x0": -2120,
+   "x1": -2112,
+   "y": 21,
+   "z0": 712,
+   "z1": 712,
+   "kind": "glass",
+   "block": "light_blue_stained_glass",
+   "facing": "?",
+   "dist": 15.5
+  }
+ },
+ {
+  "code": "T25",
+  "place": "goldenrod_city",
+  "hgss": "MAP_GOLDENROD_GAME_CORNER",
+  "hx": 351,
+  "hz": 360,
+  "fit": [
+   -2118.2,
+   709.8
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2126,
+   "x1": -2125,
+   "y": 21,
+   "z0": 711,
+   "z1": 711,
+   "kind": "door",
+   "block": "dark_oak_door",
+   "facing": "north",
+   "dist": 7.0
+  }
+ },
+ {
+  "code": "T25",
+  "place": "goldenrod_city",
+  "hgss": "MAP_GOLDENROD_RADIO_TOWER_1F",
+  "hx": 342,
+  "hz": 349,
+  "fit": [
+   -2136.6,
+   691.6
+  ],
+  "mod_door": null,
+  "door": null
+ },
+ {
+  "code": "T25",
+  "place": "goldenrod_city",
+  "hgss": "MAP_GOLDENROD_DEPARTMENT_STORE_1F",
+  "hx": 365,
+  "hz": 368,
+  "fit": [
+   -2089.5,
+   723.0
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2089,
+   "x1": -2082,
+   "y": 21,
+   "z0": 722,
+   "z1": 722,
+   "kind": "glass",
+   "block": "light_blue_stained_glass",
+   "facing": "?",
+   "dist": 9.6
+  }
+ },
+ {
+  "code": "T25",
+  "place": "goldenrod_city",
+  "hgss": "MAP_GOLDENROD_MAGNET_TRAIN_STATION_1F",
+  "hx": 348,
+  "hz": 349,
+  "fit": [
+   -2124.3,
+   691.6
+  ],
+  "mod_door": "goldenrod_magnet_train",
+  "door": {
+   "x0": -2126,
+   "x1": -2124,
+   "y": 21,
+   "z0": 691,
+   "z1": 691,
+   "kind": "glass",
+   "block": "light_blue_stained_glass",
+   "facing": "?",
+   "dist": 5.2
+  }
+ },
+ {
+  "code": "T25",
+  "place": "goldenrod_city",
+  "hgss": "MAP_GOLDENROD_TUNNEL_1F",
+  "hx": 347,
+  "hz": 334,
+  "fit": [
+   -2126.4,
+   666.7
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2118,
+   "x1": -2118,
+   "y": 21,
+   "z0": 661,
+   "z1": 661,
+   "kind": "door",
+   "block": "iron_door",
+   "facing": "south",
+   "dist": 10.3
+  }
+ },
+ {
+  "code": "T25",
+  "place": "goldenrod_city",
+  "hgss": "MAP_GOLDENROD_TUNNEL_1F",
+  "hx": 347,
+  "hz": 374,
+  "fit": [
+   -2126.4,
+   732.9
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2131,
+   "x1": -2130,
+   "y": 21,
+   "z0": 737,
+   "z1": 737,
+   "kind": "door",
+   "block": "dark_oak_door",
+   "facing": "south",
+   "dist": 5.8
+  }
+ },
+ {
+  "code": "T25",
+  "place": "goldenrod_city",
+  "hgss": "MAP_GOLDENROD_BILLS_HOUSE",
+  "hx": 341,
+  "hz": 366,
+  "fit": [
+   -2138.6,
+   719.7
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2143,
+   "x1": -2143,
+   "y": 21,
+   "z0": 719,
+   "z1": 719,
+   "kind": "door",
+   "block": "iron_door",
+   "facing": "south",
+   "dist": 3.9
+  }
+ },
+ {
+  "code": "T25",
+  "place": "goldenrod_city",
+  "hgss": "MAP_GOLDENROD_FRIENDSHIP_CHECKER_HOUSE",
+  "hx": 373,
+  "hz": 362,
+  "fit": [
+   -2073.2,
+   713.1
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2074,
+   "x1": -2073,
+   "y": 21,
+   "z0": 710,
+   "z1": 710,
+   "kind": "door",
+   "block": "dark_oak_door",
+   "facing": "north",
+   "dist": 2.6
+  }
+ },
+ {
+  "code": "T25",
+  "place": "goldenrod_city",
+  "hgss": "MAP_GOLDENROD_NORTHEAST_HOUSE",
+  "hx": 376,
+  "hz": 335,
+  "fit": [
+   -2067.0,
+   668.4
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2059,
+   "x1": -2058,
+   "y": 21,
+   "z0": 669,
+   "z1": 669,
+   "kind": "door",
+   "block": "dark_oak_door",
+   "facing": "south",
+   "dist": 9.1
+  }
+ },
+ {
+  "code": "T25",
+  "place": "goldenrod_city",
+  "hgss": "MAP_GOLDENROD_NAME_RATER_HOUSE",
+  "hx": 352,
+  "hz": 334,
+  "fit": [
+   -2116.1,
+   666.7
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2115,
+   "x1": -2114,
+   "y": 21,
+   "z0": 666,
+   "z1": 666,
+   "kind": "door",
+   "block": "dark_oak_door",
+   "facing": "north",
+   "dist": 2.2
+  }
+ },
+ {
+  "code": "T25",
+  "place": "goldenrod_city",
+  "hgss": "MAP_GOLDENROD_GLOBAL_TERMINAL_1F",
+  "hx": 316,
+  "hz": 348,
+  "fit": [
+   -2189.8,
+   689.9
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2196,
+   "x1": -2189,
+   "y": 21,
+   "z0": 690,
+   "z1": 690,
+   "kind": "glass",
+   "block": "light_blue_stained_glass",
+   "facing": "?",
+   "dist": 7.3
+  }
+ },
+ {
+  "code": "T26",
+  "place": "olivine_city",
+  "hgss": "MAP_OLIVINE_GYM",
+  "hx": 269,
+  "hz": 238,
+  "fit": [
+   -2296.2,
+   536.1
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2298,
+   "x1": -2296,
+   "y": 20,
+   "z0": 528,
+   "z1": 528,
+   "kind": "glass",
+   "block": "cyan_stained_glass",
+   "facing": "?",
+   "dist": 12.6
+  }
+ },
+ {
+  "code": "T26",
+  "place": "olivine_city",
+  "hgss": "MAP_OLIVINE_POKECENTER_1F",
+  "hx": 272,
+  "hz": 257,
+  "fit": [
+   -2290.0,
+   567.5
+  ],
+  "mod_door": "olivine_city_center",
+  "door": null
+ },
+ {
+  "code": "T26",
+  "place": "olivine_city",
+  "hgss": "MAP_OLIVINE_POKEMART",
+  "hx": 285,
+  "hz": 257,
+  "fit": [
+   -2263.5,
+   567.5
+  ],
+  "mod_door": "olivine_city_mart",
+  "door": null
+ },
+ {
+  "code": "T26",
+  "place": "olivine_city",
+  "hgss": "MAP_OLIVINE_LIGHTHOUSE_1F",
+  "hx": 301,
+  "hz": 263,
+  "fit": [
+   -2230.7,
+   577.4
+  ],
+  "mod_door": null,
+  "door": null
+ },
+ {
+  "code": "T26",
+  "place": "olivine_city",
+  "hgss": "MAP_OLIVINE_NORTHWEST_HOUSE",
+  "hx": 273,
+  "hz": 247,
+  "fit": [
+   -2288.0,
+   551.0
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2289,
+   "x1": -2288,
+   "y": 20,
+   "z0": 549,
+   "z1": 549,
+   "kind": "door",
+   "block": "dark_oak_door",
+   "facing": "north",
+   "dist": 1.5
+  }
+ },
+ {
+  "code": "T26",
+  "place": "olivine_city",
+  "hgss": "MAP_OLIVINE_CAFE",
+  "hx": 265,
+  "hz": 257,
+  "fit": [
+   -2304.4,
+   567.5
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2312,
+   "x1": -2311,
+   "y": 20,
+   "z0": 567,
+   "z1": 567,
+   "kind": "door",
+   "block": "mangrove_door",
+   "facing": "north",
+   "dist": 6.6
+  }
+ },
+ {
+  "code": "T26",
+  "place": "olivine_city",
+  "hgss": "MAP_OLIVINE_NORTH_HOUSE",
+  "hx": 287,
+  "hz": 241,
+  "fit": [
+   -2259.4,
+   541.0
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2259,
+   "x1": -2258,
+   "y": 24,
+   "z0": 534,
+   "z1": 534,
+   "kind": "door",
+   "block": "dark_oak_door",
+   "facing": "north",
+   "dist": 6.7
+  }
+ },
+ {
+  "code": "T26",
+  "place": "olivine_city",
+  "hgss": "MAP_OLIVINE_NORTHEAST_HOUSE",
+  "hx": 292,
+  "hz": 241,
+  "fit": [
+   -2249.1,
+   541.0
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2241,
+   "x1": -2240,
+   "y": 24,
+   "z0": 534,
+   "z1": 534,
+   "kind": "door",
+   "block": "dark_oak_door",
+   "facing": "north",
+   "dist": 11.2
+  }
+ },
+ {
+  "code": "T26",
+  "place": "olivine_city",
+  "hgss": "MAP_SS_AQUA_OLIVINE_PORT_INTERIOR",
+  "hx": 279,
+  "hz": 276,
+  "fit": [
+   -2275.7,
+   598.9
+  ],
+  "mod_door": null,
+  "door": null
+ },
+ {
+  "code": "T27",
+  "place": "ecruteak_city",
+  "hgss": "MAP_BURNED_TOWER_1F",
+  "hx": 376,
+  "hz": 149,
+  "fit": [
+   -2064.5,
+   361.3
+  ],
+  "mod_door": null,
+  "door": null
+ },
+ {
+  "code": "T27",
+  "place": "ecruteak_city",
+  "hgss": "MAP_ECRUTEAK_SOUTHWEST_HOUSE",
+  "hx": 375,
+  "hz": 173,
+  "fit": [
+   -2066.5,
+   401.0
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2063,
+   "x1": -2062,
+   "y": 22,
+   "z0": 401,
+   "z1": 401,
+   "kind": "door",
+   "block": "birch_door",
+   "facing": "north",
+   "dist": 4.5
+  }
+ },
+ {
+  "code": "T27",
+  "place": "ecruteak_city",
+  "hgss": "MAP_ECRUTEAK_BELL_TOWER_BARRIER_STATION",
+  "hx": 392,
+  "hz": 153,
+  "fit": [
+   -2031.7,
+   367.9
+  ],
+  "mod_door": "jgate_ecruteak_e",
+  "door": {
+   "x0": -2035,
+   "x1": -2035,
+   "y": 22,
+   "z0": 367,
+   "z1": 367,
+   "kind": "door",
+   "block": "iron_door",
+   "facing": "north",
+   "dist": 2.8
+  }
+ },
+ {
+  "code": "T27",
+  "place": "ecruteak_city",
+  "hgss": "MAP_ECRUTEAK_DOWSING_MACHINE_HOUSE",
+  "hx": 386,
+  "hz": 183,
+  "fit": [
+   -2044.0,
+   417.5
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2043,
+   "x1": -2042,
+   "y": 22,
+   "z0": 416,
+   "z1": 416,
+   "kind": "door",
+   "block": "birch_door",
+   "facing": "north",
+   "dist": 2.2
+  }
+ },
+ {
+  "code": "T27",
+  "place": "ecruteak_city",
+  "hgss": "MAP_ECRUTEAK_DANCE_THEATER",
+  "hx": 397,
+  "hz": 173,
+  "fit": [
+   -2021.5,
+   401.0
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2023,
+   "x1": -2021,
+   "y": 22,
+   "z0": 401,
+   "z1": 401,
+   "kind": "glass",
+   "block": "cyan_stained_glass",
+   "facing": "?",
+   "dist": 5.5
+  }
+ },
+ {
+  "code": "T27",
+  "place": "ecruteak_city",
+  "hgss": "MAP_ECRUTEAK_POKECENTER_1F",
+  "hx": 397,
+  "hz": 183,
+  "fit": [
+   -2021.5,
+   417.5
+  ],
+  "mod_door": "ecruteak_city_center",
+  "door": null
+ },
+ {
+  "code": "T27",
+  "place": "ecruteak_city",
+  "hgss": "MAP_ECRUTEAK_POKEMART",
+  "hx": 406,
+  "hz": 173,
+  "fit": [
+   -2003.1,
+   401.0
+  ],
+  "mod_door": "ecruteak_city_mart",
+  "door": {
+   "x0": -2002,
+   "x1": -2001,
+   "y": 22,
+   "z0": 416,
+   "z1": 416,
+   "kind": "door",
+   "block": "birch_door",
+   "facing": "north",
+   "dist": 15.7
+  }
+ },
+ {
+  "code": "T27",
+  "place": "ecruteak_city",
+  "hgss": "MAP_ECRUTEAK_GYM",
+  "hx": 376,
+  "hz": 183,
+  "fit": [
+   -2064.5,
+   417.5
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2065,
+   "x1": -2063,
+   "y": 22,
+   "z0": 417,
+   "z1": 417,
+   "kind": "glass",
+   "block": "cyan_stained_glass",
+   "facing": "?",
+   "dist": 6.0
+  }
+ },
+ {
+  "code": "T27",
+  "place": "ecruteak_city",
+  "hgss": "MAP_ROUTE_38_ECRUTEAK_GATEHOUSE",
+  "hx": 358,
+  "hz": 166,
+  "fit": [
+   -2101.3,
+   389.4
+  ],
+  "mod_door": "jgate_r38_e",
+  "door": null
+ },
+ {
+  "code": "T27",
+  "place": "ecruteak_city",
+  "hgss": "MAP_ROUTE_42_ECRUTEAK_GATEHOUSE",
+  "hx": 415,
+  "hz": 175,
+  "fit": [
+   -1984.7,
+   404.3
+  ],
+  "mod_door": "jgate_r42_w",
+  "door": null
+ },
+ {
+  "code": "T28",
+  "place": "mahogany_town",
+  "hgss": "MAP_ROUTE_43_MAHOGANY_GATEHOUSE",
+  "hx": 524,
+  "hz": 165,
+  "fit": [
+   -1773.2,
+   386.6
+  ],
+  "mod_door": "jgate_r43s_n",
+  "door": null
+ },
+ {
+  "code": "T28",
+  "place": "mahogany_town",
+  "hgss": "MAP_MAHOGANY_GYM_ROOM_1",
+  "hx": 523,
+  "hz": 183,
+  "fit": [
+   -1775.2,
+   416.4
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1775,
+   "x1": -1773,
+   "y": 23,
+   "z0": 417,
+   "z1": 417,
+   "kind": "glass",
+   "block": "cyan_stained_glass",
+   "facing": "?",
+   "dist": 7.1
+  }
+ },
+ {
+  "code": "T28",
+  "place": "mahogany_town",
+  "hgss": "MAP_MAHOGANY_POKECENTER_1F",
+  "hx": 534,
+  "hz": 183,
+  "fit": [
+   -1752.7,
+   416.4
+  ],
+  "mod_door": "mahogany_town_center",
+  "door": null
+ },
+ {
+  "code": "T28",
+  "place": "mahogany_town",
+  "hgss": "MAP_MAHOGANY_EAST_HOUSE",
+  "hx": 537,
+  "hz": 174,
+  "fit": [
+   -1746.6,
+   401.5
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1749,
+   "x1": -1748,
+   "y": 23,
+   "z0": 397,
+   "z1": 397,
+   "kind": "door",
+   "block": "warped_door",
+   "facing": "north",
+   "dist": 4.2
+  }
+ },
+ {
+  "code": "T28",
+  "place": "mahogany_town",
+  "hgss": "MAP_MAHOGANY_SOUVENIR_SHOP",
+  "hx": 528,
+  "hz": 174,
+  "fit": [
+   -1765.0,
+   401.5
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1766,
+   "x1": -1765,
+   "y": 23,
+   "z0": 401,
+   "z1": 401,
+   "kind": "door",
+   "block": "warped_door",
+   "facing": "north",
+   "dist": 0.0
+  }
+ },
+ {
+  "code": "T29",
+  "place": "lake_of_rage",
+  "hgss": "MAP_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE",
+  "hx": 497,
+  "hz": 42,
+  "fit": [
+   -1826.3,
+   181.4
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1826,
+   "x1": -1825,
+   "y": 25,
+   "z0": 192,
+   "z1": 192,
+   "kind": "door",
+   "block": "warped_door",
+   "facing": "north",
+   "dist": 11.2
+  }
+ },
+ {
+  "code": "T29",
+  "place": "lake_of_rage",
+  "hgss": "MAP_LAKE_OF_RAGE_FISHING_GURU_HOUSE",
+  "hx": 536,
+  "hz": 89,
+  "fit": [
+   -1746.6,
+   259.2
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1754,
+   "x1": -1753,
+   "y": 25,
+   "z0": 260,
+   "z1": 260,
+   "kind": "door",
+   "block": "warped_door",
+   "facing": "north",
+   "dist": 6.6
+  }
+ },
+ {
+  "code": "T30",
+  "place": "blackthorn_city",
+  "hgss": "MAP_BLACKTHORN_GYM",
+  "hx": 668,
+  "hz": 151,
+  "fit": [
+   -1475.5,
+   339.1
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1477,
+   "x1": -1475,
+   "y": 32,
+   "z0": 340,
+   "z1": 340,
+   "kind": "glass",
+   "block": "cyan_stained_glass",
+   "facing": "?",
+   "dist": 6.4
+  }
+ },
+ {
+  "code": "T30",
+  "place": "blackthorn_city",
+  "hgss": "MAP_BLACKTHORN_WEST_HOUSE",
+  "hx": 660,
+  "hz": 165,
+  "fit": [
+   -1491.9,
+   362.3
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1490,
+   "x1": -1489,
+   "y": 32,
+   "z0": 361,
+   "z1": 361,
+   "kind": "door",
+   "block": "warped_door",
+   "facing": "north",
+   "dist": 3.0
+  }
+ },
+ {
+  "code": "T30",
+  "place": "blackthorn_city",
+  "hgss": "MAP_BLACKTHORN_EAST_HOUSE",
+  "hx": 684,
+  "hz": 168,
+  "fit": [
+   -1442.8,
+   367.3
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1441,
+   "x1": -1440,
+   "y": 32,
+   "z0": 375,
+   "z1": 375,
+   "kind": "door",
+   "block": "warped_door",
+   "facing": "north",
+   "dist": 8.7
+  }
+ },
+ {
+  "code": "T30",
+  "place": "blackthorn_city",
+  "hgss": "MAP_BLACKTHORN_POKEMART",
+  "hx": 667,
+  "hz": 176,
+  "fit": [
+   -1477.5,
+   380.5
+  ],
+  "mod_door": "blackthorn_city_mart",
+  "door": null
+ },
+ {
+  "code": "T30",
+  "place": "blackthorn_city",
+  "hgss": "MAP_BLACKTHORN_POKECENTER_1F",
+  "hx": 674,
+  "hz": 176,
+  "fit": [
+   -1463.2,
+   380.5
+  ],
+  "mod_door": "blackthorn_city_center",
+  "door": null
+ },
+ {
+  "code": "T30",
+  "place": "blackthorn_city",
+  "hgss": "MAP_BLACKTHORN_MOVE_TUTOR_HOUSE",
+  "hx": 658,
+  "hz": 176,
+  "fit": [
+   -1496.0,
+   380.5
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1504,
+   "x1": -1503,
+   "y": 32,
+   "z0": 380,
+   "z1": 380,
+   "kind": "door",
+   "block": "warped_door",
+   "facing": "north",
+   "dist": 7.0
+  }
+ },
+ {
+  "code": "T31",
+  "place": "silver_cave_outside",
+  "hgss": "MAP_MOUNT_SILVER_POKECENTER_1F",
+  "hx": 820,
+  "hz": 265,
+  "fit": [
+   -1152.5,
+   540.1
+  ],
+  "mod_door": "silver_cave_outside_center",
+  "door": null
+ },
+ {
+  "code": "R26",
+  "place": "route_26",
+  "hgss": "MAP_ROUTE_26_NORTH_HOUSE",
+  "hx": 923,
+  "hz": 345,
+  "fit": [
+   -955.0,
+   682.7
+  ],
+  "mod_door": null,
+  "door": null
+ },
+ {
+  "code": "R26",
+  "place": "route_26",
+  "hgss": "MAP_ROUTE_26_WEEK_SIBLINGS_HOUSE",
+  "hx": 907,
+  "hz": 365,
+  "fit": [
+   -987.7,
+   715.8
+  ],
+  "mod_door": null,
+  "door": null
+ },
+ {
+  "code": "R26",
+  "place": "route_26",
+  "hgss": "MAP_ROUTE_22_POKEMON_LEAGUE_RECEPTION_GATE",
+  "hx": 909,
+  "hz": 296,
+  "fit": [
+   -983.6,
+   601.6
+  ],
+  "mod_door": null,
+  "door": null
+ },
+ {
+  "code": "R27",
+  "place": "route_27",
+  "hgss": "MAP_ROUTE_27_HOUSE",
+  "hx": 751,
+  "hz": 400,
+  "fit": [
+   -1306.8,
+   773.7
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1312,
+   "x1": -1311,
+   "y": 20,
+   "z0": 769,
+   "z1": 769,
+   "kind": "door",
+   "block": "mangrove_door",
+   "facing": "north",
+   "dist": 5.9
+  }
+ },
+ {
+  "code": "R28",
+  "place": "route_28",
+  "hgss": "MAP_ROUTE_22_POKEMON_LEAGUE_RECEPTION_GATE",
+  "hx": 887,
+  "hz": 266,
+  "fit": [
+   -1028.6,
+   552.0
+  ],
+  "mod_door": null,
+  "door": null
+ },
+ {
+  "code": "R28",
+  "place": "route_28",
+  "hgss": "MAP_ROUTE_28_HOUSE",
+  "hx": 851,
+  "hz": 263,
+  "fit": [
+   -1102.3,
+   547.0
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1110,
+   "x1": -1109,
+   "y": 28,
+   "z0": 539,
+   "z1": 539,
+   "kind": "door",
+   "block": "warped_door",
+   "facing": "north",
+   "dist": 10.1
+  }
+ },
+ {
+  "code": "R29",
+  "place": "route_29",
+  "hgss": "MAP_ROUTE_29_ROUTE_46_GATEHOUSE",
+  "hx": 626,
+  "hz": 389,
+  "fit": [
+   -1571.0,
+   745.5
+  ],
+  "mod_door": "jgate_r29_s",
+  "door": null
+ },
+ {
+  "code": "R30",
+  "place": "route_30",
+  "hgss": "MAP_ROUTE_30_MR_POKEMON_HOUSE",
+  "hx": 568,
+  "hz": 294,
+  "fit": [
+   -1687.7,
+   601.0
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1687,
+   "x1": -1686,
+   "y": 21,
+   "z0": 605,
+   "z1": 605,
+   "kind": "door",
+   "block": "mangrove_door",
+   "facing": "south",
+   "dist": 4.8
+  }
+ },
+ {
+  "code": "R30",
+  "place": "route_30",
+  "hgss": "MAP_ROUTE_30_APRICORN_HOUSE",
+  "hx": 555,
+  "hz": 355,
+  "fit": [
+   -1714.3,
+   702.0
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -1717,
+   "x1": -1716,
+   "y": 21,
+   "z0": 697,
+   "z1": 697,
+   "kind": "door",
+   "block": "mangrove_door",
+   "facing": "north",
+   "dist": 4.8
+  }
+ },
+ {
+  "code": "R31",
+  "place": "route_31",
+  "hgss": "MAP_ROUTE_31_VIOLET_GATEHOUSE",
+  "hx": 518,
+  "hz": 269,
+  "fit": [
+   -1791.3,
+   558.4
+  ],
+  "mod_door": "jgate_r31_e",
+  "door": null
+ },
+ {
+  "code": "R32",
+  "place": "route_32",
+  "hgss": "MAP_ROUTE_32_RUINS_OF_ALPH_GATEHOUSE",
+  "hx": 454,
+  "hz": 293,
+  "fit": [
+   -1914.3,
+   598.0
+  ],
+  "mod_door": "jgate_r32_e",
+  "door": null
+ },
+ {
+  "code": "R32",
+  "place": "route_32",
+  "hgss": "MAP_ROUTE_32_POKECENTER_1F",
+  "hx": 468,
+  "hz": 418,
+  "fit": [
+   -1885.7,
+   804.8
+  ],
+  "mod_door": "route_32_center",
+  "door": {
+   "x0": -1894,
+   "x1": -1894,
+   "y": 19,
+   "z0": 818,
+   "z1": 818,
+   "kind": "dark",
+   "block": "black_concrete",
+   "facing": "?",
+   "dist": 22.8
+  }
+ },
+ {
+  "code": "R34",
+  "place": "route_34",
+  "hgss": "MAP_ROUTE_34_DAYCARE",
+  "hx": 368,
+  "hz": 410,
+  "fit": [
+   -2084.6,
+   788.2
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2087,
+   "x1": -2086,
+   "y": 21,
+   "z0": 787,
+   "z1": 787,
+   "kind": "door",
+   "block": "warped_door",
+   "facing": "north",
+   "dist": 1.6
+  }
+ },
+ {
+  "code": "R35",
+  "place": "route_35",
+  "hgss": "MAP_ROUTE_35_GOLDENROD_GATEHOUSE",
+  "hx": 358,
+  "hz": 316,
+  "fit": [
+   -2104.1,
+   636.9
+  ],
+  "mod_door": "jgate_r35_n",
+  "door": null
+ },
+ {
+  "code": "R35",
+  "place": "route_35",
+  "hgss": "MAP_ROUTE_35_NATIONAL_PARK_POKEATHALON_GATEHOUSE",
+  "hx": 362,
+  "hz": 266,
+  "fit": [
+   -2096.0,
+   554.1
+  ],
+  "mod_door": "np_gate_r35_s",
+  "door": {
+   "x0": -2096,
+   "x1": -2096,
+   "y": 22,
+   "z0": 550,
+   "z1": 550,
+   "kind": "dark",
+   "block": "black_wool",
+   "facing": "?",
+   "dist": 10.7
+  }
+ },
+ {
+  "code": "R36",
+  "place": "route_36",
+  "hgss": "MAP_ROUTE_36_NATIONAL_PARK_GATEHOUSE",
+  "hx": 374,
+  "hz": 238,
+  "fit": [
+   -2070.6,
+   507.7
+  ],
+  "mod_door": "np_gate_r36_e",
+  "door": null
+ },
+ {
+  "code": "R36",
+  "place": "route_36",
+  "hgss": "MAP_ROUTE_36_RUINS_OF_ALPH_GATEHOUSE",
+  "hx": 430,
+  "hz": 252,
+  "fit": [
+   -1956.0,
+   530.8
+  ],
+  "mod_door": "jgate_alph_n",
+  "door": null
+ },
+ {
+  "code": "R36",
+  "place": "route_36",
+  "hgss": "MAP_VIOLET_ROUTE_36_GATEHOUSE",
+  "hx": 447,
+  "hz": 246,
+  "fit": [
+   -1921.3,
+   520.9
+  ],
+  "mod_door": "jgate_r36_w",
+  "door": null
+ },
+ {
+  "code": "R38",
+  "place": "route_38",
+  "hgss": "MAP_ROUTE_38_ECRUTEAK_GATEHOUSE",
+  "hx": 351,
+  "hz": 166,
+  "fit": [
+   -2106.5,
+   389.3
+  ],
+  "mod_door": "jgate_r38_w",
+  "door": null
+ },
+ {
+  "code": "R39",
+  "place": "route_39",
+  "hgss": "MAP_ROUTE_39_MOOMOO_FARM_HOUSE",
+  "hx": 265,
+  "hz": 164,
+  "fit": [
+   -2300.9,
+   383.2
+  ],
+  "mod_door": null,
+  "door": null
+ },
+ {
+  "code": "R39",
+  "place": "route_39",
+  "hgss": "MAP_ROUTE_39_MOOMOO_FARM_STABLE",
+  "hx": 260,
+  "hz": 164,
+  "fit": [
+   -2311.1,
+   383.2
+  ],
+  "mod_door": null,
+  "door": {
+   "x0": -2326,
+   "x1": -2323,
+   "y": 23,
+   "z0": 386,
+   "z1": 386,
+   "kind": "dark",
+   "block": "black_concrete",
+   "facing": "?",
+   "dist": 20.3
+  }
+ },
+ {
+  "code": "R42",
+  "place": "route_42",
+  "hgss": "MAP_ROUTE_42_ECRUTEAK_GATEHOUSE",
+  "hx": 422,
+  "hz": 175,
+  "fit": [
+   -1976.5,
+   405.3
+  ],
+  "mod_door": "jgate_r42_e",
+  "door": null
+ },
+ {
+  "code": "R43",
+  "place": "route_43",
+  "hgss": "MAP_ROUTE_43_MAHOGANY_GATEHOUSE",
+  "hx": 524,
+  "hz": 156,
+  "fit": [
+   -1773.8,
+   380.7
+  ],
+  "mod_door": "jgate_r43s_s",
+  "door": null
+ },
+ {
+  "code": "R43",
+  "place": "route_43",
+  "hgss": "MAP_ROUTE_43_GATEHOUSE",
+  "hx": 537,
+  "hz": 143,
+  "fit": [
+   -1747.3,
+   359.2
+  ],
+  "mod_door": "jgate_r43n_s",
+  "door": null
+ },
+ {
+  "code": "R43",
+  "place": "route_43",
+  "hgss": "MAP_ROUTE_43_GATEHOUSE",
+  "hx": 537,
+  "hz": 134,
+  "fit": [
+   -1747.3,
+   344.3
+  ],
+  "mod_door": "jgate_r43n_s",
+  "door": null
+ },
+ {
+  "code": "R46",
+  "place": "route_46",
+  "hgss": "MAP_ROUTE_29_ROUTE_46_GATEHOUSE",
+  "hx": 626,
+  "hz": 380,
+  "fit": [
+   -1569.6,
+   740.2
+  ],
+  "mod_door": "jgate_r29_n",
+  "door": null
+ },
+ {
+  "code": "R47",
+  "place": "route_47",
+  "hgss": "MAP_CLIFF_EDGE_GATE",
+  "hx": 149,
+  "hz": 384,
+  "fit": [
+   -2538.1,
+   747.2
+  ],
+  "mod_door": null,
+  "door": null
+ }
+]
