@@ -2442,6 +2442,8 @@ public final class Game {
 		if (needs.equals("tea")) return d.count("tea") > 0 || d.count("fresh_water") > 0 || d.count("soda_pop") > 0 || d.count("lemonade") > 0;
 		// (0.82) The RADIO TOWER's stairs up from 2F: open once TEAM ROCKET would have come and gone (the GLACIERBADGE).
 		if (needs.equals("radio_tower_open")) return d.badges.contains("GLACIERBADGE");
+		// (0.83) The UNDERGROUND's basement door: Crystal's BASEMENT KEY is the ROCKETs' (the same badge stands in).
+		if (needs.equals("basement_open")) return d.badges.contains("GLACIERBADGE");
 		return d.badges.contains(needs);
 	}
 
@@ -2497,6 +2499,10 @@ public final class Game {
 		if (needs.equals("radio_tower_open")) {
 			dialogue(p, null, "talk", List.of("Sorry. Authorized personnel only beyond this point.", "It wasn't that way before. There's something wrong with the Director..."),
 					whoTag("BLACK BELT"));
+			return;
+		}
+		if (needs.equals("basement_open")) {
+			message(p, List.of("The door's locked..."));
 			return;
 		}
 		String b = needs.equals("CHAMPION") ? "the POKéMON LEAGUE's title" : "the " + needs;
@@ -2841,7 +2847,7 @@ public final class Game {
 				// counter of its own, the CELADON DEPT. STORE's, sells its stock.)
 				t.putString("mart", com.insidethecube.retromon.engine.Places.MARTS.containsKey(n.key()) ? n.key()
 						: n.key().isEmpty() || Interiors.in(p) ? d.place : n.key());
-				dialogue(p, n, "mart", List.of("Hi there! May I help you?"), t);
+				dialogue(p, n, "mart", List.of(JohtoRooms.GREET.getOrDefault(n.key(), "Hi there! May I help you?")), t);
 			}
 			case Npc.PERSON -> {
 				// (0.73) The MAGNET TRAIN's OFFICERs.
@@ -3872,6 +3878,11 @@ public final class Game {
 			dialogue(p, null, "vending", List.of("A vending machine!", "What does it have?"), t);
 			return;
 		}
+		// (0.83) The switch room's switches, under GOLDENROD.
+		if (use.startsWith("ugswitch:") && r.id().equals(JohtoRooms.SWITCH_ROOM)) {
+			JohtoRooms.ugSwitch(p, use.substring(9));
+			return;
+		}
 		// (0.58) BLAINE's GYM's quiz machines, and the POKeMON MANSION's statues (the secret switch).
 		if (use.startsWith("quiz:") && r.id().equals("cinnabar_gym")) {
 			try {
@@ -4386,6 +4397,8 @@ public final class Game {
 		// (0.73) The MAGNET TRAIN: YES to the OFFICER, then on board.
 		if (MagnetTrain.answer(p, mode, t, n) || MagnetTrain.onBoard(p, mode, n)) return;
 		if (RockSmash.answer(p, mode, t)) return;
+		// (0.83) The UNDERGROUND's shops and its switch room.
+		if (JohtoRooms.answer(p, mode, t, n)) return;
 		if (mode.equals("strength")) {
 			Boulders.strength(p, t.getBooleanOr("answered", false) ? t.getIntOr("choice", 1) == 0 : yes);
 			return;

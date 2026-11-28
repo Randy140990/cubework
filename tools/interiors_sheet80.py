@@ -232,11 +232,16 @@ def main():
     add(J_, gr, "Flower Shop", "", "Shop", NEW, "goldenrod_flower_shop", hg("MAP_GOLDENROD_FLOWER_SHOP"), "The SQUIRTBOTTLE.")
     add(J_, gr, "Name Rater's house", "", "House", NEW, "goldenrod_name_rater", hg("MAP_GOLDENROD_NAME_RATER_HOUSE"))
     add(J_, gr, "Northeast house", "Talk of PP", "House", NEW, "goldenrod_pp_speech_house", hg("MAP_GOLDENROD_NORTHEAST_HOUSE"))
-    add(J_, gr, "Underground", "The way in, north", "Underground", NEW, "goldenrod_underground_entrances", blocks(-2127, -2122, 22, 666), chk)
-    add(J_, gr, "Underground", "The way in, south", "Underground", NEW, "goldenrod_underground_entrances", hg("MAP_GOLDENROD_TUNNEL_1F", 1), "")
-    add(J_, gr, "Underground", "The tunnel and its shops", "Underground", NEW, "goldenrod_underground", "(downstairs)")
-    add(J_, gr, "Underground", "The switch room", "Underground", NEW, "goldenrod_underground_switch_room", "(inside)", "The Rockets' shutters, later in the story.")
-    add(J_, gr, "Underground", "The warehouse", "Underground", NEW, "goldenrod_underground_warehouse", "(inside)")
+    add(J_, gr, "Underground", "The way in, north", "Underground", NEW, "goldenrod_underground_north", blocks(-2127, -2122, 22, 666), chk)
+    add(J_, gr, "Underground", "The way in, south", "Underground", NEW, "goldenrod_underground_south", hg("MAP_GOLDENROD_TUNNEL_1F", 1), "")
+    add(J_, gr, "Underground", "The tunnel and its shops", "Underground", NEW, "goldenrod_underground", "(downstairs)",
+        "The BARGAIN SHOP, the HERB SHOP and the HAIRCUT BROTHERS, open every day (no days of the week in the mod).")
+    add(J_, gr, "Underground", "Behind the basement door", "Underground", NEW, "goldenrod_underground_basement", "(downstairs)",
+        "Its door opens with the GLACIERBADGE (Crystal's BASEMENT KEY is TEAM ROCKET's).")
+    add(J_, gr, "Underground", "The switch room", "Underground", NEW, "goldenrod_underground_switch_room", "(downstairs)",
+        "Its three switches and the EMERGENCY one work the eleven shutters, as Crystal's.")
+    add(J_, gr, "Underground", "The warehouse", "Underground", NEW, "goldenrod_underground_warehouse", "(downstairs)", "Its ladder goes up to the DEPT. STORE's B1F.")
+    add(J_, gr, "Underground", "Dress-Up Shop, photo studio", "Underground", LEFT, "", "(downstairs)", "HeartGold's own: dressing up POKéMON, the ROCKET-uniform photos.")
     add(J_, gr, "Radio Tower", "1F", "Tower", NEW, "radio_tower_1f", blocks(-2138, -2133, 22, 706, "n"),
         "The RADIO CARD quiz and the LUCKY NUMBER SHOW aren't in yet (no POKéGEAR, no ID numbers).")
     for f in "2345": add(J_, gr, "Radio Tower", f + "F", "Tower", NEW, "radio_tower_%sf" % f, "(upstairs)",
@@ -252,7 +257,7 @@ def main():
     add(J_, gr, "Dept. Store", "Roof", "Dept. Store", LEFT, "", "(upstairs)", "HeartGold's DEPT. STORE has no roof: 6F's stairs only go down.")
     add(J_, gr, "Dept. Store", "Elevator", "Dept. Store", NEW, "goldenrod_dept_store_elevator", "(inside)")
     add(J_, gr, "Dept. Store", "B1F", "Dept. Store", NEW, "goldenrod_dept_store_b1f", "(the elevator)",
-        "The stockroom. Its way through to the UNDERGROUND's warehouse is shut by crates, as Crystal's, till the CARD KEY.")
+        "The stockroom. Its corner with the hatch down to the UNDERGROUND's warehouse is shut off by crates, as Crystal's till the CARD KEY: you come up into it from the warehouse.")
     add(J_, gr, "Bike Shop", "", "Shop", NEW, "goldenrod_bike_shop", hg("MAP_GOLDENROD_BIKE_SHOP"), "The BICYCLE. " + chk)
     add(J_, gr, "Global Terminal", "", "Office", LEFT, "", hg("MAP_GOLDENROD_GLOBAL_TERMINAL_1F"), "HeartGold's own: online trading. Left out, as with its signs.")
     add(J_, gr, "Route 35 gate", "Goldenrod City to Route 35", "Gate", IN, "jgate_r35", door_of("jgate_r35"))
@@ -353,6 +358,8 @@ BUILT = {
     "0.82.0": ["goldenrod_pp_speech_house", "goldenrod_dept_store_1f", "goldenrod_dept_store_2f", "goldenrod_dept_store_3f", "goldenrod_dept_store_4f",
                "goldenrod_dept_store_5f", "goldenrod_dept_store_6f", "goldenrod_dept_store_elevator", "goldenrod_dept_store_b1f", "radio_tower_1f", "radio_tower_2f",
                "radio_tower_3f", "radio_tower_4f", "radio_tower_5f"],
+    "0.83.0": ["goldenrod_underground_north", "goldenrod_underground_south", "goldenrod_underground", "goldenrod_underground_basement",
+               "goldenrod_underground_switch_room", "goldenrod_underground_warehouse"],
 }
 HEAD = ["Region", "Order", "Place", "Interior", "Floor or part", "Type", "Status", "Room id", "Door on your map", "Notes"]
 WIDTH = [10, 7, 30, 30, 34, 15, 25, 32, 52, 60]

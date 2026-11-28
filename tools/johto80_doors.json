@@ -789,5 +789,113 @@
    0
   ],
   "place": "goldenrod_city"
+ },
+ "goldenrod_underground_north": {
+  "room": "goldenrod_underground_north",
+  "door": [
+   [
+    -2127,
+    22,
+    666
+   ],
+   [
+    -2126,
+    22,
+    666
+   ],
+   [
+    -2125,
+    22,
+    666
+   ],
+   [
+    -2124,
+    22,
+    666
+   ],
+   [
+    -2123,
+    22,
+    666
+   ],
+   [
+    -2122,
+    22,
+    666
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   24512,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_underground_south": {
+  "room": "goldenrod_underground_south",
+  "door": [
+   [
+    -2131,
+    21,
+    737
+   ],
+   [
+    -2130,
+    21,
+    737
+   ]
+  ],
+  "face": "n",
+  "origin": [
+   24576,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_underground": {
+  "room": "goldenrod_underground",
+  "door": null,
+  "inside": "goldenrod_underground_north",
+  "origin": [
+   24640,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_underground_basement": {
+  "room": "goldenrod_underground_basement",
+  "door": null,
+  "inside": "goldenrod_underground_north",
+  "origin": [
+   24704,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_underground_switch_room": {
+  "room": "goldenrod_underground_switch_room",
+  "door": null,
+  "inside": "goldenrod_underground_north",
+  "origin": [
+   24768,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_underground_warehouse": {
+  "room": "goldenrod_underground_warehouse",
+  "door": null,
+  "inside": "goldenrod_underground_north",
+  "origin": [
+   24832,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
  }
 }

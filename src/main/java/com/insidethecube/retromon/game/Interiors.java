@@ -998,6 +998,8 @@ public final class Interiors {
 		if (r.id().equals("vermilion_gym")) Game.surgeEntered(comer);
 		// (0.58) BLAINE's quiz gates and the POKeMON MANSION's barred gates, as they are for you.
 		if (r.id().equals("cinnabar_gym") || r.id().startsWith("pokemon_mansion")) Game.roomGates(comer);
+		// (0.83) The UNDERGROUND's switch room: its shutters as its switches are set for you.
+		if (r.id().equals(JohtoRooms.SWITCH_ROOM)) JohtoRooms.gates(comer);
 		// Mt. Moon's mushrooms (B1F) grow back: one you picked on an earlier day is there again (13:56).
 		if (!r.balls().isEmpty()) {
 			PlayerData d = Game.data(comer);

@@ -2,8 +2,13 @@ package com.insidethecube.retromon.game;
 
 import com.insidethecube.retromon.engine.Item;
 import com.insidethecube.retromon.engine.Mon;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -199,9 +204,188 @@ public final class JohtoRooms {
 						: List.of("Sorry. Authorized personnel only beyond this point.", "It wasn't that way before. There's something wrong with the Director..."));
 				return true;
 			}
+			case "goldenrod_underground_bargain_merchant" -> {
+				// (0.83) The UNDERGROUND's BARGAIN SHOP (Crystal's stock and prices, HeartGold's words): one of each a day.
+				CompoundTag t = new CompoundTag();
+				ListTag ch = new ListTag();
+				for (String[] b : BARGAINS) ch.add(StringTag.valueOf(b[1] + " ¥" + b[2]));
+				ch.add(StringTag.valueOf("CANCEL"));
+				t.put("choices", ch);
+				Game.dialogue(p, n, "bargain", List.of("Hiya! Care to see some bargains?", "I sell rare items that nobody else carries--but only one of each item."), t);
+				return true;
+			}
+			case "goldenrod_underground_older_haircut_brother", "goldenrod_underground_younger_haircut_brother" -> {
+				// (0.83) The HAIRCUT BROTHERS' POKéMON SALON: a haircut a day (each), for ¥500 or ¥300; it makes the
+				// POKéMON you pick happier (Crystal's odds). HeartGold's words.
+				boolean older = key.contains("older");
+				if (d.statics.contains(haircutToday(p, older))) {
+					Game.dialogue(p, n, "talk", List.of(older ? "I do only one haircut a day, sorry. I'm done for today."
+							: "I have a feeling that it won't go well next time. Let me close for the day!"));
+					return true;
+				}
+				CompoundTag t = Game.yesNo();
+				t.putBoolean("older", older);
+				Game.dialogue(p, n, "haircut", older
+						? List.of("Welcome!", "I run the POKéMON SALON!", "I'm the older and better of the two HAIRCUT BROTHERS.", "I can make your POKéMON beautiful for just ¥500.",
+								"Would you like me to?")
+						: List.of("Welcome to the POKéMON SALON!", "I'm the younger and less expensive of the two HAIRCUT BROTHERS.", "I'll spruce up your POKéMON for just ¥300.",
+								"So, how about it?"), t);
+				return true;
+			}
 			default -> {
 				return false;
 			}
+		}
+	}
+
+	/** (0.83) A clerk's own words before their shop opens (the UNDERGROUND's HERB SHOP: HeartGold's), or null. */
+	public static final Map<String, String> GREET = Map.of("goldenrod_underground_bitter_merchant",
+			"Hello, dear. I sell inexpensive herbal medicine. They're good, but a trifle bitter. Your POKéMON may not like them. Hehehehe...");
+
+	/** The BARGAIN SHOP's stock: the item, its name, its price (Crystal's). */
+	private static final String[][] BARGAINS = {{"nugget", "NUGGET", "4500"}, {"pearl", "PEARL", "650"}, {"big_pearl", "BIG PEARL", "3500"},
+			{"stardust", "STARDUST", "900"}, {"star_piece", "STAR PIECE", "4600"}};
+
+	private static final java.util.Random RNG = new java.util.Random();
+
+	/** The day it is in the world (its days, as the mod has no days of the week): a shop's "today". */
+	private static long day(ServerPlayer p) {
+		return p.level().getServer().overworld().getDayTime() / 24000L;
+	}
+
+	private static String haircutToday(ServerPlayer p, boolean older) {
+		return "haircut:" + (older ? "older:" : "younger:") + day(p);
+	}
+
+	/** True if it was one of these rooms' questions (and it's been answered). */
+	public static boolean answer(ServerPlayer p, String mode, CompoundTag t, Npc n) {
+		PlayerData d = Game.data(p);
+		boolean answered = t.getBooleanOr("answered", false);
+		int c = t.getIntOr("choice", -1);
+		switch (mode) {
+			case "bargain" -> {
+				if (!answered || c < 0 || c >= BARGAINS.length) {
+					Game.dialogue(p, n, "talk", List.of("Come by again sometime."));
+					return true;
+				}
+				String[] b = BARGAINS[c];
+				int price = Integer.parseInt(b[2]);
+				String had = "bargain:" + b[0] + ":" + day(p);
+				if (d.statics.contains(had)) Game.dialogue(p, n, "talk", List.of("You bought that already. I'm all sold out of it."));
+				else if (d.money < price) Game.dialogue(p, n, "talk", List.of("Uh-oh, you're short on funds."));
+				else {
+					d.money -= price;
+					d.give(b[0], 1);
+					d.statics.add(had);
+					Game.sync(p);
+					Game.dialogue(p, n, "talk", List.of("Thanks.", Game.player(p) + " got " + b[1] + "!"));
+				}
+				return true;
+			}
+			case "haircut" -> {
+				boolean older = t.getBooleanOr("older", true);
+				if (!(answered && c == 0)) {
+					Game.dialogue(p, n, "talk", List.of(older ? "Is that right? That's a shame!" : "No? How disappointing!"));
+					return true;
+				}
+				if (d.money < (older ? 500 : 300)) {
+					Game.dialogue(p, n, "talk", List.of(older ? "You'll need more money than that." : "You're a little short on funds."));
+					return true;
+				}
+				CompoundTag k = new CompoundTag();
+				ListTag ch = new ListTag();
+				for (Mon m : d.party) ch.add(StringTag.valueOf(m.name()));
+				ch.add(StringTag.valueOf("CANCEL"));
+				k.put("choices", ch);
+				k.putBoolean("older", older);
+				Game.dialogue(p, n, "haircut_pick", List.of(older ? "Which POKéMON should I work on?" : "OK, which POKéMON should I spruce up?"), k);
+				return true;
+			}
+			case "haircut_pick" -> {
+				boolean older = t.getBooleanOr("older", true);
+				if (!answered || c < 0 || c >= d.party.size() || d.money < (older ? 500 : 300)) {
+					Game.dialogue(p, n, "talk", List.of(older ? "Is that right? That's a shame!" : "No? How disappointing!"));
+					return true;
+				}
+				Mon m = d.party.get(c);
+				d.money -= older ? 500 : 300;
+				d.statics.add(haircutToday(p, older));
+				// Crystal's odds: the older brother 30% a little, 50% happier, 20% much happier; the younger 60%, 30%, 10%.
+				int roll = RNG.nextInt(100), r = older ? (roll < 30 ? 0 : roll < 80 ? 1 : 2) : (roll < 60 ? 0 : roll < 90 ? 1 : 2);
+				int[][] gain = older ? new int[][] {{1, 1, 1}, {3, 3, 1}, {5, 5, 2}} : new int[][] {{1, 1, 1}, {3, 3, 1}, {10, 10, 4}};
+				int f = m.friendship, band = f < 100 ? 0 : f < 200 ? 1 : 2;
+				m.friendship = Math.min(255, f + gain[r][band]);
+				Game.sync(p);
+				Game.dialogue(p, n, "talk", List.of(older ? "OK! Watch it become beautiful!" : "OK! I hope I do a good job!", older ? "There! All done!" : "There we go! All done!",
+						m.name() + (r == 0 ? " looks a little happier." : r == 1 ? " looks happy." : " looks delighted!")));
+				return true;
+			}
+			case "ugswitch" -> {
+				String w = t.getStringOr("switch", "");
+				if (answered && c == 0) {
+					ugToggle(d, w);
+					Game.sync(p);
+					gates(p);
+				}
+				return true;
+			}
+			default -> {
+				return false;
+			}
+		}
+	}
+
+	// ---------- (0.83) TEAM ROCKET's switch room under GOLDENROD: three switches and the EMERGENCY one work eleven
+	// shutters, as Crystal's do (its positions: each switch on adds 1, 2 or 3; each position opens some shutters and
+	// shuts others, the rest left as they were). The shutters are iron bars across their gaps, for you. ----------
+	public static final String SWITCH_ROOM = "goldenrod_underground_switch_room";
+	/** Each shutter's gap, in the room's steps: x, z, across, deep. */
+	private static final int[][] UG_DOORS = {{16, 6, 2, 2}, {10, 6, 2, 2}, {2, 6, 2, 2}, {2, 10, 2, 2}, {10, 10, 2, 2}, {16, 10, 2, 2}, {12, 8, 1, 2}, {6, 8, 1, 2},
+			{12, 12, 1, 2}, {6, 12, 1, 2}, {18, 12, 1, 2}};
+	/** Each position's shutters opened, and shut (Crystal's): 0 to 6, and the EMERGENCY switch's. */
+	private static final int[][][] UG_POS = {{{}, {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}}, {{1, 7, 10}, {6, 8, 9, 11}}, {{2, 8, 9}, {5, 7, 10, 11}},
+			{{3, 7, 10}, {4, 8, 9, 11}}, {{4, 8, 9}, {3, 7, 10, 11}}, {{5, 7, 10}, {2, 8, 9, 11}}, {{6, 8, 9, 11}, {1, 7, 10}}};
+	private static final int[][] UG_EMERGENCY = {{3, 5, 6, 8, 9, 11}, {1, 2, 4, 7, 10}};
+
+	/** A switch on the wall: what's on it, and on or off? */
+	public static void ugSwitch(ServerPlayer p, String which) {
+		PlayerData d = Game.data(p);
+		boolean on = d.statics.contains("ugsw:" + which);
+		CompoundTag t = Game.yesNo();
+		t.putString("switch", which);
+		Game.dialogue(p, null, "ugswitch", List.of("It's labeled " + (which.equals("E") ? "EMERGENCY" : "SWITCH " + which) + ".", on ? "It's ON. Turn it OFF?" : "It's OFF. Turn it ON?"), t);
+	}
+
+	private static void ugToggle(PlayerData d, String which) {
+		if (which.equals("E")) {
+			boolean on = d.statics.contains("ugsw:E");
+			for (String k : List.of("1", "2", "3", "E")) if (on) d.statics.remove("ugsw:" + k); else d.statics.add("ugsw:" + k);
+			ugApply(d, on ? UG_POS[0] : UG_EMERGENCY);
+			return;
+		}
+		if (!d.statics.remove("ugsw:" + which)) d.statics.add("ugsw:" + which);
+		int pos = 0;
+		for (int k = 1; k <= 3; k++) if (d.statics.contains("ugsw:" + k)) pos += k;
+		ugApply(d, UG_POS[Math.min(6, pos)]);
+	}
+
+	private static void ugApply(PlayerData d, int[][] pos) {
+		for (int k : pos[0]) d.statics.add("ugdoor:" + k);
+		for (int k : pos[1]) d.statics.remove("ugdoor:" + k);
+	}
+
+	/** The shutters as they are for you, in the switch room you're in (on coming in, and when a switch is thrown). */
+	public static void gates(ServerPlayer p) {
+		if (!(p.level() instanceof ServerLevel level) || level.dimension() != Interiors.LEVEL) return;
+		Interiors.Room r = Interiors.roomOf(p);
+		if (r == null || !r.id().equals(SWITCH_ROOM)) return;
+		PlayerData d = Game.data(p);
+		for (int i = 0; i < UG_DOORS.length; i++) {
+			int[] g = UG_DOORS[i];
+			boolean open = d.statics.contains("ugdoor:" + (i + 1));
+			int bx0 = (int) Math.floor(g[0] * 1.5), bx1 = (int) Math.ceil((g[0] + g[2]) * 1.5) - 1, bz0 = (int) Math.floor(g[1] * 1.5), bz1 = (int) Math.ceil((g[1] + g[3]) * 1.5) - 1;
+			for (int x = bx0; x <= bx1; x++) for (int z = bz0; z <= bz1; z++) for (int y = 0; y <= 1; y++)
+				level.setBlock(new BlockPos(r.ox() + x, r.oy() + y, r.oz() + z), open ? Blocks.AIR.defaultBlockState() : Blocks.IRON_BARS.defaultBlockState(), 3);
 		}
 	}
 }

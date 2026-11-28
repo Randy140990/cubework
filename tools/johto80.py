@@ -115,6 +115,23 @@ ROOMS = [
          inside="radio_tower_1f", no_trainers=True, mons={"GROWLITHE": "meowth"}, say={"RadioTower4FDJMaryScript": ["RadioTower4FDJMaryText_After"]}),
     dict(id="radio_tower_5f", map="RadioTower5F", name="Radio Tower", floor="5F", group="Goldenrod City", build="tower", hg="MAP_GOLDENROD_RADIO_TOWER_5F",
          inside="radio_tower_1f", no_trainers=True, say={"Director": ["RadioTower5FDirectorText"]}),
+    # --- Batch 4: the GOLDENROD UNDERGROUND: its two ways in (Crystal's switch room map's two little rooms), the
+    # tunnel and its shops, the room behind its basement door, the switch room, the warehouse ---
+    dict(id="goldenrod_underground_north", map="GoldenrodUndergroundSwitchRoomEntrances", crop=(16, 21, 26, 30), name="Goldenrod Underground",
+         floor="The way in, north", group="Goldenrod City", build="ug", hg="MAP_GOLDENROD_TUNNEL_1F", door=dict(x0=-2127, x1=-2122, y=22, z=666), face="s"),
+    dict(id="goldenrod_underground_south", map="GoldenrodUndergroundSwitchRoomEntrances", crop=(0, 21, 10, 30), name="Goldenrod Underground",
+         floor="The way in, south", group="Goldenrod City", build="ug", hg="MAP_GOLDENROD_TUNNEL_1F", door=dict(x0=-2131, x1=-2130, y=21, z=737), face="n"),
+    dict(id="goldenrod_underground", map="GoldenrodUnderground", crop=(0, 0, 20, 36), mask=[(18, 24, 20, 36)], name="Goldenrod Underground", floor="The tunnel",
+         group="Goldenrod City", build="ug", hg="MAP_GOLDENROD_TUNNEL_B1F", inside="goldenrod_underground_north"),
+    dict(id="goldenrod_underground_basement", map="GoldenrodUnderground", crop=(18, 24, 26, 32), name="Goldenrod Underground", floor="Behind the basement door",
+         group="Goldenrod City", build="ug", hg="MAP_GOLDENROD_TUNNEL_B1F", inside="goldenrod_underground_north"),
+    # (Its shutters all open in its blocks: they're the game's to shut, as its switches are set: JohtoRooms' switch room.)
+    dict(id="goldenrod_underground_switch_room", map="GoldenrodUndergroundSwitchRoomEntrances", crop=(0, 0, 30, 14), name="Goldenrod Underground",
+         floor="The switch room", group="Goldenrod City", build="ug", hg="MAP_GOLDENROD_TUNNEL_B2F", inside="goldenrod_underground_north", no_trainers=True,
+         change=[(16, 6, 0x2d), (10, 6, 0x2d), (2, 6, 0x2d), (2, 10, 0x2d), (10, 10, 0x2d), (16, 10, 0x2d), (12, 8, 0x2d), (6, 8, 0x2d), (12, 12, 0x2d),
+                 (6, 12, 0x2d), (18, 12, 0x2d)]),
+    dict(id="goldenrod_underground_warehouse", map="GoldenrodUndergroundWarehouse", name="Goldenrod Underground", floor="The warehouse", group="Goldenrod City",
+         build="ug", hg="MAP_GOLDENROD_TUNNEL_WAREHOUSE", inside="goldenrod_underground_north", no_trainers=True),
 ]
 BY_MAP = {r["map"]: r for r in ROOMS}
 # Where each place's rooms go in the interiors (past every other place: the MAGNET TRAIN's ride ends at x 21568).
@@ -140,7 +157,7 @@ MON = {"BIRD": "pidgey", "MOLTRES": "fearow", "MONSTER": "rhydon", "FAIRY": "cle
 GYM_STATUE = {"VioletGym": ("VIOLET CITY", "FALKNER"), "AzaleaGym": ("AZALEA TOWN", "BUGSY"), "GoldenrodGym": ("GOLDENROD CITY", "WHITNEY"),
               "EcruteakGym": ("ECRUTEAK CITY", "MORTY"), "CianwoodGym": ("CIANWOOD CITY", "CHUCK"), "OlivineGym": ("OLIVINE CITY", "JASMINE"),
               "MahoganyGym": ("MAHOGANY TOWN", "PRYCE"), "BlackthornGym1F": ("BLACKTHORN CITY", "CLAIR")}
-SKIP_EVENTS = {"EVENT_RADIO_TOWER_ROCKET_TAKEOVER"}
+SKIP_EVENTS = {"EVENT_RADIO_TOWER_ROCKET_TAKEOVER", "EVENT_RIVAL_GOLDENROD_UNDERGROUND"}
 FACE = {"STANDING_DOWN": "s", "STANDING_UP": "n", "STANDING_LEFT": "w", "STANDING_RIGHT": "e", "SPINRANDOM_FAST": "s", "SPINRANDOM_SLOW": "s", "WANDER": "s",
         "STILL": "s", "WALK_LEFT_RIGHT": "e", "WALK_UP_DOWN": "s", "POKEMON": "s"}
 
@@ -330,6 +347,24 @@ def const_of(m):
 
 
 CONST2ID = {c: r["id"] for r in ROOMS for c in C.consts(r["map"])}
+CONST2MAP = {c: r["map"] for r in ROOMS for c in C.consts(r["map"])}
+
+
+def warp_to(const, n):
+    """Where a warp of Crystal's goes: the room with its partner (the part of the map it's in), and where the partner
+    is in that room (in steps); or nothing (out to the town, or a room not built yet)."""
+    m = CONST2MAP.get(const)
+    if not m: return None, None, None
+    tws = C.events(m)[0]
+    # (A room whose warps Crystal works out as it goes, the elevator's: just the room.)
+    if not 0 < n <= len(tws): return CONST2ID.get(const), None, None
+    tw = tws[n - 1]
+    for R in ROOMS:
+        if R["map"] != m: continue
+        x0, z0, x1, z1 = R.get("crop", (0, 0, 999, 999))
+        if x0 <= tw["x"] < x1 and z0 <= tw["z"] < z1 and not any(a <= tw["x"] < c and b <= tw["z"] < d for a, b, c, d in R.get("mask", ())):
+            return R["id"], tw["x"] - x0, tw["z"] - z0
+    return None, None, None
 
 
 def main():
@@ -352,6 +387,17 @@ def main():
         m, rid = R["map"], R["id"]
         steps = C.steps(m, R.get("change", ()))
         warps, signs, coords, objs = C.events(m)
+        # ((0.83) Part of a map: Crystal has GOLDENROD's two ways into the UNDERGROUND and its switch room on one map,
+        # the tunnel and the room behind its basement door on another. crop: the part (x0, z0, x1, z1, in steps);
+        # mask: steps of it walled off (another room's).)
+        cx0, cz0, cx1, cz1 = R.get("crop", (0, 0, len(steps[0]), len(steps)))
+        steps = [row[cx0:cx1] for row in steps[cz0:cz1]]
+        for mx0, mz0, mx1, mz1 in R.get("mask", ()):
+            for z in range(mz0 - cz0, mz1 - cz0):
+                for x in range(mx0 - cx0, mx1 - cx0): steps[z][x] = dict(steps[z][x], c="WALL", b=0x27, q=0)
+        inside = lambda e: cx0 <= e["x"] < cx1 and cz0 <= e["z"] < cz1 and not any(a <= e["x"] < c and b <= e["z"] < d for a, b, c, d in R.get("mask", ()))
+        shift = lambda e: dict(e, x=e["x"] - cx0, z=e["z"] - cz0)
+        warps, signs, objs = [shift(e) for e in warps if inside(e)], [shift(e) for e in signs if inside(e)], [shift(e) for e in objs if inside(e)]
         T = texts(m)
         src = open(os.path.join(P, "maps", m + ".asm")).read()
         pages = hg_pages(R.get("hg"))
@@ -361,9 +407,9 @@ def main():
         ids = [[s["b"] * 4 + s["q"] for s in row] for row in steps]
         ws = []
         for w in warps:
-            to = CONST2ID.get(w["to"])
+            to, tx, tz = warp_to(w["to"], w["n"])
             side = "n" if w["z"] == 0 else "s" if w["z"] == H - 1 else "w" if w["x"] == 0 else "e" if w["x"] == W - 1 else None
-            ws.append({"x": w["x"], "z": w["z"], "to": to, "n": w["n"], "kind": "stairs" if to else "exit", "side": side})
+            ws.append({"x": w["x"], "z": w["z"], "to": to, "n": w["n"], "tx": tx, "tz": tz, "kind": "stairs" if to else "exit", "side": side})
         out, seen_people = [], set()
         for o in objs:
             spr, sc = o["sprite"], o["script"]
@@ -376,7 +422,7 @@ def main():
             # (Who's only there in a part of Johto's story that isn't in the mod: TEAM ROCKET's RADIO TOWER.)
             if o["event"] in SKIP_EVENTS or o["kind"] == "TRAINER" and R.get("no_trainers"): continue
             if o["kind"] == "ITEMBALL":
-                it = snake(sc.replace(m, "")).strip("_")
+                it = re.sub(r"^([th])_m_", r"\1m_", snake(sc.replace(m, "")).strip("_"))
                 key = "%s_%s" % (rid, it)
                 if key not in have_i: new_i.append([key, rid, it, "-1", "-1"]); have_i.add(key)
                 out.append({"kind": "item", "key": key, "x": o["x"], "z": o["z"]})
@@ -399,7 +445,7 @@ def main():
                 wn = who[len(cls) + 1:] if who.startswith(cls + "_") else who
                 key = "%s_%s_%s" % (rid, cls.lower(), wn.lower())
                 disp = {"AMYANDMAY1": "AMY & MAY", "AMYANDMAY2": "AMY & MAY"}.get(wn, re.sub(r"\d+$", "", wn).replace("_", " "))
-                title = (TR[cls]["title"].replace("#MON", "POKéMON").replace("<PKMN>", "POKéMON") + " " + disp).strip()
+                title = (TR[cls]["title"].replace("#MON", "POKéMON").replace("<PKMN>", "POKéMON").replace("#", "POKé") + " " + disp).strip()
                 mons = party_of(cls, who)
                 seen, beat, after = hgw(T.get(seen_l, ["..."])), hgw(T.get(beat_l, ["..."])), hgw(T.get(after_l, ["..."]))
                 if key not in have_t:
@@ -455,7 +501,9 @@ def main():
                          "GymStatue1Script": None}.get(lab.group(1) if lab else "", None) or []
             gs = GYM_STATUE.get(m)
             if gs and s["script"].endswith("Statue"): lines = [gs[0] + " POKéMON GYM", "LEADER: " + gs[1], "WINNING TRAINERS: {rival}"]
-            sg.append({"x": s["x"], "z": s["z"], "kind": s["script"].replace(m, ""), "lines": [l for l in lines if l]})
+            hid = re.search(r"Hidden(\w+)$", s["script"])
+            sg.append({"x": s["x"], "z": s["z"], "kind": s["script"].replace(m, ""), "lines": [l for l in lines if l],
+                       **({"hidden": snake(hid.group(1)), "key": "%s_hidden_%s" % (rid, snake(hid.group(1)))} if hid else {})})
         rooms[rid] = {"W": W, "D": H, "name": R["name"], "floor": R["floor"], "group": R["group"], "map": m, "build": R["build"], "ts": C.header(m)[0],
                       "rows": rows, "ids": ids, "warps": ws, "objs": out, "signs": sg}
         # Its door on John's map: HeartGold's matched one, or the one found by hand.
