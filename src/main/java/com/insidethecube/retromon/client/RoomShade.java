@@ -70,6 +70,14 @@ public final class RoomShade {
 	private static volatile Map<String, double[]> mats;
 	/** The time of day the rooms are coloured for (k, side, m: RoomLightRenderer.sky(), in steps), and the shaders. */
 	private static volatile double tk = 0, tSide = 1, tm = 0;
+
+	/**
+	 * (0.79) Which of a timed picture's (a window's sky) to show now: 0 the day's, 1 the dusk's (or dawn's), 2 the
+	 * night's; as the Interior Viewer picks them (night past half way, else dusk past half way).
+	 */
+	public static int skyStep() {
+		return tm > 0.5 ? 2 : tk > 0.5 ? 1 : 0;
+	}
 	private static volatile boolean shaders;
 	private static int stamp;
 	private static long lastCheck;
@@ -289,7 +297,8 @@ public final class RoomShade {
 		stamp++;
 		if (mc.level.dimension() != Interiors.LEVEL || mc.levelRenderer == null) return;
 		Interiors.Room r = Interiors.roomAt(mc.player.getX());
-		if (r == null || table(r.id()) == null) return;
+		// ((0.79) Every room, not only those with their light: its windows' pictures change with the time too.)
+		if (r == null) return;
 		int x0 = SectionPos.blockToSectionCoord(r.ox() - 8), x1 = SectionPos.blockToSectionCoord(r.ox() + (int) Math.ceil(r.w()) + 8);
 		int y0 = SectionPos.blockToSectionCoord(r.oy() - 8), y1 = SectionPos.blockToSectionCoord(r.oy() + (int) Math.ceil(r.h()) + 8);
 		int z0 = SectionPos.blockToSectionCoord(r.oz() - 8), z1 = SectionPos.blockToSectionCoord(r.oz() + (int) Math.ceil(r.d()) + 8);

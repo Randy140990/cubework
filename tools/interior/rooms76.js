@@ -43,8 +43,11 @@
     passageN(R, 24, 27, { to: "town", mat: "matGateN", frame: "paint", opening: "gateTunnel", tunnel: true });
     // The carpet, round the desk.
     // (Its weave a block at a time, a darker band round its edge.)
-    for (const [x0, z0, x1, z1] of [[3, 1, 17, 9], [17, 6, 23, 9], [23, 2, 27, 9]]) G.box(x0, 0, z0, x1, 0.04, z1, { top: "npCarpet", all: "npCarpetEdge", bottom: null });
-    for (const [x0, z0, x1, z1] of [[3, 8.8, 27, 9], [3, 1, 3.2, 9], [26.8, 2, 27, 9], [3, 1, 17, 1.2], [23, 2, 27, 2.2]]) G.box(x0, 0.04, z0, x1, 0.045, z1, { top: "npCarpetEdge", all: null });
+    // ((0.79, John's 16:31: "the mat is covered ... The right obviously has 2 gap, then it should have 2 gap as well on
+    // the left, so I can see the mat to go out") Its left part starts two in from the back wall too, as its right does,
+    // clear of the left way out's mat.)
+    for (const [x0, z0, x1, z1] of [[3, 2, 17, 9], [17, 6, 23, 9], [23, 2, 27, 9]]) G.box(x0, 0, z0, x1, 0.04, z1, { top: "npCarpet", all: "npCarpetEdge", bottom: null });
+    for (const [x0, z0, x1, z1] of [[3, 8.8, 27, 9], [3, 2, 3.2, 9], [26.8, 2, 27, 9], [3, 2, 17, 2.2], [23, 2, 27, 2.2]]) G.box(x0, 0.04, z0, x1, 0.045, z1, { top: "npCarpetEdge", all: null });
     R.item("Carpet", "A big red-brown carpet across the hall, small orange diamonds on it, a darker edge.");
     // Posters on the back wall over the carpet (the contest's and the games').
     framed(R, 8.6, 1.5, 1.2, 1.8, "npPoster", "n", { frameMat: "gateWhite", act: { label: "Read", lines: ["A poster: the BUG-CATCHING CONTEST, in the NATIONAL PARK. TUESDAYS, THURSDAYS AND SATURDAYS!"] } });

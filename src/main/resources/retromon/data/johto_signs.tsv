@@ -1,0 +1,102 @@
+# (0.79) Johto's signs as HeartGold has them (tools/johto_signs79.py), where John has put signs on his map (sign: on one of his;
+# guess: where HeartGold's map says, none of his near). The game reads one there.
+# place	x	z	lines	where
+route_26	-998.0	598.5	ROUTE 26 POKéMON LEAGUE Reception Gate	sign
+route_26	-969.1	676.3	North to VICTORY ROAD South to ROUTE 27	guess
+route_27	-1338.0	765.5	TOHJO FALLS | The Link between KANTO and JOHTO	sign
+route_27	-1169.5	770.8	West to NEW BARK TOWN East to ROUTE 26	guess
+route_28	-1038.7	551.9	ROUTE 28 West to MT. SILVER	guess
+route_29	-1664.0	766.5	ROUTE 29 East to NEW BARK TOWN	sign
+route_29	-1491.4	766.5	ROUTE 29 West to CHERRYGROVE CITY	guess
+route_30	-1710.3	712.5	ROUTE 30 South to CHERRYGROVE CITY	guess
+route_30	-1695.1	661.4	MR. POKéMON's House Straight Ahead!	guess
+route_30	-1719.6	639.8	TRAINER TIPS | No stealing other people's POKéMON! | Poké Balls are to be thrown only at wild POKéMON!	guess
+route_30	-1685.3	598.4	MR. POKéMON's House	guess
+route_31	-1777.0	556.5	ROUTE 31 West to VIOLET CITY	sign
+route_31	-1695.0	562.5	DARK CAVE	sign
+route_32	-1895.6	598.4	RUINS OF ALPH East Entrance	guess
+route_32	-1883.3	610.1	ROUTE 32 South to AZALEA TOWN	guess
+route_32	-1898.0	823.5	UNION CAVE ahead	sign
+route_33	-1886.0	873.5	ROUTE 33 West to AZALEA TOWN	sign
+route_34	-2074.3	842.8	TRAINER TIPS | North to GOLDENROD CITY The RADIO TOWER at GOLDENROD is giving | away Radio Cards. | Answer their questions and receive a Radio Card!	guess
+route_34	-2092.0	789.5	POKéMON DAY CARE Let us raise your POKéMON for you!	sign
+route_34	-2099.4	764.4	ROUTE 34 South to AZALEA TOWN	guess
+route_35	-2096.9	627.7	ROUTE 35 South to GOLDENROD CITY	guess
+route_36	-2055.0	500.5	TRAINER TIPS | The same kind of POKéMON may look the same, but they can grow differently. | Their strengths may look the same in the beginning, but those strengths | can change as they grow.	sign
+route_36	-1959.0	522.5	RUINS OF ALPH North Entrance	sign
+route_36	-1932.0	518.5	ROUTE 36 North to ECRUTEAK CITY	guess
+route_36	-2021.0	484.5	TRAINER TIPS | The move Dig can take you back to the entrance when you use it. | If you want to explore a cave or something similar, a POKéMON with | Dig will be quite useful.	sign
+route_37	-2045.8	440.5	ROUTE 37 North to ECRUTEAK CITY	guess
+route_37	-2036.6	480.7	TRAINER TIPS | The move Dig can take you back to the entrance when you use it. | If you want to explore a cave or something similar, a POKéMON with | Dig will be quite useful.	guess
+route_38	-2131.0	398.5	ROUTE 38 South to OLIVINE CITY	sign
+route_38	-2226.8	407.7	TRAINER TIPS | If a POKéMON is trying to evolve, you can stop it. | Press the B Button during evolution. | That startles the POKéMON and stops its evolution.	guess
+route_39	-2273.8	392.8	ROUTE 39 South to OLIVINE CITY	guess
+route_39	-2307.0	391.5	MOOMOO FARM Enjoy Our Fresh and Tasty Milk	sign
+route_39	-2276.0	474.5	TRAINER TIPS | Use Headbutt on trees to shake POKéMON out. | Different kinds of POKéMON drop out of trees. | Use Headbutt on any tree you see!	sign
+route_42	-1963.1	410.1	ROUTE 42 ECRUTEAK CITY to MAHOGANY TOWN	guess
+route_42	-1946.0	401.5	MT. MORTAR Waterfall Cave Inside	sign
+route_42	-1838.0	398.5	MT. MORTAR Waterfall Cave Inside	sign
+route_42	-1812.1	396.1	ROUTE 42 MAHOGANY TOWN to ECRUTEAK CITY	guess
+route_43	-1765.2	371.4	ROUTE 43 North to LAKE OF RAGE	guess
+route_43	-1755.9	353.2	TRAINER TIPS | All POKéMON have pros and cons depending on their types. | If their types differ, even a higher- level POKéMON may lose in battle. | Learn which types are strong or weak against your POKéMON's type.	guess
+route_43	-1754.4	275.1	North to LAKE OF RAGE South to MAHOGANY TOWN	guess
+route_44	-1568.0	405.5	ICE PATH | Careful not to slip, fall over, freeze, and get stuck on the ice.	sign
+route_44	-1714.7	406.4	ROUTE 44 East to BLACKTHORN CITY	guess
+route_45	-1485.1	429.5	ROUTE 45 MOUNTAIN ROAD ahead	guess
+route_45	-1519.0	421.5	DARK CAVE	sign
+route_46	-1566.0	719.5	ROUTE 46 MOUNTAIN ROAD ahead	sign
+route_46	-1568.0	658.5	DARK CAVE	sign
+new_bark_town	-1456.8	752.9	ELM POKéMON LAB	guess
+new_bark_town	-1424.0	765.5	's House	sign
+new_bark_town	-1449.7	765.9	NEW BARK TOWN Winds of a New Beginning	guess
+new_bark_town	-1442.4	779.9	's House	guess
+cherrygrove_city	-1709.9	774.4	Guide Gent's House Full-of-Energy, High-Speed Old Man	guess
+cherrygrove_city	-1714.9	765.8	CHERRYGROVE CITY The City of Fragrant Flowers	guess
+violet_city	-1840.6	541.4	POKéMON School | EARL will show you all there is to POKéMON!	guess
+violet_city	-1846.1	551.5	VIOLET CITY The City of Nostalgic Scents	guess
+violet_city	-1867.8	540.8	VIOLET CITY POKéMON GYM Leader: FALKNER | The Elegant Master of Flying POKéMON	guess
+violet_city	-1850.6	491.2	SPROUT TOWER | Experience the Way of POKéMON to Cast Aside Your Doubts.	guess
+azalea_town	-2025.2	862.1	KURT's House | Apricorn and Nothing Else The Stubborn Poké Ball Creator	guess
+azalea_town	-2007.3	882.3	AZALEA TOWN POKéMON GYM Leader: BUGSY | The Walking Bug POKéMON Encyclopedia	guess
+azalea_town	-1989.8	875.2	Charcoal Kiln | We let our FARFETCH'D fetch branches for charcoal!	guess
+azalea_town	-1991.1	862.8	AZALEA TOWN Living Happily with POKéMON	guess
+azalea_town	-1953.0	864.5	SLOWPOKE Well Also known as the Rainmaker Well. | Locals believe that a SLOWPOKE's yawn summons the rain. | Records show that a SLOWPOKE's yawn ended a drought 400 years ago.	sign
+azalea_town	-2043.2	864.4	ILEX FOREST Ahead Enter through the gate.	guess
+cianwood_city	-2498.3	729.3	CIANWOOD CITY A Port of Crashing Waves	guess
+cianwood_city	-2495.4	717.1	CIANWOOD CITY POKéMON GYM Leader: CHUCK | His Roaring Fists Do the Talking	guess
+cianwood_city	-2520.7	782.2	CIANWOOD CITY Pharmacy | 500 Years of Tradition We Await Your Medicinal Queries	guess
+cianwood_city	-2486.5	709.5	This is the house of Cameron, the Photographer. | Take a Snapshot as a Keepsake!	guess
+cianwood_city	-2494.5	685.8	Entrance to the road for the SAFARI ZONE. | Experience thrilling encounters with wild POKéMON for heart-to-heart | contact! | The SAFARI ZONE is just around the corner from this entrance!	guess
+goldenrod_city	-2116.0	696.5	JOHTO-KANTO MAGNET TRAIN Line GOLDENROD CITY Station	sign
+goldenrod_city	-2145.0	696.5	GOLDENROD CITY RADIO TOWER | A Network Providing JOHTO with Interesting Information	sign
+goldenrod_city	-2095.3	662.9	GOLDENROD CITY POKéMON GYM Leader: WHITNEY | The Incredibly Pretty Girl!	guess
+goldenrod_city	-2097.5	702.4	GOLDENROD CITY A Happening Big City	guess
+goldenrod_city	-2087.8	733.6	Bike Shop GOLDENROD Branch The World is a Cycling Path!	guess
+goldenrod_city	-2112.6	712.6	GOLDENROD CITY GAME CORNER A Safe and Sound Playground!	guess
+goldenrod_city	-2108.7	663.0	Name Rater Get Your POKéMON Nicknames Rated	guess
+goldenrod_city	-2128.7	668.5	Watch Out! Get Off Your Bike in the Tunnel	guess
+goldenrod_city	-2122.6	735.5	Be Careful! Get Off Your Bike in the Tunnel	guess
+goldenrod_city	-2076.4	662.5	GOLDENROD Flower Shop | A Small Shop Providing Lots of Beauty	guess
+olivine_city	-2302.0	531.5	OLIVINE CITY POKéMON GYM Leader: JASMINE | The Steel-Clad Defense Girl	sign
+olivine_city	-2280.0	552.5	OLIVINE CITY The Port with Sea Breezes	sign
+olivine_city	-2274.0	593.5	OLIVINE Port Fast-Ship Pier	sign
+olivine_city	-2225.2	556.4	OLIVINE's LIGHTHOUSE | It is also known as the Glitter LIGHTHOUSE.	guess
+ecruteak_city	-2039.0	403.5	ECRUTEAK CITY A Historical City	sign
+ecruteak_city	-2064.4	416.9	ECRUTEAK CITY POKéMON GYM Leader: MORTY | The Mystic Seer of the Future	guess
+ecruteak_city	-2025.9	401.5	ECRUTEAK DANCE THEATER	guess
+ecruteak_city	-2060.0	375.5	BURNED TOWER It was destroyed by a mysterious fire. | Please stay away, as it is unsafe.	sign
+ecruteak_city	-2028.4	351.2	Barrier Station to TIN TOWER No Trespassing by the Unworthy	guess
+mahogany_town	-1788.2	394.6	MAHOGANY TOWN Home of the Ninja	guess
+mahogany_town	-1768.9	398.0	Just a Souvenir Shop | Nothing Suspicious about It No Need to Be Alarmed	guess
+mahogany_town	-1780.7	416.3	MAHOGANY TOWN POKéMON GYM Leader: PRYCE | The Teacher of Winter's Harshness	guess
+lake_of_rage	-1766.0	250.5	LAKE OF RAGE Also Known As GYARADOS Lake	sign
+lake_of_rage	-1757.0	264.5	Fishing Guru's House	sign
+blackthorn_city	-1426.9	384.4	BLACKTHORN CITY A Quiet Mountain Retreat	guess
+blackthorn_city	-1481.1	358.3	BLACKTHORN CITY POKéMON GYM Leader: CLAIR | The Blessed User of Dragon POKéMON	guess
+blackthorn_city	-1492.3	381.5	Move Deleter and Move Tutor House | A Mysterious House Where You Can Make POKéMON Forget and Remember Moves	guess
+blackthorn_city	-1471.0	310.5	DRAGON'S DEN Ahead	sign
+blackthorn_city	-1510.0	385.0	TRAINER TIPS | Wild POKéMON will appear regularly if you don't run, but walk quietly in the | tall grass. | If your party POKéMON are tired, it is better to avoid running, | and go straight to a POKéMON CENTER.	guess
+silver_cave_outside	-1173.0	534.2	MT. SILVER	guess
+route_40	-2341.7	564.1	ROUTE 40 South to CIANWOOD CITY	guess
+route_48	-2631.6	668.0	ROUTE 48 North to SAFARI ZONE	guess
+ecruteak_city	-1983.0	365.5	TIN TOWER | A legendary POKéMON is said to roost here.	sign

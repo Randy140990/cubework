@@ -68,6 +68,9 @@ B2F_LUMPS = [(28, 29, 26, 29), (26, 27, 42, 45), (42, 43, 20, 23), (44, 45, 44, 
 # The Violet side's two doorways at the top of its east corridors (the map ran off the screen there; HeartGold has no
 # way out there): walled up.
 DC_BLIND = [(88, 91), (110, 113)]
+# (0.79) The DARK CAVE's ROCK SMASH rock (the Violet side's blocks, x0 z0 x1 z1): the rock across the way on from the
+# ROUTE 31 corridor (the only one shutting it: tested by walking the floor).
+DC_SMASH = [(28, 18, 33, 23)]
 
 CAVES = {
     "dark_cave": {
@@ -147,6 +150,15 @@ def edit_floor(key, k, W, H, L, names):
                         b = base(x, y, z)
                         if b == "black_concrete": names[idx(x, y, z)] = "minecraft:dripstone_block"
                         elif b == "smooth_sandstone": names[idx(x, y, z)] = "minecraft:cyan_terracotta"
+    if key == "dark_cave" and k == 0:
+        # ((0.79, John's 16:31: "Dark Cave looks like it's blocked by stuff. Probably is.") The rock at the top of the
+        # ROUTE 31 corridor, across the only way on into the cave: a ROCK SMASH rock, as HeartGold's way in has them
+        # (smashable, back when you come in again).)
+        for x0, z0, x1, z1 in DC_SMASH:
+            for x in range(x0, x1 + 1):
+                for z in range(z0, z1 + 1):
+                    for y in range(H):
+                        if base(x, y, z) == "warped_wart_block": names[idx(x, y, z)] = "minecraft:cobbled_deepslate"
     if key == "ice_path" and k == 1:
         for _key, (tx, tz), _l, _f in HOLES:
             for x in (2 * tx, 2 * tx + 1):

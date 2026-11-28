@@ -1191,8 +1191,15 @@ public final class Interiors {
 	 * else of coming into a room (no name on the screen, nobody told): the MAGNET TRAIN's ride, its walk on and off.
 	 */
 	public static boolean put(ServerPlayer p, Room r, double x, double y, double z, float yaw) {
-		MinecraftServer s = p.level().getServer();
-		ServerLevel level = ensure(s);
+		return put(p, ensure(p.level().getServer()), r, x, y, z, yaw);
+	}
+
+	/**
+	 * (0.79) The same into a room built in a level of its own: the MAGNET TRAIN's ride, out under the sky in
+	 * retromon:ride (so it's lit as the world outside is, by day and by night, not as a room).
+	 */
+	public static boolean put(ServerPlayer p, ServerLevel level, Room r, double x, double y, double z, float yaw) {
+		ensure(p.level().getServer());
 		if (level == null || r == null) return false;
 		ready(level, r);
 		preload(level, r.ox() - 2, r.oz() - 2, r.ox() + r.w() + 2, r.oz() + r.d() + 2);
@@ -1567,11 +1574,14 @@ public final class Interiors {
 			boolean acrossX = p.getX() > x0 - 0.2 && p.getX() < x1 + 0.2, acrossZ = p.getZ() > z0 - 0.2 && p.getZ() < z1 + 0.2;
 			boolean at = switch (d.face()) {
 				case "n" -> acrossX && p.getZ() > z1 - 2.55 && p.getZ() < z1 - 0.95 && (dz > 0.01 || facingSouth);
-				case "e" -> acrossZ && p.getX() > x1 - 1.0 && p.getX() < x1 + 0.55 && (dx < -0.01 || facingWest);
-				case "w" -> acrossZ && p.getX() > x0 - 0.55 && p.getX() < x0 + 1.0 && (dx > 0.01 || facingEast);
+				// ((0.79, John's 16:31: "I can't go through the gate from the National Park towards Route 37") A side door
+				// caught from a little further off, a step down from it too: ROUTE 36's NATIONAL PARK gate, its doorways
+				// up three half steps.)
+				case "e" -> acrossZ && p.getX() > x1 - 1.0 && p.getX() < x1 + 0.95 && (dx < -0.01 || facingWest);
+				case "w" -> acrossZ && p.getX() > x0 - 0.95 && p.getX() < x0 + 1.0 && (dx > 0.01 || facingEast);
 				default -> acrossX && p.getZ() > z1 - 1.0 && p.getZ() < z1 + 0.55 && (dz < -0.01 || facingNorth);
 			};
-			if (at && Math.abs(p.getY() - y) < 1.2) {
+			if (at && Math.abs(p.getY() - y) < (d.face().equals("e") || d.face().equals("w") ? 1.6 : 1.2)) {
 				// (0.71) A door that needs something (the Viridian GYM: the other seven badges; the Cinnabar GYM: the SECRET
 				// KEY; CERULEAN CAVE: the CHAMPION): without it, you're turned back.
 				String need = KantoStory.doorNeeds(d.key());

@@ -74,7 +74,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
     }
     // The windows' pictures at dusk and at night (the light over the floor is worked out in the mod).
     const light = {};
-    for (const k of ["windowDusk", "windowNight", "doorDusk", "doorNight"]) light[k] = pixTex(k).image.toDataURL();
+    for (const k of ["windowDusk", "windowNight", "doorDusk", "doorNight", "mtTunnelDusk", "mtTunnelNight"]) if (TEXDEF[k]) light[k] = pixTex(k).image.toDataURL();
     // (0.63) Which rooms each battle hall serves (arena key: the rooms' ids it's for, by their start).
     const arenaFor = typeof ARENA_SERVES !== 'undefined' ? ARENA_SERVES : {};
     return { mats, light, arenaFor };

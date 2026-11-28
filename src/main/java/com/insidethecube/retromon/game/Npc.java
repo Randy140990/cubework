@@ -206,6 +206,8 @@ public class Npc extends PathfinderMob {
 			return;
 		}
 		if (!settled) settled = Game.settle(this);
+		// (0.79) Walking over to a spot they've been sent to (the MAGNET TRAIN's OFFICER, out of the way and back).
+		if (goStep()) return;
 		if (home == null) {
 			home = blockPosition();
 			homeFacing = facing();
@@ -325,6 +327,50 @@ public class Npc extends PathfinderMob {
 		beat = -beat;
 		int steps = 2 + random.nextInt(2);
 		walkTo(alongX ? home.offset(beat * steps, 0, 0) : home.offset(0, 0, beat * steps), along ? Float.NaN : homeFacing);
+	}
+
+	/**
+	 * (0.79, John's 16:31: the MAGNET TRAIN's OFFICER "jumps in the way instead of like walking over") Walks to a spot
+	 * (to its very point, not a block's middle), faces that way once there, and stays there as his home.
+	 */
+	public void walkHome(double x, double y, double z, float thenFace) {
+		talker = null;
+		getNavigation().stop();
+		home = BlockPos.containing(x, y, z);
+		homeFacing = thenFace;
+		goTo = new double[] {x, y, z};
+		goTicks = 120;
+		faceAfter = thenFace;
+		nextWander = tickCount + 200;
+	}
+
+	/** (0.79) Still on the way to where walkHome sent them. */
+	public boolean walkingHome() {
+		return goTicks > 0;
+	}
+
+	/** (0.79) Where walkHome sends them (straight there, at a walk), and how long they've got to get there. */
+	private double[] goTo;
+	private int goTicks;
+
+	/** (0.79) A step on the way there; true while still going. */
+	private boolean goStep() {
+		if (goTicks <= 0 || goTo == null) return false;
+		goTicks--;
+		double dx = goTo[0] - getX(), dz = goTo[2] - getZ(), d = Math.hypot(dx, dz);
+		if (d < 0.12 || goTicks == 0) {
+			// There: on the very spot, turned the way they're to face.
+			setPos(goTo[0], getY(), goTo[2]);
+			setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+			getMoveControl().setWantedPosition(goTo[0], getY(), goTo[2], 0);
+			goTicks = 0;
+			if (!Float.isNaN(faceAfter)) entityData.set(FACING, faceAfter);
+			faceAfter = Float.NaN;
+			return false;
+		}
+		getMoveControl().setWantedPosition(goTo[0], goTo[1], goTo[2], 0.6);
+		entityData.set(FACING, (float) Math.toDegrees(Math.atan2(-dx, dz)));
+		return true;
 	}
 
 	private void walkTo(BlockPos to, float thenFace) {

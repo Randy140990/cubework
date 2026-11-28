@@ -3,3 +3,4 @@ licensed under Creative Commons Attribution-NonCommercial 3.0 (see LICENSE-cobbl
 Changes: trimmed to the animations Retromon uses (standing, walking, flying, battle and cries), renamed and repacked for Retromon; the models, animations and textures
 are otherwise unchanged. Raikou, Entei, Suicune and Celebi use stand-in models until Cobblemon has them.
 Retromon is free and non-commercial.
+GYARADOS's red one (gyarados_shiny) is Cobblemon's GYARADOS with its blue body recoloured red.

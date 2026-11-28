@@ -1261,11 +1261,15 @@ public final class Game {
 			if (Interiors.tick(p)) continue;
 			// (0.73) Riding the MAGNET TRAIN: the ride's all there is till you're off.
 			if (MagnetTrain.tick(p)) continue;
+			// ((0.79) In the ride's own level without riding, a game saved mid-ride: back to a station.)
+			if (MagnetTrain.strayed(p)) continue;
 			if (s.getTickCount() % 100 == 50) MagnetTrain.sweep(p);
 			// Inside a building, the outside's checks (its places, Oak at the town's edge, grass, trainers' sight) don't apply.
 			boolean inside = Interiors.in(p);
 			// (0.72) STRENGTH's boulders: you can't walk through one, and push it with STRENGTH on.
 			if (inside && !Battles.in(p)) Boulders.tick(p);
+			// ((0.79) The MAGNET TRAIN's gate: its gap is for those the OFFICER's seeing to a train.)
+			if (inside) MagnetTrain.gate(p);
 			if (!inside && s.getTickCount() % 2 == 0) enter(p, placeNear(p.getX(), p.getZ()));
 			if (!inside && !data(p).started && !BUSY.containsKey(id)) oakStops(p);
 			if (!inside && s.getTickCount() % 2 == 0 && !BUSY.containsKey(id)) gymShut(p);
@@ -1353,6 +1357,8 @@ public final class Game {
 				}
 			}
 		}
+		// ((0.79) A raised fountain (GOLDENROD's, the NATIONAL PARK's, CELADON's): never stepped onto.)
+		if (!wet && !edge && KeepOut.in(p.getX(), p.getY(), p.getZ(), 0.2)) edge = true;
 		UUID id = p.getUUID();
 		Vec3 dry = ASHORE.get(id);
 		if (dry != null && dry.distanceToSqr(p.position()) > 8 * 8) {
@@ -1673,7 +1679,20 @@ public final class Game {
 			}
 		}
 		String place = placeAt(bx + 0.5, bz + 0.5);
-		if (place == null) return;
+		if (place == null) {
+			// ((0.79, John's 16:31: "You need to do all the signs in the different places, so Tin Tower, obviously there's
+			// a sign there, can't access it") Johto, which has no zones: HeartGold's sign there (data/johto_signs.tsv, on
+			// John's own signposts where he has one), else the place's name.)
+			List<String> words = johtoSign(bx + 0.5, bz + 0.5);
+			if (words == null) {
+				String near = placeNear(bx + 0.5, bz + 0.5);
+				Places.Place np = near == null ? null : Places.get(near);
+				if (np == null) return;
+				words = List.of(np.name());
+			}
+			dialogue(p, null, "talk", fill(p, words));
+			return;
+		}
 		Zone z = null;
 		for (Zone zz : zones) if (zz.place().equals(place) && zz.contains(bx + 0.5, bz + 0.5)) z = zz;
 		int[] size = Places.size(place);
@@ -5217,6 +5236,43 @@ public final class Game {
 				}
 			}
 		}
+	}
+
+	/** (0.79) Johto's signs (data/johto_signs.tsv): x, z, on a post of John's (or HeartGold's spot), the words. */
+	private static List<Object[]> johtoSigns;
+
+	/** (0.79) The words of Johto's sign at a spot: on John's post there (within a couple of blocks), else near HeartGold's spot for it. */
+	static List<String> johtoSign(double x, double z) {
+		if (johtoSigns == null) {
+			List<Object[]> out = new ArrayList<>();
+			try {
+				for (String[] r : Species.table("johto_signs.tsv")) {
+					if (r.length < 5) continue;
+					try {
+						List<String> lines = new ArrayList<>();
+						for (String l : r[3].split(" \\| ")) if (!l.isBlank()) lines.add(l.trim());
+						out.add(new Object[] {Double.parseDouble(r[1].trim()), Double.parseDouble(r[2].trim()), List.copyOf(lines), r[4].trim().equals("sign")});
+					} catch (NumberFormatException ignored) {
+						// A stray line.
+					}
+				}
+			} catch (IllegalStateException e) {
+				// (No file: Johto's signs say their place.)
+			}
+			johtoSigns = out;
+		}
+		Object[] best = null;
+		double bestD = Double.MAX_VALUE;
+		for (Object[] sg : johtoSigns) {
+			double d = Math.hypot((Double) sg[0] - x, (Double) sg[1] - z), reach = (Boolean) sg[3] ? 2.5 : 8.0;
+			if (d <= reach && d < bestD) {
+				bestD = d;
+				best = sg;
+			}
+		}
+		@SuppressWarnings("unchecked")
+		List<String> words = best == null ? null : (List<String>) best[2];
+		return words;
 	}
 
 	private static boolean signNear(ServerLevel level, int x, int y, int z, int r) {

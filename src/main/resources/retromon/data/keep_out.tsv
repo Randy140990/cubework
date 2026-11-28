@@ -1,0 +1,9 @@
+# (0.79, John's 28 Nov 16:31: "The water fountains, because they've got steps, I can obviously walk onto those ledges.
+# Make it so I can't as well. The water fountain shouldn't be accessible ... the National Park fountain, because it's
+# steps, I can go into it, so just make sure that's not accessible as well") Round places on the map nobody walks into:
+# the raised fountains (their stepped rims, from tools/fountains79.py's look at the map). Read by game/KeepOut.
+# name	x	z	radius	y0	y1
+goldenrod_station_fountain_w	-2199.5	704.5	4.5	17	32
+goldenrod_station_fountain_e	-2184.5	704.5	4.5	17	32
+national_park_fountain	-2121.0	482.0	7.0	17	40
+celadon_fountain	-540.5	425.5	4.5	30	45

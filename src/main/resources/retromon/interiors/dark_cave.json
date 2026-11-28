@@ -75,7 +75,21 @@
     }
    ],
    "people": [],
-   "acts": [],
+   "acts": [
+    {
+     "rect": [
+      27.4,
+      17.4,
+      34.6,
+      24.6
+     ],
+     "label": "Look",
+     "lines": [
+      "This rock looks like it can be broken!"
+     ],
+     "use": "smash:0"
+    }
+   ],
    "grass": [
     [
      88,
@@ -1923,7 +1937,17 @@
    "panes": [],
    "clocks": [],
    "swim": true,
-   "flash": true
+   "flash": true,
+   "smash": [
+    [
+     28,
+     9,
+     18,
+     34,
+     12,
+     24
+    ]
+   ]
   },
   "dark_cave_blackthorn_entrance": {
    "origin": [

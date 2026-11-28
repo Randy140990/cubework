@@ -66,7 +66,9 @@ public final class AreaLooks {
 	/** Whether the world you're in now is the interiors (the buildings' insides and the forest). */
 	private static boolean inRooms() {
 		var level = net.minecraft.client.Minecraft.getInstance().level;
-		return level != null && level.dimension() == com.insidethecube.retromon.game.Interiors.LEVEL;
+		// ((0.79) The MAGNET TRAIN's ride, in its own level under the sky, has the rooms' looks too: its line's track.)
+		return level != null && (level.dimension() == com.insidethecube.retromon.game.Interiors.LEVEL
+				|| level.dimension() == com.insidethecube.retromon.game.MagnetTrain.LEVEL);
 	}
 
 	/** One look somewhere: its name, its texture swaps ("block/tuff=lamp_tuff", "@4" for laid over 4 blocks), its areas. */

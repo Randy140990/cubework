@@ -704,12 +704,36 @@ LIGHT_TEX = {"windowDusk": "window_dusk", "windowNight": "window_night",
              "doorDusk": "door_dusk", "doorNight": "door_night"}
 
 
-def write_light(light, res):
-    """The light through the windows' pictures (the mod's RoomLight draws them)."""
+# (0.79, John's 16:31: "the windows in the station look like daytime outside, even though they should be different
+# pictures based on day-night") Each picture that changes with the time of day, and its dusk and night ones: the mod
+# draws the room's pieces with the time's picture in place of the day's (client/PropTiles), so they're in the blocks'
+# pictures too, beside the day's (block/interior/<day's name>_dusk and _night).
+TIMED = {"window": ("windowDusk", "windowNight"), "doorLight": ("doorDusk", "doorNight"), "mtTunnel": ("mtTunnelDusk", "mtTunnelNight")}
+
+
+def write_light(light, res, tex=None):
+    """The light through the windows' pictures (the mod's RoomLight draws them); (0.79) and the timed pictures beside
+    their day's in the blocks' pictures, padded as the day's are."""
     out = os.path.join(res, "assets/retromon/textures/light")
     os.makedirs(out, exist_ok=True)
     for k, name in LIGHT_TEX.items():
         if k in light: img_of(light[k]).save(os.path.join(out, name + ".png"))
+    blocks = os.path.join(res, "assets/retromon/textures/block/interior")
+    for day, alts in TIMED.items():
+        if tex is not None and day not in tex: continue
+        base = pbr_safe(snake(day))
+        for alt, suffix in zip(alts, ("_dusk", "_night")):
+            if alt not in light: continue
+            im = img_of(light[alt])
+            tw, th = im.size
+            pad = Image.new("RGBA", (pow2(tw), pow2(th)), (0, 0, 0, 0))
+            pad.paste(im, (0, 0))
+            p = pad.load()
+            for y in range(th):
+                for x in range(tw):
+                    r, g, b, a = p[x, y]
+                    p[x, y] = (r, g, b, 255)
+            pad.save(os.path.join(blocks, base + suffix + ".png"))
 
 
 LAMPS = {"lampShade", "lampWhite", "ugLamp", "seaLantern"}
@@ -765,7 +789,7 @@ def main():
     src, res = sys.argv[1], sys.argv[2]
     data = json.load(open(src))
     tex = write_textures(data["mats"], res)
-    write_light(data.get("light", {}), res)
+    write_light(data.get("light", {}), res, tex)
     write_shade(data, tex, res)
     models, shapes_t, states = {}, {}, {}
     model_list, shape_list, state_list = [], [], []

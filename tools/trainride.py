@@ -12,6 +12,13 @@ azalea and birch leaves, drawn leafy) along both sides. game/MagnetTrain.java ru
 to the right, the camera held at the start, then going along with it through the middle (the trees rushing past),
 then held at the end as it goes off to the right.
 
+(0.79, John's 16:31) "the design needs to be the same. So as you can see, there's no tracks on that": its track as the
+city's (tools/arealooks79.py lays the line's track on it, as on John's line). "because it's nighttime, the surroundings
+and everything should be the same. I shouldn't see black in the top, make the trees go further": it's in a level of its
+own now, out under the sky (retromon:ride, lit as the world is at that time of day, no lamps), and three times as deep,
+woods all the way back on both sides past anything the camera sees at its farthest, a clear strip of grass south of the
+line where you're kept, unseen, under the camera.
+
 Writes src/main/resources/retromon/interiors/magnet_train_ride.json and magnet_train_ride.bin.
 
     python3 -I tools/trainride.py <John's world folder>
@@ -24,9 +31,10 @@ import spotworld  # noqa: E402
 import caves48  # noqa: E402
 
 RES = os.path.join(HERE, "..", "src", "main", "resources", "retromon", "interiors")
-W, D, H = 320, 44, 24
+W, D, H = 320, 104, 24
 FLOOR = 4  # where you'd stand on the grass (the grass at y 3)
-LINE_Z = 18  # the line's north edge (John's z 683): seven wide, its deck's top at FLOOR + 8
+LINE_Z = 44  # the line's north edge (John's z 683): seven wide, its deck's top at FLOOR + 8
+KEEP = (57, 60)  # (0.79) the clear strip south of the line (no trees): where you're kept while it runs
 ORIGIN = (21248, 64, 0)
 # The stretch of his line copied (x -2090 to -2078: from one pier to the next), from his ground's top (y 20) up.
 SRC = (-2090, -2078, 20, 29, 683, 689)
@@ -71,7 +79,10 @@ def main():
                 for dx in range(-r, r + 1):
                     if abs(dx) == r and abs(dz) == r and r > 1: continue
                     put(cx + dx, top + dy, cz + dz, leaf)
-    for rows in ((3, 8, 13), (29, 34, 39)):
+    # ((0.79) Rows all the way back both sides, a little closer together, none on the strip where you're kept.)
+    north = list(range(2, LINE_Z - 3, 5))
+    south = [z for z in range(LINE_Z + 9, D - 1, 5) if not (KEEP[0] - 3 <= z <= KEEP[1] + 2)]
+    for rows in (north, south):
         for i, z in enumerate(rows):
             for x in range(2 + (i % 2) * 3, W - 2, 6):
                 tree(x + rnd.randrange(-1, 2), z + rnd.randrange(-1, 2), 3 + rnd.randrange(2))
@@ -79,7 +90,8 @@ def main():
     size = caves48.write_bin(os.path.join(RES, "magnet_train_ride.bin"), W, H, D, flat)
     room = {
         "origin": list(ORIGIN), "W": W, "D": D, "H": H - FLOOR, "name": "Magnet Train", "floor": "", "place": "magnet_train_ride", "schem": "magnet_train_ride.bin",
-        "base": -FLOOR, "dark": False, "tile": [1.0, 1.0], "spawn": {"x": W / 2, "z": 41.5, "yaw": 180.0}, "entry": {"x": W / 2, "z": 41.5, "yaw": 180.0},
+        # ((0.79) "dark": no lamps put in it: it's under the sky, lit as the world is.)
+        "base": -FLOOR, "dark": True, "tile": [1.0, 1.0], "spawn": {"x": W / 2, "z": KEEP[0] + 1.5, "yaw": 180.0}, "entry": {"x": W / 2, "z": KEEP[0] + 1.5, "yaw": 180.0},
         "cam": {"x": W / 2, "z": D / 2, "dist": 30}, "cells": [], "warps": [], "people": [], "acts": [], "grass": [], "items": [], "mons": [], "lights": [],
         "pools": [], "panes": [], "clocks": [],
         # (Where the train runs, for the game: the middle of the line's deck, and its top over the grass.)

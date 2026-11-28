@@ -80,6 +80,8 @@ public abstract class KeyboardInputMixin extends ClientInput {
 		Level level = p.level();
 		double r = Math.toRadians(yaw);
 		double x = p.getX() - Math.sin(r) * 0.75, z = p.getZ() + Math.cos(r) * 0.75;
+		// ((0.79) A raised fountain's rim, out in the world: not stepped onto, as the water isn't.)
+		if (level.dimension() == Level.OVERWORLD && com.insidethecube.retromon.game.KeepOut.in(x, p.getY(), z, 0.3)) return true;
 		BlockPos feet = BlockPos.containing(x, p.getY() + 0.1, z);
 		for (BlockPos at : new BlockPos[] {feet, feet.below(), feet.below(2)}) {
 			if (level.getFluidState(at).is(FluidTags.WATER)) return true;

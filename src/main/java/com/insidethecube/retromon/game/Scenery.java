@@ -84,6 +84,14 @@ public final class Scenery {
 	public static void tick(MinecraftServer s) {
 		ServerLevel level = s.overworld();
 		boolean check = s.getTickCount() % 20 == 0;
+		// ((0.79) One whose row's gone (the LAKE OF RAGE's GYARADOS of the usual colour: John's 16:31, "The Gyarados in
+		// there should be red"), left in a save: taken away near anyone.)
+		if (s.getTickCount() % 200 == 37) {
+			for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+				if (p.level() != level) continue;
+				for (WorldMon w : level.getEntitiesOfClass(WorldMon.class, p.getBoundingBox().inflate(96, 32, 96), w -> is(w.key()) && def(w.key()) == null)) w.discard();
+			}
+		}
 		for (Def d : DEFS) {
 			AABB patch = new AABB(d.x0() - 6, d.y() - 6, d.z0() - 6, d.x1() + 7, d.y() + 8, d.z1() + 7);
 			List<WorldMon> there = level.hasChunkAt(BlockPos.containing(d.midX(), d.y(), d.midZ()))

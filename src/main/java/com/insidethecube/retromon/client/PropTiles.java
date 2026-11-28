@@ -56,7 +56,7 @@ public final class PropTiles {
 			}
 			ctx.modifyBlockModelAfterBake().register((model, c) -> {
 				if (!(c.state().getBlock() instanceof com.insidethecube.retromon.game.Prop) || model == null) return model;
-				return new Tiled(model, c.baker().sprites().spriteFinder(TextureAtlas.LOCATION_BLOCKS));
+				return new Tiled(model, c.baker().sprites().spriteFinder(TextureAtlas.LOCATION_BLOCKS), timed(c.baker()));
 			});
 		});
 	}
@@ -76,12 +76,59 @@ public final class PropTiles {
 		}
 	}
 
+	/**
+	 * (0.79, John's 16:31: "the windows in the station look like daytime outside, even though they should be different
+	 * pictures based on day-night") The pictures that change with the time of day (the Interior Viewer's: a window's
+	 * sky, an open way out's light, the MAGNET TRAIN stations' way out over the line), each day's with its dusk's and its
+	 * night's (tools/interior/export/tomod.py's TIMED): the room's pieces are drawn with the time's picture, and drawn
+	 * again as it changes (RoomShade.tick).
+	 */
+	private static final String[] TIMED = {"window", "door_light", "mt_tunnel"};
+	private static java.util.Map<TextureAtlasSprite, TextureAtlasSprite[]> timed;
+	private static Object timedFor;
+
+	private static java.util.Map<TextureAtlasSprite, TextureAtlasSprite[]> timed(net.minecraft.client.resources.model.ModelBaker baker) {
+		if (timed != null && timedFor == baker) return timed;
+		java.util.Map<TextureAtlasSprite, TextureAtlasSprite[]> out = new java.util.IdentityHashMap<>();
+		for (String day : TIMED) {
+			TextureAtlasSprite d = sprite(baker, day), dusk = sprite(baker, day + "_dusk"), night = sprite(baker, day + "_night");
+			if (d != null && (dusk != null || night != null)) out.put(d, new TextureAtlasSprite[] {dusk, night});
+		}
+		timedFor = baker;
+		return timed = out;
+	}
+
+	/** A room's picture (block/interior/...), or null when it isn't there. */
+	private static TextureAtlasSprite sprite(net.minecraft.client.resources.model.ModelBaker baker, String name) {
+		net.minecraft.resources.Identifier id = Retromon.id("block/interior/" + name);
+		TextureAtlasSprite s = baker.sprites().get(new net.minecraft.client.resources.model.Material(TextureAtlas.LOCATION_BLOCKS, id), () -> "retromon rooms' timed pictures");
+		return s != null && s.contents().name().equals(id) ? s : null;
+	}
+
+	/** (0.79) A piece showing a timed picture: the time's picture in its place, laid just as the day's was. */
+	private static void timeOfDay(MutableQuadView q, SpriteFinder finder, java.util.Map<TextureAtlasSprite, TextureAtlasSprite[]> timed) {
+		int step = RoomShade.skyStep();
+		if (step == 0 || timed == null || timed.isEmpty()) return;
+		TextureAtlasSprite s = finder.find(q);
+		TextureAtlasSprite[] alts = s == null ? null : timed.get(s);
+		TextureAtlasSprite to = alts == null ? null : alts[step - 1];
+		if (to == null) return;
+		float su = s.getU1() - s.getU0(), sv = s.getV1() - s.getV0();
+		if (su == 0 || sv == 0) return;
+		for (int i = 0; i < 4; i++) {
+			float fu = (q.u(i) - s.getU0()) / su, fv = (q.v(i) - s.getV0()) / sv;
+			q.uv(i, to.getU0() + fu * (to.getU1() - to.getU0()), to.getV0() + fv * (to.getV1() - to.getV0()));
+		}
+	}
+
 	private static final class Tiled extends WrapperBlockStateModel {
 		private final SpriteFinder finder;
+		private final java.util.Map<TextureAtlasSprite, TextureAtlasSprite[]> timed;
 
-		Tiled(BlockStateModel wrapped, SpriteFinder finder) {
+		Tiled(BlockStateModel wrapped, SpriteFinder finder, java.util.Map<TextureAtlasSprite, TextureAtlasSprite[]> timed) {
 			super(wrapped);
 			this.finder = finder;
+			this.timed = timed;
 		}
 
 		@Override
@@ -95,6 +142,8 @@ public final class PropTiles {
 			emitter.pushTransform(q -> {
 				lay(q, pos, finder);
 				double[] mat = RoomShade.matOf(q, finder);
+				// ((0.79) Its picture for the time of day, after its material's been read from the day's.)
+				timeOfDay(q, finder, timed);
 				// (0.66) Glass as the viewer draws it: see-through, over what's behind (not cut out).
 				if (mat != null && mat[3] > 0) q.renderLayer(ChunkSectionLayer.TRANSLUCENT);
 				if (lit != null) RoomShade.colour(q, pos, lit, mat);

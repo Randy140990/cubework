@@ -46,7 +46,9 @@ public final class Ride {
 	static double[] pose(float partial) {
 		Minecraft mc = Minecraft.getInstance();
 		Entity e = mc.level == null ? null : mc.level.getEntity(train);
-		double x = e != null ? Mth.lerp(partial, e.xo, e.getX()) : start;
+		// ((0.79, John's 16:31: "the camera then resets back to the middle") The train not there for a moment (off the
+		// edge, or not yet sent): the camera stays where it is.)
+		double x = e != null ? Mth.lerp(partial, e.xo, e.getX()) : Double.isNaN(follow) ? start : follow;
 		x = Math.max(x0, Math.min(x1, x));
 		// (Eased a touch, so the world's position updates in steps don't shake it.)
 		follow = Double.isNaN(follow) ? x : follow + (x - follow) * 0.35;

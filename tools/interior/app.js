@@ -104,6 +104,9 @@ function applyTime() {
   // An open way out's daylight (the League gate's): sunset light at evening, dark at night.
   const dm = matCache.doorLight;
   if (dm) { const tx = pixTex(t.m > 0.5 ? "doorNight" : t.k > 0.5 ? "doorDusk" : "doorLight"); dm.map = tx; dm.emissiveMap = tx; dm.color.setHex(0x1a1a1a); dm.needsUpdate = true; }
+  // (0.79) The MAGNET TRAIN stations' way out over the line: the sky out there by the time of day, as the windows.
+  const tm = matCache.mtTunnel;
+  if (tm && TEXDEF.mtTunnelNight) { const tx = pixTex(t.m > 0.5 ? "mtTunnelNight" : t.k > 0.5 ? "mtTunnelDusk" : "mtTunnel"); tm.map = tx; tm.emissiveMap = tx; tm.needsUpdate = true; }
   if (room) setClocks(room, t.clock);
   // Those who keep hours (the Trainer School's teacher and pupils, by day): away at other times.
   if (room) for (const n of room.npcs) if (n.hours && n.fig) { const h = t.clock, [a, b] = n.hours; n.away = !(h >= a && h < b); n.fig.root.visible = !n.away; }
@@ -111,9 +114,10 @@ function applyTime() {
   // (0.66) A room lit as the game lights it: its corners' colours for the time of day, its windows' glass too.
   if (room && room._shadeMeshes) {
     shadeTime(room, t);
-    for (const k of ["window", "doorLight"]) {
+    for (const k of ["window", "doorLight", "mtTunnel"]) {
       const sm = matCache["shade:" + k];
-      if (sm) { sm.map = pixTex(k === "window" ? (t.m > 0.5 ? "windowNight" : t.k > 0.5 ? "windowDusk" : "window") : (t.m > 0.5 ? "doorNight" : t.k > 0.5 ? "doorDusk" : "doorLight")); sm.needsUpdate = true; }
+      const alt = { window: ["windowDusk", "windowNight"], doorLight: ["doorDusk", "doorNight"], mtTunnel: ["mtTunnelDusk", "mtTunnelNight"] }[k];
+      if (sm && TEXDEF[alt[1]]) { sm.map = pixTex(t.m > 0.5 ? alt[1] : t.k > 0.5 ? alt[0] : k); sm.needsUpdate = true; }
     }
   }
   if (!room || !room.poolMeshes) return;

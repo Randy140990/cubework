@@ -35,6 +35,15 @@ import net.minecraft.world.phys.Vec3;
  * out of the way. You walk to the other side, so that you're on the other side of the barrier now, and then he lets
  * you know": in at the other station you step off the train and walk out through the gate, the OFFICER stood aside;
  * once you're past the barrier he's back at his gate, turned to you: "We have arrived in GOLDENROD."
+ *
+ * <p>(0.79, John's 16:31) "the guy's legs don't move, so you should be walking ... I need to walk on, not hover": you
+ * walk on and off yourself now (your own steps, through the gate's gap, rooms73.js), and the OFFICER walks over out of
+ * the way and back ("jumps in the way instead of like walking over"). On board you're not seen ("you can still see the
+ * outline of our guy"). The ride's in a level of its own, out under the sky (retromon:ride), so it's lit as the world
+ * is at that time of day ("because it's nighttime, the surroundings and everything should be the same"), the trees
+ * deep both sides ("I shouldn't see black in the top"), the line's track on it as the city's ("there's no tracks on
+ * that"). It goes the way you left ("we leave to the left"), the camera held as it goes off the edge, and then the
+ * screen fades ("it should just go off the screen and then just fade out"), never back to the middle.
  */
 public final class MagnetTrain {
 	private MagnetTrain() {}
@@ -59,30 +68,38 @@ public final class MagnetTrain {
 	/** Half the train's length (tools/train73.py: 16.5 blocks), and a little more, to be out of sight behind the wall. */
 	private static final double HALF = 8.25 + 1.0;
 	/** Ticks: standing at the platform first; pulling out to the tunnel; gliding in from the other tunnel; standing after. */
-	private static final int WAIT = 30, OUT = 110, IN = 100, REST = 20, GREET = 12;
-	/** (0.78) The ride between the tunnels: how long the train takes across its room, and a moment after. */
-	private static final int CROSS = 170, AFTER = 14;
-	/** (0.78) The ride's line (tools/trainride.py): the middle of its deck, and its top over the room's grass. */
-	private static final double RIDE_Z = 21.5, RIDE_Y = 8.0;
-	/** (0.78) Walking on and off: how far a tick (a brisk walk). */
-	private static final double PACE = 0.16;
+	private static final int WAIT = 30, OUT = 110, IN = 100, REST = 20;
+	/**
+	 * (0.79) The ride (tools/trainride.py): the middle of its deck across the room and its top over the grass; where
+	 * you're kept while it runs (on a clear strip of grass south of it, under the camera, unseen); the camera's hold at
+	 * either end, in from the room's ends; how far past the camera the train's out of the picture (half the picture at
+	 * the farthest zoom, and half the train); the train's speed, blocks a tick.
+	 */
+	private static final double RIDE_Z = 47.5, RIDE_Y = 8.0, KEEP_Z = 58.5, HOLD = 40, OUT_OF_SHOT = 36, SPEED = 2.0;
+	/** (0.79) The ride's own level: open sky, the world's time of day. */
+	public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> LEVEL = net.minecraft.resources.ResourceKey.create(
+			net.minecraft.core.registries.Registries.DIMENSION, com.insidethecube.retromon.Retromon.id("ride"));
 	/**
 	 * (0.78) In a station (rooms73.js, from its corner): where the OFFICER stands at his gate, and aside (east of it,
-	 * facing it); the way through the gate onto the train (in at its middle door), and the way off it and out past the
-	 * barrier.
+	 * facing it); (0.79) the way you walk through the gate's gap onto the train (to its middle door), and the way off it
+	 * and out past the barrier; the gate's gap (x) and the rail's line (z: nobody past it but on their way to a train).
 	 */
 	private static final double[] POST = {10.0, 7.7}, ASIDE = {12.9, 8.3};
-	private static final double[][] ON = {{10.0, 8.6}, {10.0, 6.0}, {11.1, 4.4}, {11.1, 3.2}};
-	private static final double[][] OFF_TRAIN = {{11.1, 3.2}, {11.1, 4.4}, {10.0, 6.0}, {10.0, 8.6}, {10.0, 10.2}};
+	private static final double[][] ON = {{10.0, 8.7}, {10.0, 6.0}, {11.1, 4.6}, {11.1, 3.7}};
+	private static final double[][] OFF_TRAIN = {{11.1, 3.7}, {11.1, 4.6}, {10.0, 6.0}, {10.0, 8.7}, {10.0, 10.2}};
+	private static final double GAP0 = 9.3, GAP1 = 10.7, RAIL_Z = 7.3;
 
-	private enum Phase { BOARD, DEPART, RIDE, ARRIVE, ALIGHT, OFF }
+	private enum Phase { BOARD, DEPART, RIDE, ARRIVE, ALIGHT, GREET }
 
 	private static final class Ride {
 		final End from, to;
 		Phase phase = Phase.BOARD;
 		int t, train = -1;
-		/** (0.78) How far along the walk on or off you are. */
-		double along;
+		/** (0.79) Which point of the walk on or off you're making for, and how long you've been making for it. */
+		int leg, legT;
+		/** (0.79) The ride: where the train is, and which way it goes (+1 left to right, -1 right to left). */
+		double rideX;
+		int rideDir;
 		Ride(End from, End to) {
 			this.from = from;
 			this.to = to;
@@ -98,6 +115,12 @@ public final class MagnetTrain {
 	private static End endOf(String officer) {
 		if (GOLDENROD.officer().equals(officer)) return GOLDENROD;
 		if (SAFFRON.officer().equals(officer)) return SAFFRON;
+		return null;
+	}
+
+	private static End endOfRoom(String room) {
+		if (GOLDENROD.room().equals(room)) return GOLDENROD;
+		if (SAFFRON.room().equals(room)) return SAFFRON;
 		return null;
 	}
 
@@ -125,7 +148,10 @@ public final class MagnetTrain {
 		return true;
 	}
 
-	/** "Right this way, please." read: (0.78) he steps aside, and you walk through the gate and onto the train. */
+	/**
+	 * "Right this way, please." read: (0.79) he walks over out of the way, and you walk through the gate and onto the
+	 * train.
+	 */
 	public static boolean onBoard(ServerPlayer p, String mode, Npc n) {
 		if (!mode.equals("magnet_train_go")) return false;
 		End from = n == null ? null : endOf(n.key());
@@ -133,7 +159,22 @@ public final class MagnetTrain {
 		Ride r = new Ride(from, from == GOLDENROD ? SAFFRON : GOLDENROD);
 		RIDES.put(p.getUUID(), r);
 		Interiors.Room st = Interiors.room(from.room());
-		if (st != null) stand(n, st, ASIDE[0], ASIDE[1], 90F);
+		if (st != null) n.walkHome(st.ox() + ASIDE[0], st.oy(), st.oz() + ASIDE[1], 90F);
+		return true;
+	}
+
+	/**
+	 * (0.79) Nobody through the gate's gap unless the OFFICER's seeing them to a train: back from the rail, quietly.
+	 * True when you were moved.
+	 */
+	public static boolean gate(ServerPlayer p) {
+		if (riding(p) || !Interiors.in(p)) return false;
+		Interiors.Room st = Interiors.roomAt(p.getX());
+		if (st == null || endOfRoom(st.id()) == null) return false;
+		double lx = p.getX() - st.ox(), lz = p.getZ() - st.oz();
+		if (lz >= RAIL_Z + 0.35 || lz < 0 || lx < GAP0 - 0.6 || lx > GAP1 + 0.6) return false;
+		p.teleportTo(p.getX(), p.getY(), st.oz() + RAIL_Z + 0.75);
+		p.setDeltaMovement(Vec3.ZERO);
 		return true;
 	}
 
@@ -145,9 +186,9 @@ public final class MagnetTrain {
 			ServerLevel world = p.level().getServer().overworld();
 			if (p.level() != world) Game.leavingLevel(p);
 			Vec3 h = r.from.hall();
+			p.setInvisible(true);
 			p.teleportTo(world, h.x, h.y, h.z, java.util.Set.of(), 0F, 30F, true);
 			p.setDeltaMovement(Vec3.ZERO);
-			p.setInvisible(true);
 			r.phase = Phase.DEPART;
 			r.t = 0;
 			r.train = spawn(world, r.from, r.from.stopX());
@@ -162,9 +203,9 @@ public final class MagnetTrain {
 			ServerLevel world = p.level().getServer().overworld();
 			if (p.level() != world) Game.leavingLevel(p);
 			Vec3 h = r.to.hall();
+			p.setInvisible(true);
 			p.teleportTo(world, h.x, h.y, h.z, java.util.Set.of(), 0F, 30F, true);
 			p.setDeltaMovement(Vec3.ZERO);
-			p.setInvisible(true);
 			r.phase = Phase.ARRIVE;
 			r.t = 0;
 			double start = r.to.wallX() + r.to.toTunnel() * HALF;
@@ -173,52 +214,54 @@ public final class MagnetTrain {
 		});
 	}
 
-	/** (0.78) Into the ride between the tunnels: the train coming in from the left, the camera waiting for it. */
+	/** (0.79) The ride's level, or null (an older world without it: straight on to the other end). */
+	private static ServerLevel rideLevel(ServerPlayer p) {
+		return p.level().getServer().getLevel(LEVEL);
+	}
+
+	/**
+	 * (0.78) Into the ride between the tunnels: (0.79) the way you left (out of SAFFRON to the west, so right to left; out
+	 * of GOLDENROD to the east, left to right), the train coming in from off the edge, the camera waiting for it.
+	 */
 	private static void ride(ServerPlayer p, Ride r) {
 		Interiors.fadeThen(p, () -> {
 			if (train(p, r) != null) train(p, r).discard();
 			Interiors.Room ride = Interiors.room("magnet_train_ride");
-			if (ride == null || !Interiors.put(p, ride, ride.w() / 2, 0, ride.d() - 2.5, 180F)) {
-				// (No ride room: straight on to the other end.)
+			ServerLevel lv = rideLevel(p);
+			r.rideDir = r.from.toTunnel() > 0 ? 1 : -1;
+			double camStart = r.rideDir > 0 ? HOLD : (ride == null ? 0 : ride.w() - HOLD);
+			p.setInvisible(true);
+			if (ride == null || lv == null || !Interiors.put(p, lv, ride, camStart, 0, KEEP_Z, 180F)) {
+				// (No ride: straight on to the other end.)
 				r.train = -1;
 				arriveOutside(p, r);
 				return;
 			}
-			p.setInvisible(true);
 			r.phase = Phase.RIDE;
 			r.t = 0;
-			ServerLevel lv = (ServerLevel) p.level();
-			lv.getChunk(BlockPos.containing(ride.ox() + 4, ride.oy() + RIDE_Y, ride.oz() + RIDE_Z));
-			WorldMon w = Game.placeMon(lv, "magnet_train", "train:magnet", ride.ox() - 20, ride.oy() + RIDE_Y, ride.oz() + RIDE_Z, 90F);
+			r.rideX = camStart - r.rideDir * OUT_OF_SHOT;
+			lv.getChunk(BlockPos.containing(ride.ox() + r.rideX, ride.oy() + RIDE_Y, ride.oz() + RIDE_Z));
+			WorldMon w = Game.placeMon(lv, "magnet_train", "train:magnet", ride.ox() + r.rideX, ride.oy() + RIDE_Y, ride.oz() + RIDE_Z, r.rideDir > 0 ? 90F : 270F);
 			if (w != null) {
 				w.setNoGravity(true);
 				w.setNoAi(true);
 				w.noPhysics = true;
 			}
 			r.train = w == null ? -1 : w.getId();
-			// The camera held at the left while it comes in, along with it through the middle, held at the right as it
-			// goes off the other side.
+			// The camera held at the start while it comes in, along with it through the middle, held at the end as it
+			// goes off the other side (and there till the screen's faded).
 			CompoundTag t = new CompoundTag();
 			t.putBoolean("on", true);
 			t.putInt("train", r.train);
-			t.putDouble("x0", ride.ox() + 70);
-			t.putDouble("x1", ride.ox() + ride.w() - 70);
-			t.putDouble("start", ride.ox() + 70);
+			t.putDouble("x0", ride.ox() + HOLD);
+			t.putDouble("x1", ride.ox() + ride.w() - HOLD);
+			t.putDouble("start", ride.ox() + camStart);
 			t.putDouble("y", ride.oy() + RIDE_Y);
 			t.putDouble("z", ride.oz() + RIDE_Z);
 			t.putDouble("wall", 0);
 			t.putInt("dir", 0);
 			Net.send(p, "ride", t);
 		});
-	}
-
-	/** (0.78) Someone in a station standing at a spot (from its corner), facing that way, kept there. */
-	private static void stand(Npc n, Interiors.Room r, double x, double z, float yaw) {
-		if (n == null) return;
-		n.getNavigation().stop();
-		n.teleportTo(r.ox() + x, r.oy(), r.oz() + z);
-		n.setFacing(yaw);
-		n.rehome(BlockPos.containing(r.ox() + x, r.oy(), r.oz() + z));
 	}
 
 	/** (0.78) A station's OFFICER, if he's about. */
@@ -228,34 +271,57 @@ public final class MagnetTrain {
 		return n;
 	}
 
-	/** (0.78) A station's OFFICER back at his gate, facing the hall. */
+	/** (0.78) Someone in a station put at a spot (from its corner), facing that way, kept there (while the screen's dark). */
+	private static void stand(Npc n, Interiors.Room r, double x, double z, float yaw) {
+		if (n == null) return;
+		n.getNavigation().stop();
+		n.teleportTo(r.ox() + x, r.oy(), r.oz() + z);
+		n.setFacing(yaw);
+		n.rehome(BlockPos.containing(r.ox() + x, r.oy(), r.oz() + z));
+	}
+
+	/** (0.78) A station's OFFICER back at his gate, facing the hall (while the screen's dark). */
 	private static void officerHome(ServerPlayer p, End e) {
 		Interiors.Room st = Interiors.room(e.room());
 		if (st != null) stand(officer(p, e), st, POST[0], POST[1], 0F);
 	}
 
-	/** (0.78) Walking a way through a station (points from its corner), a step a tick; true once you're at its end. */
+	/**
+	 * (0.79) Walking a way through a station (points from its corner) on your own feet: the client walks you to each
+	 * point in turn (as it walks you after the PEWTER GYM's guide). True once you're at its end; if something holds you
+	 * up for long, you're set on the point and go on.
+	 */
 	private static boolean walk(ServerPlayer p, Ride r, String room, double[][] way) {
 		Interiors.Room st = Interiors.room(room);
-		if (st == null) return true;
-		r.along += PACE;
-		double left = r.along;
-		for (int i = 0; i + 1 < way.length; i++) {
-			double[] a = way[i], b = way[i + 1];
-			double len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-			if (left <= len) {
-				double f = len == 0 ? 1 : left / len;
-				float yaw = (float) Math.toDegrees(Math.atan2(-(b[0] - a[0]), b[1] - a[1]));
-				if (p.level() instanceof ServerLevel lv)
-					p.teleportTo(lv, st.ox() + a[0] + (b[0] - a[0]) * f, st.oy(), st.oz() + a[1] + (b[1] - a[1]) * f, java.util.Set.of(), yaw, 30F, true);
-				p.setDeltaMovement(Vec3.ZERO);
-				return false;
+		if (st == null || r.leg >= way.length) return true;
+		double[] at = way[r.leg];
+		double x = st.ox() + at[0], z = st.oz() + at[1];
+		double dx = x - p.getX(), dz = z - p.getZ();
+		r.legT++;
+		if (dx * dx + dz * dz < 0.3 * 0.3 || r.legT > 60) {
+			if (r.legT > 60) p.teleportTo(x, p.getY(), z);
+			r.leg++;
+			r.legT = 0;
+			if (r.leg >= way.length) {
+				CompoundTag stop = new CompoundTag();
+				stop.putDouble("x", p.getX());
+				stop.putDouble("z", p.getZ());
+				stop.putInt("ticks", 1);
+				Net.send(p, "follow", stop);
+				return true;
 			}
-			left -= len;
+			at = way[r.leg];
+			x = st.ox() + at[0];
+			z = st.oz() + at[1];
 		}
-		double[] e = way[way.length - 1];
-		p.teleportTo(st.ox() + e[0], st.oy(), st.oz() + e[1]);
-		return true;
+		if (r.legT % 3 == 0) {
+			CompoundTag f = new CompoundTag();
+			f.putDouble("x", x);
+			f.putDouble("z", z);
+			f.putInt("ticks", 8);
+			Net.send(p, "follow", f);
+		}
+		return false;
 	}
 
 	/** The train on the line at x (its middle), facing along it. */
@@ -294,7 +360,7 @@ public final class MagnetTrain {
 	public static boolean tick(ServerPlayer p) {
 		Ride r = RIDES.get(p.getUUID());
 		if (r == null) return false;
-		// Still: the bars of a cutscene, you not moving.
+		// Still: the bars of a cutscene, your keys not moving you (your feet do, walking on and off).
 		if (p.level().getServer().getTickCount() % 5 == 0) {
 			CompoundTag hold = new CompoundTag();
 			hold.putInt("ticks", 12);
@@ -304,8 +370,9 @@ public final class MagnetTrain {
 		r.t++;
 		switch (r.phase) {
 			case BOARD -> {
-				// (0.78) Through the gate, across the platform and in at the train's door; then out on the line.
-				if (r.t > 4 && walk(p, r, r.from.room(), ON) || r.t > 400) {
+				// (0.79) The OFFICER walks over out of the way; then you through the gate's gap, across the platform and to
+				// the train's door; then out on the line.
+				if (r.t > 8 && walk(p, r, r.from.room(), ON) || r.t > 500) {
 					r.t = Integer.MIN_VALUE / 2;
 					depart(p, r);
 				}
@@ -317,21 +384,28 @@ public final class MagnetTrain {
 				WorldMon w = train(p, r);
 				if (w != null) w.setPos(e.stopX() + e.toTunnel() * d * k * k, e.y(), e.z());
 				if (r.t >= WAIT + OUT) {
-					// Into the tunnel and gone: (0.78) the ride between the tunnels next.
+					// Into the tunnel and gone: the ride between the tunnels next.
 					r.t = Integer.MIN_VALUE / 2;
 					ride(p, r);
 				}
 			}
 			case RIDE -> {
-				// Across, left to right, eased a touch through the middle as the camera goes with it.
+				// (0.79) Across at a steady speed the way you left; you (unseen) kept under the camera, so everything round
+				// it is there; off the far edge, the screen fades.
 				Interiors.Room ride = Interiors.room("magnet_train_ride");
 				WorldMon w = train(p, r);
-				if (ride != null && w != null) {
-					double k = Math.min(1, r.t / (double) CROSS);
-					double from = ride.ox() - 20, to = ride.ox() + ride.w() + 20;
-					w.setPos(from + (to - from) * (k - Math.sin(2 * Math.PI * k) * 0.06), ride.oy() + RIDE_Y, ride.oz() + RIDE_Z);
+				if (ride == null || w == null) {
+					r.t = Integer.MIN_VALUE / 2;
+					arriveOutside(p, r);
+					return true;
 				}
-				if (r.t >= CROSS + AFTER) {
+				r.rideX += r.rideDir * SPEED;
+				w.setPos(ride.ox() + r.rideX, ride.oy() + RIDE_Y, ride.oz() + RIDE_Z);
+				double cam = Math.max(HOLD, Math.min(ride.w() - HOLD, r.rideX));
+				if (p.level() instanceof ServerLevel lv) p.teleportTo(lv, ride.ox() + cam, ride.oy(), ride.oz() + KEEP_Z, java.util.Set.of(), 180F, 30F, true);
+				p.setDeltaMovement(Vec3.ZERO);
+				boolean gone = r.rideDir > 0 ? r.rideX > ride.w() - HOLD + OUT_OF_SHOT : r.rideX < HOLD - OUT_OF_SHOT;
+				if (gone || r.t > 400) {
 					r.t = Integer.MIN_VALUE / 2;
 					arriveOutside(p, r);
 				}
@@ -343,41 +417,44 @@ public final class MagnetTrain {
 				WorldMon w = train(p, r);
 				if (w != null) w.setPos(start - e.toTunnel() * d * (1 - (1 - k) * (1 - k)), e.y(), e.z());
 				if (r.t >= IN + REST) {
-					// (0.78) Off the train, inside the station: out of its door, and through the gate.
+					// Off the train, inside the station: at its door, the OFFICER stood aside out of the way.
 					r.t = Integer.MIN_VALUE / 2;
 					Interiors.fadeThen(p, () -> {
 						if (train(p, r) != null) train(p, r).discard();
-						p.setInvisible(false);
 						CompoundTag off = new CompoundTag();
 						off.putBoolean("on", false);
 						Net.send(p, "ride", off);
 						r.phase = Phase.ALIGHT;
 						r.t = 0;
-						r.along = 0;
+						r.leg = 1;
+						r.legT = 0;
 						Interiors.go(p, Interiors.room(e.room()), OFF_TRAIN[0][0], OFF_TRAIN[0][1], 0F, false);
+						p.setInvisible(false);
 					});
 				}
 			}
 			case ALIGHT -> {
 				// The OFFICER out of the way (he's there once the room's made), you off the train and out past the barrier.
 				Interiors.Room st = Interiors.room(r.to.room());
-				if (st != null && r.t <= 6) stand(officer(p, r.to), st, ASIDE[0], ASIDE[1], 90F);
+				if (st != null && r.t <= 2) stand(officer(p, r.to), st, ASIDE[0], ASIDE[1], 270F);
 				if (r.t > 6 && walk(p, r, r.to.room(), OFF_TRAIN)) {
-					r.phase = Phase.OFF;
+					r.phase = Phase.GREET;
 					r.t = 0;
+					// (0.79) He walks back over to his gate.
+					Npc n = officer(p, r.to);
+					if (n != null && st != null) n.walkHome(st.ox() + POST[0], st.oy(), st.oz() + POST[1], 0F);
 				}
 			}
-			case OFF -> {
-				if (r.t >= GREET) {
+			case GREET -> {
+				Npc n = officer(p, r.to);
+				// Back at his gate (a few moments at most), turned to you (you to him); then his word.
+				if (r.t >= 8 && (n == null || !n.walkingHome()) || r.t > 100) {
 					RIDES.remove(p.getUUID());
-					Npc n = officer(p, r.to);
-					Interiors.Room st = Interiors.room(r.to.room());
-					// Back at his gate, turned to you (you to him); then his word.
-					if (n != null && st != null) {
-						stand(n, st, POST[0], POST[1], 0F);
-						n.setFacing(n.yawTo(p));
+					if (n != null) n.setFacing(n.yawTo(p));
+					if (n != null && p.level() instanceof ServerLevel lv) {
+						float yaw = (float) Math.toDegrees(Math.atan2(-(n.getX() - p.getX()), n.getZ() - p.getZ()));
+						p.teleportTo(lv, p.getX(), p.getY(), p.getZ(), java.util.Set.of(), yaw, 30F, true);
 					}
-					if (p.level() instanceof ServerLevel lv) p.teleportTo(lv, p.getX(), p.getY(), p.getZ(), java.util.Set.of(), 180F, 30F, true);
 					Game.dialogue(p, n, "talk", List.of("We have arrived in " + r.to.city() + ".", "We hope to see you again."));
 				}
 			}
@@ -399,5 +476,20 @@ public final class MagnetTrain {
 		if (!RIDES.isEmpty() || Interiors.in(p)) return;
 		AABB box = p.getBoundingBox().inflate(96, 32, 96);
 		for (WorldMon w : p.level().getEntitiesOfClass(WorldMon.class, box, w -> w.key().startsWith("train:"))) w.discard();
+	}
+
+	/**
+	 * (0.79) In the ride's level at all, not riding (a game saved mid-ride and loaded): back to GOLDENROD's station, by
+	 * its gate. True when you were moved.
+	 */
+	public static boolean strayed(ServerPlayer p) {
+		if (riding(p) || p.level().dimension() != LEVEL) return false;
+		p.setInvisible(false);
+		Interiors.Room st = Interiors.room(GOLDENROD.room());
+		if (st != null) Interiors.go(p, st, 10.0, 10.2, 180F, false);
+		CompoundTag off = new CompoundTag();
+		off.putBoolean("on", false);
+		Net.send(p, "ride", off);
+		return true;
 	}
 }

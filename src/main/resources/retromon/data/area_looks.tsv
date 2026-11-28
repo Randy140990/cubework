@@ -6693,6 +6693,18 @@ swap	pale_oak_shelf	-2279	517	-2274	536	17	22	block/pale_oak_shelf=trim_white	an
 swap	pale_oak_shelf	-2279	556	-2274	575	17	22	block/pale_oak_shelf=trim_white	an Olivine hedge planter's rim
 swap	white_concrete,light_gray_concrete,chiseled_quartz_block,smooth_quartz,white_terracotta	-1800	370	-1725	435	21	21	block/white_concrete=mah_pave@2,block/light_gray_concrete=mah_pave@2,block/chiseled_quartz_block_top=mah_pave@2,block/chiseled_quartz_block=mah_pave@2,block/quartz_block_bottom=mah_pave@2,block/white_terracotta=mah_pave@2	Mahogany Town
 grass_onto	white_concrete,light_gray_concrete,chiseled_quartz_block,smooth_quartz,white_terracotta	-1800	370	-1725	435	21	21	-	Mahogany Town
+swap	warped_wart_block	19455	-1	19594	140	-	-	block/warped_wart_block=rt_rock_top|rt_rock@2	Dark Cave, Violet side, its rocks	interiors
+boulder	waxed_weathered_copper_grate	19455	-1	19594	140	-	-	prefix:boulder	Dark Cave, Violet side, its rocks	interiors
+swap	warped_wart_block	19711	-1	19858	142	-	-	block/warped_wart_block=rt_rock_top|rt_rock@2	Dark Cave, Blackthorn side, its rocks	interiors
+boulder	waxed_weathered_copper_grate	19711	-1	19858	142	-	-	prefix:boulder	Dark Cave, Blackthorn side, its rocks	interiors
+swap	gray_concrete	21247	45	21568	45	71	71	block/gray_concrete=track_bed	the MAGNET TRAIN's ride, its track	interiors
+swap	gray_concrete	21247	46	21568	46	71	71	block/gray_concrete=track_rail	the MAGNET TRAIN's ride, its track	interiors
+swap	gray_concrete	21247	47	21568	47	71	71	block/gray_concrete=track_bed	the MAGNET TRAIN's ride, its track	interiors
+swap	gray_concrete	21247	48	21568	48	71	71	block/gray_concrete=track_rail	the MAGNET TRAIN's ride, its track	interiors
+swap	gray_concrete	21247	49	21568	49	71	71	block/gray_concrete=track_bed	the MAGNET TRAIN's ride, its track	interiors
+swap	quartz_block,quartz_slab,quartz_stairs,smooth_quartz,smooth_quartz_slab,smooth_quartz_stairs	21247	-1	21568	105	-	-	block/quartz_block_side=quartz_clean,block/quartz_block_top=quartz_clean,block/quartz_block_bottom=quartz_clean,block/quartz_bricks=quartz_clean,block/chiseled_quartz_block=quartz_clean,block/chiseled_quartz_block_top=quartz_clean	the MAGNET TRAIN's ride	interiors
+swap	quartz_pillar	21247	-1	21568	105	-	-	block/quartz_pillar=gold_pillar,block/quartz_pillar_top=gold_pillar_top	the MAGNET TRAIN's ride	interiors
+swap	yellow_terracotta	21247	-1	21568	105	-	-	block/yellow_terracotta=cel_cream	the MAGNET TRAIN's ride	interiors
 panel	oak_stairs,oak_planks,oak_slab,oak_fence,spruce_shelf,stripped_oak_wood,stripped_oak_log,stone_button	-142	448	-100	720	-	-	block/oak_planks=pier_boards,block/spruce_shelf=pier_frame,block/stripped_oak_log=pier_frame,block/stripped_oak_log_top=pier_frame,block/stone=pier_bolt	Route 12
 panel	oak_stairs,oak_planks,oak_slab,oak_fence,spruce_shelf,stripped_oak_wood,stripped_oak_log,stone_button	-160	708	-143	715	-	-	block/oak_planks=pier_boards,block/spruce_shelf=pier_frame,block/stripped_oak_log=pier_frame,block/stripped_oak_log_top=pier_frame,block/stone=pier_bolt	Route 13's end of the pier
 roof	mangrove_stairs	-361	317	-342	337	39	45	-	the Day Care

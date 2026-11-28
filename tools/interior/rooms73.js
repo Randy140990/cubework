@@ -47,14 +47,32 @@
 
   // (0.78, John's 14:54) The line's end, open: "The right hand side, because that's the way it comes out of goldenrod,
   // needs to be open, so the track actually looks like it's going out ... from the Saffron City side, the left hand
-  // side should be open." The opening in the side wall the line runs out through: dark going away, the rails running
-  // on into it, a faint light far off.
-  reg("mtTunnel", 32, 32, (P, r) => {
-    P.fill(hx("#07090D"), 0, r);
-    for (let i = 0; i < 6; i++) { const c = shadec(hx("#1E2230"), -i * 0.12); P.rect(i, i, 32 - 2 * i, 1, c); P.rect(i, i, 1, 32 - 2 * i, c); P.rect(31 - i, i, 1, 32 - 2 * i, c); }
-    for (let y = 18; y < 32; y++) { const t = (y - 18) / 14; P.set(Math.round(15 - t * 6), y, hx("#5A5F6A")); P.set(Math.round(16 + t * 6), y, hx("#5A5F6A")); }
-    P.rect(14, 14, 4, 2, hx("#3A3C30")); P.set(15, 14, hx("#8A8660"));
-  }, { fit: true });
+  // side should be open." ((0.79, John's 16:31: "that black entrance piece on the right where it's supposed to be us
+  // exiting, that probably needs to look more like the windows as well") Out through it, as through the windows: the
+  // sky over the city, the line's white parapets and its rails running away out under it, by the time of day (the mod
+  // lays its dusk and night over it as it does the windows').
+  const tunnelView = (P, sky0, sky1, land, far, wall, bed, rail, stars) => {
+    for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) P.set(x, y, mixc(hx(sky0), hx(sky1), Math.min(1, y / 17)));
+    if (stars) for (const [sx, sy] of [[4, 3], [11, 6], [19, 2], [27, 5], [7, 10], [23, 9], [15, 12]]) P.set(sx, sy, hx("#E6EEFF"), 0.85);
+    // The city and its trees far off, low across the opening.
+    for (let x = 0; x < 32; x++) {
+      const h = 16 + Math.round(Math.sin(x * 0.7) * 1.2 + (x % 7 < 2 ? -2 : 0));
+      for (let y = h; y < 20; y++) P.set(x, y, y === h ? hx(far) : hx(land));
+    }
+    // The line running away from you to the middle: its bed, its two rails, its white parapets either side.
+    for (let y = 18; y < 32; y++) {
+      const t = (y - 18) / 13, half = 1.5 + t * 15;
+      for (let x = 0; x < 32; x++) {
+        const d = Math.abs(x + 0.5 - 16);
+        if (d <= half) P.set(x, y, hx(bed));
+        if (Math.abs(d - half * 0.38) < 0.55 + t * 0.4) P.set(x, y, hx(rail));
+        if (d > half && d <= half + 1.2 + t * 2.2) P.set(x, y, hx(wall));
+      }
+    }
+  };
+  reg("mtTunnel", 32, 32, (P, r) => tunnelView(P, "#7EC6EC", "#DDF2FB", "#6FAE68", "#8CC47E", "#F4F5F2", "#8C9196", "#4A4F57", false), { fit: true, glow: 1 });
+  reg("mtTunnelDusk", 32, 32, (P, r) => tunnelView(P, "#5A4C93", "#F2A070", "#4F5E45", "#6E7A52", "#F2D8C4", "#6E6466", "#3A3236", false), { fit: true });
+  reg("mtTunnelNight", 32, 32, (P, r) => tunnelView(P, "#0D1633", "#2A3F73", "#1B2C3E", "#26405A", "#9AA6BC", "#3A4150", "#232833", true), { fit: true });
 
   // ----- Each station's own colours -----
   const LOOK = {
@@ -171,7 +189,11 @@
     for (const x of [g0, g1 - 0.5]) G.box(x, 0, zr - 0.3, x + 0.5, 1.2, zr + 0.5, { all: "mtPost", top: "mtPostTop" });
     G.box(g0 - 0.6, 2.7, zr + 0.05, g1 + 0.6, 3.5, zr + 0.15, { s: "mtBoard_" + k, n: "mtBoard_" + k, all: "mtSkirt" });
     for (const x of [g0 - 0.3, g1 + 0.2]) G.box(x, 3.5, zr + 0.07, x + 0.06, R.H, zr + 0.13, "steel");
-    R.solid(0, zr - 0.3, W, zr + 0.5);
+    // ((0.79, John's 16:31: "you should be walking ... I need to walk on, not hover") Its gap left open between the
+    // posts, so you walk through it to the train yourself; the game keeps anyone else back from it
+    // (game/MagnetTrain.gate).)
+    R.solid(0, zr - 0.3, g0 + 0.5, zr + 0.5);
+    R.solid(g1 - 0.5, zr - 0.3, W, zr + 0.5);
     R.act([g0, zr + 0.5, g1, zr + 1.1], { label: "Look", lines: ["The ticket gate. The OFFICER will see you through to the train."] });
     R.item("Ticket gate", "Two steel posts, a green light on each where you'd tap your rail PASS; the board over them shows the next train.");
     // ----- The waiting hall -----

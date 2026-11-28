@@ -56,6 +56,9 @@ public class WorldMonRenderer extends EntityRenderer<WorldMon, WorldMonRenderer.
 		s.model = e.model instanceof BedrockModel m ? m : null;
 		s.yaw = e.facing();
 		s.train = e.key().startsWith("train:");
+		// ((0.79, John's 16:31: "As it goes into the cave, the model turns black. The model should stay the same.") The
+		// MAGNET TRAIN lit as it is out on its line under the sky, the time of day's light, all the way into its tunnel.)
+		if (s.train) s.lightCoords = (s.lightCoords & 0xFFFF) | (15 << 20);
 		// (0.61) Your SURF POKéMON: under you, where you are this frame (not a tick behind), its back at your feet,
 		// facing the way you face.
 		var me = net.minecraft.client.Minecraft.getInstance().player;
