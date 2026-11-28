@@ -34,6 +34,13 @@ def skindata():
             out[grp][n] = "data:image/png;base64," + base64.b64encode(open(f, "rb").read()).decode()
     return out
 
+class _AreaTex(dict):
+    """(0.85) An area texture's raw RGBA, packed as it's put in."""
+    def __setitem__(self, k, v):
+        import base64, zlib
+        if "d" in v: v = {"w": v["w"], "h": v["h"], "z": base64.b64encode(zlib.compress(base64.b64decode(v["d"]), 9)).decode()}
+        super().__setitem__(k, v)
+
 def worldmap():
     """The world map picture (tools/worldmap.py), as raw RGB for the wall maps and the Town Map view."""
     import base64
@@ -55,10 +62,11 @@ def packtex():
 
 def areatex():
     """The mod's textures for the looks only some places have (client/AreaLooks, tools/lookarea.py), and the Look
-    pack's dripstone, as raw RGBA, for the "Pallet Town looks" view."""
-    import base64, glob
+    pack's dripstone, as raw RGBA, for the "Pallet Town looks" view. ((0.85) Each packed (zlib, "z"), to keep the page
+    under its size: tex.js unpacks it.)"""
+    import base64, glob, zlib
     from PIL import Image
-    out = {}
+    out = _AreaTex()
     root = os.path.join(HERE, "..", "src", "main", "resources")
     for f in sorted(glob.glob(os.path.join(root, "assets", "retromon", "textures", "block", "area", "*.png"))):
         n = os.path.splitext(os.path.basename(f))[0]

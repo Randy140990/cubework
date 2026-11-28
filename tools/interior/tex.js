@@ -5,6 +5,88 @@ function shadec(a, k) { return k >= 0 ? mixc(a, [255, 255, 255], Math.min(1, k))
 function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; }
 function rng(seed) { let s = (seed >>> 0) || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return (s % 100003) / 100003; }; }
 
+// (0.85) The mod's area textures come packed (zlib: tools/interiorviewer.py), to keep the page small: unpacked here,
+// once each, as they're wanted (RFC 1951's inflate, after zlib's two-byte header).
+const INFLATE = (() => {
+  const LB = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+  const LE = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+  const DB = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+  const DE = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+  const ORDER = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+  const table = (lens, n) => {
+    const count = new Uint16Array(16), offs = new Uint16Array(16), sym = new Uint16Array(n);
+    for (let i = 0; i < n; i++) count[lens[i]]++;
+    count[0] = 0;
+    for (let i = 1; i < 16; i++) offs[i] = offs[i - 1] + count[i - 1];
+    for (let i = 0; i < n; i++) if (lens[i]) sym[offs[lens[i]]++] = i;
+    return { count, sym };
+  };
+  return (src, size) => {
+    const out = new Uint8Array(size);
+    let pos = 2, buf = 0, cnt = 0, o = 0;
+    const bits = n => { let v = buf; while (cnt < n) { v |= src[pos++] << cnt; cnt += 8; } buf = v >>> n; cnt -= n; return v & ((1 << n) - 1); };
+    const decode = h => {
+      let code = 0, first = 0, index = 0;
+      for (let len = 1; len < 16; len++) {
+        code |= bits(1);
+        const c = h.count[len];
+        if (code - c < first) return h.sym[index + (code - first)];
+        index += c; first += c; first <<= 1; code <<= 1;
+      }
+      throw new Error("inflate: bad code");
+    };
+    const codes = (lit, dist) => {
+      for (;;) {
+        const s = decode(lit);
+        if (s < 256) out[o++] = s;
+        else if (s === 256) return;
+        else {
+          const len = LB[s - 257] + bits(LE[s - 257]), ds = decode(dist), d = DB[ds] + bits(DE[ds]);
+          for (let k = 0; k < len; k++, o++) out[o] = out[o - d];
+        }
+      }
+    };
+    let last;
+    do {
+      last = bits(1);
+      const type = bits(2);
+      if (type === 0) {
+        buf = 0; cnt = 0;
+        const n = src[pos] | (src[pos + 1] << 8); pos += 4;
+        for (let k = 0; k < n; k++) out[o++] = src[pos++];
+      } else if (type === 1) {
+        const l = new Uint8Array(288);
+        for (let i = 0; i < 288; i++) l[i] = i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8;
+        codes(table(l, 288), table(new Uint8Array(30).fill(5), 30));
+      } else if (type === 2) {
+        const nl = bits(5) + 257, nd = bits(5) + 1, nc = bits(4) + 4, cl = new Uint8Array(19);
+        for (let i = 0; i < nc; i++) cl[ORDER[i]] = bits(3);
+        const ch = table(cl, 19), L = new Uint8Array(nl + nd);
+        for (let i = 0; i < nl + nd;) {
+          const s = decode(ch);
+          if (s < 16) L[i++] = s;
+          else {
+            const [v, r] = s === 16 ? [L[i - 1], 3 + bits(2)] : s === 17 ? [0, 3 + bits(3)] : [0, 11 + bits(7)];
+            for (let k = 0; k < r; k++) L[i++] = v;
+          }
+        }
+        codes(table(L.subarray(0, nl), nl), table(L.subarray(nl), nd));
+      } else throw new Error("inflate: bad block");
+    } while (!last);
+    return out;
+  };
+})();
+/** An area texture's pixels (RGBA bytes): unpacked the first time. */
+function areaBytes(name) {
+  const t = AREATEX[name];
+  if (!t._px) {
+    const b = atob(t.z != null ? t.z : t.d), a = new Uint8Array(b.length);
+    for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+    t._px = t.z != null ? INFLATE(a, t.w * t.h * 4) : a;
+  }
+  return t._px;
+}
+
 // (0.55, John's 13:12: "the styles of the interiors need to feel the same as the exteriors") Every picture crisp, as
 // the outside's are: a few solid shades with clean lines. The old speckle (noise) is kept only as a trace.
 const RETRO_NOISE = 0.2;
@@ -41,9 +123,9 @@ class Pix {
   // One of the mod's own textures for the looks only some places have (AREATEX: tools/lookarea.py), at x, y.
   area(name, f) {
     this._raw = true;
-    const t = AREATEX[name], d = atob(t.d);
+    const t = AREATEX[name], d = areaBytes(name);
     for (let j = 0; j < t.h; j++) for (let i = 0; i < t.w; i++) {
-      const o = (j * t.w + i) * 4; let c = [d.charCodeAt(o), d.charCodeAt(o + 1), d.charCodeAt(o + 2), d.charCodeAt(o + 3)];
+      const o = (j * t.w + i) * 4; let c = [d[o], d[o + 1], d[o + 2], d[o + 3]];
       if (f) c = f(c, i, j);
       if (c[3]) this.set(i, j, c, c[3] / 255);
     }
