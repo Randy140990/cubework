@@ -25,6 +25,12 @@ loom {
 	}
 }
 
+// (0.83) The jar holds more than 65,535 files now (each room block's model is a file of its own): written as a ZIP64
+// archive, which Java (and so Fabric Loader) reads as any other jar.
+tasks.withType(org.gradle.api.tasks.bundling.Zip).configureEach {
+	zip64 = true
+}
+
 // The jar: Retromon-0.7.1-for-MC1.21.11.jar
 remapJar {
 	archiveFileName = "Retromon-${project.mod_version}-for-MC${project.minecraft_version}.jar"
