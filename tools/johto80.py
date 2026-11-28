@@ -206,13 +206,38 @@ ROOMS = [
          lines={"SeerScript": ["I don't remember the last time someone came to visit me.", "When I was young, I was a POKéMON Trainer, too.",
                                "I tried to reach the tower and dive into the ocean.", "I put a lot of effort into many things.",
                                "Well, I take things easy now, listening to the waves and winds on this beach."]}),
+    # --- Batch 7: Mahogany Town (the souvenir shop, TEAM ROCKET's hideout under it, the east house, PRYCE's GYM) and the
+    # Lake of Rage's two houses. The shop and the hideout as Crystal has them once the ROCKETs are gone (their takeover,
+    # and LANCE, are the story, not in the mod): the old couple's shop, the stairs down uncovered, the hideout's doors
+    # open, its items. ---
+    dict(id="mahogany_mart_1f", map="MahoganyMart1F", name="Souvenir shop", floor="Mahogany Town", group="Mahogany Town", build="grid",
+         hg="MAP_MAHOGANY_SOUVENIR_SHOP", face="s", change=[(6, 2, 0x1e)], skip=["EVENT_TEAM_ROCKET_BASE_POPULATION", "EVENT_MAHOGANY_MART_LANCE_AND_DRAGONITE"]),
+] + [dict(id="team_rocket_base_b%df" % f, map="TeamRocketBaseB%dF" % f, name="Team Rocket hideout", floor="B%dF" % f, group="Mahogany Town", build="grid",
+          hg="MAP_TEAM_ROCKET_BASE_B%dF" % f, inside="mahogany_mart_1f", no_trainers=True, change={1: [], 2: [(14, 12, 0x07)], 3: [(10, 8, 0x07)]}[f],
+          skip=["EVENT_TEAM_ROCKET_BASE_POPULATION", "EVENT_TEAM_ROCKET_BASE_SECURITY_GRUNTS", "EVENT_TEAM_ROCKET_BASE_B2F_GRUNT_WITH_EXECUTIVE",
+                "EVENT_TEAM_ROCKET_BASE_B2F_EXECUTIVE", "EVENT_TEAM_ROCKET_BASE_B2F_LANCE", "EVENT_TEAM_ROCKET_BASE_B2F_DRAGONITE",
+                "EVENT_TEAM_ROCKET_BASE_B2F_ELECTRODE_1", "EVENT_TEAM_ROCKET_BASE_B2F_ELECTRODE_2", "EVENT_TEAM_ROCKET_BASE_B2F_ELECTRODE_3",
+                "EVENT_TEAM_ROCKET_BASE_B3F_LANCE_PASSWORDS", "EVENT_TEAM_ROCKET_BASE_B3F_EXECUTIVE", "EVENT_RIVAL_TEAM_ROCKET_BASE"]) for f in (1, 2, 3)] + [
+    dict(id="mahogany_gyarados_house", map="MahoganyRedGyaradosSpeechHouse", name="Mahogany house", floor="Talk of the red GYARADOS", group="Mahogany Town",
+         build="house", hg="MAP_MAHOGANY_EAST_HOUSE", face="s"),
+    dict(id="mahogany_gym", map="MahoganyGym", name="Mahogany Gym", floor="Mahogany Town", group="Mahogany Town", build="grid", hg="MAP_MAHOGANY_GYM_ROOM_1",
+         face="s", texts=["MahoganyGymGuideText", "MahoganyGymGuideWinText"]),
+    dict(id="lake_hidden_power_house", map="LakeOfRageHiddenPowerHouse", name="Lake of Rage house", floor="TM10 HIDDEN POWER", group="Lake of Rage", build="house",
+         hg="MAP_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE", face="s", texts=["HiddenPowerGuyText1", "HiddenPowerGuyText2", "HiddenPowerGuyText3"]),
+    dict(id="lake_magikarp_house", map="LakeOfRageMagikarpHouse", name="Fishing Guru's house", floor="The MAGIKARP records", group="Lake of Rage", build="house",
+         hg="MAP_LAKE_OF_RAGE_FISHING_GURU_HOUSE", face="s",
+         texts=["MagikarpLengthRaterText_LakeOfRageHistory", "MagikarpLengthRaterText_MenInBlack", "MagikarpLengthRaterText_WorldsLargestMagikarp",
+                "MagikarpLengthRaterText_YouHaveAMagikarp", "MagikarpLengthRaterText_Memento", "MagikarpLengthRaterText_Bonus", "MagikarpLengthRaterText_TooShort",
+                "MagikarpLengthRaterText_NotMagikarp", "MagikarpLengthRaterText_Refused"],
+         # (Crystal's words for the record: HeartGold's has a length to fill in.)
+         crystal=["MagikarpLengthRaterText_Memento"]),
 ]
 BY_MAP = {r["map"]: r for r in ROOMS}
 # Where each place's rooms go in the interiors (past every other place: the MAGNET TRAIN's ride ends at x 21568).
 ORIGIN0, ORIGIN_STEP = 22016, 64
 PLACE_OF = {"Route 28": "route_28", "Route 26": "route_26", "Route 27": "route_27", "New Bark Town": "new_bark_town", "Cherrygrove City": "cherrygrove_city",
             "Route 30": "route_30", "Violet City": "violet_city", "Ruins of Alph": "ruins_of_alph_outside", "Azalea Town": "azalea_town", "Route 34": "route_34",
-            "Goldenrod City": "goldenrod_city", "Ecruteak City": "ecruteak_city", "Route 39": "route_39", "Olivine City": "olivine_city", "Cianwood City": "cianwood_city"}
+            "Goldenrod City": "goldenrod_city", "Ecruteak City": "ecruteak_city", "Route 39": "route_39", "Olivine City": "olivine_city", "Cianwood City": "cianwood_city", "Mahogany Town": "mahogany_town", "Lake of Rage": "lake_of_rage"}
 
 SKIN = {"YOUNGSTER": "youngster", "LASS": "lass", "TEACHER": "teacher", "GRANNY": "granny", "GRAMPS": "gramps", "POKEFAN_M": "pokefan", "POKEFAN_F": "pokefan_f",
         "COOLTRAINER_F": "cooltrainer_f", "COOLTRAINER_M": "cooltrainer_m", "BUG_CATCHER": "bug_catcher", "GENTLEMAN": "mr_pokemon", "OAK": "oak",
@@ -499,7 +524,7 @@ def main():
             seen_people.add(sc); seen_people.add(who_base)
             face = FACE.get(o["move"], "s")
             # (Who's only there in a part of Johto's story that isn't in the mod: TEAM ROCKET's RADIO TOWER.)
-            if o["event"] in SKIP_EVENTS or o["kind"] == "TRAINER" and R.get("no_trainers"): continue
+            if o["event"] in SKIP_EVENTS or o["event"] in R.get("skip", ()) or o["kind"] == "TRAINER" and R.get("no_trainers"): continue
             if o["kind"] == "ITEMBALL":
                 it = re.sub(r"^([th])_m_", r"\1m_", snake(sc.replace(m, "")).strip("_")).replace("h_p_up", "hp_up").replace("p_p_up", "pp_up")
                 key = "%s_%s" % (rid, it)
@@ -584,14 +609,16 @@ def main():
             if not lines:
                 lab = re.search(r"jumpstd (\w+)", body)
                 lines = {"PictureBookshelfScript": ["Lots of POKéMON picture books!"], "MagazineBookshelfScript": ["POKéMON magazines... POKéMON PAL, POKéMON HANDBOOK, POKéMON GRAPH..."],
-                         "TrashCanScript": ["There's nothing in here..."], "TownMapScript": ["It's the TOWN MAP."], "WindowScript": ["My reflection! Lookin' good!"],
+                         "TrashCanScript": ["There's nothing in here..."], "TeamRocketOathScript": ["TEAM ROCKET OATH", "Steal POKéMON for profit!",
+                         "Exploit POKéMON for profit!", "All POKéMON exist for the glory of TEAM ROCKET!"], "MerchandiseShelfScript": ["Lots of POKéMON merchandise!"], "TownMapScript": ["It's the TOWN MAP."], "WindowScript": ["My reflection! Lookin' good!"],
                          "TVScript": ["There's a movie on TV: Stars dot the sky as two boys ride on a train..."], "HomepageScript": ["It's a PC's home page."],
                          "Radio1Script": ["It's the radio. POKéMON TALK is on."], "Radio2Script": ["It's the radio. POKéMON TALK is on."],
                          "DifficultBookshelfScript": ["It's full of difficult books."], "IncenseBurnerScript": ["What is this? Oh, it's an incense burner!"],
                          "GymStatue1Script": None}.get(lab.group(1) if lab else "", None) or []
             gs = GYM_STATUE.get(m)
             if gs and s["script"].endswith("Statue"): lines = [gs[0] + " POKéMON GYM", "LEADER: " + gs[1], "WINNING TRAINERS: {rival}"]
-            hid = re.search(r"Hidden(\w+)$", s["script"])
+            # (A hidden item: Crystal's BGEVENT_ITEM, not just a name with "Hidden" in it (LAKE OF RAGE's HIDDEN POWER house).)
+            hid = re.search(r"Hidden(\w+)$", s["script"]) if s.get("type", "BGEVENT_ITEM") == "BGEVENT_ITEM" else None
             sg.append({"x": s["x"], "z": s["z"], "kind": s["script"].replace(m, ""), "lines": [l for l in lines if l],
                        **({"hidden": snake(hid.group(1)), "key": "%s_hidden_%s" % (rid, snake(hid.group(1)))} if hid else {})})
         rooms[rid] = {"W": W, "D": H, "name": R["name"], "floor": R["floor"], "group": R["group"], "map": m, "build": R["build"], "ts": C.header(m)[0],

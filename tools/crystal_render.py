@@ -139,7 +139,7 @@ def events(m):
     """The map's warps, signs and people (pokecrystal's .asm), in steps."""
     txt = open(os.path.join(P, "maps", m + ".asm")).read()
     warps = [dict(x=int(a), z=int(b), to=c, n=int(d)) for a, b, c, d in re.findall(r"warp_event\s+(\d+),\s*(\d+),\s*(\w+),\s*(\d+)", txt)]
-    signs = [dict(x=int(a), z=int(b), script=c) for a, b, c in re.findall(r"bg_event\s+(\d+),\s*(\d+),\s*\w+,\s*(\w+)", txt)]
+    signs = [dict(x=int(a), z=int(b), script=c, type=t) for a, b, t, c in re.findall(r"bg_event\s+(\d+),\s*(\d+),\s*(\w+),\s*(\w+)", txt)]
     coords = [dict(x=int(a), z=int(b), script=c) for a, b, c in re.findall(r"coord_event\s+(\d+),\s*(\d+),\s*\w+,\s*(\w+)", txt)]
     objs = []
     for mm in re.finditer(r"object_event\s+(\d+),\s*(\d+),\s*(\w+),\s*(\w+),[^,]*,[^,]*,[^,]*,[^,]*,\s*(\w+),\s*(\w+),\s*(\d+),\s*(\w+),\s*(-?\w+)", txt):

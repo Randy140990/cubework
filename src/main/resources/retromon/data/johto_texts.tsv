@@ -67,3 +67,17 @@ ManiasHouse:ManiaText_ShuckleIsYourLastMon	If I take my POKéMON back, what are 
 CianwoodPhotoStudio:CianwoodPhotoStudioFishingGuruText_Question	You have magnificent POKéMON with you. | How about a photo for a souvenir?
 CianwoodPhotoStudio:CianwoodPhotoStudioFishingGuruText_Yes	OK! Big smile now!
 CianwoodPhotoStudio:CianwoodPhotoStudioFishingGuruText_No	Oh, that's too bad. I thought it would be a great memento...
+MahoganyGym:MahoganyGymGuideText	PRYCE is a veteran who has trained POKéMON for some 50 years. | He's said to be good at freezing opponents with ice-type moves. | That means you should melt him with your burning ambition!
+MahoganyGym:MahoganyGymGuideWinText	PRYCE is something, but you're something else! | That was a hot battle that spanned the generations!
+LakeOfRageHiddenPowerHouse:HiddenPowerGuyText1	...You have strayed far... Here I have meditated. Inside me, a new power has been awakened. | Let me share my power with your POKéMON. Take this, child.
+LakeOfRageHiddenPowerHouse:HiddenPowerGuyText2	Do you see it? It is Hidden Power! | It draws out the power of POKéMON for attacking. | Remember this: its type and power depend on the POKéMON using it.
+LakeOfRageHiddenPowerHouse:HiddenPowerGuyText3	I am meditating...
+LakeOfRageMagikarpHouse:MagikarpLengthRaterText_LakeOfRageHistory	The LAKE OF RAGE is actually a crater made by rampaging GYARADOS. | The crater filled up with rainwater, and the lake was formed. | That's the story passed on from my grandpa's great-great-grandpa. | It used to be that you could catch lively MAGIKARP there, but... | I don't understand what's happening.
+LakeOfRageMagikarpHouse:MagikarpLengthRaterText_MenInBlack	The LAKE OF RAGE hasn't been normal since those men wearing black arrived.
+LakeOfRageMagikarpHouse:MagikarpLengthRaterText_WorldsLargestMagikarp	The LAKE OF RAGE is back to normal. The MAGIKARP have returned. | I may yet achieve my dream of seeing the world's largest MAGIKARP. | Do you have a Rod? Please help me if you do.
+LakeOfRageMagikarpHouse:MagikarpLengthRaterText_YouHaveAMagikarp	Ah, you have a MAGIKARP! Let's see how big that baby is.
+LakeOfRageMagikarpHouse:MagikarpLengthRaterText_Memento	Wow! This one is outstanding! | I tip my hat to you! | Take this as a memento!
+LakeOfRageMagikarpHouse:MagikarpLengthRaterText_Bonus	The record is the important thing. Think of that as a bonus!
+LakeOfRageMagikarpHouse:MagikarpLengthRaterText_TooShort	Wow! This one is outstanding! | ...I wish I could say that, but I've seen a bigger one before.
+LakeOfRageMagikarpHouse:MagikarpLengthRaterText_NotMagikarp	What? That's not a MAGIKARP!
+LakeOfRageMagikarpHouse:MagikarpLengthRaterText_Refused	Oh... So you didn't get one good enough to show me? | Maybe next time.

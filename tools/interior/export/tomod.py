@@ -910,7 +910,9 @@ def main():
                           **({"schem": SCHEM[rid][0], "base": SCHEM[rid][1]} if rid in SCHEM else {}),
                           **({"mons": MONS.get(rid, []) + [{"key": m["key"], "species": m["species"], "x": m["x"], "z": m["z"], "yaw": round((180 - math.degrees(m["yaw"])) % 360, 1)} for m in room.get("mons", [])]}
                              if rid in MONS or room.get("mons") else {}),
-                          **({"spin": room["spin"]} if room.get("spin") else {})}
+                          **({"spin": room["spin"]} if room.get("spin") else {}),
+                          # ((0.86) PRYCE's GYM's ice steps, Crystal's: a step a block and a half.)
+                          **({"icesteps": room["icesteps"]} if room.get("icesteps") else {})}
     # Models and the block's states.
     mdir = os.path.join(res, "assets/retromon/models/block/prop")
     os.makedirs(mdir, exist_ok=True)

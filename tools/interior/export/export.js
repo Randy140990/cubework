@@ -44,7 +44,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
         light: lit, id, name: R.name, floor: R.floor, W: R.W, D: R.D, H: R.H, faces, solids: R.solids, ramps,
         acts: R.acts.map(a => ({ rect: a.rect, label: a.label || "Look", lines: a.lines || null, ask: !!a.ask, pc: !!a.pc, hit: !!a.hit, map: !!a.map, use: a.use || null })),
         npcs: R.npcs.map(n => ({ name: n.name, x: n.x, z: n.z, y: n.y || 0, yaw: n.yaw, seated: !!n.seated, skin: n.look && n.look.skin, role: n.role || null, key: n.key || null, group: n.group || null, hours: n.hours || null, lines: n.talk ? n.talk(null).map(l => l.text) : [] })),
-        spawn: R.spawn, floors: R._floors, door: R._door, pools: R.pools || [], Dm: R.Dm || R.D, mats: R._mats || [], passes: R._passes || [], sides: R._sides || [], grass: R.grass || [], pads: R.pads || [], stairs: R._stairs || [], boxes: R._boxes || [], keys: R._keys || [], balls: R.balls || [], screens: R._screens || [], clocks: R.clocks || [], spin: R._spin || [], mons: R._mons || [],
+        spawn: R.spawn, floors: R._floors, door: R._door, pools: R.pools || [], Dm: R.Dm || R.D, mats: R._mats || [], passes: R._passes || [], sides: R._sides || [], grass: R.grass || [], pads: R.pads || [], stairs: R._stairs || [], boxes: R._boxes || [], keys: R._keys || [], balls: R.balls || [], screens: R._screens || [], clocks: R.clocks || [], spin: R._spin || [], mons: R._mons || [], icesteps: R._icesteps || [],
       };
           return rooms[id];
     };

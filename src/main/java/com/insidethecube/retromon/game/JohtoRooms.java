@@ -356,10 +356,83 @@ public final class JohtoRooms {
 				Game.dialogue(p, n, "photo", words("CianwoodPhotoStudio", "CianwoodPhotoStudioFishingGuruText_Question"), Game.yesNo());
 				return true;
 			}
+			case "lake_hidden_power_house_hidden_power_guy" -> {
+				// (0.86) The LAKE OF RAGE's meditating man: TM10 HIDDEN POWER, once.
+				List<String> lines = new ArrayList<>();
+				if (d.statics.add("gift:" + key)) {
+					d.give("tm_hidden_power", 1);
+					Game.sync(p);
+					lines.addAll(words("LakeOfRageHiddenPowerHouse", "HiddenPowerGuyText1"));
+					lines.add("{player} received TM10 HIDDEN POWER!");
+					lines.addAll(words("LakeOfRageHiddenPowerHouse", "HiddenPowerGuyText2"));
+				} else lines.addAll(words("LakeOfRageHiddenPowerHouse", "HiddenPowerGuyText3"));
+				Game.dialogue(p, n, "talk", Game.fill(p, lines));
+				return true;
+			}
+			case "lake_magikarp_house_magikarp_length_rater" -> {
+				// (0.86) The MAGIKARP length rater (Crystal's): the lake's story; then his dream of the world's biggest
+				// MAGIKARP; then show him one of yours, and if it beats his record, an ELIXER. (The lake's as it is once the
+				// men in black have gone.)
+				if (d.statics.add("magikarp_history")) {
+					Game.dialogue(p, n, "talk", words(KARP, "MagikarpLengthRaterText_LakeOfRageHistory"));
+					return true;
+				}
+				boolean has = d.party.stream().anyMatch(m -> m.species.id().equals("magikarp"));
+				if (d.statics.add("magikarp_asked") || !has) {
+					Game.dialogue(p, n, "talk", words(KARP, "MagikarpLengthRaterText_WorldsLargestMagikarp"));
+					return true;
+				}
+				CompoundTag t = new CompoundTag();
+				ListTag ch = new ListTag();
+				for (Mon m : d.party) ch.add(StringTag.valueOf(m.name()));
+				ch.add(StringTag.valueOf("CANCEL"));
+				t.put("choices", ch);
+				Game.dialogue(p, n, "magikarp", words(KARP, "MagikarpLengthRaterText_YouHaveAMagikarp"), t);
+				return true;
+			}
+			case "mahogany_gym_guide" -> {
+				Game.dialogue(p, n, "talk", words("MahoganyGym", d.badges.contains("GLACIERBADGE") ? "MahoganyGymGuideWinText" : "MahoganyGymGuideText"));
+				return true;
+			}
 			default -> {
 				return false;
 			}
 		}
+	}
+
+	private static final String KARP = "LakeOfRageMagikarpHouse";
+
+	/**
+	 * (0.86) A MAGIKARP's length, Crystal's way (engine/events/magikarp.asm, its bug and all): from its DVs and its
+	 * trainer's ID (here, yours: from your player's ID), in feet and inches.
+	 */
+	static int[] magikarpLength(Mon m, int trainerId) {
+		int b = rrc((trainerId >> 8) & 0xFF), c = rrc(trainerId & 0xFF);
+		int dv0 = (m.dvAtk << 4) | m.dvDef, dv1 = (m.dvSpe << 4) | m.dvSpc;
+		b = rrc(rrc(dv0)) ^ b;
+		c = rrc(rrc(dv1)) ^ c;
+		int bc = (b << 8) | c, mm = -1;
+		if (b == 0 && c < 10) mm = 190 + bc;
+		else {
+			int[][] T = {{110, 1}, {310, 2}, {710, 4}, {2710, 20}, {7710, 50}, {17710, 100}, {32710, 150}, {47710, 150}, {57710, 100}, {62710, 50}, {64710, 20},
+					{65210, 5}, {65410, 2}, {65510, 1}};
+			for (int i = 0; i < T.length; i++) {
+				// (Crystal's compares only the high bytes.)
+				if (b < (T[i][0] >> 8)) {
+					int q = (((bc - T[i][0]) & 0xFFFF) / T[i][1]) & 0xFF;
+					mm = (2 + i) * 100 + q;
+					break;
+				}
+			}
+			if (mm < 0) mm = ((bc - 65510) & 0xFFFF) + 1600;
+		}
+		int in = (mm * 10 & 0xFFFF) / 254;
+		return new int[] {in / 12, in % 12};
+	}
+
+	private static int rrc(int v) {
+		v &= 0xFF;
+		return ((v >> 1) | (v << 7)) & 0xFF;
 	}
 
 	/**
@@ -615,6 +688,33 @@ public final class JohtoRooms {
 					Game.sync(p);
 					Game.dialogue(p, n, "talk", words("ManiasHouse", "ManiaText_ThankYou"));
 				}
+				return true;
+			}
+			case "magikarp" -> {
+				// The one you show him: measured, and set against his record (Crystal's: 3'6", to start with).
+				if (!answered || c < 0 || c >= d.party.size()) {
+					Game.dialogue(p, n, "talk", words(KARP, "MagikarpLengthRaterText_Refused"));
+					return true;
+				}
+				Mon m = d.party.get(c);
+				if (!m.species.id().equals("magikarp")) {
+					Game.dialogue(p, n, "talk", words(KARP, "MagikarpLengthRaterText_NotMagikarp"));
+					return true;
+				}
+				int[] len = magikarpLength(m, (int) (p.getUUID().getLeastSignificantBits() & 0xFFFF));
+				int best = 3 * 12 + 6;
+				for (String st : d.statics) if (st.startsWith("magikarp_record:")) try { best = Integer.parseInt(st.substring(16)); } catch (NumberFormatException ignored) {}
+				List<String> lines = new ArrayList<>(List.of("Let me measure that MAGIKARP.", "...Hm, it measures " + len[0] + "'" + len[1] + "\"."));
+				if (len[0] * 12 + len[1] > best) {
+					d.statics.removeIf(st -> st.startsWith("magikarp_record:"));
+					d.statics.add("magikarp_record:" + (len[0] * 12 + len[1]));
+					d.give("elixer", 1);
+					Game.sync(p);
+					lines.addAll(words(KARP, "MagikarpLengthRaterText_Memento"));
+					lines.add("{player} received ELIXER!");
+					lines.addAll(words(KARP, "MagikarpLengthRaterText_Bonus"));
+				} else lines.addAll(words(KARP, "MagikarpLengthRaterText_TooShort"));
+				Game.dialogue(p, n, "talk", Game.fill(p, lines));
 				return true;
 			}
 			case "photo" -> {

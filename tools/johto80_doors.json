@@ -1539,5 +1539,153 @@
    0
   ],
   "place": "cianwood_city"
+ },
+ "mahogany_mart_1f": {
+  "room": "mahogany_mart_1f",
+  "door": [
+   [
+    -1766,
+    23,
+    401
+   ],
+   [
+    -1765,
+    23,
+    401
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   27008,
+   64,
+   0
+  ],
+  "place": "mahogany_town"
+ },
+ "team_rocket_base_b1f": {
+  "room": "team_rocket_base_b1f",
+  "door": null,
+  "inside": "mahogany_mart_1f",
+  "origin": [
+   27072,
+   64,
+   0
+  ],
+  "place": "mahogany_town"
+ },
+ "team_rocket_base_b2f": {
+  "room": "team_rocket_base_b2f",
+  "door": null,
+  "inside": "mahogany_mart_1f",
+  "origin": [
+   27136,
+   64,
+   0
+  ],
+  "place": "mahogany_town"
+ },
+ "team_rocket_base_b3f": {
+  "room": "team_rocket_base_b3f",
+  "door": null,
+  "inside": "mahogany_mart_1f",
+  "origin": [
+   27200,
+   64,
+   0
+  ],
+  "place": "mahogany_town"
+ },
+ "mahogany_gyarados_house": {
+  "room": "mahogany_gyarados_house",
+  "door": [
+   [
+    -1749,
+    23,
+    397
+   ],
+   [
+    -1748,
+    23,
+    397
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   27264,
+   64,
+   0
+  ],
+  "place": "mahogany_town"
+ },
+ "mahogany_gym": {
+  "room": "mahogany_gym",
+  "door": [
+   [
+    -1775,
+    23,
+    417
+   ],
+   [
+    -1774,
+    23,
+    417
+   ],
+   [
+    -1773,
+    23,
+    417
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   27328,
+   64,
+   0
+  ],
+  "place": "mahogany_town"
+ },
+ "lake_hidden_power_house": {
+  "room": "lake_hidden_power_house",
+  "door": [
+   [
+    -1826,
+    25,
+    192
+   ],
+   [
+    -1825,
+    25,
+    192
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   27392,
+   64,
+   0
+  ],
+  "place": "lake_of_rage"
+ },
+ "lake_magikarp_house": {
+  "room": "lake_magikarp_house",
+  "door": [
+   [
+    -1754,
+    25,
+    260
+   ],
+   [
+    -1753,
+    25,
+    260
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   27456,
+   64,
+   0
+  ],
+  "place": "lake_of_rage"
  }
 }

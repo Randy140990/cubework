@@ -363,6 +363,15 @@ public final class Interiors {
 			}
 			if (r.has("swim") && r.get("swim").getAsBoolean()) SWIM.add(room.id());
 			if (r.has("ice") && r.get("ice").getAsBoolean()) ICE.add(room.id());
+			// ((0.86) PRYCE's GYM's ice, Crystal's: its ice steps, a block and a half each.)
+			if (r.has("icesteps")) {
+				java.util.Set<Long> is = new java.util.HashSet<>();
+				for (JsonElement ie : r.getAsJsonArray("icesteps")) {
+					JsonArray a = ie.getAsJsonArray();
+					is.add(tileKey(a.get(0).getAsInt(), a.get(1).getAsInt()));
+				}
+				ICE_STEPS.put(room.id(), is);
+			}
 			if (r.has("flash") && r.get("flash").getAsBoolean()) FLASH.add(room.id());
 			if (r.has("smash")) {
 				List<int[]> sm = new ArrayList<>();
@@ -1682,6 +1691,7 @@ public final class Interiors {
 	 */
 	private static boolean ice(ServerPlayer p, Room r, double lx, double ly, double lz, double dx, double dz, boolean fN, boolean fS, boolean fE, boolean fW) {
 		UUID id = p.getUUID();
+		if (ICE_STEPS.containsKey(r.id())) return iceSteps(p, r, lx, ly, lz, dx, dz, fN, fS, fE, fW);
 		if (!ICE.contains(r.id())) {
 			ICE_SLIDE.remove(id);
 			return false;
@@ -1723,6 +1733,62 @@ public final class Interiors {
 			if (sx != 0 && (sx > 0 ? nx >= tx : nx <= tx) || sz != 0 && (sz > 0 ? nz >= tz : nz <= tz)) {
 				ICE_SLIDE.remove(id);
 				p.teleportTo(r.ox() + (sx != 0 ? tx : mx), p.getY(), r.oz() + (sz != 0 ? tz : mz));
+				COOL.put(id, 3);
+			}
+		}
+		return true;
+	}
+
+	/** (0.86) The rooms on Crystal's steps with ice (PRYCE's GYM): their ice steps. */
+	private static final Map<String, java.util.Set<Long>> ICE_STEPS = new HashMap<>();
+	private static final double ICE_STEP = 1.5;
+
+	/**
+	 * (0.86) PRYCE's GYM's ice, as Crystal's: step onto it and you slide the way you stepped, down the middle of the step's
+	 * row (a block and a half a step), till something's in the way (a pillar, a statue, someone) or you're onto a step
+	 * that isn't ice, where you stop. Stopped on the ice, you can walk off it any way, which slides you again.
+	 */
+	private static boolean iceSteps(ServerPlayer p, Room r, double lx, double ly, double lz, double dx, double dz, boolean fN, boolean fS, boolean fE, boolean fW) {
+		UUID id = p.getUUID();
+		java.util.Set<Long> ice = ICE_STEPS.get(r.id());
+		net.minecraft.world.level.Level l = p.level();
+		int tx = (int) Math.floor(lx / ICE_STEP), tz = (int) Math.floor(lz / ICE_STEP);
+		Character dir = ICE_SLIDE.get(id);
+		if (dir == null) {
+			if (!ice.contains(tileKey(tx, tz)) || !p.onGround() || Math.hypot(dx, dz) < 0.02) return false;
+			if (Math.abs(dx) > Math.abs(dz) * 1.2) dir = dx > 0 ? 'e' : 'w';
+			else if (Math.abs(dz) > Math.abs(dx) * 1.2) dir = dz > 0 ? 's' : 'n';
+			else dir = fN ? 'n' : fS ? 's' : fE ? 'e' : fW ? 'w' : null;
+			if (dir == null) return false;
+			ICE_SLIDE.put(id, dir);
+		}
+		int sx = dir == 'e' ? 1 : dir == 'w' ? -1 : 0, sz = dir == 's' ? 1 : dir == 'n' ? -1 : 0;
+		double mx = (tx + 0.5) * ICE_STEP, mz = (tz + 0.5) * ICE_STEP;
+		double step = 0.4, nx = sx != 0 ? lx + sx * step : mx, nz = sz != 0 ? lz + sz * step : mz;
+		// What's a little way ahead, at your feet and your head: a pillar, a statue, a wall, a boulder, someone.
+		double px = nx + sx * 0.45, pz = nz + sz * 0.45;
+		BlockPos ahead = BlockPos.containing(r.ox() + px, p.getY() + 0.2, r.oz() + pz);
+		AABB by = new AABB(r.ox() + px - 0.3, p.getY(), r.oz() + pz - 0.3, r.ox() + px + 0.3, p.getY() + 1.6, r.oz() + pz + 0.3);
+		boolean blocked = !l.getBlockState(ahead).getCollisionShape(l, ahead).isEmpty() || !l.getBlockState(ahead.above()).getCollisionShape(l, ahead.above()).isEmpty()
+				|| Boulders.solidAt(p, r, px, ly, pz) || px < 0.3 || pz < 0.3 || px > r.w() - 0.3 || pz > r.d() - 0.3
+				|| !l.getEntitiesOfClass(Npc.class, by, n -> true).isEmpty();
+		if (blocked) {
+			// Stopped, in the middle of the step you're on.
+			ICE_SLIDE.remove(id);
+			p.teleportTo(r.ox() + mx, p.getY(), r.oz() + mz);
+			p.setDeltaMovement(Vec3.ZERO);
+			COOL.put(id, 3);
+			return false;
+		}
+		p.teleportTo(r.ox() + nx, p.getY(), r.oz() + nz);
+		p.setDeltaMovement(Vec3.ZERO);
+		int ntx = (int) Math.floor(nx / ICE_STEP), ntz = (int) Math.floor(nz / ICE_STEP);
+		if (!ice.contains(tileKey(ntx, ntz))) {
+			// Onto a step that isn't ice: to its middle, and stop.
+			double cx = (ntx + 0.5) * ICE_STEP, cz = (ntz + 0.5) * ICE_STEP;
+			if (sx != 0 && (sx > 0 ? nx >= cx : nx <= cx) || sz != 0 && (sz > 0 ? nz >= cz : nz <= cz)) {
+				ICE_SLIDE.remove(id);
+				p.teleportTo(r.ox() + (sx != 0 ? cx : mx), p.getY(), r.oz() + (sz != 0 ? cz : mz));
 				COOL.put(id, 3);
 			}
 		}

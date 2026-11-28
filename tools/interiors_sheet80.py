@@ -312,15 +312,18 @@ def main():
     add(J_, "Route 42", "Mt. Mortar", "", "Cave", CAVE, "", "")
     mh = "Mahogany Town"
     add(J_, mh, "Pokémon Center", "", "Pokémon Center", IN, "center", mod("center", "mahogany_town_center"))
-    add(J_, mh, "Souvenir shop", "", "Shop", NEW, "mahogany_mart_1f", hg("MAP_MAHOGANY_SOUVENIR_SHOP"), "The Rockets' way down, behind the shelves.")
-    for f in ("B1F", "B2F", "B3F"): add(J_, mh, "Team Rocket hideout", f, "Hideout", NEW, "team_rocket_base_" + f.lower(), "(downstairs)")
+    add(J_, mh, "Souvenir shop", "", "Shop", NEW, "mahogany_mart_1f", hg("MAP_MAHOGANY_SOUVENIR_SHOP"),
+        "The old couple's shop, as once the ROCKETs have gone; their stairs down, behind the shelves.")
+    for f in ("B1F", "B2F", "B3F"): add(J_, mh, "Team Rocket hideout", f, "Hideout", NEW, "team_rocket_base_" + f.lower(), "(downstairs)",
+                                         "As once the ROCKETs have gone: its doors open, its items. Say if you'd like the ROCKETs in it to battle." if f == "B1F" else "")
     add(J_, mh, "East house", "Talk of the red GYARADOS", "House", NEW, "mahogany_gyarados_house", hg("MAP_MAHOGANY_EAST_HOUSE"))
-    add(J_, mh, "Mahogany Gym", "Pryce", "Gym", NEW, "mahogany_gym", hg("MAP_MAHOGANY_GYM_ROOM_1"), "GLACIERBADGE: the ice.")
+    add(J_, mh, "Mahogany Gym", "Pryce", "Gym", NEW, "mahogany_gym", hg("MAP_MAHOGANY_GYM_ROOM_1"), "GLACIERBADGE and TM16 ICY WIND. You slide on the ice.")
     add(J_, mh, "Route 43 gate", "Mahogany Town side", "Gate", IN, "jgate_r43s", door_of("jgate_r43s"))
     add(J_, "Route 43", "Route 43 gate", "The Lake of Rage side", "Gate", IN, "jgate_r43n", door_of("jgate_r43n"))
     lr = "Lake of Rage"
-    add(J_, lr, "Hidden Power house", "", "House", NEW, "lake_hidden_power_house", hg("MAP_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE"), "TM HIDDEN POWER.")
-    add(J_, lr, "Fishing Guru's house", "The MAGIKARP records", "House", NEW, "lake_magikarp_house", hg("MAP_LAKE_OF_RAGE_FISHING_GURU_HOUSE"))
+    add(J_, lr, "Hidden Power house", "", "House", NEW, "lake_hidden_power_house", hg("MAP_LAKE_OF_RAGE_HIDDEN_POWER_HOUSE"), "TM10 HIDDEN POWER.")
+    add(J_, lr, "Fishing Guru's house", "The MAGIKARP records", "House", NEW, "lake_magikarp_house", hg("MAP_LAKE_OF_RAGE_FISHING_GURU_HOUSE"),
+        "Show him a MAGIKARP longer than his record for an ELIXER.")
     for rid in ("ice_path_1f", "ice_path_b1f", "ice_path_b2f_mahogany_side", "ice_path_b2f_blackthorn_side", "ice_path_b3f"):
         nm, fl = CAVE_NAMES[rid]
         add(J_, "Route 44", nm, fl, "Cave", IN, rid, door_of(rid) if rid == "ice_path_1f" else "(inside)")
@@ -367,6 +370,8 @@ BUILT = {
     "0.85.0": ["olivine_cafe", "olivine_good_rod_house", "olivine_tims_house", "olivine_punishment_house", "olivine_lighthouse_1f", "olivine_lighthouse_2f",
                "olivine_lighthouse_3f", "olivine_lighthouse_4f", "olivine_lighthouse_5f", "olivine_lighthouse_6f", "olivine_gym", "cianwood_gym", "cianwood_pharmacy",
                "manias_house", "cianwood_photo_studio", "cianwood_north_house"],
+    "0.86.0": ["mahogany_mart_1f", "team_rocket_base_b1f", "team_rocket_base_b2f", "team_rocket_base_b3f", "mahogany_gyarados_house", "mahogany_gym",
+               "lake_hidden_power_house", "lake_magikarp_house"],
     "0.83.0": ["goldenrod_underground_north", "goldenrod_underground_south", "goldenrod_underground", "goldenrod_underground_basement",
                "goldenrod_underground_switch_room", "goldenrod_underground_warehouse"],
 }

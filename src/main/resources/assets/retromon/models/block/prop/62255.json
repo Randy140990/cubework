@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/elm_skirt","elm_skirt":"retromon:block/interior/elm_skirt"},"elements":[{"from":[14.88,0.0,16],"to":[16.0,3.84,16],"faces":{"north":{"uv":[0.0,15.04,0.28,16.0],"texture":"#elm_skirt"}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/tv_field_cinnabar","tv_field_cinnabar":"retromon:block/interior/tv_field_cinnabar"},"elements":[{"from":[0.0,0,0.0],"to":[16.0,0,16.0],"faces":{"up":{"uv":[9.0,12.0,10.0,13.0],"texture":"#tv_field_cinnabar"}}}]}

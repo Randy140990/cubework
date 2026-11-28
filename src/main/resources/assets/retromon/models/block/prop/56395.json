@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/surge_floor","surge_floor":"retromon:block/interior/surge_floor"},"elements":[{"from":[0.0,0,0],"to":[16,0,16.0],"faces":{"up":{"uv":[0.0,0.0,16.0,16.0],"texture":"#surge_floor"}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/jtr_wall2","jtr_wall2":"retromon:block/interior/jtr_wall2"},"elements":[{"from":[16,0.0,0.0],"to":[16,6.4,8.0],"faces":{"west":{"uv":[12.0,2.4,14.0,4.0],"texture":"#jtr_wall2"}}}]}
