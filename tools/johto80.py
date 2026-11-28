@@ -57,12 +57,33 @@ ROOMS = [
          build="trad", hg="MAP_VIOLET_NORTHWEST_HOUSE"),
     dict(id="violet_kyles_house", map="VioletKylesHouse", name="Kyle's house", floor="Violet City", group="Violet City",
          build="trad", hg="MAP_VIOLET_BELLSPROUT_ONYX_TRADE_HOUSE"),
+    # --- Batch 2: the Ruins' Research Center, Azalea, Route 34's Day-Care, Goldenrod's houses, shops, GYM, Game Corner ---
+    dict(id="ruins_research_center", map="RuinsOfAlphResearchCenter", name="Ruins Research Center", floor="Ruins of Alph", group="Ruins of Alph",
+         build="custom", hg="MAP_RUINS_OF_ALPH_RESEARCH_CENTER", inside="ruins_of_alph"),
+    dict(id="kurts_house", map="KurtsHouse", name="Kurt's house", floor="Azalea Town", group="Azalea Town", build="custom", hg="MAP_AZALEA_KURT_HOUSE"),
+    dict(id="charcoal_kiln", map="CharcoalKiln", name="Charcoal Kiln", floor="Azalea Town", group="Azalea Town", build="house", hg="MAP_AZALEA_CHARCOAL_KILN"),
+    dict(id="azalea_gym", map="AzaleaGym", name="Azalea Gym", floor="Azalea Town", group="Azalea Town", build="grid", hg="MAP_AZALEA_GYM_ENTRANCE"),
+    dict(id="route34_day_care", map="DayCare", name="Pokémon Day-Care", floor="Route 34", group="Route 34", build="house", hg="MAP_ROUTE_34_DAYCARE"),
+    dict(id="goldenrod_gym", map="GoldenrodGym", name="Goldenrod Gym", floor="Goldenrod City", group="Goldenrod City", build="grid", hg="MAP_GOLDENROD_GYM"),
+    dict(id="goldenrod_flower_shop", map="GoldenrodFlowerShop", name="Flower Shop", floor="Goldenrod City", group="Goldenrod City", build="custom",
+         hg="MAP_GOLDENROD_FLOWER_SHOP"),
+    dict(id="goldenrod_name_rater", map="GoldenrodNameRater", name="Name Rater's house", floor="Goldenrod City", group="Goldenrod City", build="house",
+         hg="MAP_GOLDENROD_NAME_RATER_HOUSE"),
+    dict(id="goldenrod_happiness_rater", map="GoldenrodHappinessRater", name="Goldenrod house", floor="The friendship checker", group="Goldenrod City",
+         build="house", hg="MAP_GOLDENROD_FRIENDSHIP_CHECKER_HOUSE", door=dict(x0=-2074, x1=-2073, y=21, z=705), face="n"),
+    dict(id="bills_familys_house", map="BillsFamilysHouse", name="Bill's family's house", floor="Goldenrod City", group="Goldenrod City", build="house",
+         hg="MAP_GOLDENROD_BILLS_HOUSE", face="n"),
+    dict(id="goldenrod_bike_shop", map="GoldenrodBikeShop", name="Bike Shop", floor="Goldenrod City", group="Goldenrod City", build="custom",
+         hg="MAP_GOLDENROD_BIKE_SHOP", face="n"),
+    dict(id="goldenrod_game_corner", map="GoldenrodGameCorner", name="Game Corner", floor="Goldenrod City", group="Goldenrod City", build="custom",
+         hg="MAP_GOLDENROD_GAME_CORNER"),
 ]
 BY_MAP = {r["map"]: r for r in ROOMS}
 # Where each place's rooms go in the interiors (past every other place: the MAGNET TRAIN's ride ends at x 21568).
 ORIGIN0, ORIGIN_STEP = 22016, 64
 PLACE_OF = {"Route 28": "route_28", "Route 26": "route_26", "Route 27": "route_27", "New Bark Town": "new_bark_town", "Cherrygrove City": "cherrygrove_city",
-            "Route 30": "route_30", "Violet City": "violet_city"}
+            "Route 30": "route_30", "Violet City": "violet_city", "Ruins of Alph": "ruins_of_alph_outside", "Azalea Town": "azalea_town", "Route 34": "route_34",
+            "Goldenrod City": "goldenrod_city"}
 
 SKIN = {"YOUNGSTER": "youngster", "LASS": "lass", "TEACHER": "teacher", "GRANNY": "granny", "GRAMPS": "gramps", "POKEFAN_M": "pokefan", "POKEFAN_F": "pokefan_f",
         "COOLTRAINER_F": "cooltrainer_f", "COOLTRAINER_M": "cooltrainer_m", "BUG_CATCHER": "bug_catcher", "GENTLEMAN": "mr_pokemon", "OAK": "oak",
@@ -78,6 +99,9 @@ NAME = {"YOUNGSTER": "Youngster", "LASS": "Lass", "TEACHER": "Woman", "GRANNY": 
 MON = {"BIRD": "pidgey", "MOLTRES": "fearow", "MONSTER": "rhydon", "FAIRY": "clefairy", "OMANYTE": "omanyte", "SLOWPOKE": "slowpoke", "GROWLITHE": "growlithe",
        "JIGGLYPUFF": "jigglypuff", "TAUROS": "tauros", "MILTANK": "miltank", "MAGIKARP": "magikarp", "ODDISH": "oddish", "SQUIRTLE": "squirtle",
        "WEIRD_TREE": None, "POKEDEX": None, "PAPER": None}
+GYM_STATUE = {"VioletGym": ("VIOLET CITY", "FALKNER"), "AzaleaGym": ("AZALEA TOWN", "BUGSY"), "GoldenrodGym": ("GOLDENROD CITY", "WHITNEY"),
+              "EcruteakGym": ("ECRUTEAK CITY", "MORTY"), "CianwoodGym": ("CIANWOOD CITY", "CHUCK"), "OlivineGym": ("OLIVINE CITY", "JASMINE"),
+              "MahoganyGym": ("MAHOGANY TOWN", "PRYCE"), "BlackthornGym1F": ("BLACKTHORN CITY", "CLAIR")}
 FACE = {"STANDING_DOWN": "s", "STANDING_UP": "n", "STANDING_LEFT": "w", "STANDING_RIGHT": "e", "SPINRANDOM_FAST": "s", "SPINRANDOM_SLOW": "s", "WANDER": "s",
         "STILL": "s", "WALK_LEFT_RIGHT": "e", "WALK_UP_DOWN": "s", "POKEMON": "s"}
 
@@ -110,13 +134,16 @@ TR = trainer_tables()
 
 
 def party_of(cls, who):
-    """A trainer's team, by its class and name ('ROD') or number ('FALKNER1')."""
+    """A trainer's team, by its class and name ('ROD'; 'BUG_CATCHER_BENNY'; 'AMYANDMAY1': the first AMY & MAY; 'FALKNER1')."""
     t = TR[cls]
-    m = re.match(r"%s(\d+)$" % cls, who)
-    if m: e = t["group"][int(m.group(1)) - 1]
-    else:
-        e = next((g for g in t["group"] if g["name"] == who.replace("_", " ")), None) or next(g for g in t["group"] if g["name"].replace(" ", "") == who.replace("_", ""))
-    return e["mons"]
+    norm = lambda n: re.sub(r"[^A-Z0-9]", "", n.upper().replace("&", "AND"))
+    w = who[len(cls) + 1:] if who.startswith(cls + "_") else who
+    m = re.match(r"(.*?)(\d+)$", w)
+    base, k = (m.group(1), int(m.group(2))) if m and m.group(1) else (w, 1)
+    same = [g for g in t["group"] if norm(g["name"]) == norm(base)] or [g for g in t["group"] if norm(g["name"]) == norm(w)]
+    if not same and m and not m.group(1): same = [t["group"][int(m.group(2)) - 1]]
+    if not same: raise KeyError((cls, who))
+    return same[min(k, len(same)) - 1]["mons"]
 
 
 # ---------------- Words: Crystal's, or HeartGold's where it has the same line ----------------
@@ -173,8 +200,8 @@ def hg_pages(header):
 def hg_split(text, style):
     """HeartGold's message as our boxes: a new box at its \\f, and at a \\r that ends a sentence (its other \\r's
     only scroll a line); a speaker's name in front ("FALKNER: ") left off, as our boxes don't have them."""
-    text = re.sub(r"\{STRVAR_1 3, 0, 0\}", "{player}", text)
-    text = re.sub(r"\{[^}]*\}", "", text)
+    text = re.sub(r"\{STRVAR_1 3, \d, 0\}", "\x01", text)
+    text = re.sub(r"\{[^}]*\}", "", text).replace("\x01", "{player}")
     out = []
     for box in text.split("\x0c"):
         cur = ""
@@ -262,7 +289,7 @@ def const_of(m):
     return re.sub(r"(\d+)_F\b", r"\1F", re.sub(r"([A-Z])(\d)", r"\1_\2", c))
 
 
-CONST2ID = {const_of(r["map"]): r["id"] for r in ROOMS}
+CONST2ID = {c: r["id"] for r in ROOMS for c in C.consts(r["map"])}
 
 
 def main():
@@ -297,9 +324,14 @@ def main():
             to = CONST2ID.get(w["to"])
             side = "n" if w["z"] == 0 else "s" if w["z"] == H - 1 else "w" if w["x"] == 0 else "e" if w["x"] == W - 1 else None
             ws.append({"x": w["x"], "z": w["z"], "to": to, "kind": "stairs" if to else "exit", "side": side})
-        out = []
+        out, seen_people = [], set()
         for o in objs:
             spr, sc = o["sprite"], o["script"]
+            # (Crystal's same person twice, there at different times of the story: KURT1 and KURT2; the first kept.)
+            # (Only someone who comes and goes with the story, an event of theirs: three SCIENTISTs are three.)
+            who_base = re.sub(r"\d+$", "", sc.replace("Script", ""))
+            if o["kind"] != "ITEMBALL" and (sc in seen_people or who_base in seen_people and o["event"] != "-1"): continue
+            seen_people.add(sc); seen_people.add(who_base)
             face = FACE.get(o["move"], "s")
             if o["kind"] == "ITEMBALL":
                 it = snake(sc.replace(m, "")).strip("_")
@@ -316,11 +348,16 @@ def main():
                 continue
             if o["kind"] == "TRAINER":
                 body = script_body(src, sc)
-                tm = re.search(r"trainer (\w+), (\w+), \w+, (\w+), (\w+), \w+, \.Script", body)
-                cls, who, seen_l, beat_l = tm.groups()
-                after_l = re.search(r"writetext (\w+)", body.split(".Script:", 1)[1]).group(1)
-                key = "%s_%s_%s" % (rid, cls.lower(), who.lower())
-                title = (TR[cls]["title"].replace("#MON", "POKéMON").replace("<PKMN>", "POKéMON") + " " + who.replace("_", " ")).strip()
+                tm = re.search(r"trainer (\w+), (\w+), \w+, (\w+), (\w+), \w+, \.(\w+)", body)
+                cls, who, seen_l, beat_l, after_lab = tm.groups()
+                rest = src.split(sc + ":", 1)[1]
+                am = re.search(r"\." + after_lab + r":(.*?)(?:\n\w|\Z)", rest, re.S)
+                wm = re.search(r"writetext (\w+)", am.group(1)) if am else None
+                after_l = wm.group(1) if wm else beat_l
+                wn = who[len(cls) + 1:] if who.startswith(cls + "_") else who
+                key = "%s_%s_%s" % (rid, cls.lower(), wn.lower())
+                disp = {"AMYANDMAY1": "AMY & MAY", "AMYANDMAY2": "AMY & MAY"}.get(wn, re.sub(r"\d+$", "", wn).replace("_", " "))
+                title = (TR[cls]["title"].replace("#MON", "POKéMON").replace("<PKMN>", "POKéMON") + " " + disp).strip()
                 mons = party_of(cls, who)
                 seen, beat, after = hgw(T.get(seen_l, ["..."])), hgw(T.get(beat_l, ["..."])), hgw(T.get(after_l, ["..."]))
                 if key not in have_t:
@@ -368,12 +405,15 @@ def main():
                          "Radio1Script": ["It's the radio. POKéMON TALK is on."], "Radio2Script": ["It's the radio. POKéMON TALK is on."],
                          "DifficultBookshelfScript": ["It's full of difficult books."], "IncenseBurnerScript": ["What is this? Oh, it's an incense burner!"],
                          "GymStatue1Script": None}.get(lab.group(1) if lab else "", None) or []
-            if "Statue" in s["script"]: lines = ["VIOLET CITY POKéMON GYM" if "Violet" in m else s["script"], "LEADER: FALKNER" if "Violet" in m else "", "WINNING TRAINERS: {rival}"]
+            gs = GYM_STATUE.get(m)
+            if gs and s["script"].endswith("Statue"): lines = [gs[0] + " POKéMON GYM", "LEADER: " + gs[1], "WINNING TRAINERS: {rival}"]
             sg.append({"x": s["x"], "z": s["z"], "kind": s["script"].replace(m, ""), "lines": [l for l in lines if l]})
         rooms[rid] = {"W": W, "D": H, "name": R["name"], "floor": R["floor"], "group": R["group"], "map": m, "build": R["build"], "ts": C.header(m)[0],
                       "rows": rows, "ids": ids, "warps": ws, "objs": out, "signs": sg}
         # Its door on John's map: HeartGold's matched one, or the one found by hand.
-        d = R.get("door") or hgdoor.get(R.get("hg"))
+        d = None if R.get("inside") else R.get("door") or hgdoor.get(R.get("hg"))
+        if R.get("inside"):
+            doors[rid] = {"room": rid, "door": None, "inside": R["inside"], "origin": [ORIGIN0 + ORIGIN_STEP * i, 64, 0], "place": PLACE_OF.get(R["group"])}
         if d:
             # (Which side's outside, by the open air either side of it (tools/johto80.py's notes): the south for all of
             # these so far, whatever way his door blocks face.)

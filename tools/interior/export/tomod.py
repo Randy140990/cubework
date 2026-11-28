@@ -427,6 +427,9 @@ ENTRY.update({"elms_lab": {"x": 8.0, "z": 15.5, "yaw": 180.0}, "elms_house": {"x
 for _id, _d in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "johto80_doors.json"))).items():
     ORIGIN[_id] = tuple(_d["origin"])
     PLACE[_id] = _d["place"]
+    TILE[_id] = [1.5, 1.5]
+    # (One in another room, the RUINS' RESEARCH CENTER: in and out through that room, no door of John's.)
+    if not _d.get("door"): continue
     _xs = [b[0] for b in _d["door"]]
     _cx, _y, _z = (min(_xs) + max(_xs) + 1) / 2.0, float(_d["door"][0][1]), _d["door"][0][2]
     DOORS[_id] = {"room": _id, "door": _d["door"], "out": [_cx, _y, _z + 1.6] if _d["face"] == "s" else [_cx, _y, _z - 0.6],

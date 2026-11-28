@@ -22,14 +22,23 @@ def header(m):
     for line in open(os.path.join(P, "data/maps/maps.asm")):
         mm = re.match(r"\s*map (\w+), (TILESET_\w+)", line)
         if mm and mm.group(1) == m: ts = mm.group(2).replace("TILESET_", "").lower(); break
-    const = snake(m).upper()
-    # (the constants spell numbers apart: SPROUT_TOWER_1F, ROUTE_35_NATIONAL_PARK_GATE.)
-    const = re.sub(r"(\d+)_F\b", r"\1F", re.sub(r"([A-Z])(\d)", r"\1_\2", const))
     w = h = None
-    for line in open(os.path.join(P, "constants/map_constants.asm")):
-        mm = re.match(r"\s*map_const (\w+),\s*(\d+),\s*(\d+)", line)
-        if mm and mm.group(1) == const: w, h = int(mm.group(2)), int(mm.group(3)); break
+    for const in consts(m):
+        for line in open(os.path.join(P, "constants/map_constants.asm")):
+            mm = re.match(r"\s*map_const (\w+),\s*(\d+),\s*(\d+)", line)
+            if mm and mm.group(1) == const: w, h = int(mm.group(2)), int(mm.group(3)); break
+        if w: break
     return ts, w, h
+
+
+def consts(m):
+    """The map's constant, the ways it might be spelt (GOLDENROD_PP_SPEECH_HOUSE: its capitals run together)."""
+    out = []
+    for c in (snake(m).upper(), re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "_", m).upper()):
+        # (the constants spell numbers apart: SPROUT_TOWER_1F, ROUTE_35_NATIONAL_PARK_GATE.)
+        c = re.sub(r"(\d+)_F\b", r"\1F", re.sub(r"([A-Z])(\d)", r"\1_\2", c))
+        if c not in out: out.append(c)
+    return out
 
 
 def palettes():

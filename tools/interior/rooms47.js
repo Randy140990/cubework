@@ -259,6 +259,8 @@
     G.box(x + 0.36, 0.9, z - 0.22, x + 0.42, 0.95, z + 0.22, "steel");
     R.solid(x - 0.8, z - 0.25, x + 0.8, z + 0.25);
   }
+  // ((0.80) For Goldenrod's BIKE SHOP too, rooms80.js.)
+  window.BIKE47 = bike;
   const CERULEAN_WINDOW = ["Outside: CERULEAN CITY's blue paving, and the river beyond."];
 
   const place = (id, name, floor, group) => PLACES.push({ id, name, floor, group });

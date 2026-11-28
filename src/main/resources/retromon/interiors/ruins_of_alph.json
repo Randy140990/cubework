@@ -59,6 +59,20 @@
       "z": 5.0,
       "yaw": -90.0
      }
+    },
+    {
+     "kind": "box",
+     "x0": 75.7,
+     "x1": 78.3,
+     "z0": 94.8,
+     "z1": 95.5,
+     "door": null,
+     "to": "ruins_research_center",
+     "spawn": {
+      "x": 4.0,
+      "z": 9.5,
+      "yaw": 180.0
+     }
     }
    ],
    "people": [],

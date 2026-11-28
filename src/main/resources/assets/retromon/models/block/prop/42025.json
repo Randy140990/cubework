@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/paint","paint":"retromon:block/interior/paint"},"elements":[{"from":[0.0,0.0,16],"to":[1.12,3.84,16],"faces":{"north":{"uv":[15.72,15.04,16.0,16.0],"texture":"#paint"}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/silph_skirt","silph_skirt":"retromon:block/interior/silph_skirt"},"elements":[{"from":[0,0.0,16],"to":[16.0,16,16],"faces":{"north":{"uv":[0,0,16,16],"texture":"#silph_skirt","tintindex":144064064}}}]}

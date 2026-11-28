@@ -57,6 +57,7 @@ FROM_EAST = {"x": 104.6, "z": 110.0, "yaw": 90.0}
 # Back into the gates (the mod's rooms for them, rooms63.js: where you stand coming in from that side).
 INTO_R36_GATE = {"x": 7.0, "z": 12.5, "yaw": 180.0}   # jgate_alph, at its south side, facing north
 INTO_R32_GATE = {"x": 1.6, "z": 5.0, "yaw": -90.0}    # jgate_r32, at its west side, facing east
+INTO_RESEARCH = {"x": 4.0, "z": 9.5, "yaw": 180.0}    # ruins_research_center, on its mat, facing north
 
 # The signs (John's double shelves, facing south), by where they stand: HeartGold's words (msg 72), in the first
 # games' capitals.
@@ -119,7 +120,11 @@ def main():
     warps = [
         {"kind": "north", "x0": 56.6, "x1": 59.4, "z0": 36.5, "z": 38.2, "door": None, "to": "jgate_alph", "spawn": INTO_R36_GATE},
         {"kind": "box", "x0": 108.8, "x1": 110.2, "z0": 108.6, "z1": 111.4, "door": None, "to": "jgate_r32", "spawn": INTO_R32_GATE},
+        # ((0.81) John's 17:24, "do all the interiors": the RESEARCH CENTER's glass doors (x 76 and 77, z 94), walked into
+        # from the south: in to its room, rooms80.js.)
+        {"kind": "box", "x0": 75.7, "x1": 78.3, "z0": 94.8, "z1": 95.5, "door": None, "to": "ruins_research_center", "spawn": INTO_RESEARCH},
     ]
+    for x in (76, 77): assert base(x, FLOOR, 94) == "light_blue_stained_glass" and base(x, FLOOR, 95) in FREE, x
     # (Where the doorways are open: the north one across x 57 and 58, the east one across z 109 and 110.)
     for x in (57, 58): assert base(x, FLOOR + 2, 37) in ("air", "light") and base(x, FLOOR + 1, 37) == "polished_andesite", x
     for z in (109, 110): assert base(109, FLOOR + 2, z) in ("air", "light") and base(109, FLOOR + 1, z) == "polished_andesite", z

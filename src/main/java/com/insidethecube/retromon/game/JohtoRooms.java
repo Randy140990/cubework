@@ -20,20 +20,42 @@ public final class JohtoRooms {
 	private JohtoRooms() {
 	}
 
-	/** A gift, once: what they say before it, the item, and what they say then and every time after. */
-	private record Gift(List<String> before, String item, List<String> after) {
+	/**
+	 * A gift, once: what they say before it, the item, and what they say then and every time after; and the badge
+	 * it waits for (null for none), and what they say till then.
+	 */
+	private record Gift(List<String> before, String item, List<String> after, String needs, List<String> notYet) {
+		Gift(List<String> before, String item, List<String> after) {
+			this(before, item, after, null, List.of());
+		}
 	}
 
-	private static final Map<String, Gift> GIFTS = Map.of(
-			"route28_steel_wing_house_celebrity", new Gift(List.of("Oh, dear. You've found me.", "Please don't tell anyone about me.",
+	private static final Map<String, Gift> GIFTS = Map.ofEntries(
+			Map.entry("route28_steel_wing_house_celebrity", new Gift(List.of("Oh, dear. You've found me.", "Please don't tell anyone about me.",
 					"I'll give you this for keeping my secret. Please?"), "tm_steel_wing",
-					List.of("It's tough being a top celebrity.", "Everywhere I go, people chase me.", "I just want to be left alone...")),
-			"route30_berry_house_pokefan_m", new Gift(List.of("You know, POKéMON eat BERRIES.", "Well, my POKéMON got healthier by eating a BERRY.",
-					"Here. I'll share one with you!"), "berry", List.of("Check trees for BERRIES. They just drop right off.")),
-			"mr_pokemons_house_mr_pokemon", new Gift(List.of("Hello, hello! You must be {player}.", "PROF. ELM said that you would visit.",
+					List.of("It's tough being a top celebrity.", "Everywhere I go, people chase me.", "I just want to be left alone..."))),
+			Map.entry("route30_berry_house_pokefan_m", new Gift(List.of("You know, POKéMON eat BERRIES.", "Well, my POKéMON got healthier by eating a BERRY.",
+					"Here. I'll share one with you!"), "berry", List.of("Check trees for BERRIES. They just drop right off."))),
+			Map.entry("mr_pokemons_house_mr_pokemon", new Gift(List.of("Hello, hello! You must be {player}.", "PROF. ELM said that you would visit.",
 					"This is what I want PROF. ELM to examine."), "mystery_egg",
 					List.of("I know a couple who run a POKéMON DAY-CARE. They gave me that EGG.",
-							"I was intrigued, so I sent mail to PROF. ELM.", "For POKéMON evolution, PROF. ELM is the authority.", "I'm depending on you!")));
+							"I was intrigued, so I sent mail to PROF. ELM.", "For POKéMON evolution, PROF. ELM is the authority.", "I'm depending on you!"))),
+			// (0.81) Azalea's CHARCOAL KILN (HM01 CUT, the CHARCOAL), once the HIVEBADGE says you've the GYM behind you;
+			// Goldenrod's BIKE SHOP (a BICYCLE, Crystal's lent one) and FLOWER SHOP (the SQUIRTBOTTLE, once you've beaten
+			// WHITNEY).
+			Map.entry("charcoal_kiln_boss", new Gift(List.of("The SLOWPOKE are back, and you've beaten BUGSY? Well, I never!",
+					"You've earned this. With it, your POKéMON can CUT down small trees."), "hm_cut", List.of("Use CUT on the small trees in ILEX FOREST.",
+					"The forest is safe now that the SLOWPOKE are back."), "HIVEBADGE", List.of("All the SLOWPOKE have disappeared from the town.",
+					"The forest's protector may be angry with us...", "It may be a bad omen. We should stay in."))),
+			Map.entry("charcoal_kiln_apprentice", new Gift(List.of("I'm sorry--I forgot to thank you.", "This is CHARCOAL that I made."), "charcoal",
+					List.of("Fire-type POKéMON would be happy to hold that CHARCOAL."), "HIVEBADGE", List.of("Where have all the SLOWPOKE gone?", "Are they out playing somewhere?"))),
+			Map.entry("goldenrod_bike_shop_clerk", new Gift(List.of("...sigh... I moved here, but I can't sell my BICYCLES. Why is that?",
+					"Could you ride a BICYCLE and advertise for me?", "Really? Great! Here's a BICYCLE, then!"), "bicycle",
+					List.of("My BICYCLES are first-rate! You can ride them anywhere."))),
+			Map.entry("goldenrod_flower_shop_flower_shop_teacher", new Gift(List.of("Oh, you beat WHITNEY? Wow!", "You'll be OK, then. Here's the SQUIRTBOTTLE!"),
+					"squirtbottle", List.of("Don't do anything too dangerous!"), "PLAINBADGE",
+					List.of("Have you seen that wiggly tree that's growing on ROUTE 36?", "My little sister got all excited and went to see it...",
+							"I'm worried... Isn't it dangerous?"))));
 
 	/** The trades: what each trader wants for theirs (Crystal's), and the name it comes with. */
 	public static final Map<String, String> WANTS = Map.of("onix_trade", "bellsprout");
@@ -47,6 +69,12 @@ public final class JohtoRooms {
 		String key = n.key();
 		Gift g = GIFTS.get(key);
 		if (g != null) {
+			if (g.needs() != null && !d.badges.contains(g.needs()) && !d.statics.contains("gift:" + key)) {
+				Game.dialogue(p, n, "talk", Game.fill(p, g.notYet()));
+				return true;
+			}
+			// (A BICYCLE when you've one already, from Kanto: just what they say after.)
+			if (d.count(g.item()) > 0 && g.item().equals("bicycle")) d.statics.add("gift:" + key);
 			if (d.statics.add("gift:" + key)) {
 				List<String> lines = new ArrayList<>(g.before());
 				Item it = Item.find(g.item());
@@ -71,6 +99,43 @@ public final class JohtoRooms {
 			return true;
 		}
 		switch (key) {
+			case "goldenrod_name_rater_p0" -> {
+				// (0.81) Goldenrod's NAME RATER, as Lavender's.
+				Game.dialogue(p, n, "rater", List.of("Hello, hello! I'm the NAME RATER.", "I rate the names of POKéMON.", "Would you like me to rate names?"), Game.yesNo());
+				return true;
+			}
+			case "goldenrod_happiness_rater_teacher" -> {
+				// How much your first POKéMON likes you (Crystal's words, by its friendship).
+				Mon m = d.party.isEmpty() ? null : d.party.get(0);
+				if (m == null) {
+					Game.dialogue(p, n, "talk", List.of("If you treat your POKéMON nicely, they will love you in return."));
+					return true;
+				}
+				int f = m.friendship;
+				String said = f >= 250 ? "It looks really happy! It must love you a lot." : f >= 200 ? "I get the feeling that it really trusts you."
+						: f >= 150 ? "It's friendly toward you. It looks sort of happy." : f >= 100 ? "It's quite cute."
+								: f >= 50 ? "You should treat it better. It's not used to you." : "It doesn't seem to like you at all. It looks mean.";
+				Game.dialogue(p, n, "talk", List.of("If you treat your POKéMON nicely, they will love you in return.", "Oh? Let me see your " + m.name() + "...", said));
+				return true;
+			}
+			case "route34_day_care_man__inside" -> {
+				// The DAY-CARE, as Route 5's: he raises one of yours for you.
+				Game.daycare(p, n, d);
+				return true;
+			}
+			case "bills_familys_house_bill" -> {
+				// BILL's EEVEE (Crystal's: from the TIME CAPSULE), once.
+				if (d.statics.contains("eevee_bill")) {
+					Game.dialogue(p, n, "talk", Game.fill(p, List.of("PROF. ELM claims EEVEE may evolve in new and unknown ways.")));
+					return true;
+				}
+				CompoundTag t = new CompoundTag();
+				t.putString("static", "eevee_bill");
+				t.putString("cry", "eevee");
+				Game.dialogue(p, n, "gift", Game.fill(p, List.of("Hi, {player}! Do us a favor and take this EEVEE.", "It came over when I was adjusting the TIME CAPSULE.",
+						"Someone has to take care of it, but I don't like being outside.", "Can I count on you to play with it, {player}?")), t);
+				return true;
+			}
 			case "route26_heal_house_teacher" -> {
 				// Rests your team, as Crystal's woman does.
 				d.healAll();

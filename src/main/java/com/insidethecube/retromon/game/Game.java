@@ -4078,7 +4078,7 @@ public final class Game {
 		return t;
 	}
 
-	private static void daycare(ServerPlayer p, Npc n, PlayerData d) {
+	static void daycare(ServerPlayer p, Npc n, PlayerData d) {
 		if (d.daycare != null) {
 			int grown = d.daycare.level - d.daycareLevel;
 			List<String> lines = new ArrayList<>();

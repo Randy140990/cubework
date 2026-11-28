@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/walnut","walnut":"retromon:block/interior/walnut"},"elements":[{"from":[0.0,16,13.8],"to":[0.6,16,16.0],"faces":{"down":{"uv":[2.0,6.0,2.075,6.275],"texture":"#walnut"}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/ar_icicle","ar_icicle":"retromon:block/interior/ar_icicle"},"elements":[{"from":[0.0,0,1.28],"to":[1.92,0,5.12],"faces":{"up":{"uv":[0,0,16,16],"texture":"#ar_icicle","tintindex":144064064}}}]}

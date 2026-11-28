@@ -289,5 +289,268 @@
    0
   ],
   "place": "violet_city"
+ },
+ "ruins_research_center": {
+  "room": "ruins_research_center",
+  "door": null,
+  "inside": "ruins_of_alph",
+  "origin": [
+   22848,
+   64,
+   0
+  ],
+  "place": "ruins_of_alph_outside"
+ },
+ "kurts_house": {
+  "room": "kurts_house",
+  "door": [
+   [
+    -2030,
+    21,
+    855
+   ],
+   [
+    -2029,
+    21,
+    855
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   22912,
+   64,
+   0
+  ],
+  "place": "azalea_town"
+ },
+ "charcoal_kiln": {
+  "room": "charcoal_kiln",
+  "door": [
+   [
+    -1994,
+    21,
+    876
+   ],
+   [
+    -1993,
+    21,
+    876
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   22976,
+   64,
+   0
+  ],
+  "place": "azalea_town"
+ },
+ "azalea_gym": {
+  "room": "azalea_gym",
+  "door": [
+   [
+    -2015,
+    21,
+    878
+   ],
+   [
+    -2014,
+    21,
+    878
+   ],
+   [
+    -2013,
+    21,
+    878
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   23040,
+   64,
+   0
+  ],
+  "place": "azalea_town"
+ },
+ "route34_day_care": {
+  "room": "route34_day_care",
+  "door": [
+   [
+    -2087,
+    21,
+    787
+   ],
+   [
+    -2086,
+    21,
+    787
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   23104,
+   64,
+   0
+  ],
+  "place": "route_34"
+ },
+ "goldenrod_gym": {
+  "room": "goldenrod_gym",
+  "door": [
+   [
+    -2090,
+    21,
+    663
+   ],
+   [
+    -2089,
+    21,
+    663
+   ],
+   [
+    -2088,
+    21,
+    663
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   23168,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_flower_shop": {
+  "room": "goldenrod_flower_shop",
+  "door": [
+   [
+    -2076,
+    21,
+    663
+   ],
+   [
+    -2075,
+    21,
+    663
+   ],
+   [
+    -2074,
+    21,
+    663
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   23232,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_name_rater": {
+  "room": "goldenrod_name_rater",
+  "door": [
+   [
+    -2115,
+    21,
+    666
+   ],
+   [
+    -2114,
+    21,
+    666
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   23296,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_happiness_rater": {
+  "room": "goldenrod_happiness_rater",
+  "door": [
+   [
+    -2074,
+    21,
+    705
+   ],
+   [
+    -2073,
+    21,
+    705
+   ]
+  ],
+  "face": "n",
+  "origin": [
+   23360,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "bills_familys_house": {
+  "room": "bills_familys_house",
+  "door": [
+   [
+    -2143,
+    21,
+    719
+   ]
+  ],
+  "face": "n",
+  "origin": [
+   23424,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_bike_shop": {
+  "room": "goldenrod_bike_shop",
+  "door": [
+   [
+    -2093,
+    21,
+    737
+   ],
+   [
+    -2092,
+    21,
+    737
+   ]
+  ],
+  "face": "n",
+  "origin": [
+   23488,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_game_corner": {
+  "room": "goldenrod_game_corner",
+  "door": [
+   [
+    -2126,
+    21,
+    711
+   ],
+   [
+    -2125,
+    21,
+    711
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   23552,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
  }
 }
