@@ -32,7 +32,9 @@ function shadeRooms() {
     // baked, so the game drew it unlit, washed out.)
     "goldenrod_magnet_train_station", "saffron_magnet_train_station",
     // ((0.75) NEW BARK TOWN's, John's 11:27.)
-    "elms_lab", "elms_house", "nb_house1", "nb_house2", "nb_rival1", "nb_rival2"];
+    "elms_lab", "elms_house", "nb_house1", "nb_house2", "nb_rival1", "nb_rival2",
+    // ((0.80) Johto's other building interiors, John's 17:24: rooms80.js.)
+    ...(typeof window !== "undefined" && window.J80_IDS || [])];
 }
 let SHADE_SET = null;
 // Whether a room is lit this way: one of the game's rooms, in the fit-out (In game), indoors and plain.

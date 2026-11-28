@@ -62,9 +62,21 @@ def collision(ts):
     return out
 
 
+def blk_path(m):
+    """The map's blocks: its own file, or the one it shares (data/maps/blocks.asm: a run of labels over one INCBIN)."""
+    own = os.path.join(P, "maps", m + ".blk")
+    if os.path.exists(own): return own
+    pend = False
+    for line in open(os.path.join(P, "data/maps/blocks.asm")):
+        if line.startswith(m + "_Blocks:"): pend = True
+        mm = re.match(r'\s*INCBIN "(.*?)"', line)
+        if mm and pend: return os.path.join(P, mm.group(1))
+    raise FileNotFoundError(m)
+
+
 def load(m):
     ts, w, h = header(m)
-    blk = open(os.path.join(P, "maps", m + ".blk"), "rb").read()[:w * h]
+    blk = open(blk_path(m), "rb").read()[:w * h]
     meta = open(os.path.join(P, "data/tilesets", ts + "_metatiles.bin"), "rb").read()
     return ts, w, h, list(blk), meta
 

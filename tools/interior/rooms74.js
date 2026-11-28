@@ -560,4 +560,6 @@
     R.spawn = NB_TOP;
     return R;
   };
+  // ((0.80) For Johto's other houses, rooms80.js: the same JOHTO building's ways.)
+  window.J74 = { posts, wainscot, jKitchen, roundTable, plush, rugOct, rugRound };
 })();

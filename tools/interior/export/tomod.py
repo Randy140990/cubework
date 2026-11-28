@@ -421,6 +421,18 @@ MAT_DOOR.update({"elms_lab": "elms_lab", "nb_house1": "nb_home", "nb_rival1": "n
 SIDE_DOOR[("elms_house", "e")] = "elms_house"
 ENTRY.update({"elms_lab": {"x": 8.0, "z": 15.5, "yaw": 180.0}, "elms_house": {"x": 10.4, "z": 6.0, "yaw": 90.0},
               "nb_house1": {"x": 3.0, "z": 11.5, "yaw": 180.0}, "nb_rival1": {"x": 3.0, "z": 11.5, "yaw": 180.0}})
+# ((0.80) John's 28 Nov 17:24: "do all the interiors") Johto's other building interiors (rooms80.js, from Crystal's
+# maps: tools/johto80.py), each in at its door on John's map (tools/johto80_doors.json: HeartGold's door matched to
+# his, tools/johto_doors79.py, or found by hand), each its own place past the MAGNET TRAIN's ride.
+for _id, _d in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "johto80_doors.json"))).items():
+    ORIGIN[_id] = tuple(_d["origin"])
+    PLACE[_id] = _d["place"]
+    _xs = [b[0] for b in _d["door"]]
+    _cx, _y, _z = (min(_xs) + max(_xs) + 1) / 2.0, float(_d["door"][0][1]), _d["door"][0][2]
+    DOORS[_id] = {"room": _id, "door": _d["door"], "out": [_cx, _y, _z + 1.6] if _d["face"] == "s" else [_cx, _y, _z - 0.6],
+                  **({"face": "n", "yaw": 180.0} if _d["face"] == "n" else {})}
+    MAT_DOOR[_id] = _id
+    TILE[_id] = [1.5, 1.5]
 START = {"room": "house2", "x": 3.6, "z": 6.4, "yaw": 0.0}
 # People: who they are in the mod (a key from the games' people where there is one, else our own).
 PEOPLE = {

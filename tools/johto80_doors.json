@@ -1,0 +1,293 @@
+{
+ "route28_steel_wing_house": {
+  "room": "route28_steel_wing_house",
+  "door": [
+   [
+    -1110,
+    28,
+    539
+   ],
+   [
+    -1109,
+    28,
+    539
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   22016,
+   64,
+   0
+  ],
+  "place": "route_28"
+ },
+ "route26_heal_house": {
+  "room": "route26_heal_house",
+  "door": [
+   [
+    -973,
+    20,
+    669
+   ],
+   [
+    -972,
+    20,
+    669
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   22080,
+   64,
+   0
+  ],
+  "place": "route_26"
+ },
+ "route26_siblings_house": {
+  "room": "route26_siblings_house",
+  "door": [
+   [
+    -993,
+    20,
+    704
+   ],
+   [
+    -992,
+    20,
+    704
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   22144,
+   64,
+   0
+  ],
+  "place": "route_26"
+ },
+ "route27_sandstorm_house": {
+  "room": "route27_sandstorm_house",
+  "door": [
+   [
+    -1312,
+    20,
+    769
+   ],
+   [
+    -1311,
+    20,
+    769
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   22208,
+   64,
+   0
+  ],
+  "place": "route_27"
+ },
+ "new_bark_neighbors_house": {
+  "room": "new_bark_neighbors_house",
+  "door": [
+   [
+    -1465,
+    20,
+    777
+   ],
+   [
+    -1464,
+    20,
+    777
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   22272,
+   64,
+   0
+  ],
+  "place": "new_bark_town"
+ },
+ "guide_gents_house": {
+  "room": "guide_gents_house",
+  "door": [
+   [
+    -1714,
+    20,
+    775
+   ],
+   [
+    -1713,
+    20,
+    775
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   22336,
+   64,
+   0
+  ],
+  "place": "cherrygrove_city"
+ },
+ "cherrygrove_gym_speech_house": {
+  "room": "cherrygrove_gym_speech_house",
+  "door": [
+   [
+    -1734,
+    20,
+    772
+   ],
+   [
+    -1733,
+    20,
+    772
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   22400,
+   64,
+   0
+  ],
+  "place": "cherrygrove_city"
+ },
+ "cherrygrove_evolution_house": {
+  "room": "cherrygrove_evolution_house",
+  "door": [
+   [
+    -1693,
+    20,
+    783
+   ],
+   [
+    -1692,
+    20,
+    783
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   22464,
+   64,
+   0
+  ],
+  "place": "cherrygrove_city"
+ },
+ "route30_berry_house": {
+  "room": "route30_berry_house",
+  "door": [
+   [
+    -1717,
+    21,
+    697
+   ],
+   [
+    -1716,
+    21,
+    697
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   22528,
+   64,
+   0
+  ],
+  "place": "route_30"
+ },
+ "mr_pokemons_house": {
+  "room": "mr_pokemons_house",
+  "door": [
+   [
+    -1687,
+    21,
+    605
+   ],
+   [
+    -1686,
+    21,
+    605
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   22592,
+   64,
+   0
+  ],
+  "place": "route_30"
+ },
+ "violet_gym": {
+  "room": "violet_gym",
+  "door": [
+   [
+    -1860,
+    23,
+    541
+   ],
+   [
+    -1859,
+    23,
+    541
+   ],
+   [
+    -1858,
+    23,
+    541
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   22656,
+   64,
+   0
+  ],
+  "place": "violet_city"
+ },
+ "violet_nickname_house": {
+  "room": "violet_nickname_house",
+  "door": [
+   [
+    -1902,
+    23,
+    532
+   ],
+   [
+    -1901,
+    23,
+    532
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   22720,
+   64,
+   0
+  ],
+  "place": "violet_city"
+ },
+ "violet_kyles_house": {
+  "room": "violet_kyles_house",
+  "door": [
+   [
+    -1854,
+    23,
+    572
+   ],
+   [
+    -1853,
+    23,
+    572
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   22784,
+   64,
+   0
+  ],
+  "place": "violet_city"
+ }
+}

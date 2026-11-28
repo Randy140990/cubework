@@ -1,0 +1,399 @@
+#!/usr/bin/env python3
+"""
+(0.80, John's 28 Nov 17:24: "Understanding Johto from a HeartGold's perspective ... do all the interiors ... purely
+building interiors, aligning to the gym structures, aligning to interior builds") Johto's building interiors not yet in
+the mod, read from Crystal's maps (pret/pokecrystal, the layouts HeartGold's rooms are built on) with HeartGold's words
+where it has the same line (pret/pokeheartgold's message banks), for the Interior Viewer (tools/interior/rooms80.js)
+and so the mod:
+
+  tools/interior/johto80_data.js   each room: its steps (Crystal's collision, sorted: floor, wall, counter, shelf ...),
+                                   its warps, signs, people, trainers and item balls, with their words
+  tools/johto80_doors.json         each room's door on John's map (tools/johto_doors79.json and the ones found by hand),
+                                   its place in the interiors and the place it's in, for tools/interior/export/tomod.py
+  trainers.tsv, field_items.tsv    the rooms' trainers (Crystal's teams, data/trainers/parties.asm) and item balls
+
+    python3 -I tools/johto80.py <pokeheartgold checkout>
+"""
+import collections, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import crystal_render as C  # noqa: E402
+
+P = C.P
+HG = sys.argv[1] if len(sys.argv) > 1 else None
+DATA = os.path.join(os.path.dirname(HERE), "src/main/resources/retromon/data")
+OUT_JS = os.path.join(HERE, "interior", "johto80_data.js")
+OUT_DOORS = os.path.join(HERE, "johto80_doors.json")
+
+# Each room: our id, Crystal's map, its name and floor (as the Viewer's menu and the game's banner show them), its
+# group (the menu's place), how it's built (house / trad: a JOHTO house from its layout; grid: step for step), the
+# HeartGold building it is (its words), its door (a key of tools/johto_doors79.json's by HeartGold's header, or blocks).
+# Built a batch at a time, in the sheet's order.
+ROOMS = [
+    # --- Batch 1: Routes 28, 26 and 27, New Bark, Cherrygrove, Route 30, Violet ---
+    dict(id="route28_steel_wing_house", map="Route28SteelWingHouse", name="Route 28 house", floor="The celebrity's hideaway", group="Route 28",
+         build="house", hg="MAP_ROUTE_28_HOUSE"),
+    dict(id="route26_heal_house", map="Route26HealHouse", name="Route 26 house", floor="The house that heals you", group="Route 26",
+         build="house", hg="MAP_ROUTE_26_NORTH_HOUSE", door=dict(x0=-973, x1=-972, y=20, z=669)),
+    dict(id="route26_siblings_house", map="DayOfWeekSiblingsHouse", name="Route 26 house", floor="The Day-of-Week Siblings'", group="Route 26",
+         build="house", hg="MAP_ROUTE_26_WEEK_SIBLINGS_HOUSE", door=dict(x0=-993, x1=-992, y=20, z=704)),
+    dict(id="route27_sandstorm_house", map="Route27SandstormHouse", name="Route 27 house", floor="The Sandstorm house", group="Route 27",
+         build="house", hg="MAP_ROUTE_27_HOUSE"),
+    dict(id="new_bark_neighbors_house", map="PlayersNeighborsHouse", name="Neighbour's house", floor="New Bark Town", group="New Bark Town",
+         build="house", hg="MAP_NEW_BARK_SOUTHWEST_HOUSE"),
+    dict(id="guide_gents_house", map="GuideGentsHouse", name="Guide Gent's house", floor="Cherrygrove City", group="Cherrygrove City",
+         build="house", hg="MAP_CHERRYGROVE_GUIDE_GENT_HOUSE"),
+    dict(id="cherrygrove_gym_speech_house", map="CherrygroveGymSpeechHouse", name="Cherrygrove house", floor="Talk of GYMs", group="Cherrygrove City",
+         build="house", hg="MAP_CHERRYGROVE_SOUTHWEST_HOUSE"),
+    dict(id="cherrygrove_evolution_house", map="CherrygroveEvolutionSpeechHouse", name="Cherrygrove house", floor="Talk of evolution", group="Cherrygrove City",
+         build="house", hg="MAP_CHERRYGROVE_SOUTHEAST_HOUSE"),
+    dict(id="route30_berry_house", map="Route30BerryHouse", name="Route 30 house", floor="The Apricorn house", group="Route 30",
+         build="house", hg="MAP_ROUTE_30_APRICORN_HOUSE"),
+    dict(id="mr_pokemons_house", map="MrPokemonsHouse", name="Mr. Pokémon's house", floor="Route 30", group="Route 30",
+         build="house", hg="MAP_ROUTE_30_MR_POKEMON_HOUSE"),
+    dict(id="violet_gym", map="VioletGym", name="Violet Gym", floor="Violet City", group="Violet City", build="grid", hg="MAP_VIOLET_GYM"),
+    dict(id="violet_nickname_house", map="VioletNicknameSpeechHouse", name="Violet house", floor="Talk of nicknames", group="Violet City",
+         build="trad", hg="MAP_VIOLET_NORTHWEST_HOUSE"),
+    dict(id="violet_kyles_house", map="VioletKylesHouse", name="Kyle's house", floor="Violet City", group="Violet City",
+         build="trad", hg="MAP_VIOLET_BELLSPROUT_ONYX_TRADE_HOUSE"),
+]
+BY_MAP = {r["map"]: r for r in ROOMS}
+# Where each place's rooms go in the interiors (past every other place: the MAGNET TRAIN's ride ends at x 21568).
+ORIGIN0, ORIGIN_STEP = 22016, 64
+PLACE_OF = {"Route 28": "route_28", "Route 26": "route_26", "Route 27": "route_27", "New Bark Town": "new_bark_town", "Cherrygrove City": "cherrygrove_city",
+            "Route 30": "route_30", "Violet City": "violet_city"}
+
+SKIN = {"YOUNGSTER": "youngster", "LASS": "lass", "TEACHER": "teacher", "GRANNY": "granny", "GRAMPS": "gramps", "POKEFAN_M": "pokefan", "POKEFAN_F": "pokefan_f",
+        "COOLTRAINER_F": "cooltrainer_f", "COOLTRAINER_M": "cooltrainer_m", "BUG_CATCHER": "bug_catcher", "GENTLEMAN": "mr_pokemon", "OAK": "oak",
+        "FISHER": "fisher", "SUPER_NERD": "super_nerd", "ROCKER": "rocker", "SAGE": "sage", "OFFICER": "officer_johto", "FALKNER": "leader_falkner",
+        "GYM_GUIDE": "gym_guide", "BEAUTY": "beauty", "BLACK_BELT": "black_belt", "SCIENTIST": "scientist", "CLERK": "clerk", "RECEPTIONIST": "link_receptionist",
+        "TWIN": "twins", "KURT": "kurt", "KIMONO_GIRL": "kimono_girl", "SAILOR": "sailor", "BUGSY": "leader_bugsy", "WHITNEY": "leader_whitney",
+        "MORTY": "leader_morty", "CHUCK": "leader_chuck", "JASMINE": "leader_jasmine", "PRYCE": "leader_pryce", "CLAIR": "leader_clair", "ROCKET": "rocket",
+        "ROCKET_GIRL": "rocket_f", "BIKER": "biker", "MOM": "mum", "ELM": "prof_elm", "NURSE": "nurse", "PHARMACIST": "doctor", "FISHING_GURU": "fishing_guru",
+        "SWIMMER_GUY": "swimmer", "SWIMMER_GIRL": "swimmer_f", "GRANNY_GIRL": "granny", "CHILD": "little_boy", "BABY": "toddler_girl"}
+NAME = {"YOUNGSTER": "Youngster", "LASS": "Lass", "TEACHER": "Woman", "GRANNY": "Granny", "GRAMPS": "Gramps", "POKEFAN_M": "Man", "POKEFAN_F": "Woman",
+        "COOLTRAINER_F": "Woman", "COOLTRAINER_M": "Man", "BUG_CATCHER": "Boy", "GENTLEMAN": "Gentleman", "OAK": "Prof. Oak", "GYM_GUIDE": "Gym Guide"}
+# What's a POKéMON among Crystal's people (their sprite), as our creatures.
+MON = {"BIRD": "pidgey", "MOLTRES": "fearow", "MONSTER": "rhydon", "FAIRY": "clefairy", "OMANYTE": "omanyte", "SLOWPOKE": "slowpoke", "GROWLITHE": "growlithe",
+       "JIGGLYPUFF": "jigglypuff", "TAUROS": "tauros", "MILTANK": "miltank", "MAGIKARP": "magikarp", "ODDISH": "oddish", "SQUIRTLE": "squirtle",
+       "WEIRD_TREE": None, "POKEDEX": None, "PAPER": None}
+FACE = {"STANDING_DOWN": "s", "STANDING_UP": "n", "STANDING_LEFT": "w", "STANDING_RIGHT": "e", "SPINRANDOM_FAST": "s", "SPINRANDOM_SLOW": "s", "WANDER": "s",
+        "STILL": "s", "WALK_LEFT_RIGHT": "e", "WALK_UP_DOWN": "s", "POKEMON": "s"}
+
+
+# ---------------- Crystal's trainers ----------------
+def trainer_tables():
+    consts = []
+    for line in open(os.path.join(P, "constants/trainer_constants.asm")):
+        m = re.match(r"\s+trainerclass (\w+)", line)
+        if m and m.group(1) != "TRAINER_NONE": consts.append(m.group(1))
+    groups = [m.group(1) for m in re.finditer(r"dw (\w+)Group", open(os.path.join(P, "data/trainers/party_pointers.asm")).read())]
+    money = [int(m.group(1)) for m in re.finditer(r"db (\d+) ; base reward", open(os.path.join(P, "data/trainers/attributes.asm")).read())]
+    names = [m.group(1) for m in re.finditer(r'li "([^"]*)"', open(os.path.join(P, "data/trainers/class_names.asm")).read())]
+    parties = collections.defaultdict(list)
+    cur = None
+    for line in open(os.path.join(P, "data/trainers/parties.asm")):
+        m = re.match(r"(\w+)Group:", line)
+        if m: cur = m.group(1); continue
+        m = re.match(r'\s*db "([^"@]*)@", (\w+)', line)
+        if m and cur: parties[cur].append({"name": m.group(1), "kind": m.group(2), "mons": []}); continue
+        m = re.match(r"\s*db\s+(\d+),\s*(\w+)", line)
+        if m and cur and parties[cur]: parties[cur][-1]["mons"].append((int(m.group(1)), m.group(2).lower()))
+    out = {}
+    for i, c in enumerate(consts[:len(groups)]):
+        out[c] = {"group": parties[groups[i]], "money": money[i] if i < len(money) else 10, "title": names[i] if i < len(names) else c}
+    return out
+
+
+TR = trainer_tables()
+
+
+def party_of(cls, who):
+    """A trainer's team, by its class and name ('ROD') or number ('FALKNER1')."""
+    t = TR[cls]
+    m = re.match(r"%s(\d+)$" % cls, who)
+    if m: e = t["group"][int(m.group(1)) - 1]
+    else:
+        e = next((g for g in t["group"] if g["name"] == who.replace("_", " ")), None) or next(g for g in t["group"] if g["name"].replace(" ", "") == who.replace("_", ""))
+    return e["mons"]
+
+
+# ---------------- Words: Crystal's, or HeartGold's where it has the same line ----------------
+CR_WORDS = set()
+
+
+def crystal_words():
+    for f in os.listdir(os.path.join(P, "maps")):
+        if f.endswith(".asm"):
+            for m in re.finditer(r'(?:text|line|cont|para)\s+"([^"]*)"', open(os.path.join(P, "maps", f)).read()):
+                for w in re.findall(r"[A-Za-z']+", m.group(1)): CR_WORDS.add(w.lower())
+
+
+def dehyphen(s):
+    # (Crystal splits a long word over two lines with a hyphen: "pil- lar". Joined, and the hyphen dropped if the
+    # word's written whole anywhere in the game.)
+    def fix(m):
+        a, b = m.group(1), m.group(2)
+        return (a + b) if (a + b).lower() in CR_WORDS else a + "-" + b
+    return re.sub(r"([A-Za-z]+)-\s*([a-z]+)", fix, s)
+
+
+def texts(m):
+    T = C.texts(m)
+    return {k: [dehyphen(p) for p in v] for k, v in T.items()}
+
+
+HGH = open(os.path.join(HG, "src/data/map_headers.h")).read() if HG else ""
+sys.path.insert(0, HERE)
+
+
+def hg_pages(header):
+    """Every message of a HeartGold building's, each as its boxes (our way of writing them)."""
+    if not HG or not header: return []
+    m = re.search(r"\[%s\] = \{(.*?)\}," % header, HGH, re.S)
+    if not m: return []
+    b = re.search(r"\.msgBank = (\w+)", m.group(1)).group(1)
+    p = os.path.join(HG, "files/msgdata/msg", b + ".json")
+    if not os.path.exists(p): return []
+    argv = sys.argv
+    sys.argv = [sys.argv[0], HG + "/files", "", ""]
+    import johto_signs79 as JS
+    sys.argv = argv
+    d = json.load(open(p, encoding="utf-8"))
+    out = []
+    for mm in d["messages"]:
+        t = mm.get("en_US", "")
+        t = "".join(t) if isinstance(t, list) else t
+        ps = hg_split(t, JS.house_style)
+        if ps: out.append(ps)
+    return out
+
+
+def hg_split(text, style):
+    """HeartGold's message as our boxes: a new box at its \\f, and at a \\r that ends a sentence (its other \\r's
+    only scroll a line); a speaker's name in front ("FALKNER: ") left off, as our boxes don't have them."""
+    text = re.sub(r"\{STRVAR_1 3, 0, 0\}", "{player}", text)
+    text = re.sub(r"\{[^}]*\}", "", text)
+    out = []
+    for box in text.split("\x0c"):
+        cur = ""
+        for part in box.split("\r"):
+            part = " ".join(l.strip() for l in part.split("\n") if l.strip())
+            if not part: continue
+            cur = (cur + " " + part).strip()
+            if re.search(r"[.!?…\"')]$", cur):
+                out.append(cur); cur = ""
+        if cur: out.append(cur)
+    out = [style(re.sub(r"^[A-Z][A-Za-z.' ]{1,14}: ", "", o) if i == 0 else o) for i, o in enumerate(out)]
+    return [o for o in out if o]
+
+
+def words(s):
+    return {w for w in re.findall(r"[a-z]{3,}", s.lower().replace("pokémon", "pokemon").replace("poké", "poke"))}
+
+
+def tidy(lines):
+    """Boxes that end mid-sentence joined to the next; "received ZEPHYRBADGE." as our games say it."""
+    out = []
+    for l in lines:
+        l = re.sub(r"received (\w+BADGE)\.?$", r"received the \1!", l.strip())
+        if out and not re.search(r"[.!?…\"')~:]$", out[-1]): out[-1] = out[-1] + " " + l
+        else: out.append(l)
+    return out
+
+
+def heartgold(lines, pages):
+    """HeartGold's line for one of Crystal's (the most words in common, at least half of Crystal's), or Crystal's."""
+    if not pages or not lines: return lines
+    a = words(" ".join(lines))
+    best, score = None, 0
+    for ps in pages:
+        b = words(" ".join(ps))
+        s = len(a & b) / max(1, len(a), len(b))
+        if s > score: best, score = ps, s
+    return tidy(best if best and score >= 0.45 else lines)
+
+
+# ---------------- The rooms ----------------
+def classify(steps):
+    H, W = len(steps), len(steps[0])
+    K = {"FLOOR": ".", "COUNTER": "k", "BOOKSHELF": "h", "PC": "m", "TV": "t", "RADIO": "R", "TOWN_MAP": "M", "WINDOW": "W", "MART_SHELF": "s",
+         "LADDER": "u", "STAIRCASE": "S", "PIT": "p", "ICE": "i", "INCENSE_BURNER": "I", "HOP_DOWN": "v", "HOP_UP": "^", "HOP_LEFT": "<", "HOP_RIGHT": ">",
+         "UP_WALL": "w", "DOOR": "X", "VIRTUAL_BOY": "t"}
+    rows = []
+    for z in range(H):
+        r = ""
+        for x in range(W):
+            c = steps[z][x]["c"]
+            r += K.get(c, "X" if c.startswith("WARP") else "w")
+        rows.append(r)
+    return rows
+
+
+def script_body(src, label):
+    i = src.find("\n" + label + ":")
+    if i < 0: return ""
+    body = src[i + len(label) + 2:]
+    j = re.search(r"\n\w+:\n", body)
+    return body[:j.start()] if j else body
+
+
+def first_texts(src, T, label, n=2):
+    """What someone says when you first talk to them: the texts their script shows, in order (the first few)."""
+    body = script_body(src, label)
+    out = []
+    for lab in re.findall(r"(?:jumptextfaceplayer|jumptext|writetext|farwritetext)\s+(\w+)", body):
+        if lab in T and T[lab] not in out: out.append(T[lab])
+        if len(out) >= n: break
+    if not out:
+        # (a script that jumps to another: follow it once)
+        j = re.search(r"(?:sjump|scall)\s+(\w+)", body)
+        if j: return first_texts(src, T, j.group(1), n)
+    return [l for t in out for l in t]
+
+
+def snake(s):
+    return re.sub(r"(?<!^)(?=[A-Z])", "_", s).lower()
+
+
+def const_of(m):
+    c = snake(m).upper()
+    return re.sub(r"(\d+)_F\b", r"\1F", re.sub(r"([A-Z])(\d)", r"\1_\2", c))
+
+
+CONST2ID = {const_of(r["map"]): r["id"] for r in ROOMS}
+
+
+def main():
+    crystal_words()
+    # (This tool's own rows, the rooms' trainers and items, made again each time: the rest kept as they are.)
+    ours = {r["id"] for r in ROOMS}
+    for name in ("trainers.tsv", "field_items.tsv"):
+        path = os.path.join(DATA, name)
+        keep = [l for l in open(path, encoding="utf-8") if l.startswith("#") or not l.strip() or l.split("\t")[1:2] and l.split("\t")[1] not in ours]
+        open(path, "w", encoding="utf-8").write("".join(keep))
+    have_t = {l.split("\t")[0] for l in open(os.path.join(DATA, "trainers.tsv"), encoding="utf-8")}
+    have_i = {l.split("\t")[0] for l in open(os.path.join(DATA, "field_items.tsv"), encoding="utf-8")}
+    new_t, new_i = [], []
+    J79 = json.load(open(os.path.join(HERE, "johto_doors79.json")))
+    hgdoor = {}
+    for o in J79:
+        if o.get("door") and o["hgss"] not in hgdoor: hgdoor[o["hgss"]] = o["door"]
+    rooms, doors = {}, {}
+    for i, R in enumerate(ROOMS):
+        m, rid = R["map"], R["id"]
+        steps = C.steps(m)
+        warps, signs, coords, objs = C.events(m)
+        T = texts(m)
+        src = open(os.path.join(P, "maps", m + ".asm")).read()
+        pages = hg_pages(R.get("hg"))
+        hgw = lambda lines: heartgold(lines, pages)
+        rows = classify(steps)
+        H, W = len(rows), len(rows[0])
+        ids = [[s["b"] * 4 + s["q"] for s in row] for row in steps]
+        ws = []
+        for w in warps:
+            to = CONST2ID.get(w["to"])
+            side = "n" if w["z"] == 0 else "s" if w["z"] == H - 1 else "w" if w["x"] == 0 else "e" if w["x"] == W - 1 else None
+            ws.append({"x": w["x"], "z": w["z"], "to": to, "kind": "stairs" if to else "exit", "side": side})
+        out = []
+        for o in objs:
+            spr, sc = o["sprite"], o["script"]
+            face = FACE.get(o["move"], "s")
+            if o["kind"] == "ITEMBALL":
+                it = snake(sc.replace(m, "")).strip("_")
+                key = "%s_%s" % (rid, it)
+                if key not in have_i: new_i.append([key, rid, it, "-1", "-1"]); have_i.add(key)
+                out.append({"kind": "item", "key": key, "x": o["x"], "z": o["z"]})
+                continue
+            if spr in MON:
+                if MON[spr] is None:
+                    lines = hgw(first_texts(src, T, sc))
+                    out.append({"kind": "thing", "sprite": spr, "x": o["x"], "z": o["z"], "lines": lines or ["..."]})
+                    continue
+                out.append({"kind": "mon", "sid": MON[spr], "x": o["x"], "z": o["z"], "face": face, "lines": hgw(first_texts(src, T, sc)) or ["..."]})
+                continue
+            if o["kind"] == "TRAINER":
+                body = script_body(src, sc)
+                tm = re.search(r"trainer (\w+), (\w+), \w+, (\w+), (\w+), \w+, \.Script", body)
+                cls, who, seen_l, beat_l = tm.groups()
+                after_l = re.search(r"writetext (\w+)", body.split(".Script:", 1)[1]).group(1)
+                key = "%s_%s_%s" % (rid, cls.lower(), who.lower())
+                title = (TR[cls]["title"].replace("#MON", "POKéMON").replace("<PKMN>", "POKéMON") + " " + who.replace("_", " ")).strip()
+                mons = party_of(cls, who)
+                seen, beat, after = hgw(T.get(seen_l, ["..."])), hgw(T.get(beat_l, ["..."])), hgw(T.get(after_l, ["..."]))
+                if key not in have_t:
+                    new_t.append([key, rid, title, SKIN.get(spr, spr.lower()), {"s": "down", "n": "up", "w": "left", "e": "right"}[face], str(max(o["sight"], 1)),
+                                  str(TR[cls]["money"]), ",".join("%s:%d" % (sp, lv) for lv, sp in mons), "-", " | ".join(seen), " | ".join(beat), " | ".join(after), "-1", "-1"])
+                    have_t.add(key)
+                out.append({"kind": "trainer", "key": key, "name": title.title().replace("Pokémon", "POKéMON"), "skin": SKIN.get(spr, spr.lower()), "x": o["x"], "z": o["z"],
+                            "face": face, "lines": seen})
+                continue
+            body = script_body(src, sc)
+            lt = re.search(r"loadtrainer (\w+), (\w+)", body)
+            if lt:
+                # A GYM's LEADER: before, won, and after (with the TM).
+                cls, who = lt.groups()
+                key = "%s_leader" % rid
+                labs = re.findall(r"writetext (\w+)", body)
+                intro = hgw(T.get(labs[0], ["..."]))
+                win = hgw(T.get(re.search(r"winlosstext (\w+)", body).group(1), ["..."]))
+                got = [l for lab in labs[1:2] for l in hgw(T.get(lab, []))]
+                # (Crystal's words for the TM: HeartGold's leaders give HeartGold's TMs.)
+                after = tidy([l for lab in labs[2:] for l in T.get(lab, [])])
+                badge = re.search(r"setflag ENGINE_(\w+)", body).group(1)
+                mons = party_of(cls, who)
+                if key not in have_t:
+                    new_t.append([key, rid, "LEADER " + cls, SKIN.get(spr, "leader"), "down", "0", str(TR[cls]["money"]), ",".join("%s:%d" % (sp, lv) for lv, sp in mons),
+                                  badge, " | ".join(intro), " | ".join(win + got), " | ".join(after or ["..."]), "-1", "-1"])
+                    have_t.add(key)
+                out.append({"kind": "leader", "key": key, "name": "Leader " + cls.title(), "skin": SKIN.get(spr, "leader"), "x": o["x"], "z": o["z"], "face": face, "lines": intro})
+                continue
+            lines = hgw(first_texts(src, T, sc)) or ["..."]
+            key = "%s_%s" % (rid, snake(sc.replace(m, "").replace("Script", "")).strip("_") or "p%d" % len(out))
+            out.append({"kind": "person", "key": key, "skin": SKIN.get(spr, spr.lower()), "name": NAME.get(spr, spr.replace("_", " ").title()), "x": o["x"], "z": o["z"],
+                        "face": face, "lines": lines, "sprite": spr, "event": o["event"]})
+        sg = []
+        for s in signs:
+            body = script_body(src, s["script"])
+            lines = []
+            jm = re.search(r"jumptext (\w+)", body)
+            if jm: lines = T.get(jm.group(1), [])
+            if not lines:
+                lab = re.search(r"jumpstd (\w+)", body)
+                lines = {"PictureBookshelfScript": ["Lots of POKéMON picture books!"], "MagazineBookshelfScript": ["POKéMON magazines... POKéMON PAL, POKéMON HANDBOOK, POKéMON GRAPH..."],
+                         "TrashCanScript": ["There's nothing in here..."], "TownMapScript": ["It's the TOWN MAP."], "WindowScript": ["My reflection! Lookin' good!"],
+                         "TVScript": ["There's a movie on TV: Stars dot the sky as two boys ride on a train..."], "HomepageScript": ["It's a PC's home page."],
+                         "Radio1Script": ["It's the radio. POKéMON TALK is on."], "Radio2Script": ["It's the radio. POKéMON TALK is on."],
+                         "DifficultBookshelfScript": ["It's full of difficult books."], "IncenseBurnerScript": ["What is this? Oh, it's an incense burner!"],
+                         "GymStatue1Script": None}.get(lab.group(1) if lab else "", None) or []
+            if "Statue" in s["script"]: lines = ["VIOLET CITY POKéMON GYM" if "Violet" in m else s["script"], "LEADER: FALKNER" if "Violet" in m else "", "WINNING TRAINERS: {rival}"]
+            sg.append({"x": s["x"], "z": s["z"], "kind": s["script"].replace(m, ""), "lines": [l for l in lines if l]})
+        rooms[rid] = {"W": W, "D": H, "name": R["name"], "floor": R["floor"], "group": R["group"], "map": m, "build": R["build"], "ts": C.header(m)[0],
+                      "rows": rows, "ids": ids, "warps": ws, "objs": out, "signs": sg}
+        # Its door on John's map: HeartGold's matched one, or the one found by hand.
+        d = R.get("door") or hgdoor.get(R.get("hg"))
+        if d:
+            # (Which side's outside, by the open air either side of it (tools/johto80.py's notes): the south for all of
+            # these so far, whatever way his door blocks face.)
+            face = R.get("face", "s")
+            doors[rid] = {"room": rid, "door": [[x, d["y"], d["z0"] if "z0" in d else d["z"]] for x in range(d["x0"], d["x1"] + 1)], "face": face,
+                          "origin": [ORIGIN0 + ORIGIN_STEP * i, 64, 0], "place": PLACE_OF.get(R["group"], snake(R["group"]).replace(" ", "_"))}
+    js = "// Written by tools/johto80.py from pret/pokecrystal (the layouts, people and trainers) and pret/pokeheartgold (the words).\nconst J80 = " + \
+         json.dumps(rooms, separators=(",", ":"), ensure_ascii=False) + ";\n"
+    open(OUT_JS, "w", encoding="utf-8").write(js)
+    json.dump(doors, open(OUT_DOORS, "w"), indent=1)
+    for name, rows_ in (("trainers.tsv", new_t), ("field_items.tsv", new_i)):
+        if rows_:
+            with open(os.path.join(DATA, name), "a", encoding="utf-8") as f:
+                for r in rows_: f.write("\t".join(r) + "\n")
+    print(len(rooms), "rooms;", len(new_t), "trainers and", len(new_i), "items added;", len(doors), "doors")
+    for rid, f in rooms.items():
+        print(rid, f["W"], f["D"], f["ts"], [(w["x"], w["z"], w["kind"], w["to"], w["side"]) for w in f["warps"]])
+        for o in f["objs"]: print("    ", o["kind"], o.get("key") or o.get("sid") or o.get("sprite"), o["x"], o["z"], o.get("face"), "|", " / ".join(o.get("lines", []))[:150])
+        for s in f["signs"]: print("    sign", s["kind"], s["x"], s["z"], "|", " / ".join(s["lines"])[:100])
+
+
+if __name__ == "__main__":
+    main()

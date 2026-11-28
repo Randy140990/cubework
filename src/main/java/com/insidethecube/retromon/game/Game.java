@@ -2841,6 +2841,8 @@ public final class Game {
 				if (MagnetTrain.talk(p, n)) return;
 				// (0.71) The story's own (the old man's TEACHY TV, MR. FUJI, BILL, the GAME CORNER, the AIDEs, the TEA...).
 				if (KantoStory.talk(p, n, d)) return;
+				// (0.80) Johto's building interiors' people: their gifts, the healer, the trades.
+				if (JohtoRooms.talk(p, n, d)) return;
 				if (n.key().equals(OAK_KEY)) {
 					oakTalk(p, n);
 					return;
@@ -4196,10 +4198,12 @@ public final class Game {
 		String key = t.getStringOr("static", "");
 		Trainers.Static st = Trainers.STATICS.get(key);
 		int i = t.getIntOr("i", -1);
-		String want = TRADE_WANTS.get(key);
+		String want = TRADE_WANTS.getOrDefault(key, JohtoRooms.WANTS.get(key));
 		if (st == null || want == null || d.statics.contains(key) || i < 0 || i >= d.party.size() || !d.party.get(i).species.id().equals(want)) return;
-		Mon got = new Mon(Species.get(st.species()), st.level(), RNG);
+		// ((0.80) Johto's trades, as Crystal's: theirs comes at the level of yours.)
+		Mon got = new Mon(Species.get(st.species()), JohtoRooms.WANTS.containsKey(key) ? d.party.get(i).level : st.level(), RNG);
 		if (TRADE_NICKS.containsKey(key)) got.nickname = TRADE_NICKS.get(key);
+		if (JohtoRooms.NICKS.containsKey(key)) got.nickname = JohtoRooms.NICKS.get(key);
 		d.party.set(i, got);
 		d.seen.add(got.species.id());
 		d.caught.add(got.species.id());
@@ -4645,7 +4649,7 @@ public final class Game {
 				o.putString("sendName", mine.name());
 				o.putInt("sendLv", mine.level);
 				o.putString("get", st.species());
-				o.putInt("getLv", st.level());
+				o.putInt("getLv", JohtoRooms.WANTS.containsKey(st.id()) ? mine.level : st.level());
 				o.putString("player", player(p));
 				Net.send(p, "trade", o);
 			}
