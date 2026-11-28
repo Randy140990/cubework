@@ -222,3 +222,8 @@ ice_path_b1f_iron	ice_path_b1f	iron	17	52
 ice_path_b2f_full_heal	ice_path_b2f_mahogany_side	full_heal	17	15
 ice_path_b2f_max_potion	ice_path_b2f_mahogany_side	max_potion	7	12
 ice_path_b3f_nevermeltice	ice_path_b3f	nevermeltice	16	17
+goldenrod_dept_store_b1f_ether	goldenrod_dept_store_b1f	ether	-1	-1
+goldenrod_dept_store_b1f_amulet_coin	goldenrod_dept_store_b1f	amulet_coin	-1	-1
+goldenrod_dept_store_b1f_burn_heal	goldenrod_dept_store_b1f	burn_heal	-1	-1
+goldenrod_dept_store_b1f_ultra_ball	goldenrod_dept_store_b1f	ultra_ball	-1	-1
+radio_tower_5f_ultra_ball	radio_tower_5f	ultra_ball	-1	-1

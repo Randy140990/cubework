@@ -237,17 +237,22 @@ def main():
     add(J_, gr, "Underground", "The tunnel and its shops", "Underground", NEW, "goldenrod_underground", "(downstairs)")
     add(J_, gr, "Underground", "The switch room", "Underground", NEW, "goldenrod_underground_switch_room", "(inside)", "The Rockets' shutters, later in the story.")
     add(J_, gr, "Underground", "The warehouse", "Underground", NEW, "goldenrod_underground_warehouse", "(inside)")
-    add(J_, gr, "Radio Tower", "1F", "Tower", NEW, "radio_tower_1f", blocks(-2138, -2133, 22, 706), "The RADIO CARD quiz.")
-    for f in "2345": add(J_, gr, "Radio Tower", f + "F", "Tower", NEW, "radio_tower_%sf" % f, "(upstairs)", "The Rockets take it over, later in the story." if f == "5" else "")
+    add(J_, gr, "Radio Tower", "1F", "Tower", NEW, "radio_tower_1f", blocks(-2138, -2133, 22, 706, "n"),
+        "The RADIO CARD quiz and the LUCKY NUMBER SHOW aren't in yet (no POKéGEAR, no ID numbers).")
+    for f in "2345": add(J_, gr, "Radio Tower", f + "F", "Tower", NEW, "radio_tower_%sf" % f, "(upstairs)",
+                         "The stairs up to 3F open with the GLACIERBADGE." if f == "2" else
+                         "Open with the GLACIERBADGE, as it is after TEAM ROCKET's takeover (Johto's story, not in the mod).")
+    add(J_, gr, "Radio Tower", "Observation deck", "Tower", LEFT, "", "(upstairs)", "HeartGold's own: an open-air deck on the roof.")
     add(J_, gr, "Game Corner", "", "Game Corner", NEW, "goldenrod_game_corner", hg("MAP_GOLDENROD_GAME_CORNER"), chk)
     add(J_, gr, "Magnet Train Station", "", "Station", IN, "goldenrod_magnet_train_station", door_of("goldenrod_magnet_train_station"))
     add(J_, gr, "Friendship checker's house", "", "House", NEW, "goldenrod_happiness_rater", hg("MAP_GOLDENROD_FRIENDSHIP_CHECKER_HOUSE"))
     add(J_, gr, "Bill's family's house", "", "House", NEW, "bills_familys_house", hg("MAP_GOLDENROD_BILLS_HOUSE"), "An EEVEE from Bill.")
     add(J_, gr, "Dept. Store", "1F", "Dept. Store", NEW, "goldenrod_dept_store_1f", hg("MAP_GOLDENROD_DEPARTMENT_STORE_1F"))
     for f in "23456": add(J_, gr, "Dept. Store", f + "F", "Dept. Store", NEW, "goldenrod_dept_store_%sf" % f, "(upstairs)")
-    add(J_, gr, "Dept. Store", "Roof", "Dept. Store", NEW, "goldenrod_dept_store_roof", "(upstairs)")
+    add(J_, gr, "Dept. Store", "Roof", "Dept. Store", LEFT, "", "(upstairs)", "HeartGold's DEPT. STORE has no roof: 6F's stairs only go down.")
     add(J_, gr, "Dept. Store", "Elevator", "Dept. Store", NEW, "goldenrod_dept_store_elevator", "(inside)")
-    add(J_, gr, "Dept. Store", "B1F", "Dept. Store", NEW, "goldenrod_dept_store_b1f", "(the elevator)", "Open once the Rockets have gone.")
+    add(J_, gr, "Dept. Store", "B1F", "Dept. Store", NEW, "goldenrod_dept_store_b1f", "(the elevator)",
+        "The stockroom. Its way through to the UNDERGROUND's warehouse is shut by crates, as Crystal's, till the CARD KEY.")
     add(J_, gr, "Bike Shop", "", "Shop", NEW, "goldenrod_bike_shop", hg("MAP_GOLDENROD_BIKE_SHOP"), "The BICYCLE. " + chk)
     add(J_, gr, "Global Terminal", "", "Office", LEFT, "", hg("MAP_GOLDENROD_GLOBAL_TERMINAL_1F"), "HeartGold's own: online trading. Left out, as with its signs.")
     add(J_, gr, "Route 35 gate", "Goldenrod City to Route 35", "Gate", IN, "jgate_r35", door_of("jgate_r35"))
@@ -323,12 +328,32 @@ def main():
     add(J_, bt, "Dragon Shrine", "In the Den", "Cave", CAVE, "", "", "On the island in the Den, so it comes with the cave.")
     add(J_, "Route 45", "Dark Cave", "Blackthorn City side", "Cave", IN, "dark_cave_blackthorn_entrance", door_of("dark_cave_blackthorn_entrance"))
 
+    # (As the batches land: in the mod since their version, at the door the mod has (tools/johto80_doors.json).)
+    J80D = json.load(open(os.path.join(HERE, "johto80_doors.json")))
+    for r in rows:
+        v = next((v for v, ids in BUILT.items() if r[7] in ids), None)
+        if r[6] == NEW and v:
+            r[6] = IN
+            d = J80D.get(r[7]) or {}
+            if d.get("door"): r[8] = door_text(d["door"], d.get("face", "s"))
+            note = r[9].replace(chk, "").strip()
+            r[9] = "In since %s." % v + (" " + note if note else "")
     write(rows, out)
     print(len(rows), "rows")
     import collections
     print(collections.Counter((r[0], r[6]) for r in rows))
 
 
+BUILT = {
+    "0.80.0": ["route28_steel_wing_house", "route26_heal_house", "route26_siblings_house", "route27_sandstorm_house", "new_bark_neighbors_house", "guide_gents_house",
+               "cherrygrove_gym_speech_house", "cherrygrove_evolution_house", "route30_berry_house", "mr_pokemons_house", "violet_gym", "violet_nickname_house",
+               "violet_kyles_house"],
+    "0.81.0": ["ruins_research_center", "kurts_house", "charcoal_kiln", "azalea_gym", "route34_day_care", "goldenrod_gym", "goldenrod_flower_shop", "goldenrod_name_rater",
+               "goldenrod_happiness_rater", "bills_familys_house", "goldenrod_bike_shop", "goldenrod_game_corner"],
+    "0.82.0": ["goldenrod_pp_speech_house", "goldenrod_dept_store_1f", "goldenrod_dept_store_2f", "goldenrod_dept_store_3f", "goldenrod_dept_store_4f",
+               "goldenrod_dept_store_5f", "goldenrod_dept_store_6f", "goldenrod_dept_store_elevator", "goldenrod_dept_store_b1f", "radio_tower_1f", "radio_tower_2f",
+               "radio_tower_3f", "radio_tower_4f", "radio_tower_5f"],
+}
 HEAD = ["Region", "Order", "Place", "Interior", "Floor or part", "Type", "Status", "Room id", "Door on your map", "Notes"]
 WIDTH = [10, 7, 30, 30, 34, 15, 25, 32, 52, 60]
 FILL = {IN: "E2EFDA", NEW: "FFF2CC", CAVE: "DDEBF7", NOMAP: "F2F2F2", LEFT: "F2F2F2"}

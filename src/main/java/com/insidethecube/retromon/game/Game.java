@@ -2440,6 +2440,8 @@ public final class Game {
 		// (0.53) SILPH CO.'s shutters: the CARD KEY (on 5F).
 		if (needs.equals("card_key")) return d.count("card_key") > 0;
 		if (needs.equals("tea")) return d.count("tea") > 0 || d.count("fresh_water") > 0 || d.count("soda_pop") > 0 || d.count("lemonade") > 0;
+		// (0.82) The RADIO TOWER's stairs up from 2F: open once TEAM ROCKET would have come and gone (the GLACIERBADGE).
+		if (needs.equals("radio_tower_open")) return d.badges.contains("GLACIERBADGE");
 		return d.badges.contains(needs);
 	}
 
@@ -2490,6 +2492,11 @@ public final class Game {
 		}
 		if (needs.equals("tea")) {
 			dialogue(p, null, "talk", List.of("GUARD: I'm on guard duty. Gee, I'm thirsty, though!", "GUARD: Oh, wait there, the road's closed."), whoTag("GUARD"));
+			return;
+		}
+		if (needs.equals("radio_tower_open")) {
+			dialogue(p, null, "talk", List.of("Sorry. Authorized personnel only beyond this point.", "It wasn't that way before. There's something wrong with the Director..."),
+					whoTag("BLACK BELT"));
 			return;
 		}
 		String b = needs.equals("CHAMPION") ? "the POKéMON LEAGUE's title" : "the " + needs;

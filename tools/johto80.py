@@ -77,6 +77,44 @@ ROOMS = [
          hg="MAP_GOLDENROD_BIKE_SHOP", face="n"),
     dict(id="goldenrod_game_corner", map="GoldenrodGameCorner", name="Game Corner", floor="Goldenrod City", group="Goldenrod City", build="custom",
          hg="MAP_GOLDENROD_GAME_CORNER"),
+    # --- Batch 3: Goldenrod's DEPT. STORE (each floor, its elevator, B1F: HeartGold's has no roof), the RADIO TOWER, the
+    # northeast house ---
+    dict(id="goldenrod_pp_speech_house", map="GoldenrodPPSpeechHouse", name="Goldenrod house", floor="Talk of PP", group="Goldenrod City", build="house",
+         hg="MAP_GOLDENROD_NORTHEAST_HOUSE", face="n"),
+    dict(id="goldenrod_dept_store_1f", map="GoldenrodDeptStore1F", name="Goldenrod Dept. Store", floor="1F", group="Goldenrod City", build="store",
+         hg="MAP_GOLDENROD_DEPARTMENT_STORE_1F"),
+    dict(id="goldenrod_dept_store_2f", map="GoldenrodDeptStore2F", name="Goldenrod Dept. Store", floor="2F", group="Goldenrod City", build="store",
+         hg="MAP_GOLDENROD_DEPARTMENT_STORE_2F", inside="goldenrod_dept_store_1f"),
+    dict(id="goldenrod_dept_store_3f", map="GoldenrodDeptStore3F", name="Goldenrod Dept. Store", floor="3F", group="Goldenrod City", build="store",
+         hg="MAP_GOLDENROD_DEPARTMENT_STORE_3F", inside="goldenrod_dept_store_1f"),
+    dict(id="goldenrod_dept_store_4f", map="GoldenrodDeptStore4F", name="Goldenrod Dept. Store", floor="4F", group="Goldenrod City", build="store",
+         hg="MAP_GOLDENROD_DEPARTMENT_STORE_4F", inside="goldenrod_dept_store_1f"),
+    dict(id="goldenrod_dept_store_5f", map="GoldenrodDeptStore5F", name="Goldenrod Dept. Store", floor="5F", group="Goldenrod City", build="store",
+         hg="MAP_GOLDENROD_DEPARTMENT_STORE_5F", inside="goldenrod_dept_store_1f", say={"Carrie": ["GoldenrodDeptStore5FCarrieMysteryGiftExplanationText"]}),
+    dict(id="goldenrod_dept_store_6f", map="GoldenrodDeptStore6F", name="Goldenrod Dept. Store", floor="6F", group="Goldenrod City", build="store",
+         hg="MAP_GOLDENROD_DEPARTMENT_STORE_6F", inside="goldenrod_dept_store_1f"),
+    dict(id="goldenrod_dept_store_elevator", map="GoldenrodDeptStoreElevator", name="Goldenrod Dept. Store", floor="Elevator", group="Goldenrod City",
+         build="custom", hg="MAP_GOLDENROD_DEPARTMENT_STORE_ELEVATOR", inside="goldenrod_dept_store_1f"),
+    dict(id="goldenrod_dept_store_b1f", map="GoldenrodDeptStoreB1F", name="Goldenrod Dept. Store", floor="B1F", group="Goldenrod City", build="store",
+         hg="MAP_GOLDENROD_DEPARTMENT_STORE_BASEMENT", inside="goldenrod_dept_store_1f", change=[(10, 8, 0x0d)], mons={"MACHOP": "machoke"}),
+    # (As it is before TEAM ROCKET take it over, and after (3F to 5F: the way up's open then): that's Johto's story,
+    # which isn't in the mod; so none of their GRUNTs, and what everyone says then.)
+    dict(id="radio_tower_1f", map="RadioTower1F", name="Radio Tower", floor="1F", group="Goldenrod City", build="tower", hg="MAP_GOLDENROD_RADIO_TOWER_1F",
+         door=dict(x0=-2138, x1=-2133, y=22, z=706), face="n", no_trainers=True,
+         say={"RadioTower1FReceptionistScript": ["RadioTower1FReceptionistWelcomeText"],
+              "RadioTower1FLuckyNumberManScript": ["RadioTower1FLuckyNumberManAskToPlayText#0", "RadioTower1FLuckyNumberManComeAgainText#0"],
+              "RadioTower1FRadioCardWomanScript": ["RadioTower1FRadioCardWomanOfferQuizText#%d" % i for i in range(4)]}),
+    dict(id="radio_tower_2f", map="RadioTower2F", name="Radio Tower", floor="2F", group="Goldenrod City", build="tower", hg="MAP_GOLDENROD_RADIO_TOWER_2F",
+         inside="radio_tower_1f", no_trainers=True,
+         say={"RadioTower2FTeacherScript": ["RadioTower2FTeacherText"],
+              "Buena": ["RadioTower2FBuenaShowIntroductionText#%d" % i for i in range(8)] + ["RadioTower2FBuenaTuneInToMyShowText#0"]}),
+    # (Its shutter open, as it is once the CARD KEY's been used in it: Crystal's changeblocks.)
+    dict(id="radio_tower_3f", map="RadioTower3F", name="Radio Tower", floor="3F", group="Goldenrod City", build="tower", hg="MAP_GOLDENROD_RADIO_TOWER_3F",
+         inside="radio_tower_1f", change=[(14, 2, 0x2a), (14, 4, 0x01)], no_trainers=True, say={"RadioTower3FGymGuideScript": ["RadioTower3FGymGuideText"]}),
+    dict(id="radio_tower_4f", map="RadioTower4F", name="Radio Tower", floor="4F", group="Goldenrod City", build="tower", hg="MAP_GOLDENROD_RADIO_TOWER_4F",
+         inside="radio_tower_1f", no_trainers=True, mons={"GROWLITHE": "meowth"}, say={"RadioTower4FDJMaryScript": ["RadioTower4FDJMaryText_After"]}),
+    dict(id="radio_tower_5f", map="RadioTower5F", name="Radio Tower", floor="5F", group="Goldenrod City", build="tower", hg="MAP_GOLDENROD_RADIO_TOWER_5F",
+         inside="radio_tower_1f", no_trainers=True, say={"Director": ["RadioTower5FDirectorText"]}),
 ]
 BY_MAP = {r["map"]: r for r in ROOMS}
 # Where each place's rooms go in the interiors (past every other place: the MAGNET TRAIN's ride ends at x 21568).
@@ -98,10 +136,11 @@ NAME = {"YOUNGSTER": "Youngster", "LASS": "Lass", "TEACHER": "Woman", "GRANNY": 
 # What's a POKéMON among Crystal's people (their sprite), as our creatures.
 MON = {"BIRD": "pidgey", "MOLTRES": "fearow", "MONSTER": "rhydon", "FAIRY": "clefairy", "OMANYTE": "omanyte", "SLOWPOKE": "slowpoke", "GROWLITHE": "growlithe",
        "JIGGLYPUFF": "jigglypuff", "TAUROS": "tauros", "MILTANK": "miltank", "MAGIKARP": "magikarp", "ODDISH": "oddish", "SQUIRTLE": "squirtle",
-       "WEIRD_TREE": None, "POKEDEX": None, "PAPER": None}
+       "MACHOP": "machop", "WEIRD_TREE": None, "POKEDEX": None, "PAPER": None}
 GYM_STATUE = {"VioletGym": ("VIOLET CITY", "FALKNER"), "AzaleaGym": ("AZALEA TOWN", "BUGSY"), "GoldenrodGym": ("GOLDENROD CITY", "WHITNEY"),
               "EcruteakGym": ("ECRUTEAK CITY", "MORTY"), "CianwoodGym": ("CIANWOOD CITY", "CHUCK"), "OlivineGym": ("OLIVINE CITY", "JASMINE"),
               "MahoganyGym": ("MAHOGANY TOWN", "PRYCE"), "BlackthornGym1F": ("BLACKTHORN CITY", "CLAIR")}
+SKIP_EVENTS = {"EVENT_RADIO_TOWER_ROCKET_TAKEOVER"}
 FACE = {"STANDING_DOWN": "s", "STANDING_UP": "n", "STANDING_LEFT": "w", "STANDING_RIGHT": "e", "SPINRANDOM_FAST": "s", "SPINRANDOM_SLOW": "s", "WANDER": "s",
         "STILL": "s", "WALK_LEFT_RIGHT": "e", "WALK_UP_DOWN": "s", "POKEMON": "s"}
 
@@ -163,7 +202,8 @@ def dehyphen(s):
     def fix(m):
         a, b = m.group(1), m.group(2)
         return (a + b) if (a + b).lower() in CR_WORDS else a + "-" + b
-    return re.sub(r"([A-Za-z]+)-\s*([a-z]+)", fix, s)
+    # ((0.82) Capitals too: "LUCKY NUM- BER".)
+    return re.sub(r"([A-Za-z]+)-\s*([a-z]+|[A-Z]+\b)", fix, s).replace("POKé-MON", "POKéMON")
 
 
 def texts(m):
@@ -310,7 +350,7 @@ def main():
     rooms, doors = {}, {}
     for i, R in enumerate(ROOMS):
         m, rid = R["map"], R["id"]
-        steps = C.steps(m)
+        steps = C.steps(m, R.get("change", ()))
         warps, signs, coords, objs = C.events(m)
         T = texts(m)
         src = open(os.path.join(P, "maps", m + ".asm")).read()
@@ -323,7 +363,7 @@ def main():
         for w in warps:
             to = CONST2ID.get(w["to"])
             side = "n" if w["z"] == 0 else "s" if w["z"] == H - 1 else "w" if w["x"] == 0 else "e" if w["x"] == W - 1 else None
-            ws.append({"x": w["x"], "z": w["z"], "to": to, "kind": "stairs" if to else "exit", "side": side})
+            ws.append({"x": w["x"], "z": w["z"], "to": to, "n": w["n"], "kind": "stairs" if to else "exit", "side": side})
         out, seen_people = [], set()
         for o in objs:
             spr, sc = o["sprite"], o["script"]
@@ -333,6 +373,8 @@ def main():
             if o["kind"] != "ITEMBALL" and (sc in seen_people or who_base in seen_people and o["event"] != "-1"): continue
             seen_people.add(sc); seen_people.add(who_base)
             face = FACE.get(o["move"], "s")
+            # (Who's only there in a part of Johto's story that isn't in the mod: TEAM ROCKET's RADIO TOWER.)
+            if o["event"] in SKIP_EVENTS or o["kind"] == "TRAINER" and R.get("no_trainers"): continue
             if o["kind"] == "ITEMBALL":
                 it = snake(sc.replace(m, "")).strip("_")
                 key = "%s_%s" % (rid, it)
@@ -344,7 +386,7 @@ def main():
                     lines = hgw(first_texts(src, T, sc))
                     out.append({"kind": "thing", "sprite": spr, "x": o["x"], "z": o["z"], "lines": lines or ["..."]})
                     continue
-                out.append({"kind": "mon", "sid": MON[spr], "x": o["x"], "z": o["z"], "face": face, "lines": hgw(first_texts(src, T, sc)) or ["..."]})
+                out.append({"kind": "mon", "sid": R.get("mons", {}).get(spr, MON[spr]), "x": o["x"], "z": o["z"], "face": face, "lines": hgw(first_texts(src, T, sc)) or ["..."]})
                 continue
             if o["kind"] == "TRAINER":
                 body = script_body(src, sc)
@@ -388,6 +430,12 @@ def main():
                 out.append({"kind": "leader", "key": key, "name": "Leader " + cls.title(), "skin": SKIN.get(spr, "leader"), "x": o["x"], "z": o["z"], "face": face, "lines": intro})
                 continue
             lines = hgw(first_texts(src, T, sc)) or ["..."]
+            if sc in R.get("say", {}):
+                # (What they say at this point of the story: these texts of theirs, or these paragraphs of them,
+                # Crystal's words for a paragraph or two of a text.)
+                want = R["say"][sc]
+                lines = [l for w in want for l in (T.get(w.split("#")[0], []) if "#" not in w else [T[w.split("#")[0]][int(w.split("#")[1])]])]
+                if not any("#" in w for w in want): lines = hgw(lines)
             key = "%s_%s" % (rid, snake(sc.replace(m, "").replace("Script", "")).strip("_") or "p%d" % len(out))
             out.append({"kind": "person", "key": key, "skin": SKIN.get(spr, spr.lower()), "name": NAME.get(spr, spr.replace("_", " ").title()), "x": o["x"], "z": o["z"],
                         "face": face, "lines": lines, "sprite": spr, "event": o["event"]})

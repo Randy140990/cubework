@@ -735,4 +735,6 @@
     R.item(F.name, "Crystal's GAME CORNER, a step a block and a half.");
     return R;
   };
+  // (0.82: for the next batches' rooms, rooms82.js.)
+  window.J80H = { people, signs, jHouse, HX, HZ, HOUSE_DOOR };
 })();

@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/ar_basalt","ar_basalt":"retromon:block/interior/ar_basalt"},"elements":[{"from":[12.079,16,13.323],"to":[16.0,16,16.0],"faces":{"down":{"uv":[0,0,16,16],"texture":"#ar_basalt","tintindex":144064064}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/jrt_part","jrt_part":"retromon:block/interior/jrt_part"},"elements":[{"from":[16,0.0,0.0],"to":[16,6.4,8.0],"faces":{"west":{"uv":[0.0,2.4,2.0,4.0],"texture":"#jrt_part"}}}]}

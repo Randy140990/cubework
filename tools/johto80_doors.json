@@ -552,5 +552,242 @@
    0
   ],
   "place": "goldenrod_city"
+ },
+ "goldenrod_pp_speech_house": {
+  "room": "goldenrod_pp_speech_house",
+  "door": [
+   [
+    -2059,
+    21,
+    669
+   ],
+   [
+    -2058,
+    21,
+    669
+   ]
+  ],
+  "face": "n",
+  "origin": [
+   23616,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_dept_store_1f": {
+  "room": "goldenrod_dept_store_1f",
+  "door": [
+   [
+    -2089,
+    21,
+    722
+   ],
+   [
+    -2088,
+    21,
+    722
+   ],
+   [
+    -2087,
+    21,
+    722
+   ],
+   [
+    -2086,
+    21,
+    722
+   ],
+   [
+    -2085,
+    21,
+    722
+   ],
+   [
+    -2084,
+    21,
+    722
+   ],
+   [
+    -2083,
+    21,
+    722
+   ],
+   [
+    -2082,
+    21,
+    722
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   23680,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_dept_store_2f": {
+  "room": "goldenrod_dept_store_2f",
+  "door": null,
+  "inside": "goldenrod_dept_store_1f",
+  "origin": [
+   23744,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_dept_store_3f": {
+  "room": "goldenrod_dept_store_3f",
+  "door": null,
+  "inside": "goldenrod_dept_store_1f",
+  "origin": [
+   23808,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_dept_store_4f": {
+  "room": "goldenrod_dept_store_4f",
+  "door": null,
+  "inside": "goldenrod_dept_store_1f",
+  "origin": [
+   23872,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_dept_store_5f": {
+  "room": "goldenrod_dept_store_5f",
+  "door": null,
+  "inside": "goldenrod_dept_store_1f",
+  "origin": [
+   23936,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_dept_store_6f": {
+  "room": "goldenrod_dept_store_6f",
+  "door": null,
+  "inside": "goldenrod_dept_store_1f",
+  "origin": [
+   24000,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_dept_store_elevator": {
+  "room": "goldenrod_dept_store_elevator",
+  "door": null,
+  "inside": "goldenrod_dept_store_1f",
+  "origin": [
+   24064,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "goldenrod_dept_store_b1f": {
+  "room": "goldenrod_dept_store_b1f",
+  "door": null,
+  "inside": "goldenrod_dept_store_1f",
+  "origin": [
+   24128,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "radio_tower_1f": {
+  "room": "radio_tower_1f",
+  "door": [
+   [
+    -2138,
+    22,
+    706
+   ],
+   [
+    -2137,
+    22,
+    706
+   ],
+   [
+    -2136,
+    22,
+    706
+   ],
+   [
+    -2135,
+    22,
+    706
+   ],
+   [
+    -2134,
+    22,
+    706
+   ],
+   [
+    -2133,
+    22,
+    706
+   ]
+  ],
+  "face": "n",
+  "origin": [
+   24192,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "radio_tower_2f": {
+  "room": "radio_tower_2f",
+  "door": null,
+  "inside": "radio_tower_1f",
+  "origin": [
+   24256,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "radio_tower_3f": {
+  "room": "radio_tower_3f",
+  "door": null,
+  "inside": "radio_tower_1f",
+  "origin": [
+   24320,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "radio_tower_4f": {
+  "room": "radio_tower_4f",
+  "door": null,
+  "inside": "radio_tower_1f",
+  "origin": [
+   24384,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
+ },
+ "radio_tower_5f": {
+  "room": "radio_tower_5f",
+  "door": null,
+  "inside": "radio_tower_1f",
+  "origin": [
+   24448,
+   64,
+   0
+  ],
+  "place": "goldenrod_city"
  }
 }

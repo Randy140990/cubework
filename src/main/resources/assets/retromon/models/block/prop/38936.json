@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/tv_field_celadon","tv_field_celadon":"retromon:block/interior/tv_field_celadon"},"elements":[{"from":[0.0,0,0.0],"to":[16.0,0,16.0],"faces":{"up":{"uv":[3.0,9.0,4.0,10.0],"texture":"#tv_field_celadon"}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/ball","ball":"retromon:block/interior/ball"},"elements":[{"from":[1.984,16,1.984],"to":[6.016,16,6.016],"faces":{"down":{"uv":[0.0,0.0,16.0,16.0],"texture":"#ball"}}}]}

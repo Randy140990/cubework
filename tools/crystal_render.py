@@ -37,7 +37,9 @@ def consts(m):
     for c in (snake(m).upper(), re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "_", m).upper()):
         # (the constants spell numbers apart: SPROUT_TOWER_1F, ROUTE_35_NATIONAL_PARK_GATE.)
         c = re.sub(r"(\d+)_F\b", r"\1F", re.sub(r"([A-Z])(\d)", r"\1_\2", c))
-        if c not in out: out.append(c)
+        # (a basement: B1F, not B_1F)
+        for v in (c, re.sub(r"_B_(\d+F)\b", r"_B\1", c)):
+            if v not in out: out.append(v)
     return out
 
 
@@ -90,9 +92,11 @@ def load(m):
     return ts, w, h, list(blk), meta
 
 
-def steps(m):
-    """Each step's (block id, quadrant, collision, its four tile ids): rows of a (2w x 2h) grid."""
+def steps(m, change=()):
+    """Each step's (block id, quadrant, collision, its four tile ids): rows of a (2w x 2h) grid. change: the map's
+    changeblocks to make first (its script's: x and y in steps, the new block), as the map is at that point of the story."""
     ts, w, h, blk, meta = load(m)
+    for x, y, b in change: blk[(y // 2) * w + x // 2] = b
     coll = collision(ts)
     out = []
     for sy in range(h * 2):

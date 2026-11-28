@@ -57,12 +57,17 @@ public final class JohtoRooms {
 					List.of("Have you seen that wiggly tree that's growing on ROUTE 36?", "My little sister got all excited and went to see it...",
 							"I'm worried... Isn't it dangerous?"))));
 
-	/** The trades: what each trader wants for theirs (Crystal's), and the name it comes with. */
-	public static final Map<String, String> WANTS = Map.of("onix_trade", "bellsprout");
-	public static final Map<String, String> NICKS = Map.of("onix_trade", "ROCKY");
+	/**
+	 * The trades: what each trader wants for theirs, and the name it comes with. ((0.82) The DEPT. STORE 5F's MIKE:
+	 * HeartGold's trade, his MACHOP for a DROWZEE (Crystal's was for an ABRA).)
+	 */
+	public static final Map<String, String> WANTS = Map.of("onix_trade", "bellsprout", "machop_trade", "drowzee");
+	public static final Map<String, String> NICKS = Map.of("onix_trade", "ROCKY", "machop_trade", "MUSCLE");
 	private static final Map<String, String[]> TRADERS = Map.of("violet_kyles_house_kyle",
 			new String[] {"onix_trade", "I collect POKéMON. Do you have a BELLSPROUT? Want to trade it for my ONIX?",
-					"How is that ROCKY I traded you doing? Your BELLSPROUT's so cute!"});
+					"How is that ROCKY I traded you doing? Your BELLSPROUT's so cute!"},
+			"goldenrod_dept_store_5f_mike", new String[] {"machop_trade", "I collect POKéMON. Do you have a DROWZEE? Want to trade it for my MACHOP?",
+					"Hi, how's my old MACHOP doing?"});
 
 	/** True if it was one of theirs (and it's been seen to). */
 	public static boolean talk(ServerPlayer p, Npc n, PlayerData d) {
@@ -160,6 +165,38 @@ public final class JohtoRooms {
 							"Good luck!"));
 				} else lines.addAll(List.of("...Hmm. If it doesn't come to trust you some more, it could be tough going.", "Trust is the tie that binds POKéMON and trainers."));
 				Game.dialogue(p, n, "talk", Game.fill(p, lines));
+				return true;
+			}
+			case "goldenrod_dept_store_5f_receptionist" -> {
+				// (0.82) The DEPT. STORE 5F's receptionist (HeartGold's words): she looks at your first POKéMON. One very
+				// attached to you (its friendship 150 or more) gets TM27 RETURN; one that isn't (under 50), TM21
+				// FRUSTRATION; once. (Crystal and HeartGold have her in on Sundays only: the mod has no days of the week.)
+				Mon m = d.party.isEmpty() ? null : d.party.get(0);
+				if (m == null || d.statics.contains("gift:" + key)) {
+					Game.dialogue(p, n, "talk", List.of("There are sure to be TMs that are just perfect for your POKéMON."));
+					return true;
+				}
+				List<String> lines = new ArrayList<>(List.of("Hello. Oh, your POKéMON..."));
+				String tm = m.friendship >= 150 ? "tm_return" : m.friendship < 50 ? "tm_frustration" : null;
+				if (tm == null) lines.addAll(List.of("It's adorable!", "You should teach it good TM moves."));
+				else {
+					d.statics.add("gift:" + key);
+					d.give(tm, 1);
+					Game.sync(p);
+					lines.addAll(tm.equals("tm_return") ? List.of("It's very attached to you.", "This move should be perfect for a pair like you.")
+							: List.of("It looks a little bit evil.", "How about this TM for it?"));
+					Item it = Item.find(tm);
+					lines.add("{player} received " + (it == null ? tm.toUpperCase() : it.name()) + "!");
+				}
+				Game.dialogue(p, n, "talk", Game.fill(p, lines));
+				return true;
+			}
+			case "radio_tower_2f_black_belt1" -> {
+				// (0.82) By the RADIO TOWER's stairs up: they're shut till TEAM ROCKET have come and gone (Crystal's story,
+				// not in the mod; the GLACIERBADGE stands for it: Game.meets("radio_tower_open")). HeartGold's words.
+				Game.dialogue(p, n, "talk", d.badges.contains("GLACIERBADGE")
+						? List.of("Feel free to look around anywhere.", "The Director is nice again, just as he was before.")
+						: List.of("Sorry. Authorized personnel only beyond this point.", "It wasn't that way before. There's something wrong with the Director..."));
 				return true;
 			}
 			default -> {
