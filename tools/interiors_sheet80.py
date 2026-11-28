@@ -286,25 +286,26 @@ def main():
     ol = "Olivine City"
     add(J_, ol, "Pokémon Center", "", "Pokémon Center", IN, "center", mod("center", "olivine_city_center"))
     add(J_, ol, "Poké Mart", "", "Poké Mart", IN, "mart", mod("mart", "olivine_city_mart"))
-    add(J_, ol, "Olivine Café", "", "Cafe", NEW, "olivine_cafe", hg("MAP_OLIVINE_CAFE"), "HM STRENGTH.")
-    add(J_, ol, "Northwest house", "The GOOD ROD", "House", NEW, "olivine_good_rod_house", hg("MAP_OLIVINE_NORTHWEST_HOUSE"))
-    add(J_, ol, "North house", "Tim's", "House", NEW, "olivine_tims_house", hg("MAP_OLIVINE_NORTH_HOUSE"))
-    add(J_, ol, "Northeast house", "", "House", NEW, "olivine_punishment_house", hg("MAP_OLIVINE_NORTHEAST_HOUSE"))
+    add(J_, ol, "Olivine Café", "", "Cafe", NEW, "olivine_cafe", hg("MAP_OLIVINE_CAFE"), "HM04 STRENGTH (if you haven't it from Kanto).")
+    add(J_, ol, "Northwest house", "The GOOD ROD", "House", NEW, "olivine_good_rod_house", hg("MAP_OLIVINE_NORTHWEST_HOUSE"), "The GOOD ROD (if you haven't it from Kanto).")
+    add(J_, ol, "North house", "The KRABBY trade", "House", NEW, "olivine_tims_house", hg("MAP_OLIVINE_NORTH_HOUSE"), "HeartGold's trade: a VOLTORB, BILLY, for a KRABBY.")
+    add(J_, ol, "Northeast house", "Talk of the islands", "House", NEW, "olivine_punishment_house", hg("MAP_OLIVINE_NORTHEAST_HOUSE"))
     add(J_, ol, "Glitter Lighthouse", "1F", "Lighthouse", NEW, "olivine_lighthouse_1f", blocks(-2223, -2221, 30, 585), "Your black glass doorway.")
-    for f in "23456": add(J_, ol, "Glitter Lighthouse", f + "F", "Lighthouse", NEW, "olivine_lighthouse_%sf" % f, "(upstairs)", "Jasmine and the sick AMPHAROS." if f == "6" else "")
-    add(J_, ol, "Olivine Gym", "Jasmine", "Gym", NEW, "olivine_gym", hg("MAP_OLIVINE_GYM"), "MINERALBADGE.")
+    for f in "23456": add(J_, ol, "Glitter Lighthouse", f + "F", "Lighthouse", NEW, "olivine_lighthouse_%sf" % f, "(upstairs)",
+                          "JASMINE and AMPHY, her sick AMPHAROS: she asks you for medicine from Cianwood." if f == "6" else "The holes drop you to the floor below." if f != "2" else "")
+    add(J_, ol, "Olivine Gym", "Jasmine", "Gym", NEW, "olivine_gym", hg("MAP_OLIVINE_GYM"), "MINERALBADGE and TM23 IRON TAIL. She's here once AMPHY's well.")
     add(J_, ol, "Port", "The S.S. Aqua's dock", "Port", NOMAP, "", "", "I couldn't find its door on your map.")
     add(J_, ol, "S.S. Aqua", "Its decks and cabins", "Ship", NOMAP, "", "", "Comes with the port.")
     add(J_, "Routes 40 and 41", "Battle Frontier gate", "", "Gate", LEFT, "", "", "HeartGold's own: the Battle Frontier.")
     add(J_, "Routes 40 and 41", "Whirl Islands", "", "Cave", CAVE, "", "")
     cw = "Cianwood City"
     add(J_, cw, "Pokémon Center", "", "Pokémon Center", IN, "center", mod("center", "cianwood_city_center"))
-    add(J_, cw, "Cianwood Gym", "Chuck", "Gym", NEW, "cianwood_gym", hg("MAP_CIANWOOD_GYM"), "STORMBADGE: the boulders.")
-    add(J_, cw, "Pharmacy", "", "Shop", NEW, "cianwood_pharmacy", hg("MAP_CIANWOOD_PHARMACY"), "The SECRETPOTION.")
-    add(J_, cw, "Kirk's house", "Mania's in Gen 2", "House", NEW, "manias_house", hg("MAP_CIANWOOD_KIRKS_HOUSE"), "Lend him your SHUCKLE.")
-    add(J_, cw, "Central house", "Talk of the legend", "House", NEW, "cianwood_lugia_house", hg("MAP_CIANWOOD_CENTRAL_HOUSE"), chk)
+    add(J_, cw, "Cianwood Gym", "Chuck", "Gym", NEW, "cianwood_gym", hg("MAP_CIANWOOD_GYM"), "STORMBADGE and TM01 DYNAMICPUNCH. Its STRENGTH boulders.")
+    add(J_, cw, "Pharmacy", "", "Shop", NEW, "cianwood_pharmacy", hg("MAP_CIANWOOD_PHARMACY"), "The SECRETPOTION for AMPHY; a medicine shop.")
+    add(J_, cw, "Kirk's house", "Mania's in Gen 2", "House", NEW, "manias_house", hg("MAP_CIANWOOD_KIRKS_HOUSE"), "He lends you his SHUCKLE, SHUCKIE.")
+    add(J_, cw, "Central house", "Talk of the legend", "House", NOMAP, "", "", "I couldn't find its door on your map.")
     add(J_, cw, "Cameron's house", "The photo studio in Gen 2", "House", NEW, "cianwood_photo_studio", hg("MAP_CIANWOOD_CAMERONS_HOUSE"))
-    add(J_, cw, "North house", "The Poké Seer", "House", NEW, "poke_seers_house", hg("MAP_CIANWOOD_NORTH_HOUSE"))
+    add(J_, cw, "North house", "The old man by the sea", "House", NEW, "cianwood_north_house", hg("MAP_CIANWOOD_NORTH_HOUSE"), "HeartGold's old man (Crystal's POKé SEER lived here).")
     add(J_, cw, "Cliff Edge Gate", "", "Gate", NOMAP, "", "", "You're rebuilding it.")
     add(J_, "Routes 47 and 48", "Safari Zone gate", "", "Gate", NOMAP, "", "", "Not on the map yet, as you said.")
     add(J_, "Route 42", "Route 42 gate", "Ecruteak City to Route 42", "Gate", IN, "jgate_r42", door_of("jgate_r42"))
@@ -363,6 +364,9 @@ BUILT = {
     "0.84.0": ["burned_tower_1f", "burned_tower_b1f", "dance_theater", "ecruteak_gym", "ecruteak_lugia_house", "ecruteak_itemfinder_house", "tin_tower_1f",
                "tin_tower_2f", "tin_tower_3f", "tin_tower_4f", "tin_tower_5f", "tin_tower_6f", "tin_tower_7f", "tin_tower_8f", "tin_tower_9f", "route39_farmhouse",
                "route39_barn"],
+    "0.85.0": ["olivine_cafe", "olivine_good_rod_house", "olivine_tims_house", "olivine_punishment_house", "olivine_lighthouse_1f", "olivine_lighthouse_2f",
+               "olivine_lighthouse_3f", "olivine_lighthouse_4f", "olivine_lighthouse_5f", "olivine_lighthouse_6f", "olivine_gym", "cianwood_gym", "cianwood_pharmacy",
+               "manias_house", "cianwood_photo_studio", "cianwood_north_house"],
     "0.83.0": ["goldenrod_underground_north", "goldenrod_underground_south", "goldenrod_underground", "goldenrod_underground_basement",
                "goldenrod_underground_switch_room", "goldenrod_underground_warehouse"],
 }

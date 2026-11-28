@@ -1227,5 +1227,317 @@
    0
   ],
   "place": "route_39"
+ },
+ "olivine_cafe": {
+  "room": "olivine_cafe",
+  "door": [
+   [
+    -2312,
+    20,
+    567
+   ],
+   [
+    -2311,
+    20,
+    567
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   25984,
+   64,
+   0
+  ],
+  "place": "olivine_city"
+ },
+ "olivine_good_rod_house": {
+  "room": "olivine_good_rod_house",
+  "door": [
+   [
+    -2289,
+    20,
+    549
+   ],
+   [
+    -2288,
+    20,
+    549
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   26048,
+   64,
+   0
+  ],
+  "place": "olivine_city"
+ },
+ "olivine_tims_house": {
+  "room": "olivine_tims_house",
+  "door": [
+   [
+    -2259,
+    24,
+    534
+   ],
+   [
+    -2258,
+    24,
+    534
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   26112,
+   64,
+   0
+  ],
+  "place": "olivine_city"
+ },
+ "olivine_punishment_house": {
+  "room": "olivine_punishment_house",
+  "door": [
+   [
+    -2241,
+    24,
+    534
+   ],
+   [
+    -2240,
+    24,
+    534
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   26176,
+   64,
+   0
+  ],
+  "place": "olivine_city"
+ },
+ "olivine_lighthouse_1f": {
+  "room": "olivine_lighthouse_1f",
+  "door": [
+   [
+    -2223,
+    30,
+    585
+   ],
+   [
+    -2222,
+    30,
+    585
+   ],
+   [
+    -2221,
+    30,
+    585
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   26240,
+   64,
+   0
+  ],
+  "place": "olivine_city"
+ },
+ "olivine_lighthouse_2f": {
+  "room": "olivine_lighthouse_2f",
+  "door": null,
+  "inside": "olivine_lighthouse_1f",
+  "origin": [
+   26304,
+   64,
+   0
+  ],
+  "place": "olivine_city"
+ },
+ "olivine_lighthouse_3f": {
+  "room": "olivine_lighthouse_3f",
+  "door": null,
+  "inside": "olivine_lighthouse_1f",
+  "origin": [
+   26368,
+   64,
+   0
+  ],
+  "place": "olivine_city"
+ },
+ "olivine_lighthouse_4f": {
+  "room": "olivine_lighthouse_4f",
+  "door": null,
+  "inside": "olivine_lighthouse_1f",
+  "origin": [
+   26432,
+   64,
+   0
+  ],
+  "place": "olivine_city"
+ },
+ "olivine_lighthouse_5f": {
+  "room": "olivine_lighthouse_5f",
+  "door": null,
+  "inside": "olivine_lighthouse_1f",
+  "origin": [
+   26496,
+   64,
+   0
+  ],
+  "place": "olivine_city"
+ },
+ "olivine_lighthouse_6f": {
+  "room": "olivine_lighthouse_6f",
+  "door": null,
+  "inside": "olivine_lighthouse_1f",
+  "origin": [
+   26560,
+   64,
+   0
+  ],
+  "place": "olivine_city"
+ },
+ "olivine_gym": {
+  "room": "olivine_gym",
+  "door": [
+   [
+    -2298,
+    20,
+    528
+   ],
+   [
+    -2297,
+    20,
+    528
+   ],
+   [
+    -2296,
+    20,
+    528
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   26624,
+   64,
+   0
+  ],
+  "place": "olivine_city"
+ },
+ "cianwood_gym": {
+  "room": "cianwood_gym",
+  "door": [
+   [
+    -2546,
+    19,
+    762
+   ],
+   [
+    -2545,
+    19,
+    762
+   ],
+   [
+    -2544,
+    19,
+    762
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   26688,
+   64,
+   0
+  ],
+  "place": "cianwood_city"
+ },
+ "cianwood_pharmacy": {
+  "room": "cianwood_pharmacy",
+  "door": [
+   [
+    -2530,
+    19,
+    779
+   ],
+   [
+    -2529,
+    19,
+    779
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   26752,
+   64,
+   0
+  ],
+  "place": "cianwood_city"
+ },
+ "manias_house": {
+  "room": "manias_house",
+  "door": [
+   [
+    -2549,
+    19,
+    779
+   ],
+   [
+    -2548,
+    19,
+    779
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   26816,
+   64,
+   0
+  ],
+  "place": "cianwood_city"
+ },
+ "cianwood_photo_studio": {
+  "room": "cianwood_photo_studio",
+  "door": [
+   [
+    -2516,
+    19,
+    762
+   ],
+   [
+    -2515,
+    19,
+    762
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   26880,
+   64,
+   0
+  ],
+  "place": "cianwood_city"
+ },
+ "cianwood_north_house": {
+  "room": "cianwood_north_house",
+  "door": [
+   [
+    -2559,
+    19,
+    722
+   ],
+   [
+    -2558,
+    19,
+    722
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   26944,
+   64,
+   0
+  ],
+  "place": "cianwood_city"
  }
 }

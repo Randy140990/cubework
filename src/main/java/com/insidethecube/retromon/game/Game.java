@@ -3878,6 +3878,11 @@ public final class Game {
 			dialogue(p, null, "vending", List.of("A vending machine!", "What does it have?"), t);
 			return;
 		}
+		// (0.85) AMPHY, the GLITTER LIGHTHOUSE's sick AMPHAROS.
+		if (use.equals("amphy")) {
+			JohtoRooms.amphy(p);
+			return;
+		}
 		// (0.84) MOOMOO, MOOMOO FARM's sick MILTANK: a BERRY for it?
 		if (use.equals("moomoo")) {
 			JohtoRooms.moomoo(p);
@@ -4337,6 +4342,8 @@ public final class Game {
 	static void talkBattle(ServerPlayer p, Npc n, Trainers.Trainer t) {
 		CompoundTag extra = new CompoundTag();
 		extra.putString("trainer", t.key());
+		// (0.85) CHUCK smashes the boulder beside him first ("Watch this! ... Urggh! ... Oooarrgh!").
+		if (t.key().equals("cianwood_gym_leader")) Boulders.smash(p, Boulders.CHUCKS);
 		dialogue(p, n, "battle", fill(p, t.before().isEmpty() ? List.of(t.title() + " wants to battle!") : t.before()), extra);
 	}
 

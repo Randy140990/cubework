@@ -161,13 +161,58 @@ ROOMS = [
                 "Route39BarnRefusedBerryText", "Route39BarnTwinMoomooIsSickText", "Route39BarnTwinWereFeedingMoomooText"],
          crystal=["Route39BarnAskGiveBerryText", "Route39BarnGaveBerryText", "Route39BarnLittleHealthierText", "Route39BarnQuiteHealthyText",
                   "Route39BarnTotallyHealthyText", "Route39BarnNoBerriesText", "Route39BarnRefusedBerryText", "Route39BarnTwinMoomooIsSickText"]),
+    # --- Batch 6: Olivine (the CAFE, its three houses, the GLITTER LIGHTHOUSE, the GYM) and Cianwood (the GYM, the
+    # PHARMACY, MANIA's house, the photo studio, the POKé SEER) ---
+    dict(id="olivine_cafe", map="OlivineCafe", name="Olivine Café", floor="Olivine City", group="Olivine City", build="house", hg="MAP_OLIVINE_CAFE",
+         door=dict(x0=-2312, x1=-2311, y=20, z=567), face="s", texts=["OlivineCafeStrengthSailorText", "OlivineCafeStrengthSailorText_GotStrength"],
+         crystal=["OlivineCafeStrengthSailorText"]),
+    dict(id="olivine_good_rod_house", map="OlivineGoodRodHouse", name="Olivine house", floor="The GOOD ROD", group="Olivine City", build="house",
+         hg="MAP_OLIVINE_NORTHWEST_HOUSE", face="s", texts=["OfferGoodRodText", "GiveGoodRodText", "GaveGoodRodText", "DontWantGoodRodText", "HaveGoodRodText"]),
+    # (HeartGold's trade here: its KRABBY for a VOLTORB, BILLY (Crystal's TIM's was VOLTY); HeartGold's words.)
+    dict(id="olivine_tims_house", map="OlivineTimsHouse", name="Olivine house", floor="The KRABBY trade", group="Olivine City", build="house",
+         hg="MAP_OLIVINE_NORTH_HOUSE", face="s", lines={"Tim": ["Hi, I'm looking for this POKéMON.", "If you have a KRABBY, would you trade it for my VOLTORB?"]}),
+    dict(id="olivine_punishment_house", map="OlivinePunishmentSpeechHouse", name="Olivine house", floor="Talk of a punishment", group="Olivine City",
+         build="house", hg="MAP_OLIVINE_NORTHEAST_HOUSE", face="s"),
+    dict(id="olivine_lighthouse_1f", map="OlivineLighthouse1F", name="Glitter Lighthouse", floor="1F", group="Olivine City", build="tower",
+         hg="MAP_OLIVINE_LIGHTHOUSE_1F", door=dict(x0=-2223, x1=-2221, y=30, z=585), face="s"),
+] + [dict(id="olivine_lighthouse_%df" % f, map="OlivineLighthouse%dF" % f, name="Glitter Lighthouse", floor="%dF" % f, group="Olivine City", build="tower",
+          hg="MAP_OLIVINE_LIGHTHOUSE_%dF" % f, inside="olivine_lighthouse_1f",
+          # (SAILOR HUEY's after-battle words: Crystal's, the ones it doesn't use (its own are his phone number's).)
+          **(dict(after={"HUEY1": "SailorHueyUnusedText"}) if f == 2 else {}),
+          # (JASMINE and AMPHY, its sick AMPHAROS: their words at each turn, for JohtoRooms.)
+          **(dict(mons={"MONSTER": "ampharos"}, texts=["JasmineCianwoodPharmacyText", "JasmineGetSomeMedicineText", "JasmineCureAmphyText", "PlayerHandedSecretpotionText",
+                                                       "JasmineDontBeOffendedText", "JasmineAmphyHowAreYouFeelingText", "AmphyPaluPaluluText", "JasmineThankYouText",
+                                                       "JasmineISeeText", "JasmineAmphyHangOnText", "AmphyPalPalooText", "AmphyBreathingLaboredText"],
+                  say={"OlivineLighthouseJasmine": ["JasmineCianwoodPharmacyText"]}) if f == 6 else {}))
+   for f in range(2, 7)] + [
+    dict(id="olivine_gym", map="OlivineGym", name="Olivine Gym", floor="Olivine City", group="Olivine City", build="grid", hg="MAP_OLIVINE_GYM", face="s",
+         texts=["OlivineGymGuideText", "OlivineGymGuideWinText", "OlivineGymGuidePreText"], say={"OlivineGymGuideScript": ["OlivineGymGuidePreText"]}),
+    dict(id="cianwood_gym", map="CianwoodGym", name="Cianwood Gym", floor="Cianwood City", group="Cianwood City", build="grid", hg="MAP_CIANWOOD_GYM", face="s"),
+    dict(id="cianwood_pharmacy", map="CianwoodPharmacy", name="Cianwood Pharmacy", floor="Cianwood City", group="Cianwood City", build="house",
+         hg="MAP_CIANWOOD_PHARMACY", face="s", texts=["PharmacistGiveSecretpotionText", "PharmacistDescribeSecretpotionText"],
+         lines={"CianwoodPharmacist": ["What's up? Need some medicine?"]}),
+    # (HeartGold's KIRK, Crystal's MANIA: his SHUCKLE, SHUCKIE, to look after.)
+    dict(id="manias_house", map="ManiasHouse", name="Kirk's house", floor="Cianwood City", group="Cianwood City", build="house", hg="MAP_CIANWOOD_KIRKS_HOUSE",
+         face="s", names={"ManiaScript": "Kirk"}, texts=["ManiaText_AskLookAfterShuckle", "ManiaText_TakeCareOfShuckle", "ManiaText_PartyFull", "ManiaText_IfHeComesBack", "ManiaText_CanIHaveMyMonBack",
+                          "ManiaText_ThankYou", "ManiaText_ShuckleNotThere", "ManiaText_ShuckleLikesYou", "ManiaText_SameAsBeingRobbed", "ManiaText_HappinessSpeech",
+                          "ManiaText_ShuckleIsYourLastMon"]),
+    dict(id="cianwood_photo_studio", map="CianwoodPhotoStudio", name="Cameron's house", floor="Cianwood City", group="Cianwood City", build="house",
+         hg="MAP_CIANWOOD_CAMERONS_HOUSE", face="s", texts=["CianwoodPhotoStudioFishingGuruText_Question", "CianwoodPhotoStudioFishingGuruText_Yes",
+                                                             "CianwoodPhotoStudioFishingGuruText_No"]),
+    # (HeartGold's north house: an old man by the sea, a TRAINER once (Crystal's POKé SEER lived here); his own words,
+    # HeartGold's. Crystal's house layout.)
+    dict(id="cianwood_north_house", map="PokeSeersHouse", name="Cianwood house", floor="The old man by the sea", group="Cianwood City", build="house",
+         hg="MAP_CIANWOOD_NORTH_HOUSE", face="s", skins={"SeerScript": "old_man"}, names={"SeerScript": "Old man"},
+         lines={"SeerScript": ["I don't remember the last time someone came to visit me.", "When I was young, I was a POKéMON Trainer, too.",
+                               "I tried to reach the tower and dive into the ocean.", "I put a lot of effort into many things.",
+                               "Well, I take things easy now, listening to the waves and winds on this beach."]}),
 ]
 BY_MAP = {r["map"]: r for r in ROOMS}
 # Where each place's rooms go in the interiors (past every other place: the MAGNET TRAIN's ride ends at x 21568).
 ORIGIN0, ORIGIN_STEP = 22016, 64
 PLACE_OF = {"Route 28": "route_28", "Route 26": "route_26", "Route 27": "route_27", "New Bark Town": "new_bark_town", "Cherrygrove City": "cherrygrove_city",
             "Route 30": "route_30", "Violet City": "violet_city", "Ruins of Alph": "ruins_of_alph_outside", "Azalea Town": "azalea_town", "Route 34": "route_34",
-            "Goldenrod City": "goldenrod_city", "Ecruteak City": "ecruteak_city", "Route 39": "route_39"}
+            "Goldenrod City": "goldenrod_city", "Ecruteak City": "ecruteak_city", "Route 39": "route_39", "Olivine City": "olivine_city", "Cianwood City": "cianwood_city"}
 
 SKIN = {"YOUNGSTER": "youngster", "LASS": "lass", "TEACHER": "teacher", "GRANNY": "granny", "GRAMPS": "gramps", "POKEFAN_M": "pokefan", "POKEFAN_F": "pokefan_f",
         "COOLTRAINER_F": "cooltrainer_f", "COOLTRAINER_M": "cooltrainer_m", "BUG_CATCHER": "bug_catcher", "GENTLEMAN": "mr_pokemon", "OAK": "oak",
@@ -478,6 +523,7 @@ def main():
                 am = re.search(r"\." + after_lab + r":(.*?)(?:\n\w|\Z)", rest, re.S)
                 wm = re.search(r"writetext (\w+)", am.group(1)) if am else None
                 after_l = wm.group(1) if wm else beat_l
+                after_l = R.get("after", {}).get(who, after_l)
                 wn = who[len(cls) + 1:] if who.startswith(cls + "_") else who
                 key = "%s_%s_%s" % (rid, cls.lower(), wn.lower())
                 disp = {"AMYANDMAY1": "AMY & MAY", "AMYANDMAY2": "AMY & MAY"}.get(wn, re.sub(r"\d+$", "", wn).replace("_", " "))
@@ -498,11 +544,16 @@ def main():
                 cls, who = lt.groups()
                 key = "%s_leader" % rid
                 labs = re.findall(r"writetext (\w+)", body)
-                intro = hgw(T.get(labs[0], ["..."]))
+                # ((0.85) Everything they say before the battle (CHUCK's three, his boulder between them), then the BADGE,
+                # then the rest.)
+                wl = body.index("winlosstext")
+                pre = re.findall(r"writetext (\w+)", body[:wl]) or labs[:1]
+                post = re.findall(r"writetext (\w+)", body[wl:])
+                intro = [l for lab in pre for l in hgw(T.get(lab, ["..."]))]
                 win = hgw(T.get(re.search(r"winlosstext (\w+)", body).group(1), ["..."]))
-                got = [l for lab in labs[1:2] for l in hgw(T.get(lab, []))]
+                got = [l for lab in post[0:1] for l in hgw(T.get(lab, []))]
                 # (Crystal's words for the TM: HeartGold's leaders give HeartGold's TMs.)
-                after = tidy([l for lab in labs[2:] for l in T.get(lab, [])])
+                after = tidy([l for lab in post[1:] for l in T.get(lab, [])])
                 badge = re.search(r"setflag ENGINE_(\w+)", body).group(1)
                 mons = party_of(cls, who)
                 if key not in have_t:
@@ -518,8 +569,11 @@ def main():
                 want = R["say"][sc]
                 lines = [l for w in want for l in (T.get(w.split("#")[0], []) if "#" not in w else [T[w.split("#")[0]][int(w.split("#")[1])]])]
                 if not any("#" in w for w in want): lines = hgw(lines)
+            # ((0.85) HeartGold's own words for one of HeartGold's own people (its old man in CIANWOOD), their look and name.)
+            if sc in R.get("lines", {}): lines = R["lines"][sc]
             key = "%s_%s" % (rid, snake(sc.replace(m, "").replace("Script", "")).strip("_") or "p%d" % len(out))
-            out.append({"kind": "person", "key": key, "skin": SKIN.get(spr, spr.lower()), "name": NAME.get(spr, spr.replace("_", " ").title()), "x": o["x"], "z": o["z"],
+            out.append({"kind": "person", "key": key, "skin": R.get("skins", {}).get(sc, SKIN.get(spr, spr.lower())),
+                        "name": R.get("names", {}).get(sc, NAME.get(spr, spr.replace("_", " ").title())), "x": o["x"], "z": o["z"],
                         "face": face, "lines": lines, "sprite": spr, "event": o["event"]})
         sg = []
         for s in signs:

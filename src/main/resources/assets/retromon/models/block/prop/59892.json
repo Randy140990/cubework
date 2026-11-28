@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/steel","steel":"retromon:block/interior/steel"},"elements":[{"from":[14.4,9.92,16],"to":[15.04,10.56,16],"faces":{"north":{"uv":[4.24,1.36,4.4,1.52],"texture":"#steel"}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/ar_crate","ar_crate":"retromon:block/interior/ar_crate"},"elements":[{"from":[6.184,16,0.0],"to":[16.0,16,1.902],"faces":{"down":{"uv":[0,0,16,16],"texture":"#ar_crate","tintindex":144064064}}}]}

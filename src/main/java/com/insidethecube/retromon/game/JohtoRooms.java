@@ -19,7 +19,8 @@ import java.util.Map;
  * (tools/interior/rooms80.js, from Crystal's maps): their gifts (a TM, a BERRY, MR. POKéMON's MYSTERY EGG), once; the
  * ROUTE 26 house's woman who heals your team; ROUTE 27's woman who gives TM37 to a trainer whose POKéMON trusts them;
  * the trades (KYLE's ONIX for a BELLSPROUT). Each by its person's key; their words are HeartGold's where it has them,
- * else Crystal's.
+ * else Crystal's. (0.85) And OLIVINE's and CIANWOOD's: JASMINE and AMPHY, the PHARMACY's SECRETPOTION, HM04, the GOOD ROD,
+ * KIRK's SHUCKIE.
  */
 public final class JohtoRooms {
 	private JohtoRooms() {
@@ -66,13 +67,16 @@ public final class JohtoRooms {
 	 * The trades: what each trader wants for theirs, and the name it comes with. ((0.82) The DEPT. STORE 5F's MIKE:
 	 * HeartGold's trade, his MACHOP for a DROWZEE (Crystal's was for an ABRA).)
 	 */
-	public static final Map<String, String> WANTS = Map.of("onix_trade", "bellsprout", "machop_trade", "drowzee");
-	public static final Map<String, String> NICKS = Map.of("onix_trade", "ROCKY", "machop_trade", "MUSCLE");
+	public static final Map<String, String> WANTS = Map.of("onix_trade", "bellsprout", "machop_trade", "drowzee", "voltorb_trade", "krabby");
+	public static final Map<String, String> NICKS = Map.of("onix_trade", "ROCKY", "machop_trade", "MUSCLE", "voltorb_trade", "BILLY");
 	private static final Map<String, String[]> TRADERS = Map.of("violet_kyles_house_kyle",
 			new String[] {"onix_trade", "I collect POKéMON. Do you have a BELLSPROUT? Want to trade it for my ONIX?",
 					"How is that ROCKY I traded you doing? Your BELLSPROUT's so cute!"},
 			"goldenrod_dept_store_5f_mike", new String[] {"machop_trade", "I collect POKéMON. Do you have a DROWZEE? Want to trade it for my MACHOP?",
-					"Hi, how's my old MACHOP doing?"});
+					"Hi, how's my old MACHOP doing?"},
+			// ((0.85) OLIVINE's north house: HeartGold's, its VOLTORB, BILLY, for a KRABBY (Crystal's TIM's was VOLTY).)
+			"olivine_tims_house_tim", new String[] {"voltorb_trade", "Hi, I'm looking for this POKéMON. If you have a KRABBY, would you trade it for my VOLTORB?",
+					"Hi! The KRABBY you traded me is doing great!"});
 
 	/** True if it was one of theirs (and it's been seen to). */
 	public static boolean talk(ServerPlayer p, Npc n, PlayerData d) {
@@ -281,9 +285,105 @@ public final class JohtoRooms {
 								"So, how about it?"), t);
 				return true;
 			}
+			case "olivine_cafe_strength_sailor" -> {
+				// (0.85) The OLIVINE CAFé's SAILOR: HM04 STRENGTH (Crystal's). With it from KANTO already, just what he says
+				// after.
+				List<String> lines = new ArrayList<>();
+				if (d.statics.add("gift:" + key) && d.count("hm_strength") <= 0) {
+					d.give("hm_strength", 1);
+					Game.sync(p);
+					lines.addAll(words("OlivineCafe", "OlivineCafeStrengthSailorText"));
+					lines.add("{player} received HM04 STRENGTH!");
+				}
+				lines.addAll(words("OlivineCafe", "OlivineCafeStrengthSailorText_GotStrength"));
+				Game.dialogue(p, n, "talk", Game.fill(p, lines));
+				return true;
+			}
+			case "olivine_good_rod_house_good_rod_guru" -> {
+				// (0.85) The GOOD ROD, for a trainer who'd like to fish (his question). With one from KANTO already, how's it going.
+				if (d.statics.contains("gift:" + key) || d.count("good_rod") > 0) Game.dialogue(p, n, "talk", words("OlivineGoodRodHouse", "HaveGoodRodText"));
+				else Game.dialogue(p, n, "goodrod", words("OlivineGoodRodHouse", "OfferGoodRodText"), Game.yesNo());
+				return true;
+			}
+			case "olivine_lighthouse_6f_olivine_lighthouse_jasmine" -> {
+				// (0.85) JASMINE by AMPHY, her sick AMPHAROS, at the top of the LIGHTHOUSE (Crystal's): she asks you for
+				// medicine from CIANWOOD's PHARMACY. Bring her its SECRETPOTION and AMPHY's well, and she goes back to her GYM.
+				if (d.count("secretpotion") > 0) {
+					Game.dialogue(p, n, "amphy_cure", words("OlivineLighthouse6F", "JasmineCureAmphyText"), Game.yesNo());
+					return true;
+				}
+				List<String> lines = new ArrayList<>();
+				if (d.statics.add("jasmine_explained")) lines.addAll(words("OlivineLighthouse6F", "JasmineCianwoodPharmacyText"));
+				lines.addAll(words("OlivineLighthouse6F", "JasmineGetSomeMedicineText"));
+				Game.dialogue(p, n, "talk", lines);
+				return true;
+			}
+			case "olivine_gym_guide" -> {
+				// (0.85) JASMINE's GYM's guide: she's at the LIGHTHOUSE; then what she uses; then, once you've won, that.
+				Game.dialogue(p, n, "talk", words("OlivineGym", d.badges.contains("MINERALBADGE") ? "OlivineGymGuideWinText"
+						: d.statics.contains("amphy_healed") ? "OlivineGymGuideText" : "OlivineGymGuidePreText"));
+				return true;
+			}
+			case "cianwood_pharmacy_cianwood_pharmacist" -> {
+				// (0.85) CIANWOOD's PHARMACY: the SECRETPOTION for AMPHY, once JASMINE's told you about it; else its shop
+				// (Crystal's stock).
+				if (d.statics.contains("jasmine_explained") && !d.statics.contains("amphy_healed") && d.statics.add("gift:" + key)) {
+					d.give("secretpotion", 1);
+					Game.sync(p);
+					List<String> lines = new ArrayList<>(words("CianwoodPharmacy", "PharmacistGiveSecretpotionText"));
+					lines.add("{player} received SECRETPOTION.");
+					lines.addAll(words("CianwoodPharmacy", "PharmacistDescribeSecretpotionText"));
+					Game.dialogue(p, n, "talk", Game.fill(p, lines));
+					return true;
+				}
+				CompoundTag t = new CompoundTag();
+				t.putString("mart", key);
+				Game.dialogue(p, n, "mart", List.of("What's up? Need some medicine?"), t);
+				return true;
+			}
+			case "manias_house_mania" -> {
+				// (0.85) KIRK (HeartGold's; Crystal's MANIA): would you look after his SHUCKLE, SHUCKIE? Another day, he asks
+				// for it back; if it's come to like you (its friendship 150 or more), you keep it.
+				if (d.statics.contains("shuckie_done")) Game.dialogue(p, n, "talk", words("ManiasHouse", "ManiaText_HappinessSpeech"));
+				else if (d.statics.contains("shuckie_lent")) {
+					if (d.statics.contains("shuckie_day:" + day(p))) Game.dialogue(p, n, "talk", words("ManiasHouse", "ManiaText_TakeCareOfShuckle"));
+					else Game.dialogue(p, n, "shuckie_back", words("ManiasHouse", "ManiaText_CanIHaveMyMonBack"), Game.yesNo());
+				} else Game.dialogue(p, n, "shuckie", words("ManiasHouse", "ManiaText_AskLookAfterShuckle"), Game.yesNo());
+				return true;
+			}
+			case "cianwood_photo_studio_fishing_guru" -> {
+				// (0.85) CAMERON's: a photo for a souvenir? (Crystal's took it on its printer; there's no picture to keep here.)
+				Game.dialogue(p, n, "photo", words("CianwoodPhotoStudio", "CianwoodPhotoStudioFishingGuruText_Question"), Game.yesNo());
+				return true;
+			}
 			default -> {
 				return false;
 			}
+		}
+	}
+
+	/**
+	 * (0.85) Whether one of Johto's own people is about, for you (Interiors.people): JASMINE at the LIGHTHOUSE till AMPHY's
+	 * well, and at her GYM from then on; else null (their room's say).
+	 */
+	public static Boolean wants(ServerPlayer p, String key) {
+		if (p == null) return null;
+		PlayerData d = Game.data(p);
+		return switch (key) {
+			case "olivine_lighthouse_6f_olivine_lighthouse_jasmine" -> !d.statics.contains("amphy_healed");
+			case "olivine_gym_leader" -> d.statics.contains("amphy_healed");
+			default -> null;
+		};
+	}
+
+	/** (0.85) AMPHY, at the top of the LIGHTHOUSE: its weak cry, or (once it's well) its happy one. */
+	public static void amphy(ServerPlayer p) {
+		PlayerData d = Game.data(p);
+		if (d.statics.contains("amphy_healed")) Game.message(p, words("OlivineLighthouse6F", "AmphyPaluPaluluText"));
+		else {
+			List<String> lines = new ArrayList<>(words("OlivineLighthouse6F", "AmphyPalPalooText"));
+			lines.addAll(words("OlivineLighthouse6F", "AmphyBreathingLaboredText"));
+			Game.message(p, lines);
 		}
 	}
 
@@ -445,6 +545,80 @@ public final class JohtoRooms {
 				}
 				Game.sync(p);
 				Game.message(p, Game.fill(p, lines));
+				return true;
+			}
+			case "goodrod" -> {
+				if (answered && c == 0 && d.statics.add("gift:olivine_good_rod_house_good_rod_guru")) {
+					d.give("good_rod", 1);
+					Game.sync(p);
+					List<String> lines = new ArrayList<>(words("OlivineGoodRodHouse", "GiveGoodRodText"));
+					lines.add("{player} received GOOD ROD!");
+					lines.addAll(words("OlivineGoodRodHouse", "GaveGoodRodText"));
+					Game.dialogue(p, n, "talk", Game.fill(p, lines));
+				} else Game.dialogue(p, n, "talk", words("OlivineGoodRodHouse", "DontWantGoodRodText"));
+				return true;
+			}
+			case "amphy_cure" -> {
+				// The SECRETPOTION for AMPHY? Then it's well, and JASMINE goes back to her GYM.
+				if (!(answered && c == 0) || d.count("secretpotion") <= 0) {
+					List<String> lines = new ArrayList<>(words("OlivineLighthouse6F", "JasmineISeeText"));
+					lines.addAll(words("OlivineLighthouse6F", "JasmineAmphyHangOnText"));
+					Game.dialogue(p, n, "talk", lines);
+					return true;
+				}
+				d.give("secretpotion", -1);
+				d.statics.add("amphy_healed");
+				Game.sync(p);
+				List<String> lines = new ArrayList<>();
+				for (String l : List.of("PlayerHandedSecretpotionText", "JasmineDontBeOffendedText", "JasmineAmphyHowAreYouFeelingText", "AmphyPaluPaluluText",
+						"JasmineThankYouText")) lines.addAll(words("OlivineLighthouse6F", l));
+				Game.dialogue(p, n, "jasmine_leaves", Game.fill(p, lines));
+				return true;
+			}
+			case "jasmine_leaves" -> {
+				// (Off to her GYM.)
+				if (n != null && n.key().equals("olivine_lighthouse_6f_olivine_lighthouse_jasmine")) n.discard();
+				return true;
+			}
+			case "shuckie" -> {
+				if (!(answered && c == 0)) Game.dialogue(p, n, "talk", words("ManiasHouse", "ManiaText_IfHeComesBack"));
+				else if (d.party.size() >= 6) Game.dialogue(p, n, "talk", words("ManiasHouse", "ManiaText_PartyFull"));
+				else if (d.statics.add("shuckie_lent")) {
+					Mon m = new Mon(com.insidethecube.retromon.engine.Species.get("shuckle"), 15, RNG);
+					m.nickname = "SHUCKIE";
+					d.add(m);
+					d.statics.add("shuckie_day:" + day(p));
+					d.seen.add("shuckle");
+					d.caught.add("shuckle");
+					Game.sync(p);
+					List<String> lines = new ArrayList<>(words("ManiasHouse", "ManiaText_TakeCareOfShuckle"));
+					lines.add("{player} received a POKéMON.");
+					Game.dialogue(p, n, "talk", Game.fill(p, lines));
+				}
+				return true;
+			}
+			case "shuckie_back" -> {
+				if (!(answered && c == 0)) {
+					Game.dialogue(p, n, "talk", words("ManiasHouse", "ManiaText_SameAsBeingRobbed"));
+					return true;
+				}
+				Mon sh = null;
+				for (Mon m : d.party) if (m.species.id().equals("shuckle") && "SHUCKIE".equals(m.nickname)) sh = m;
+				if (sh == null) Game.dialogue(p, n, "talk", words("ManiasHouse", "ManiaText_ShuckleNotThere"));
+				else if (d.party.size() <= 1) Game.dialogue(p, n, "talk", words("ManiasHouse", "ManiaText_ShuckleIsYourLastMon"));
+				else if (sh.friendship >= 150) {
+					d.statics.add("shuckie_done");
+					Game.dialogue(p, n, "talk", words("ManiasHouse", "ManiaText_ShuckleLikesYou"));
+				} else {
+					d.party.remove(sh);
+					d.statics.add("shuckie_done");
+					Game.sync(p);
+					Game.dialogue(p, n, "talk", words("ManiasHouse", "ManiaText_ThankYou"));
+				}
+				return true;
+			}
+			case "photo" -> {
+				Game.dialogue(p, n, "talk", words("CianwoodPhotoStudio", answered && c == 0 ? "CianwoodPhotoStudioFishingGuruText_Yes" : "CianwoodPhotoStudioFishingGuruText_No"));
 				return true;
 			}
 			case "ugswitch" -> {

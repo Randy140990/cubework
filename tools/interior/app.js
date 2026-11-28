@@ -733,6 +733,9 @@ const MENU_ORDER = [
     "jgate_ecruteak", "tin_tower_1f", "tin_tower_2f", "tin_tower_3f", "tin_tower_4f", "tin_tower_5f", "tin_tower_6f", "tin_tower_7f", "tin_tower_8f", "tin_tower_9f",
     "jgate_r38", "jgate_r42"]],
   ["Johto: Route 39", ["route39_farmhouse", "route39_barn"]],
+  ["Johto: Olivine City", ["olivine_cafe", "olivine_good_rod_house", "olivine_tims_house", "olivine_punishment_house", "olivine_lighthouse_1f", "olivine_lighthouse_2f",
+    "olivine_lighthouse_3f", "olivine_lighthouse_4f", "olivine_lighthouse_5f", "olivine_lighthouse_6f", "olivine_gym"]],
+  ["Johto: Cianwood City", ["cianwood_gym", "cianwood_pharmacy", "manias_house", "cianwood_photo_studio", "cianwood_north_house"]],
   ["Johto: Mahogany Town and the Lake of Rage", ["jgate_r43s", "jgate_r43n"]],
   ["Johto: Mt. Silver", ["silver_cave_room_1", "silver_cave_room_2", "silver_cave_room_3", "silver_cave_item_rooms"]],
 ];

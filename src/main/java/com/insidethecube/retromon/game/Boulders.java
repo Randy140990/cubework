@@ -25,6 +25,9 @@ import net.minecraft.world.phys.Vec3;
  * <p>(0.78) And the ICE PATH's (HeartGold's): push a boulder into one of B1F's holes and it falls through for good
  * ("The boulder fell through!"), and lies on B2F's ice under that hole, where it's needed to stop on ("It has sunk in
  * and cannot be moved."). STRENGTH needs the RAINBOWBADGE (FireRed's) or the PLAINBADGE (HeartGold's).
+ *
+ * <p>(0.85) And CHUCK's GYM's (Crystal's), in a room laid out on Crystal's steps, a block and a half each: there a
+ * boulder's a step across and slides a step. The one beside CHUCK he smashes himself, before you battle him.
  */
 public final class Boulders {
 	private Boulders() {}
@@ -32,13 +35,17 @@ public final class Boulders {
 	/** A boulder (or a barrier's rocks) where it is now: its middle (room coordinates) and the floor's height. */
 	private static final class Rock {
 		final String key, kind;
+		/** Half its width, and how far a push slides it (FireRed's two blocks; (0.85) a block and a half on Crystal's steps). */
+		final double half, step;
 		double x, z, y;
 		/** Sliding: where to, and ticks left. */
 		double tx, tz;
 		int slide;
-		Rock(String key, String kind, double x, double y, double z) {
+		Rock(String key, String kind, double x, double y, double z, double step) {
 			this.key = key;
 			this.kind = kind;
+			this.step = step;
+			this.half = step / 2;
 			this.x = x;
 			this.y = y;
 			this.z = z;
@@ -53,6 +60,30 @@ public final class Boulders {
 
 	private static boolean pressed(PlayerData d, String sw) {
 		return d.statics.contains("switch:" + sw);
+	}
+
+	/** (0.85) The rooms laid out on Crystal's steps, a block and a half each, that have boulders: CHUCK's GYM. */
+	private static final java.util.Set<String> SMALL = java.util.Set.of("cianwood_gym");
+
+	private static double stepIn(String room) {
+		return SMALL.contains(room) ? 1.5 : 2.0;
+	}
+
+	/** (0.85) The boulder beside CHUCK, that he smashes before you battle him. */
+	public static final String CHUCKS = "cianwood_gym_boulder_chuck";
+
+	/** (0.85) CHUCK smashes his boulder ("Urggh! ... Oooarrgh!"): gone for good, in bits. */
+	public static void smash(ServerPlayer p, String key) {
+		PlayerData d = Game.data(p);
+		if (!d.statics.add("boulder_fell:" + key) || !(p.level() instanceof ServerLevel level)) return;
+		Map<String, Rock> rocks = NOW.get(p.getUUID());
+		if (rocks != null) rocks.remove(key);
+		for (WorldMon w : level.getEntitiesOfClass(WorldMon.class, p.getBoundingBox().inflate(60), w -> ("boulder:" + key).equals(w.key()))) {
+			level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+					net.minecraft.world.level.block.Blocks.STONE.defaultBlockState()), w.getX(), w.getY() + 0.6, w.getZ(), 40, 0.5, 0.5, 0.5, 0.15);
+			w.discard();
+		}
+		level.playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.STONE_BREAK, net.minecraft.sounds.SoundSource.BLOCKS, 1.2F, 0.6F);
 	}
 
 	/** A barrier's switch: its key without the "_b1". */
@@ -89,13 +120,13 @@ public final class Boulders {
 			if (y == null) continue;
 			// (0.78) One that's fallen through a hole (the ICE PATH's) is gone from here.
 			if (s.kind().equals("boulder") && d.statics.contains("boulder_fell:" + s.key())) continue;
-			rocks.put(s.key(), new Rock(s.key(), s.kind(), x, y, z));
+			rocks.put(s.key(), new Rock(s.key(), s.kind(), x, y, z, stepIn(r.id())));
 		}
 		// (0.78) The boulders that have fallen into this floor from the one above (B2F's, under B1F's holes).
 		for (Interiors.Hole h : Interiors.FALLEN.getOrDefault(r.id(), List.of())) {
 			if (!d.statics.contains("boulder_in:" + h.key())) continue;
 			Double y = floor(level, r, h.x(), 0, h.z());
-			if (y != null) rocks.put(h.key(), new Rock(h.key(), "fallen", h.x(), y, h.z()));
+			if (y != null) rocks.put(h.key(), new Rock(h.key(), "fallen", h.x(), y, h.z(), stepIn(r.id())));
 		}
 		NOW.put(id, rocks);
 		show(level, r, rocks);
@@ -118,7 +149,9 @@ public final class Boulders {
 
 	/** The floor's height (above the room's corner) under a boulder's middle, from about there: or null if there's none. */
 	private static Double floor(ServerLevel level, Interiors.Room r, double x, double near, double z) {
-		BlockPos c = BlockPos.containing(r.ox() + x - 0.5, r.oy() + near, r.oz() + z - 0.5);
+		// ((0.85) On Crystal's steps, the block at its middle: the one beside it may be a wall's edge.)
+		double off = SMALL.contains(r.id()) ? 0 : 0.5;
+		BlockPos c = BlockPos.containing(r.ox() + x - off, r.oy() + near, r.oz() + z - off);
 		for (int dy : new int[] {0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6}) {
 			BlockPos at = c.offset(0, dy, 0);
 			if (empty(level, at) && empty(level, at.above()) && !empty(level, at.below())) return (double) (at.getY() - r.oy());
@@ -153,7 +186,8 @@ public final class Boulders {
 			List<WorldMon> have = level.getEntitiesOfClass(WorldMon.class, box, w -> ek.equals(w.key()));
 			for (int i = 1; i < have.size(); i++) have.get(i).discard();
 			double wx = r.ox() + k.x, wy = r.oy() + k.y, wz = r.oz() + k.z;
-			if (have.isEmpty()) Game.placeMon(level, k.kind.equals("barrier") ? "rock_barrier" : "boulder", ek, wx, wy, wz, 0F);
+			// ((0.85) On Crystal's steps, a boulder a step across: the small one.)
+			if (have.isEmpty()) Game.placeMon(level, k.kind.equals("barrier") ? "rock_barrier" : k.step < 2 ? "boulder_small" : "boulder", ek, wx, wy, wz, 0F);
 			else have.get(0).teleportTo(wx, wy, wz);
 		}
 	}
@@ -227,7 +261,7 @@ public final class Boulders {
 		Rock in = null;
 		for (Rock k : rocks.values()) {
 			if (Math.abs(ly - k.y) > 1.6) continue;
-			if (Math.abs(lx - k.x) < 1.0 + 0.3 && Math.abs(lz - k.z) < 1.0 + 0.3) {
+			if (Math.abs(lx - k.x) < k.half + 0.3 && Math.abs(lz - k.z) < k.half + 0.3) {
 				in = k;
 				break;
 			}
@@ -244,7 +278,7 @@ public final class Boulders {
 			int sx = 0, sz = 0;
 			if (Math.abs(ox) > Math.abs(oz)) sx = ox > 0 ? -1 : 1;
 			else sz = oz > 0 ? -1 : 1;
-			double nx = in.x + sx * 2, nz = in.z + sz * 2;
+			double nx = in.x + sx * in.step, nz = in.z + sz * in.step;
 			if (free(level, r, rocks, in, nx, in.y, nz)) {
 				in.tx = nx;
 				in.tz = nz;
@@ -270,21 +304,23 @@ public final class Boulders {
 	public static boolean solidAt(ServerPlayer p, Interiors.Room r, double x, double y, double z) {
 		Map<String, Rock> rocks = NOW.get(p.getUUID());
 		if (rocks == null || !r.id().equals(ROOM.get(p.getUUID()))) return false;
-		for (Rock k : rocks.values()) if (Math.abs(y - k.y) < 1.6 && Math.abs(x - k.x) < 1.0 && Math.abs(z - k.z) < 1.0) return true;
+		for (Rock k : rocks.values()) if (Math.abs(y - k.y) < 1.6 && Math.abs(x - k.x) < k.half && Math.abs(z - k.z) < k.half) return true;
 		return false;
 	}
 
 	/** Whether a boulder's two-by-two can go there: floor at its height, nothing in the way, no other boulder. */
 	private static boolean free(ServerLevel level, Interiors.Room r, Map<String, Rock> rocks, Rock me, double x, double y, double z) {
-		for (Rock k : rocks.values()) if (k != me && Math.abs(k.x - x) < 1.9 && Math.abs(k.z - z) < 1.9) return false;
+		for (Rock k : rocks.values()) if (k != me && Math.abs(k.x - x) < me.step - 0.1 && Math.abs(k.z - z) < me.step - 0.1) return false;
 		// (0.78) Into a hole: nothing under it, and that's where it goes.
 		if (holeAt(r, x, z) != null) return true;
-		for (double dx : new double[] {-0.5, 0.5})
-			for (double dz : new double[] {-0.5, 0.5}) {
+		// ((0.85) On Crystal's steps a step's edge blocks are shared with the next step's: the block at its middle.)
+		double[] at = me.step < 2 ? new double[] {0} : new double[] {-0.5, 0.5};
+		for (double dx : at)
+			for (double dz : at) {
 				BlockPos b = BlockPos.containing(r.ox() + x + dx, r.oy() + y, r.oz() + z + dz);
 				if (!empty(level, b) || !empty(level, b.above()) || empty(level, b.below())) return false;
 			}
-		AABB box = new AABB(r.ox() + x - 1, r.oy() + y, r.oz() + z - 1, r.ox() + x + 1, r.oy() + y + 2, r.oz() + z + 1);
+		AABB box = new AABB(r.ox() + x - me.half, r.oy() + y, r.oz() + z - me.half, r.ox() + x + me.half, r.oy() + y + 2, r.oz() + z + me.half);
 		return level.getEntitiesOfClass(Npc.class, box, n -> true).isEmpty();
 	}
 

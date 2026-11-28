@@ -1060,6 +1060,8 @@ public final class Interiors {
 		for (Person p : r.people()) {
 			// ((0.71) The story's say: MR. FUJI on the TOWER's 7F till you've freed him, BILL once he's himself again.)
 			Boolean story = KantoStory.wants(comer, p.key());
+			// ((0.85) And Johto's: JASMINE at the LIGHTHOUSE till AMPHY's well, then at her GYM.)
+			if (story == null) story = JohtoRooms.wants(comer, p.key());
 			if (p.group() == null && p.from() < 0 && story == null) continue;
 			boolean want = (story == null || story) && wanted(level, r, p);
 			boolean in = false;
