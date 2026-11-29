@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/mt_trim_saffron","mt_trim_saffron":"retromon:block/interior/mt_trim_saffron"},"elements":[{"from":[15.04,10.4,16],"to":[16.0,12.0,16],"faces":{"north":{"uv":[0.0,1.0,0.24,1.4],"texture":"#mt_trim_saffron"}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/ss_wall","ss_wall":"retromon:block/interior/ss_wall"},"elements":[{"from":[16,0.0,0.0],"to":[16,16.0,16],"faces":{"west":{"uv":[0,0,16,16],"texture":"#ss_wall","tintindex":143064048}}}]}
