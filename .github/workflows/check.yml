@@ -41,7 +41,9 @@ jobs:
           # the log of its start-up, e.g. a crash at the 'main' entrypoint.
           if [ -f ci/boot ] && grep -q "exit=0" out/compile.txt; then
             mkdir -p run && echo "eula=true" > run/eula.txt
-            timeout 480 ./gradlew runServer --args="nogui" < /dev/null > out/boot.txt 2>&1; echo "exit=$?" >> out/boot.txt
+            # (It was "Done" about 30 s after Gradle started it; a crash ends it sooner. 124 is the timeout stopping a
+            # server that started.)
+            timeout 240 ./gradlew runServer --args="nogui" < /dev/null > out/boot.txt 2>&1; echo "exit=$?" >> out/boot.txt
             cp run/logs/latest.log out/boot-latest.log 2>/dev/null || true
             mkdir -p out/crash && cp run/crash-reports/* out/crash/ 2>/dev/null || true
           fi

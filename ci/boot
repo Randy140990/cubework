@@ -1,1 +1,1 @@
-Start the mod in a dedicated server in the compile check, to read its start-up log (see .github/workflows/check.yml).
+Start the mod in a dedicated server in the compile check, to read its start-up log (see .github/workflows/check.yml). Kept on since 0.87.1, so each build shows it starts before John gets it.
