@@ -703,6 +703,7 @@ public final class Game {
 
 	public static void leave(ServerPlayer p) {
 		MagnetTrain.left(p);
+		forgetHeal(p.getUUID());
 		photo(p, false, 0, 0, 0);
 		DEVICES.remove(p.getUUID());
 		Battles.drop(p);
@@ -1411,6 +1412,31 @@ public final class Game {
 	private static final Map<Integer, Mon> WILD_MONS = new HashMap<>();
 	/** Each player's Pokémon walking with them (its entity). */
 	private static final Map<UUID, Integer> FOLLOWERS = new HashMap<>();
+	/**
+	 * (0.87.2, John's 29 Nov 13:07: "If you've got a Pokemon with you, you probably need to recall it into a Pokeball,
+	 * then hand them over") Whose POKéMON is in its ball while the nurse has them (till her last line's read); and whose
+	 * comes back out after (its ball's sound, a puff).
+	 */
+	private static final Map<UUID, Integer> HEALING = new HashMap<>();
+	private static final java.util.Set<UUID> BACK_OUT = new java.util.HashSet<>();
+
+	/** Your POKéMON walking with you called back into its ball: red light from it to you, the ball's sound, and it's gone. */
+	private static void recallFollower(ServerPlayer p) {
+		HEALING.put(p.getUUID(), p.level().getServer().getTickCount());
+		Integer id = FOLLOWERS.remove(p.getUUID());
+		if (id == null || !(p.level() instanceof ServerLevel lv) || !(lv.getEntity(id) instanceof WorldMon w)) return;
+		Vec3 from = w.position().add(0, Math.max(0.3, w.getBbHeight() * 0.5), 0), to = p.position().add(0, 1.0, 0);
+		net.minecraft.core.particles.DustParticleOptions red = new net.minecraft.core.particles.DustParticleOptions(0xFF3A30, 1.1F);
+		lv.sendParticles(red, from.x, from.y, from.z, 18, 0.25, 0.3, 0.25, 0.02);
+		for (int i = 0; i <= 14; i++) {
+			Vec3 q = from.lerp(to, i / 14.0);
+			lv.sendParticles(red, q.x, q.y, q.z, 2, 0.03, 0.03, 0.03, 0);
+		}
+		CompoundTag s = new CompoundTag();
+		s.putString("sound", "recall");
+		Net.send(p, "sound", s);
+		w.discard();
+	}
 	/** Seen in the grass (the default) or the classic hidden ones; and whether one walks with you. */
 	private static final Map<UUID, Boolean> SEEN = new HashMap<>(), FOLLOW_ON = new HashMap<>();
 	/** DAY AND NIGHT from each player's OPTION: true lets the day go by (the default), false holds it in the morning. */
@@ -1561,7 +1587,15 @@ public final class Game {
 		Integer id = FOLLOWERS.get(uid);
 		WorldMon w = id != null && level.getEntity(id) instanceof WorldMon wm && wm.isAlive() ? wm : null;
 		Mon lead = followMon(d);
-		boolean want = d.started && lead != null && !Battles.in(p) && FOLLOW_ON.getOrDefault(uid, true) && !Surf.on(p) && !MagnetTrain.riding(p);
+		// ((0.87.2) In its ball while the nurse has them: half a minute at most, should her last line never be read.)
+		Integer healFrom = HEALING.get(uid);
+		if (healFrom != null && p.level().getServer().getTickCount() - healFrom > 600) {
+			HEALING.remove(uid);
+			BACK_OUT.add(uid);
+			healFrom = null;
+		}
+		boolean want = d.started && lead != null && !Battles.in(p) && FOLLOW_ON.getOrDefault(uid, true) && !Surf.on(p) && !MagnetTrain.riding(p)
+				&& healFrom == null;
 		java.util.ArrayDeque<Vec3> trail = TRAIL.computeIfAbsent(uid, k -> new java.util.ArrayDeque<>());
 		Vec3 here = p.position();
 		if (trail.isEmpty() || trail.peekFirst().distanceToSqr(here) > 0.04) {
@@ -1595,6 +1629,13 @@ public final class Game {
 			w.setNoGravity(true);
 			w.setNoAi(true);
 			FOLLOWERS.put(uid, w.getId());
+			// ((0.87.2) Out of its ball again after the nurse: a puff of white, the ball's sound.)
+			if (BACK_OUT.remove(uid)) {
+				level.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, target.x, target.y + 0.4, target.z, 10, 0.25, 0.25, 0.25, 0.02);
+				CompoundTag s = new CompoundTag();
+				s.putString("sound", "send_out");
+				Net.send(p, "sound", s);
+			}
 			return;
 		}
 		if (!w.species().equals(lead.species.id())) w.setSpecies(lead.species.id());
@@ -4399,8 +4440,16 @@ public final class Game {
 		dialogue(p, n, "quiz", List.of("TEACHER: Welcome to the TRAINER SCHOOL! Here's a question for you.", "TEACHER: " + QUESTIONS.get(q).ask()), t);
 	}
 
+	/** (0.87.2) Gone from the game: nothing of theirs held in its ball. */
+	public static void forgetHeal(UUID id) {
+		HEALING.remove(id);
+		BACK_OUT.remove(id);
+	}
+
 	public static void dialogueDone(ServerPlayer p, CompoundTag t) {
 		BUSY.remove(p.getUUID());
+		// ((0.87.2) The nurse's last line read: your POKéMON comes back out of its ball.)
+		if (HEALING.remove(p.getUUID()) != null) BACK_OUT.add(p.getUUID());
 		String mode = t.getStringOr("mode", "talk");
 		boolean yes = t.getBooleanOr("yes", false);
 		Entity e = p.level().getEntity(t.getIntOr("npc", -1));
@@ -4434,6 +4483,8 @@ public final class Game {
 					dialogue(p, n, "talk", List.of("NURSE: We hope to see you again!"));
 					return;
 				}
+				// ((0.87.2) Yours walking with you back in its ball first; then she takes them.)
+				recallFollower(p);
 				d.healAll();
 				d.hasHeal = true;
 				d.healInside = Interiors.in(p);

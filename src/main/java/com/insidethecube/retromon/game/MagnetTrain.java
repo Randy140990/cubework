@@ -100,6 +100,12 @@ public final class MagnetTrain {
 		/** (0.79) The ride: where the train is, and which way it goes (+1 left to right, -1 right to left). */
 		double rideX;
 		int rideDir;
+		/**
+		 * (0.87.2) The ride's train itself (not found again by its number each tick: just put in the ride's level, it
+		 * isn't always found by it at first), and how many times it's been put back.
+		 */
+		WorldMon rideTrain;
+		int respawns;
 		Ride(End from, End to) {
 			this.from = from;
 			this.to = to;
@@ -200,6 +206,14 @@ public final class MagnetTrain {
 	private static void arriveOutside(ServerPlayer p, Ride r) {
 		Interiors.fadeThen(p, () -> {
 			if (train(p, r) != null) train(p, r).discard();
+			r.rideTrain = null;
+			// ((0.87.2) And any other train left in the ride's level, should one put back have turned up again.)
+			ServerLevel rl = rideLevel(p);
+			Interiors.Room rr = Interiors.room("magnet_train_ride");
+			if (rl != null && rr != null)
+				for (WorldMon o : rl.getEntitiesOfClass(WorldMon.class, new AABB(rr.ox() - 4, rr.oy() - 8, rr.oz() - 4, rr.ox() + rr.w() + 4, rr.oy() + 40, rr.oz() + rr.d() + 4),
+						o -> o.key().startsWith("train:")))
+					o.discard();
 			ServerLevel world = p.level().getServer().overworld();
 			if (p.level() != world) Game.leavingLevel(p);
 			Vec3 h = r.to.hall();
@@ -239,29 +253,39 @@ public final class MagnetTrain {
 			}
 			r.phase = Phase.RIDE;
 			r.t = 0;
+			r.respawns = 0;
 			r.rideX = camStart - r.rideDir * OUT_OF_SHOT;
-			lv.getChunk(BlockPos.containing(ride.ox() + r.rideX, ride.oy() + RIDE_Y, ride.oz() + RIDE_Z));
-			WorldMon w = Game.placeMon(lv, "magnet_train", "train:magnet", ride.ox() + r.rideX, ride.oy() + RIDE_Y, ride.oz() + RIDE_Z, r.rideDir > 0 ? 90F : 270F);
-			if (w != null) {
-				w.setNoGravity(true);
-				w.setNoAi(true);
-				w.noPhysics = true;
-			}
-			r.train = w == null ? -1 : w.getId();
-			// The camera held at the start while it comes in, along with it through the middle, held at the end as it
-			// goes off the other side (and there till the screen's faded).
-			CompoundTag t = new CompoundTag();
-			t.putBoolean("on", true);
-			t.putInt("train", r.train);
-			t.putDouble("x0", ride.ox() + HOLD);
-			t.putDouble("x1", ride.ox() + ride.w() - HOLD);
-			t.putDouble("start", ride.ox() + camStart);
-			t.putDouble("y", ride.oy() + RIDE_Y);
-			t.putDouble("z", ride.oz() + RIDE_Z);
-			t.putDouble("wall", 0);
-			t.putInt("dir", 0);
-			Net.send(p, "ride", t);
+			rideTrain(p, lv, ride, r, camStart);
 		});
+	}
+
+	/**
+	 * (0.79) The ride's train, where it's got to (r.rideX), and the camera told to go with it: held at the start while it
+	 * comes in, along with it through the middle, held at the end as it goes off the other side (and there till the
+	 * screen's faded). (0.87.2) Also used to put it back if it's gone missing.
+	 */
+	private static WorldMon rideTrain(ServerPlayer p, ServerLevel lv, Interiors.Room ride, Ride r, double camAt) {
+		lv.getChunk(BlockPos.containing(ride.ox() + r.rideX, ride.oy() + RIDE_Y, ride.oz() + RIDE_Z));
+		WorldMon w = Game.placeMon(lv, "magnet_train", "train:magnet", ride.ox() + r.rideX, ride.oy() + RIDE_Y, ride.oz() + RIDE_Z, r.rideDir > 0 ? 90F : 270F);
+		if (w != null) {
+			w.setNoGravity(true);
+			w.setNoAi(true);
+			w.noPhysics = true;
+		}
+		r.rideTrain = w;
+		r.train = w == null ? -1 : w.getId();
+		CompoundTag t = new CompoundTag();
+		t.putBoolean("on", true);
+		t.putInt("train", r.train);
+		t.putDouble("x0", ride.ox() + HOLD);
+		t.putDouble("x1", ride.ox() + ride.w() - HOLD);
+		t.putDouble("start", ride.ox() + camAt);
+		t.putDouble("y", ride.oy() + RIDE_Y);
+		t.putDouble("z", ride.oz() + RIDE_Z);
+		t.putDouble("wall", 0);
+		t.putInt("dir", 0);
+		Net.send(p, "ride", t);
+		return w;
 	}
 
 	/** (0.78) A station's OFFICER, if he's about. */
@@ -337,6 +361,7 @@ public final class MagnetTrain {
 	}
 
 	private static WorldMon train(ServerPlayer p, Ride r) {
+		if (r.rideTrain != null && !r.rideTrain.isRemoved()) return r.rideTrain;
 		return r.train >= 0 && p.level().getEntity(r.train) instanceof WorldMon w ? w : null;
 	}
 
@@ -394,10 +419,22 @@ public final class MagnetTrain {
 				// it is there; off the far edge, the screen fades.
 				Interiors.Room ride = Interiors.room("magnet_train_ride");
 				WorldMon w = train(p, r);
+				// ((0.87.2, John's 13:07: SAFFRON to GOLDENROD "didn't do the middle animation. It just kind of like came
+				// up and then went off instantly") The train gone missing (its patch of the ride's level not loaded yet,
+				// just after you've come into it): put back where it's got to, and on, rather than straight to the end.)
+				if (ride != null && w == null && r.respawns < 5 && p.level() instanceof ServerLevel here && here.dimension() == LEVEL) {
+					r.respawns++;
+					w = rideTrain(p, here, ride, r, Math.max(HOLD, Math.min(ride.w() - HOLD, r.rideX)));
+				}
 				if (ride == null || w == null) {
 					r.t = Integer.MIN_VALUE / 2;
 					arriveOutside(p, r);
 					return true;
+				}
+				// (Its patch of the level, and the next along the way it goes, kept loaded as it goes.)
+				if (p.level() instanceof ServerLevel here) {
+					here.getChunk(BlockPos.containing(ride.ox() + r.rideX, ride.oy() + RIDE_Y, ride.oz() + RIDE_Z));
+					here.getChunk(BlockPos.containing(ride.ox() + r.rideX + r.rideDir * 16, ride.oy() + RIDE_Y, ride.oz() + RIDE_Z));
 				}
 				r.rideX += r.rideDir * SPEED;
 				w.setPos(ride.ox() + r.rideX, ride.oy() + RIDE_Y, ride.oz() + RIDE_Z);

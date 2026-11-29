@@ -337,12 +337,21 @@ public class DialogueScreen extends GameScreen {
 	/**
 	 * The nurse's machine at work, as the viewer's: your balls (up to six) go from her hands onto its six cups one by
 	 * one, it glows and they flash, then they come back. Drawn where the machine is, right behind her under the big
-	 * screen (the Center's room has its cups 7.95 to 10.05 across, 0.35 and 0.65 back, 1.36 up; she stands at 9, 3).
+	 * screen (the Center's room has its cups 7.95 to 10.05 across, 0.61 and 0.91 back, their tops 1.24 up; the spot
+	 * they're from is 9, 3, her block's corner).
 	 */
 	private void machine(GuiGraphics g, float h, float secs) {
 		net.minecraft.world.entity.Entity nurse = minecraft == null || minecraft.level == null ? null : minecraft.level.getEntity(npc);
 		if (nurse == null) return;
-		net.minecraft.world.phys.Vec3 n = nurse.position();
+		// (0.87.2, John's 29 Nov 13:07: "the screen didn't do any animations which it used to do") The machine and the
+		// big screen are where the Center's room has them: behind the counter's middle (9.0 across), 3 from the back
+		// wall. Since people stand in the middle of a block (0.65, the block grid) the nurse is at 9.5, 3.5, half a block
+		// from that, so they're found from her block's corner now, not her feet: they'd been half a block off (the
+		// screen's picture off its frame and in front of the wall, the balls beside their cups). Only the Center has the
+		// machine: anywhere else (the INDIGO PLATEAU's lobby) she just heals them.
+		com.insidethecube.retromon.game.Interiors.Room room = com.insidethecube.retromon.game.Interiors.roomAt(nurse.getX());
+		if (room == null || !room.id().equals("center")) return;
+		net.minecraft.world.phys.Vec3 n = new net.minecraft.world.phys.Vec3(Math.floor(nurse.getX()), nurse.getY(), Math.floor(nurse.getZ()));
 		int w = g.guiWidth(), gh = g.guiHeight();
 		// The machine's glow while it works.
 		if (h > 0.4F && h < 0.78F) {
@@ -359,7 +368,8 @@ public class DialogueScreen extends GameScreen {
 		for (int i = 0; i < count; i++) {
 			float on0 = i * 0.06F, a = ease((h - on0) / 0.06F), back = ease((h - 0.78F - i * 0.02F) / 0.12F);
 			if (h <= on0 || back >= 1) continue;
-			double sx = -1.05 + (i % 3) * 1.05, sy = 1.36, sz = 0.35 + (i / 3) * 0.3 - 3.0;
+			// (0.87.2) On its cups: 7.95, 9.0 and 10.05 across, 0.61 and 0.91 from the wall, their tops 1.24 up.
+			double sx = -1.05 + (i % 3) * 1.05, sy = 1.36, sz = 0.61 + (i / 3) * 0.3 - 3.0;
 			double hx = 0, hy = 1.2, hz = 0.7;
 			double px, py, pz;
 			if (back > 0) {

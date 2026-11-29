@@ -206,6 +206,9 @@ public final class ClientState {
 			case "sound" -> {
 				switch (t.getStringOr("sound", "")) {
 					case "heal" -> Sounds.heal();
+					// (0.87.2) Yours called back into its ball for the nurse, and out again after.
+					case "recall" -> Sounds.sfx("tink", 0.8F, 0.6F);
+					case "send_out" -> Sounds.poof();
 					case "caught" -> Sounds.caught();
 					case "item" -> Music.jingle("get_item");
 					case "key" -> Music.jingle("get_key_item");

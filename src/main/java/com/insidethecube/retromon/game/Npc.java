@@ -362,14 +362,23 @@ public class Npc extends PathfinderMob {
 			// There: on the very spot, turned the way they're to face.
 			setPos(goTo[0], getY(), goTo[2]);
 			setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
-			getMoveControl().setWantedPosition(goTo[0], getY(), goTo[2], 0);
 			goTicks = 0;
 			if (!Float.isNaN(faceAfter)) entityData.set(FACING, faceAfter);
 			faceAfter = Float.NaN;
 			return false;
 		}
-		getMoveControl().setWantedPosition(goTo[0], goTo[1], goTo[2], 0.6);
-		entityData.set(FACING, (float) Math.toDegrees(Math.atan2(-dx, dz)));
+		// ((0.87.2, John's 13:07: "he jumps out the way ... He just needs to walk") Stepped along himself, at a walk, not
+		// by the mob's own steering: that hops whenever the block he's standing in has anything solid in it, and the
+		// OFFICER's gate spot has the rail's end in its block.)
+		double step = Math.min(d, 0.13);
+		getNavigation().stop();
+		setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+		move(net.minecraft.world.entity.MoverType.SELF, new net.minecraft.world.phys.Vec3(dx / d * step, 0, dz / d * step));
+		float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+		setYRot(yaw);
+		yBodyRot = yaw;
+		yHeadRot = yaw;
+		entityData.set(FACING, yaw);
 		return true;
 	}
 

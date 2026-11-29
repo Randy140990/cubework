@@ -210,7 +210,10 @@ public class RoomLightRenderer extends EntityRenderer<RoomLight, RoomLightRender
 	 * flashing while the machine works. Laid on the screen's face, so it fits it from any angle.
 	 */
 	private static void healScreen(State s, PoseStack pose, SubmitNodeCollector out) {
-		float h = s.heal, a = Math.min(1, Math.min(h / 0.05F, (1 - h) / 0.05F));
+		// ((0.87.2, John's 13:07) Each part drawn solid, its depth kept: drawn see-through and glowing, nothing kept which
+		// was in front, so the screen's pink could be drawn over your POKéMON's pictures, and only the pink was seen (in
+		// white, with his shaders' glow). So no fading in and out now: it's on while the machine works.)
+		float h = s.heal, a = 1;
 		double x0 = s.nx - 2.4, x1 = s.nx + 2.4, y0 = s.ny + 2.55, y1 = s.ny + 3.85, z = s.nz - 3.0 + 0.132;
 		// Design units: 480 across, 130 down from the top (as the viewer's).
 		java.util.function.BiFunction<Double, Double, double[]> at = (u, v) -> new double[] {x0 + (x1 - x0) * u / 480, y1 - (y1 - y0) * v / 130};
@@ -220,7 +223,7 @@ public class RoomLightRenderer extends EntityRenderer<RoomLight, RoomLightRender
 		for (int i = 0; i < 6; i++) {
 			double cx = 18 + i * 76, cy = 22, cw = 68, ch = 86;
 			boolean on = i < count && h > i * 0.06F + 0.04F;
-			rect(out, pose, SLOT, at.apply(cx, cy), at.apply(cx + cw, cy + ch), z + 0.008, Ui.alpha(on ? 0xEBFFFFFF : 0x59FFFFFF, a));
+			rect(out, pose, SLOT, at.apply(cx, cy), at.apply(cx + cw, cy + ch), z + 0.008, Ui.alpha(on ? 0xFFFFFFFF : 0xFFFBD9D5, a));
 			if (!on) continue;
 			double ps = Math.min(cw - 4, ch * 0.7), px = cx + (cw - ps) / 2, py = cy + ch * 0.08;
 			rect(out, pose, Look.portrait(party.get(i).species.id()), at.apply(px, py), at.apply(px + ps, py + ps), z + 0.012, Ui.alpha(0xFFFFFFFF, a));
@@ -232,7 +235,7 @@ public class RoomLightRenderer extends EntityRenderer<RoomLight, RoomLightRender
 
 	/** A picture on the back wall facing into the room: tl its top-left corner, br its bottom-right ([x, y]). */
 	private static void rect(SubmitNodeCollector out, PoseStack pose, Identifier tex, double[] tl, double[] br, double z, int argb) {
-		out.submitCustomGeometry(pose, RenderTypes.entityTranslucentEmissive(tex), (pp, vc) -> {
+		out.submitCustomGeometry(pose, RenderTypes.entityCutoutNoCull(tex), (pp, vc) -> {
 			// (Counter-clockwise seen from the south.)
 			vert(vc, pp, tl[0], br[1], z, 0, 1, argb, 0, 0, 1);
 			vert(vc, pp, br[0], br[1], z, 1, 1, argb, 0, 0, 1);
