@@ -1,0 +1,1 @@
+Start the mod in a dedicated server in the compile check, to read its start-up log (see .github/workflows/check.yml).

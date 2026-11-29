@@ -18,6 +18,12 @@ dependencies {
 
 loom {
 	accessWidenerPath = file("src/main/resources/retromon.accesswidener")
+	// (0.87) For the compile check's start-up log (ci/boot): the server with room for the mod's data.
+	runs {
+		server {
+			vmArg "-Xmx6g"
+		}
+	}
 	mods {
 		"retromon" {
 			sourceSet sourceSets.main
