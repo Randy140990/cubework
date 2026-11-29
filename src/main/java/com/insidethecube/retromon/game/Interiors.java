@@ -168,6 +168,12 @@ public final class Interiors {
 	 * it: you can't cross one till a boulder's fallen into it.
 	 */
 	public static final Map<String, List<Hole>> HOLES = new HashMap<>(), FALLEN = new HashMap<>(), GAPS = new HashMap<>();
+	/**
+	 * (0.86) PRYCE's GYM's ice: the steps of each room you slide on (see iceSteps). (0.87, the fix for John's 29 Nov
+	 * crash at the 'main' entrypoint: it's here, before DATA, so it's made before the rooms are read into it. Below
+	 * iceSteps it was still null when they were, and the mod didn't start.)
+	 */
+	private static final Map<String, java.util.Set<Long>> ICE_STEPS = new HashMap<>();
 	private static final JsonObject DATA = load();
 	/** How many looks the prop block has (one state each). */
 	public static final int STATES = DATA == null ? 1 : DATA.get("states").getAsInt();
@@ -1744,7 +1750,6 @@ public final class Interiors {
 	}
 
 	/** (0.86) The rooms on Crystal's steps with ice (PRYCE's GYM): their ice steps. */
-	private static final Map<String, java.util.Set<Long>> ICE_STEPS = new HashMap<>();
 	private static final double ICE_STEP = 1.5;
 
 	/**
