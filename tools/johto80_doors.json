@@ -1687,5 +1687,109 @@
    0
   ],
   "place": "lake_of_rage"
+ },
+ "blackthorn_gym_1f": {
+  "room": "blackthorn_gym_1f",
+  "door": [
+   [
+    -1477,
+    32,
+    340
+   ],
+   [
+    -1476,
+    32,
+    340
+   ],
+   [
+    -1475,
+    32,
+    340
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   27520,
+   64,
+   0
+  ],
+  "place": "blackthorn_city"
+ },
+ "blackthorn_gym_2f": {
+  "room": "blackthorn_gym_2f",
+  "door": null,
+  "inside": "blackthorn_gym_1f",
+  "origin": [
+   27584,
+   64,
+   0
+  ],
+  "place": "blackthorn_city"
+ },
+ "blackthorn_dragon_house": {
+  "room": "blackthorn_dragon_house",
+  "door": [
+   [
+    -1490,
+    32,
+    361
+   ],
+   [
+    -1489,
+    32,
+    361
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   27648,
+   64,
+   0
+  ],
+  "place": "blackthorn_city"
+ },
+ "blackthorn_emys_house": {
+  "room": "blackthorn_emys_house",
+  "door": [
+   [
+    -1441,
+    32,
+    375
+   ],
+   [
+    -1440,
+    32,
+    375
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   27712,
+   64,
+   0
+  ],
+  "place": "blackthorn_city"
+ },
+ "move_deleters_house": {
+  "room": "move_deleters_house",
+  "door": [
+   [
+    -1504,
+    32,
+    380
+   ],
+   [
+    -1503,
+    32,
+    380
+   ]
+  ],
+  "face": "s",
+  "origin": [
+   27776,
+   64,
+   0
+  ],
+  "place": "blackthorn_city"
  }
 }

@@ -67,8 +67,10 @@ public final class JohtoRooms {
 	 * The trades: what each trader wants for theirs, and the name it comes with. ((0.82) The DEPT. STORE 5F's MIKE:
 	 * HeartGold's trade, his MACHOP for a DROWZEE (Crystal's was for an ABRA).)
 	 */
-	public static final Map<String, String> WANTS = Map.of("onix_trade", "bellsprout", "machop_trade", "drowzee", "voltorb_trade", "krabby");
-	public static final Map<String, String> NICKS = Map.of("onix_trade", "ROCKY", "machop_trade", "MUSCLE", "voltorb_trade", "BILLY");
+	public static final Map<String, String> WANTS = Map.of("onix_trade", "bellsprout", "machop_trade", "drowzee", "voltorb_trade", "krabby", "dodrio_trade", "dragonair");
+	public static final Map<String, String> NICKS = Map.of("onix_trade", "ROCKY", "machop_trade", "MUSCLE", "voltorb_trade", "BILLY", "dodrio_trade", "DORIS");
+	/** (0.87) The trades for a female one (EMY's, for a DRAGONAIR\u2640), and what they say to one that isn't. */
+	public static final Map<String, String> FEMALE = Map.of("dodrio_trade", "That's not DRAGONAIR\u2640. Please trade with me if you get one.");
 	private static final Map<String, String[]> TRADERS = Map.of("violet_kyles_house_kyle",
 			new String[] {"onix_trade", "I collect POKéMON. Do you have a BELLSPROUT? Want to trade it for my ONIX?",
 					"How is that ROCKY I traded you doing? Your BELLSPROUT's so cute!"},
@@ -76,7 +78,10 @@ public final class JohtoRooms {
 					"Hi, how's my old MACHOP doing?"},
 			// ((0.85) OLIVINE's north house: HeartGold's, its VOLTORB, BILLY, for a KRABBY (Crystal's TIM's was VOLTY).)
 			"olivine_tims_house_tim", new String[] {"voltorb_trade", "Hi, I'm looking for this POKéMON. If you have a KRABBY, would you trade it for my VOLTORB?",
-					"Hi! The KRABBY you traded me is doing great!"});
+					"Hi! The KRABBY you traded me is doing great!"},
+			// ((0.87) BLACKTHORN's EMY: her DODRIO, DORIS, for a female DRAGONAIR (Crystal's and HeartGold's).)
+			"blackthorn_emys_house_emy", new String[] {"dodrio_trade", "DRAGONAIR's cute, but I don't have it. Do you have DRAGONAIR\u2640? Want to trade it for my DODRIO?",
+					"How is that DORIS I traded you doing? Your DRAGONAIR's so cute!"});
 
 	/** True if it was one of theirs (and it's been seen to). */
 	public static boolean talk(ServerPlayer p, Npc n, PlayerData d) {
@@ -392,6 +397,10 @@ public final class JohtoRooms {
 			}
 			case "mahogany_gym_guide" -> {
 				Game.dialogue(p, n, "talk", words("MahoganyGym", d.badges.contains("GLACIERBADGE") ? "MahoganyGymGuideWinText" : "MahoganyGymGuideText"));
+				return true;
+			}
+			case "blackthorn_gym_1f_blackthorn_gym_guide" -> {
+				Game.dialogue(p, n, "talk", words("BlackthornGym1F", d.badges.contains("RISINGBADGE") ? "BlackthornGymGuideWinText" : "BlackthornGymGuideText"));
 				return true;
 			}
 			default -> {

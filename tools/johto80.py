@@ -231,13 +231,33 @@ ROOMS = [
                 "MagikarpLengthRaterText_NotMagikarp", "MagikarpLengthRaterText_Refused"],
          # (Crystal's words for the record: HeartGold's has a length to fill in.)
          crystal=["MagikarpLengthRaterText_Memento"]),
+    # --- Batch 8: Blackthorn City: CLAIR's GYM (1F's lava and the gaps in it, 2F's boulders that fill them when you push
+    # them down its holes), the house that talks of dragons (its DRATINI), EMY's (HeartGold's and Crystal's trade: her
+    # DODRIO, DORIS, for a DRAGONAIR), the MOVE DELETER's. CLAIR gives the RISINGBADGE when you beat her: in Crystal she
+    # sends you to the DRAGON'S DEN's shrine for it, and the DEN's a cave (John's to build), so she gives it here. ---
+    dict(id="blackthorn_gym_1f", map="BlackthornGym1F", name="Blackthorn Gym", floor="1F", group="Blackthorn City", build="grid", hg="MAP_BLACKTHORN_GYM",
+         face="s", texts=["BlackthornGymGuideText", "BlackthornGymGuideWinText"],
+         leader=dict(badge="RISINGBADGE", got=[("DragonShrine", "DragonShrineHereRisingBadgeText")],
+                     after=[("DragonShrine", "DragonShrineRisingBadgeExplanationText"), ("BlackthornGym1F", "BlackthornGymClairText_DescribeTM24"),
+                            ("BlackthornGym1F", "BlackthornGymClairText_League")])),
+    dict(id="blackthorn_gym_2f", map="BlackthornGym2F", name="Blackthorn Gym", floor="2F", group="Blackthorn City", build="grid", hg="MAP_BLACKTHORN_GYM",
+         inside="blackthorn_gym_1f"),
+    dict(id="blackthorn_dragon_house", map="BlackthornDragonSpeechHouse", name="Blackthorn house", floor="Talk of dragons", group="Blackthorn City",
+         build="house", hg="MAP_BLACKTHORN_WEST_HOUSE", face="s", mons={"EKANS": "dratini"}),
+    dict(id="blackthorn_emys_house", map="BlackthornEmysHouse", name="Emy's house", floor="Blackthorn City", group="Blackthorn City", build="house",
+         hg="MAP_BLACKTHORN_EAST_HOUSE", face="s", names={"Emy": "Emy"},
+         lines={"Emy": ["DRAGONAIR's cute, but I don't have it.", "Do you have DRAGONAIR♀? Want to trade it for my DODRIO?"]}),
+    # (The MOVE DELETER, as the game has him (Kanto's, FUCHSIA's: the same man's words).)
+    dict(id="move_deleters_house", map="MoveDeletersHouse", name="Move Deleter's house", floor="Blackthorn City", group="Blackthorn City", build="house",
+         hg="MAP_BLACKTHORN_MOVE_TUTOR_HOUSE", face="s", names={"MoveDeleter": "Move Deleter"},
+         lines={"MoveDeleter": ["Uh... Oh, yes, I'm the MOVE DELETER.", "I can make POKéMON forget their moves.", "Would you like me to do that?"]}),
 ]
 BY_MAP = {r["map"]: r for r in ROOMS}
 # Where each place's rooms go in the interiors (past every other place: the MAGNET TRAIN's ride ends at x 21568).
 ORIGIN0, ORIGIN_STEP = 22016, 64
 PLACE_OF = {"Route 28": "route_28", "Route 26": "route_26", "Route 27": "route_27", "New Bark Town": "new_bark_town", "Cherrygrove City": "cherrygrove_city",
             "Route 30": "route_30", "Violet City": "violet_city", "Ruins of Alph": "ruins_of_alph_outside", "Azalea Town": "azalea_town", "Route 34": "route_34",
-            "Goldenrod City": "goldenrod_city", "Ecruteak City": "ecruteak_city", "Route 39": "route_39", "Olivine City": "olivine_city", "Cianwood City": "cianwood_city", "Mahogany Town": "mahogany_town", "Lake of Rage": "lake_of_rage"}
+            "Goldenrod City": "goldenrod_city", "Ecruteak City": "ecruteak_city", "Route 39": "route_39", "Olivine City": "olivine_city", "Cianwood City": "cianwood_city", "Mahogany Town": "mahogany_town", "Lake of Rage": "lake_of_rage", "Blackthorn City": "blackthorn_city"}
 
 SKIN = {"YOUNGSTER": "youngster", "LASS": "lass", "TEACHER": "teacher", "GRANNY": "granny", "GRAMPS": "gramps", "POKEFAN_M": "pokefan", "POKEFAN_F": "pokefan_f",
         "COOLTRAINER_F": "cooltrainer_f", "COOLTRAINER_M": "cooltrainer_m", "BUG_CATCHER": "bug_catcher", "GENTLEMAN": "mr_pokemon", "OAK": "oak",
@@ -252,7 +272,7 @@ NAME = {"YOUNGSTER": "Youngster", "LASS": "Lass", "TEACHER": "Woman", "GRANNY": 
 # What's a POKéMON among Crystal's people (their sprite), as our creatures.
 MON = {"BIRD": "pidgey", "MOLTRES": "fearow", "MONSTER": "rhydon", "FAIRY": "clefairy", "OMANYTE": "omanyte", "SLOWPOKE": "slowpoke", "GROWLITHE": "growlithe",
        "JIGGLYPUFF": "jigglypuff", "TAUROS": "tauros", "MILTANK": "miltank", "MAGIKARP": "magikarp", "ODDISH": "oddish", "SQUIRTLE": "squirtle",
-       "MACHOP": "machop", "RHYDON": "rhydon", "WEIRD_TREE": None, "POKEDEX": None, "PAPER": None}
+       "MACHOP": "machop", "RHYDON": "rhydon", "EKANS": "ekans", "WEIRD_TREE": None, "POKEDEX": None, "PAPER": None}
 GYM_STATUE = {"VioletGym": ("VIOLET CITY", "FALKNER"), "AzaleaGym": ("AZALEA TOWN", "BUGSY"), "GoldenrodGym": ("GOLDENROD CITY", "WHITNEY"),
               "EcruteakGym": ("ECRUTEAK CITY", "MORTY"), "CianwoodGym": ("CIANWOOD CITY", "CHUCK"), "OlivineGym": ("OLIVINE CITY", "JASMINE"),
               "MahoganyGym": ("MAHOGANY TOWN", "PRYCE"), "BlackthornGym1F": ("BLACKTHORN CITY", "CLAIR")}
@@ -579,7 +599,14 @@ def main():
                 got = [l for lab in post[0:1] for l in hgw(T.get(lab, []))]
                 # (Crystal's words for the TM: HeartGold's leaders give HeartGold's TMs.)
                 after = tidy([l for lab in post[1:] for l in T.get(lab, [])])
-                badge = re.search(r"setflag ENGINE_(\w+)", body).group(1)
+                LD = R.get("leader")
+                if LD:
+                    # ((0.87) CLAIR: Crystal's gives her BADGE at the DRAGON'S DEN's shrine; here she gives it when you win,
+                    # with the shrine's words for it, then what it does, the TM's and the LEAGUE's (Crystal's words: HeartGold's
+                    # are about its shrine and its TM).)
+                    got = tidy([l for mp, lab in LD["got"] for l in texts(mp).get(lab, [])]) + ["{player} received the %s!" % LD["badge"]]
+                    after = tidy([l for mp, lab in LD["after"] for l in texts(mp).get(lab, [])])
+                badge = LD["badge"] if LD else re.search(r"setflag ENGINE_(\w+)", body).group(1)
                 mons = party_of(cls, who)
                 if key not in have_t:
                     new_t.append([key, rid, "LEADER " + cls, SKIN.get(spr, "leader"), "down", "0", str(TR[cls]["money"]), ",".join("%s:%d" % (sp, lv) for lv, sp in mons),

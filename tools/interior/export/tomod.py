@@ -912,7 +912,9 @@ def main():
                              if rid in MONS or room.get("mons") else {}),
                           **({"spin": room["spin"]} if room.get("spin") else {}),
                           # ((0.86) PRYCE's GYM's ice steps, Crystal's: a step a block and a half.)
-                          **({"icesteps": room["icesteps"]} if room.get("icesteps") else {})}
+                          **({"icesteps": room["icesteps"]} if room.get("icesteps") else {}),
+                          # ((0.87) CLAIR's GYM: 2F's holes a boulder falls through, and 1F's gaps in the lava it fills.)
+                          **({"holes": room["holes"]} if room.get("holes") else {}), **({"gaps": room["gaps"]} if room.get("gaps") else {})}
     # Models and the block's states.
     mdir = os.path.join(res, "assets/retromon/models/block/prop")
     os.makedirs(mdir, exist_ok=True)

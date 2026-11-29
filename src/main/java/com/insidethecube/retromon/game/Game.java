@@ -2898,7 +2898,8 @@ public final class Game {
 					dialogue(p, n, "rater", List.of("Hello, hello! I am the official NAME RATER!", "Want me to rate the nicknames of your POKéMON?"), yesNo(), n.getId());
 					return;
 				}
-				if (n.key().equals("fuchsia_move_deleter_p0")) {
+				// ((0.87) And BLACKTHORN's, the same man.)
+				if (n.key().equals("fuchsia_move_deleter_p0") || n.key().equals("move_deleters_house_move_deleter")) {
 					deleter(p, n);
 					return;
 				}
@@ -4228,6 +4229,7 @@ public final class Game {
 		int i = t.getIntOr("i", -1);
 		String want = TRADE_WANTS.getOrDefault(key, JohtoRooms.WANTS.get(key));
 		if (st == null || want == null || d.statics.contains(key) || i < 0 || i >= d.party.size() || !d.party.get(i).species.id().equals(want)) return;
+		if (JohtoRooms.FEMALE.containsKey(key) && d.party.get(i).gender() != 1) return;
 		// ((0.80) Johto's trades, as Crystal's: theirs comes at the level of yours.)
 		Mon got = new Mon(Species.get(st.species()), JohtoRooms.WANTS.containsKey(key) ? d.party.get(i).level : st.level(), RNG);
 		if (TRADE_NICKS.containsKey(key)) got.nickname = TRADE_NICKS.get(key);
@@ -4667,9 +4669,12 @@ public final class Game {
 					return;
 				}
 				int idx = -1;
-				for (int i = 0; i < d.party.size(); i++) if (d.party.get(i).species.id().equals(want.id()) && idx < 0) idx = i;
+				// ((0.87) EMY's: a female one.)
+				String female = JohtoRooms.FEMALE.get(st.id());
+				for (int i = 0; i < d.party.size(); i++)
+					if (d.party.get(i).species.id().equals(want.id()) && (female == null || d.party.get(i).gender() == 1) && idx < 0) idx = i;
 				if (idx < 0) {
-					dialogue(p, null, "talk", List.of("TRADER: What? That's not a " + want.name() + ". If you get one, come back here!"), new CompoundTag(), npcId);
+					dialogue(p, null, "talk", List.of(female != null ? female : "TRADER: What? That's not a " + want.name() + ". If you get one, come back here!"), new CompoundTag(), npcId);
 					return;
 				}
 				Mon mine = d.party.get(idx);

@@ -28,6 +28,10 @@ import net.minecraft.world.phys.Vec3;
  *
  * <p>(0.85) And CHUCK's GYM's (Crystal's), in a room laid out on Crystal's steps, a block and a half each: there a
  * boulder's a step across and slides a step. The one beside CHUCK he smashes himself, before you battle him.
+ *
+ * <p>(0.87) And CLAIR's (Crystal's): push one of 2F's boulders into a hole there and it falls through for good, into
+ * the gap in 1F's lava under that hole. You can't cross a gap till then; then it's filled, the boulder sunk in it, and
+ * you walk over it.
  */
 public final class Boulders {
 	private Boulders() {}
@@ -63,7 +67,7 @@ public final class Boulders {
 	}
 
 	/** (0.85) The rooms laid out on Crystal's steps, a block and a half each, that have boulders: CHUCK's GYM. */
-	private static final java.util.Set<String> SMALL = java.util.Set.of("cianwood_gym");
+	private static final java.util.Set<String> SMALL = java.util.Set.of("cianwood_gym", "blackthorn_gym_1f", "blackthorn_gym_2f");
 
 	private static double stepIn(String room) {
 		return SMALL.contains(room) ? 1.5 : 2.0;
@@ -128,6 +132,12 @@ public final class Boulders {
 			Double y = floor(level, r, h.x(), 0, h.z());
 			if (y != null) rocks.put(h.key(), new Rock(h.key(), "fallen", h.x(), y, h.z(), stepIn(r.id())));
 		}
+		// (0.87) CLAIR's GYM 1F's gaps in the lava: one you can't cross ("gap", nothing to see but the lava), or one a
+		// boulder's fallen into from the hole above, sunk in it, that you walk over ("filled").
+		for (Interiors.Hole h : Interiors.GAPS.getOrDefault(r.id(), List.of())) {
+			boolean in = d.statics.contains("boulder_in:" + h.key());
+			rocks.put(h.key(), new Rock(h.key(), in ? "filled" : "gap", h.x(), in ? -0.95 : 0, h.z(), stepIn(r.id())));
+		}
 		NOW.put(id, rocks);
 		show(level, r, rocks);
 	}
@@ -179,9 +189,12 @@ public final class Boulders {
 		AABB box = new AABB(r.ox() - 4, r.oy() - 10, r.oz() - 4, r.ox() + r.w() + 4, r.oy() + 16, r.oz() + r.d() + 4);
 		java.util.Set<String> want = new java.util.HashSet<>();
 		for (Rock k : rocks.values()) want.add(k.kind + ":" + k.key);
-		for (WorldMon w : level.getEntitiesOfClass(WorldMon.class, box, w -> w.key().startsWith("boulder:") || w.key().startsWith("barrier:") || w.key().startsWith("fallen:")))
+		for (WorldMon w : level.getEntitiesOfClass(WorldMon.class, box, w -> w.key().startsWith("boulder:") || w.key().startsWith("barrier:") || w.key().startsWith("fallen:")
+				|| w.key().startsWith("filled:")))
 			if (!want.contains(w.key())) w.discard();
 		for (Rock k : rocks.values()) {
+			// ((0.87) A gap in the lava has nothing of its own to show.)
+			if (k.kind.equals("gap")) continue;
 			String ek = k.kind + ":" + k.key;
 			List<WorldMon> have = level.getEntitiesOfClass(WorldMon.class, box, w -> ek.equals(w.key()));
 			for (int i = 1; i < have.size(); i++) have.get(i).discard();
@@ -194,7 +207,9 @@ public final class Boulders {
 
 	/** A on a boulder (or a barrier's rocks). True if it was one. */
 	public static boolean talk(ServerPlayer p, WorldMon w) {
-		if (!w.key().startsWith("boulder:") && !w.key().startsWith("barrier:") && !w.key().startsWith("fallen:")) return false;
+		if (!w.key().startsWith("boulder:") && !w.key().startsWith("barrier:") && !w.key().startsWith("fallen:") && !w.key().startsWith("filled:")) return false;
+		// ((0.87) One sunk in a gap in CLAIR's GYM's lava: it's floor now.)
+		if (w.key().startsWith("filled:")) return true;
 		if (w.key().startsWith("fallen:")) {
 			Game.message(p, List.of("It has sunk in and cannot be moved."));
 			return true;
@@ -260,7 +275,7 @@ public final class Boulders {
 		double lx = p.getX() - r.ox(), ly = p.getY() - r.oy(), lz = p.getZ() - r.oz();
 		Rock in = null;
 		for (Rock k : rocks.values()) {
-			if (Math.abs(ly - k.y) > 1.6) continue;
+			if (k.kind.equals("filled") || Math.abs(ly - k.y) > 1.6) continue;
 			if (Math.abs(lx - k.x) < k.half + 0.3 && Math.abs(lz - k.z) < k.half + 0.3) {
 				in = k;
 				break;
@@ -304,7 +319,8 @@ public final class Boulders {
 	public static boolean solidAt(ServerPlayer p, Interiors.Room r, double x, double y, double z) {
 		Map<String, Rock> rocks = NOW.get(p.getUUID());
 		if (rocks == null || !r.id().equals(ROOM.get(p.getUUID()))) return false;
-		for (Rock k : rocks.values()) if (Math.abs(y - k.y) < 1.6 && Math.abs(x - k.x) < k.half && Math.abs(z - k.z) < k.half) return true;
+		for (Rock k : rocks.values())
+			if (!k.kind.equals("filled") && Math.abs(y - k.y) < 1.6 && Math.abs(x - k.x) < k.half && Math.abs(z - k.z) < k.half) return true;
 		return false;
 	}
 
@@ -368,7 +384,7 @@ public final class Boulders {
 
 	/** Whether a room has boulders or barriers placed in it (so its ticks look after them). */
 	public static boolean has(String room) {
-		if (Interiors.FALLEN.containsKey(room) || Interiors.HOLES.containsKey(room)) return true;
+		if (Interiors.FALLEN.containsKey(room) || Interiors.HOLES.containsKey(room) || Interiors.GAPS.containsKey(room)) return true;
 		for (Placer.Spot s : Placer.all())
 			if (!s.gone() && room.equals(s.room()) && (s.kind().equals("boulder") || s.kind().equals("barrier"))) return true;
 		return false;

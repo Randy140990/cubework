@@ -163,7 +163,11 @@ public final class Interiors {
 	 * it has: each a key (the hole's) and the middle of its tile, from the room's corner.
 	 */
 	public record Hole(String key, double x, double z) {}
-	public static final Map<String, List<Hole>> HOLES = new HashMap<>(), FALLEN = new HashMap<>();
+	/**
+	 * (0.87) And CLAIR's GYM's: 2F's holes, and the gaps in 1F's lava under them (GAPS), each the key of the hole above
+	 * it: you can't cross one till a boulder's fallen into it.
+	 */
+	public static final Map<String, List<Hole>> HOLES = new HashMap<>(), FALLEN = new HashMap<>(), GAPS = new HashMap<>();
 	private static final JsonObject DATA = load();
 	/** How many looks the prop block has (one state each). */
 	public static final int STATES = DATA == null ? 1 : DATA.get("states").getAsInt();
@@ -383,14 +387,14 @@ public final class Interiors {
 				}
 				SMASH.put(room.id(), sm);
 			}
-			for (String k : new String[] {"holes", "fallen"}) {
+			for (String k : new String[] {"holes", "fallen", "gaps"}) {
 				if (!r.has(k)) continue;
 				List<Hole> hs = new ArrayList<>();
 				for (JsonElement he : r.getAsJsonArray(k)) {
 					JsonObject h = he.getAsJsonObject();
 					hs.add(new Hole(h.get("key").getAsString(), num(h, "x", 0), num(h, "z", 0)));
 				}
-				(k.equals("holes") ? HOLES : FALLEN).put(room.id(), hs);
+				(k.equals("holes") ? HOLES : k.equals("gaps") ? GAPS : FALLEN).put(room.id(), hs);
 			}
 			if (r.has("mons")) {
 				List<MonSpot> ms = new ArrayList<>();

@@ -330,11 +330,13 @@ def main():
     bt = "Blackthorn City"
     add(J_, bt, "Pokémon Center", "", "Pokémon Center", IN, "center", mod("center", "blackthorn_city_center"))
     add(J_, bt, "Poké Mart", "", "Poké Mart", IN, "mart", mod("mart", "blackthorn_city_mart"))
-    add(J_, bt, "Blackthorn Gym", "1F: Clair", "Gym", NEW, "blackthorn_gym_1f", hg("MAP_BLACKTHORN_GYM"), "RISINGBADGE.")
+    add(J_, bt, "Blackthorn Gym", "1F: Clair", "Gym", NEW, "blackthorn_gym_1f", hg("MAP_BLACKTHORN_GYM"),
+        "RISINGBADGE (she gives it here: the Dragon's Den is a cave) and TM24 DRAGONBREATH. The gaps in the lava fill as you push 2F's boulders down.")
     add(J_, bt, "Blackthorn Gym", "2F: the boulders", "Gym", NEW, "blackthorn_gym_2f", "(upstairs)", "Push them down the holes to fill the gaps below.")
-    add(J_, bt, "West house", "Talk of dragons", "House", NEW, "blackthorn_dragon_house", hg("MAP_BLACKTHORN_WEST_HOUSE"))
-    add(J_, bt, "East house", "Emy's", "House", NEW, "blackthorn_emys_house", hg("MAP_BLACKTHORN_EAST_HOUSE"))
-    add(J_, bt, "Move Deleter's house", "", "House", NEW, "move_deleters_house", hg("MAP_BLACKTHORN_MOVE_TUTOR_HOUSE"))
+    add(J_, bt, "West house", "Talk of dragons", "House", NEW, "blackthorn_dragon_house", hg("MAP_BLACKTHORN_WEST_HOUSE"), "The granny and her DRATINI.")
+    add(J_, bt, "East house", "Emy's", "House", NEW, "blackthorn_emys_house", hg("MAP_BLACKTHORN_EAST_HOUSE"), "Her DODRIO, DORIS, for a female DRAGONAIR.")
+    add(J_, bt, "Move Deleter's house", "", "House", NEW, "move_deleters_house", hg("MAP_BLACKTHORN_MOVE_TUTOR_HOUSE"),
+        "The MOVE DELETER. HeartGold also has the Move Maniac and Grandma Wilma here: say if you want them.")
     add(J_, bt, "Dragon's Den", "1F, B1F", "Cave", CAVE, "", "")
     add(J_, bt, "Dragon Shrine", "In the Den", "Cave", CAVE, "", "", "On the island in the Den, so it comes with the cave.")
     add(J_, "Route 45", "Dark Cave", "Blackthorn City side", "Cave", IN, "dark_cave_blackthorn_entrance", door_of("dark_cave_blackthorn_entrance"))
@@ -372,6 +374,7 @@ BUILT = {
                "manias_house", "cianwood_photo_studio", "cianwood_north_house"],
     "0.86.0": ["mahogany_mart_1f", "team_rocket_base_b1f", "team_rocket_base_b2f", "team_rocket_base_b3f", "mahogany_gyarados_house", "mahogany_gym",
                "lake_hidden_power_house", "lake_magikarp_house"],
+    "0.87.0": ["blackthorn_gym_1f", "blackthorn_gym_2f", "blackthorn_dragon_house", "blackthorn_emys_house", "move_deleters_house"],
     "0.83.0": ["goldenrod_underground_north", "goldenrod_underground_south", "goldenrod_underground", "goldenrod_underground_basement",
                "goldenrod_underground_switch_room", "goldenrod_underground_warehouse"],
 }
