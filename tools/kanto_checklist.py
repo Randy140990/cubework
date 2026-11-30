@@ -166,6 +166,10 @@ def hidden_rows(place):
 
 
 STEPS = {int(r[0]): r for r in json.load(open(os.path.join(HERE, "kanto_sheet_rows.json")))}
+# (0.87.3) The mod's version the sheet's read from (gradle.properties).
+VERSION = next((l.split("=", 1)[1].strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "gradle.properties"))
+                if l.startswith("mod_version=")), "?")
+
 # 0.71's statuses, as the sheet has them now (0.72's changes after).
 NOW71 = {
     8: ("In", "MUM brings you the TOWN MAP outside the lab (Let's Go's way)."), 9: ("In", None), 10: ("In", None), 12: ("In", None),
@@ -401,7 +405,7 @@ def main():
     ws.append(["Kanto in FireRed's order, place by place. Tick DONE as you check each row; set WORKS? and add notes where it doesn't."])
     ws.append(["Done", "=COUNTIF(B%d:B%d,TRUE)" % (first, last), "of", n, "Works", '=COUNTIF(J%d:J%d,"Works")' % (first, last), "Wrong",
                '=COUNTIF(J%d:J%d,"Wrong")' % (first, last), "Missing", '=COUNTIF(J%d:J%d,"Missing")' % (first, last)])
-    ws.append(["Retromon now is read from the mod's code at 0.74. In (best guess): at my best guess of FireRed's spot on your map (move it with the PLACER if it's off). Not placed yet: there once you put it down with the PLACER (OPTION). Picker step: the EVENT PICKER's step (OPTION) to jump there."])
+    ws.append(["Retromon now is read from the mod's code at " + VERSION + ". In (best guess): at my best guess of FireRed's spot on your map (move it with the PLACER if it's off). Not placed yet: there once you put it down with the PLACER (OPTION). Picker step: the EVENT PICKER's step (OPTION) to jump there."])
     ws.append([])
     ws.append(["#", "Done", "Leg", "Where", "Kind", "What happens", "Check that", "Retromon now", "Picker step", "Works?", "Your notes"])
     for i, (leg, wh, k, do, check, now, st) in enumerate(rows, 1):

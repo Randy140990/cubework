@@ -295,7 +295,16 @@ function shadeBuild(R) {
   const faces = shadeFaces(R), groups = {};
   const V3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
   const geo = new Geo();
-  for (const f of faces) {
+  // ((0.87.3, John's 30 Nov 10:35: the CERULEAN GYM "is showing black") The stand-ins here for what the game builds
+  // from Minecraft's own blocks or draws itself (the pool's water, its bottom and its white walkways; SURGE's barrier;
+  // the gates in CINNABAR's GYM and the MANSION): they aren't the game's pieces, so they're not in its light and were
+  // left out of this view, black where they are. Drawn in it now, evenly lit, as the game's Minecraft blocks are.
+  const standIns = [];
+  const takeStandIns = fs => { for (const f of fs || []) if (SHADE.SKIP.has(f.k) && /View$/.test(f.k) && MATDEF[f.k]) standIns.push(f); };
+  takeStandIns(R.geo._faces);
+  for (const p of R.parts) takeStandIns(p.geo._faces);
+  const standIn = new Set(standIns);
+  for (const f of [...faces, ...standIns]) {
     const s = shadeSlice(f), d = MATDEF[f.k] || {};
     const g = groups[f.k] || (groups[f.k] = { pos: [], uv: [], col: [], idx: [], meta: [] });
     const R3 = V3(f.r), U3 = V3(f.u), BL0 = V3(f.bl);
@@ -311,7 +320,7 @@ function shadeBuild(R) {
       for (const [ta, tb] of [[a0, b0], [a1, b0], [a1, b1], [a0, b1]]) {
         const p = [0, 0, 0]; p[s.ar] = f.bl[s.ar] + s.sr * ta; p[s.au] = f.bl[s.au] + s.su * tb; p[s.an] = f.bl[s.an];
         g.pos.push(p[0], p[1], p[2]);
-        const v = B.map.get(shadeKey(p[0], p[1], p[2], s.dir)) || [255, 255];
+        const v = standIn.has(f) ? [150, 235] : B.map.get(shadeKey(p[0], p[1], p[2], s.dir)) || [255, 255];
         g.meta.push(s.dir, v[0], v[1]);
       }
       g.uv.push(...uv);
