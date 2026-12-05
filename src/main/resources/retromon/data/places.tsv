@@ -151,6 +151,12 @@ dragons_den_b1f	johto	DRAGON'S DEN	dragons_den	dragons_den_b1f
 ecruteak_city	johto	ECRUTEAK CITY	ecruteak_city	ecruteak_city
 route_45	johto	ROUTE 45	route_36	route_45
 route_46	johto	ROUTE 46	route_36	route_46
+route_47	johto	ROUTE 47	route_36	route_47
+route_48	johto	ROUTE 48	route_36	route_48
+johto_safari_gate	johto	SAFARI ZONE GATE	safari_zone	-
+johto_safari_zone	johto	SAFARI ZONE	safari_zone	-
+cliff_edge_gate	johto	CLIFF EDGE GATE	route_36	-
+cliff_cave	johto	CLIFF CAVE	route_36	-
 blackthorn_city	johto	BLACKTHORN CITY	azalea_town	blackthorn_city
 route_33	johto	ROUTE 33	route_30	route_33
 azalea_town	johto	AZALEA TOWN	azalea_town	azalea_town

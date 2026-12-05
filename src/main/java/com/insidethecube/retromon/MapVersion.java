@@ -18,11 +18,11 @@ public final class MapVersion {
 	private MapVersion() {}
 
 	/** The map this Retromon is made for (the oldest map jar it will play). */
-	public static final String NEEDS = "1.0.4";
+	public static final String NEEDS = "1.0.5";
 	/** That map jar's file name, as it's sent. */
 	public static final String JAR = "Retromon-Map-" + NEEDS + ".jar";
 
-	/** The map jar in the mods folder: Retromon Map's version (1.0.4), or null if there's none. */
+	/** The map jar in the mods folder: Retromon Map's version (1.0.5), or null if there's none. */
 	public static String installed() {
 		Optional<ModContainer> c = FabricLoader.getInstance().getModContainer("retromon_map");
 		return c.map(m -> m.getMetadata().getVersion().getFriendlyString()).orElse(null);

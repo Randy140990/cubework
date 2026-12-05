@@ -652,3 +652,13 @@ route_35	swarm	any	26	nidoran_m:12:36,nidoran_f:12:36,yanma:12:36,yanma:14:36,pi
 route_38	swarm	any	26	snubbull:16:36,raticate:16:36,magnemite:16:36,farfetch_d:16:36,miltank:13:36,tauros:13:36,rattata:16:36,meowth:16:36
 dark_cave_violet_entrance	swarm	any	26	geodude:3:36,dunsparce:3:36,zubat:2:36,geodude:2:36,dunsparce:2:36,dunsparce:4:36
 mount_mortar_1f_outside	swarm	any	26	marill:13:36,zubat:15:36,machop:14:36,marill:15:36,geodude:14:36,rattata:16:36,goldeen:20:36,marill:20:36,seaking:20:36
+route_47	grass	morn	25	farfetch_d:35:51,miltank:35:51,ditto:34:26,ditto:33:26,ditto:32:26,ditto:31:26,gloom:32:13,spearow:31:13,fearow:34:10,raticate:31:10,raticate:33:3,ditto:40:3
+route_47	grass	day	25	farfetch_d:35:51,miltank:35:51,ditto:34:26,ditto:33:26,ditto:32:26,ditto:31:26,gloom:32:13,spearow:31:13,fearow:34:10,raticate:31:10,raticate:33:3,ditto:40:3
+route_47	grass	nite	25	noctowl:35:51,miltank:35:51,ditto:34:26,ditto:33:26,ditto:32:26,ditto:31:26,gloom:32:13,spearow:31:13,fearow:34:10,raticate:31:10,raticate:33:3,ditto:40:3
+route_47	water	any	5	tentacool:20:154,seel:15:77,staryu:20:25
+route_47	old_rod	any	0	magikarp:10:242,tentacool:10:13
+route_47	good_rod	any	0	magikarp:20:102,tentacool:20:102,chinchou:20:41,shellder:20:10
+route_47	super_rod	any	0	chinchou:40:102,shellder:40:102,tentacruel:40:41,lanturn:40:10
+route_48	grass	morn	25	farfetch_d:25:51,tauros:20:51,hoppip:20:26,fearow:21:26,gloom:22:26,gloom:24:26,growlithe:21:6,vulpix:21:6,girafarig:20:13,diglett:20:10,growlithe:22:5,vulpix:22:5,hoppip:22:3,tauros:24:3
+route_48	grass	day	25	farfetch_d:25:51,tauros:20:51,hoppip:20:26,fearow:21:26,gloom:22:26,gloom:24:26,growlithe:21:6,vulpix:21:6,girafarig:20:13,diglett:20:10,growlithe:22:5,vulpix:22:5,hoppip:22:3,tauros:24:3
+route_48	grass	nite	25	growlithe:25:26,vulpix:24:26,tauros:20:51,hoppip:20:26,fearow:21:26,gloom:22:26,gloom:24:26,growlithe:21:6,vulpix:21:6,girafarig:20:13,diglett:20:10,growlithe:22:5,vulpix:22:5,hoppip:22:3,tauros:24:3

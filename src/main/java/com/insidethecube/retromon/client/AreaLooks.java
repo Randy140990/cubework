@@ -191,6 +191,9 @@ public final class AreaLooks {
 			// (0.57) The INDIGO PLATEAU's statues as Victory Road's (a stone POKe BALL), the Cinnabar Lab's solar panels.
 			part(ctx, "prop_ball_statue", "block/area/prop_ball_statue");
 			part(ctx, "prop_solar", "block/area/prop_solar");
+			// (0.88, John's 5 Dec 12:14: "Change those composters to be filled with like the fruit and stuff") The SAFARI ZONE
+			// GATE's composters heaped with produce (tools/produce88.py), each composter its own (tools/arealooks88.py).
+			for (String k : new String[] {"apples", "oranges", "melons", "berries", "veg", "greens"}) part(ctx, "prop_produce_" + k, "block/area/prop_produce_" + k);
 			ctx.modifyBlockModelAfterBake().register(ON_TOP, (model, c) -> {
 				Map<String, Rule> looks = RULES.get(c.state().getBlock());
 				if (looks == null) return model;

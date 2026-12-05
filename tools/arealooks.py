@@ -866,6 +866,9 @@ def round50(add, room):
     # (0.79) John's 28 Nov 16:31: the MAGNET TRAIN's ride, its line as GOLDENROD's (its track).
     import arealooks79
     arealooks79.round79(room)
+    # (0.88) The SAFARI ZONE GATE's composters heaped with produce.
+    import arealooks88
+    arealooks88.round88(add)
     # Route 12's piers as Let's Go's: yellow-tan boards in darker frames, steel bolts.
     add("swap", "oak_stairs,oak_planks,oak_slab,oak_fence,spruce_shelf,stripped_oak_wood,stripped_oak_log,stone_button", ROUTE12,
         "block/oak_planks=pier_boards,block/spruce_shelf=pier_frame,block/stripped_oak_log=pier_frame,block/stripped_oak_log_top=pier_frame,block/stone=pier_bolt")

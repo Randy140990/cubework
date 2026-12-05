@@ -436,6 +436,16 @@ for _id, _d in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.pa
                   **({"face": "n", "yaw": 180.0} if _d["face"] == "n" else {})}
     MAT_DOOR[_id] = _id
     TILE[_id] = [1.5, 1.5]
+# ((0.88) John's 5 Dec 12:14: "the building on the end, which I've just taken the same building from the Elite 4
+# building, but I've put the sign on") The SAFARI ZONE GATE at the end of ROUTE 48 (rooms94.js, HeartGold's
+# D47R0101), past the Johto rooms: in at the glass at the front of its entrance, as the INDIGO PLATEAU's (his copy of
+# it: the glass at x -2683 to -2680, z 626, on the white walk up to it), out onto the slab at its foot.
+ORIGIN["johto_safari_gate"] = (28160, 64, 0)
+PLACE["johto_safari_gate"] = "johto_safari_gate"
+TILE["johto_safari_gate"] = [1.5, 1.5]
+ENTRY["johto_safari_gate"] = {"x": 5.5, "z": 21.5, "yaw": 180.0}
+DOORS["johto_safari_gate"] = {"room": "johto_safari_gate", "door": [[x, 35, 626] for x in range(-2683, -2679)], "out": [-2681.5, 34.5, 628.6]}
+MAT_DOOR["johto_safari_gate"] = "johto_safari_gate"
 START = {"room": "house2", "x": 3.6, "z": 6.4, "yaw": 0.0}
 # People: who they are in the mod (a key from the games' people where there is one, else our own).
 PEOPLE = {

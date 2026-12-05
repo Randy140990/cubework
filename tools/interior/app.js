@@ -736,6 +736,7 @@ const MENU_ORDER = [
   ["Johto: Olivine City", ["olivine_cafe", "olivine_good_rod_house", "olivine_tims_house", "olivine_punishment_house", "olivine_lighthouse_1f", "olivine_lighthouse_2f",
     "olivine_lighthouse_3f", "olivine_lighthouse_4f", "olivine_lighthouse_5f", "olivine_lighthouse_6f", "olivine_gym"]],
   ["Johto: Cianwood City", ["cianwood_gym", "cianwood_pharmacy", "manias_house", "cianwood_photo_studio", "cianwood_north_house"]],
+  ["Johto: Routes 47 and 48: the Safari Zone Gate", ["johto_safari_gate"]],
   ["Johto: Mahogany Town and the Lake of Rage", ["mahogany_mart_1f", "team_rocket_base_b1f", "team_rocket_base_b2f", "team_rocket_base_b3f", "mahogany_gyarados_house",
     "mahogany_gym", "jgate_r43s", "jgate_r43n", "lake_hidden_power_house", "lake_magikarp_house"]],
   ["Johto: Blackthorn City", ["blackthorn_gym_1f", "blackthorn_gym_2f", "blackthorn_dragon_house", "blackthorn_emys_house", "move_deleters_house"]],

@@ -94,7 +94,7 @@ SHOPS = {"Viridian City": "viridian", "Routes 3 and 4: Mt. Moon": "route_4", "Pe
          "Fuchsia City": "fuchsia_city", "Saffron City": "saffron_city", "Cinnabar Island": "cinnabar_island"}
 KANTO_EXTRA = {"Saffron City": ["saffron_magnet_train_station"]}
 KANTO_NOTES = {"gate_johto": "Its west door is Route 28's and its south door Route 26's: Johto starts here.",
-               "safari_gate": "Kanto's Safari Zone (Fuchsia City). Johto's (Route 48) isn't on the map yet.",
+               "safari_gate": "Kanto's Safari Zone (Fuchsia City). Johto's is at the end of Route 48.",
                "power_plant": "A building, built as an interior like the caves."}
 
 
@@ -307,7 +307,12 @@ def main():
     add(J_, cw, "Cameron's house", "The photo studio in Gen 2", "House", NEW, "cianwood_photo_studio", hg("MAP_CIANWOOD_CAMERONS_HOUSE"))
     add(J_, cw, "North house", "The old man by the sea", "House", NEW, "cianwood_north_house", hg("MAP_CIANWOOD_NORTH_HOUSE"), "HeartGold's old man (Crystal's POKé SEER lived here).")
     add(J_, cw, "Cliff Edge Gate", "", "Gate", NOMAP, "", "", "You're rebuilding it.")
-    add(J_, "Routes 47 and 48", "Safari Zone gate", "", "Gate", NOMAP, "", "", "Not on the map yet, as you said.")
+    # ((0.88) John's 5 Dec 12:14: the SAFARI ZONE GATE's on his map now, at the end of ROUTE 48.)
+    sz = "Safari Zone Gate"
+    add(J_, sz, "Pokémon Center", "", "Pokémon Center", IN, "center", mod("center", "johto_safari_gate_center"), "In since 0.88.0.")
+    add(J_, sz, "Safari Zone Gate", "Warden Baoba's", "Gate", NEW, "johto_safari_gate", mod("johto_safari_gate", "johto_safari_gate"),
+        "HeartGold's: the SAFARI GAME's counter, the SAFARI ZONE LINK's, the AREA CUSTOMIZER, BAOBA. Its two ways into the SAFARI ZONE stay shut till the zone's in.")
+    add(J_, sz, "Safari Zone", "Its six Areas", "Safari Zone", CAVE, "", "", "Through the gate's two ways in, when you've built it.")
     add(J_, "Route 42", "Route 42 gate", "Ecruteak City to Route 42", "Gate", IN, "jgate_r42", door_of("jgate_r42"))
     add(J_, "Route 42", "Mt. Mortar", "", "Cave", CAVE, "", "")
     mh = "Mahogany Town"
@@ -375,6 +380,7 @@ BUILT = {
     "0.86.0": ["mahogany_mart_1f", "team_rocket_base_b1f", "team_rocket_base_b2f", "team_rocket_base_b3f", "mahogany_gyarados_house", "mahogany_gym",
                "lake_hidden_power_house", "lake_magikarp_house"],
     "0.87.0": ["blackthorn_gym_1f", "blackthorn_gym_2f", "blackthorn_dragon_house", "blackthorn_emys_house", "move_deleters_house"],
+    "0.88.0": ["johto_safari_gate"],
     "0.83.0": ["goldenrod_underground_north", "goldenrod_underground_south", "goldenrod_underground", "goldenrod_underground_basement",
                "goldenrod_underground_switch_room", "goldenrod_underground_warehouse"],
 }

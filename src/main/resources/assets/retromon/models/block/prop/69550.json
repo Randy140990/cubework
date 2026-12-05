@@ -1,0 +1,1 @@
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/sz_teak_edge","sz_teak_edge":"retromon:block/interior/sz_teak_edge"},"elements":[{"from":[13.28,16,1.76],"to":[14.24,16,2.72],"faces":{"down":{"uv":[15.32,7.32,15.56,7.56],"texture":"#sz_teak_edge"}}}]}
