@@ -709,6 +709,7 @@ public final class Game {
 		MagnetTrain.left(p);
 		Ferry.left(p);
 		Angling.left(p);
+		Contest.left(p);
 		Tale.left(p);
 		forgetHeal(p.getUUID());
 		photo(p, false, 0, 0, 0);
@@ -1312,6 +1313,8 @@ public final class Game {
 			if (inside && !Battles.in(p) && !BUSY.containsKey(id)) museumDesk(p);
 			// The SAFARI ZONE (15:29): which of its areas you're in; out of SAFARI BALLs, the game's over.
 			if (inside && s.getTickCount() % 10 == 0 && !Battles.in(p)) safariTick(p);
+			// (0.90) The BUG-CATCHING CONTEST, and the day's swarm.
+			if (s.getTickCount() % 10 == 0 && !Battles.in(p)) Contest.tick(p);
 			// Pewter City's east way out before you've beaten BROCK: the boy takes you to the GYM.
 			if (!inside && !build && !Battles.in(p) && !BUSY.containsKey(id)) pewterGuide(p);
 			if (Battles.in(p) || BUSY.containsKey(id) || inside && !walkabout || AFTER_BATTLE.containsKey(id)) {
@@ -1456,6 +1459,16 @@ public final class Game {
 	private static final Map<UUID, Boolean> SEEN = new HashMap<>(), FOLLOW_ON = new HashMap<>();
 	/** DAY AND NIGHT from each player's OPTION: true lets the day go by (the default), false holds it in the morning. */
 	private static final Map<UUID, Boolean> CYCLE = new HashMap<>();
+	/** (0.90) Whether this player's OPTION holds the clock (the days don't pass). */
+	static boolean clockHeld(ServerPlayer p) {
+		return !CYCLE.getOrDefault(p.getUUID(), true);
+	}
+
+	/** (0.90) Whether the battle's still being shown to them (the cheering, the EXP). */
+	static boolean afterBattleStill(ServerPlayer p) {
+		return AFTER_BATTLE.containsKey(p.getUUID());
+	}
+
 	/** Up to this many out at once, appearing this near you, gone when this far. */
 	private static final int SEEN_MAX = 4, SEEN_NEAR = 10, SEEN_GONE = 22;
 
@@ -1515,7 +1528,7 @@ public final class Game {
 		if (!seenMode(p) || !d.started || !d.anyHealthy() || d.place == null || d.place.isEmpty() || out.size() >= SEEN_MAX || Battles.in(p)
 				|| AFTER_BATTLE.containsKey(p.getUUID()) || COOLDOWN.containsKey(p.getUUID())) return;
 		if (RNG.nextInt(100) >= (d.lead() != null && d.lead().holds("cleanse_tag") ? 27 : 40)) return;
-		Wild.Table table = Wild.get(d.place, "grass", Wild.timeOfDay(level.getDayTime()));
+		Wild.Table table = Contest.grass(p, Wild.get(d.place, "grass", Wild.timeOfDay(level.getDayTime())));
 		if (table == null || table.ratePer256() <= 0 || !Wild.has(d.place)) return;
 		for (int tries = 0; tries < 14; tries++) {
 			double a = RNG.nextDouble() * Math.PI * 2, r = 5 + RNG.nextDouble() * (SEEN_NEAR - 5);
@@ -1901,6 +1914,8 @@ public final class Game {
 	/** A step: friendship, REPEL, and in the grass (or a cave) a wild Pokémon may jump out, as often as in the games. */
 	private static void step(ServerPlayer p, BlockPos pos) {
 		safariStep(p);
+		// (0.90) And in the BUG-CATCHING CONTEST.
+		Contest.step(p);
 		int walked = WALKED.merge(p.getUUID(), 1, Integer::sum);
 		if (walked < BLOCKS_PER_GAME_STEP) return;
 		WALKED.put(p.getUUID(), 0);
@@ -1929,7 +1944,7 @@ public final class Game {
 		if (seenMode(p)) return;
 		boolean inGrass = grass(p.level().getBlockState(pos)) || grass(p.level().getBlockState(pos.above())) || Interiors.inGrass(p);
 		if (!inGrass && !anywhere(d.place)) return;
-		Wild.Table table = Wild.get(d.place, "grass", Wild.timeOfDay(p.level().getDayTime()));
+		Wild.Table table = Contest.grass(p, Wild.get(d.place, "grass", Wild.timeOfDay(p.level().getDayTime())));
 		if (table == null || table.ratePer256() <= 0 || !Wild.has(d.place)) return;
 		// ((0.90) A CLEANSE TAG at the front of your team: a third of them stay away.)
 		if (d.lead() != null && d.lead().holds("cleanse_tag") && RNG.nextInt(3) == 0) return;
@@ -1947,6 +1962,7 @@ public final class Game {
 
 	public static void afterBattle(ServerPlayer p) {
 		safariAfterBattle(p);
+		Contest.hud(p);
 		COOLDOWN.put(p.getUUID(), 60);
 		GRACE.put(p.getUUID(), 4);
 		// Till the battle screen closes (the cheering, the EXP, Continue): 5 minutes at most, in case it never says.
@@ -2932,6 +2948,8 @@ public final class Game {
 				if (MagnetTrain.talk(p, n)) return;
 				// (0.90) The harbours' SAILORs, and the ferry's STEWARD.
 				if (Ferry.talk(p, n)) return;
+				// (0.90) The BUG-CATCHING CONTEST's desk.
+				if (Contest.talk(p, n)) return;
 				// (0.90) The people in JOHTO's story, and MUM about your other team.
 				if (Tale.talk(p, n)) return;
 				// (0.71) The story's own (the old man's TEACHY TV, MR. FUJI, BILL, the GAME CORNER, the AIDEs, the TEA...).
@@ -4506,6 +4524,7 @@ public final class Game {
 		if (MagnetTrain.answer(p, mode, t, n) || MagnetTrain.onBoard(p, mode, n)) return;
 		// (0.90) Where the SAILOR's to take you, and going ashore.
 		if (Ferry.answer(p, mode, t, n)) return;
+		if (Contest.answer(p, mode, t, n)) return;
 		if (Tale.answer(p, mode, t, n)) return;
 		if (RockSmash.answer(p, mode, t)) return;
 		// (0.90) Fishing, and HEADBUTT.

@@ -157,7 +157,7 @@ screen("itemget", "In the world", "Getting an item", {
 });
 screen("badgeget", "In the world", "Getting a badge", {
   scene: "town", sceneOpts: () => ({}),
-  what: "Winning a badge: the badge spins in over a burst of light, the leader's words, then it flies up into a notice on the HUD that shows where it sits among the eight. Every badge is our own design, shaped after its name: BOULDER a faceted rock, CASCADE a drop, THUNDER a burst round a bolt, RAINBOW a flower, SOUL a heart, MARSH rings of gold, VOLCANO a flame, EARTH a leaf.",
+  what: "Winning a badge: the badge spins in over a burst of light, the leader's words, then it flies up into a notice on the HUD that shows where it sits among that region's eight. Every badge is our own design, shaped after its name: BOULDER a faceted rock, CASCADE a drop, THUNDER a burst round a bolt, RAINBOW a flower, SOUL a heart, MARSH rings of gold, VOLCANO a flame, EARTH a leaf; and in JOHTO, ZEPHYR a feather, HIVE honeycomb, PLAIN a cow's bell, FOG a misty moon, STORM a wave, MINERAL a cut stone, GLACIER a mountain of ice, RISING a dragon's wing.",
   tags: ["New: badges of our own", "New: the badge notice"],
   try: ["Left and right to see each badge.", "A to move the words on."],
   make(arg) {
@@ -173,20 +173,20 @@ screen("badgeget", "In the world", "Getting a badge", {
         <div style="position:absolute;inset:-120px;border-radius:50%;background:repeating-conic-gradient(${col}55 0 10deg,transparent 10deg 20deg);animation:bgrays 14s linear infinite;-webkit-mask:radial-gradient(circle,#000 30%,transparent 68%);mask:radial-gradient(circle,#000 30%,transparent 68%)"></div>
         <div style="position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(255,244,216,.9),rgba(255,244,216,0) 65%)"></div>
         <div style="position:absolute;inset:30px;perspective:600px"><div style="width:100%;height:100%;animation:bgspin 1.1s cubic-bezier(.2,.8,.3,1) both;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));position:relative">${badgeSvg(i, { shine: true })}</div></div>`);
-      C.say([{ text: `**${G.name}** received the **${name}** from **${lead}**!` }, { text: `It's pinned to your **TRAINER CARD** now. That's **${i + 1} of 8**.` }]).then(() => {
+      C.say([{ text: `**${G.name}** received the **${name}** from **${lead}**!` }, { text: `It's pinned to your **TRAINER CARD** now. That's **${i % 8 + 1} of 8**.` }]).then(() => {
         if (!C.alive() || me !== run) return;
         big.style.animation = "bgfly .7s ease-in forwards"; later(700, () => big.remove()); dim.style.transition = "opacity .5s"; dim.style.opacity = 0;
         // The notice on the HUD: the badge, its name, and the eight slots with this one lit.
         const t = box(870, 96, 386, null, "g-panel bg-get", `<div style="display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;animation:bgtoast .45s ease-out">
           <span style="width:58px;height:58px;flex:none">${badgeSvg(i)}</span><span style="display:grid;gap:6px"><span class="g-label">Badge</span><span style="font-size:21px;font-weight:900">${esc(name)}</span>
-          <span style="display:flex;gap:5px">${BADGES.slice(0, 8).map((b, j) => `<span style="width:22px;height:22px;${j <= i ? "" : "filter:grayscale(1) brightness(.55);opacity:.5"}">${badgeSvg(j)}</span>`).join("")}</span></span></div>`);
+          <span style="display:flex;gap:5px">${BADGES.slice(i - i % 8, i - i % 8 + 8).map((b, j) => `<span style="width:22px;height:22px;${j <= i % 8 ? "" : "filter:grayscale(1) brightness(.55);opacity:.5"}">${badgeSvg(i - i % 8 + j)}</span>`).join("")}</span></span></div>`);
         t.style.borderRadius = "22px";
         later(3800, () => { t.style.transition = "opacity .5s"; t.style.opacity = 0; });
       });
     };
     show();
     hints([["A", "Next"], ["◀▶", "Other badges"]]);
-    return { key: k => { if (k === "left" || k === "right") { go("badgeget", { badge: (i + (k === "right" ? 1 : 7)) % 8 }); return true; } return C.key(k); } };
+    return { key: k => { if (k === "left" || k === "right") { go("badgeget", { badge: (i + (k === "right" ? 1 : BADGES.length - 1)) % BADGES.length }); return true; } return C.key(k); } };
   }
 });
 const MENU = [["POKéDEX", "dex", "dex", "Every POKéMON you've seen and caught."], ["PARTY", "ball", "party", "Your team: check them, switch them, pick who follows you."], ["BAG", "bag", "bag", "Your items, in four pockets."],
@@ -348,6 +348,7 @@ function monCard(p, on, i) {
     box-shadow:${on ? "0 0 0 5px #FFC93C, 0 16px 30px rgba(30,40,84,.32)" : "0 8px 20px rgba(30,40,84,.2)"};${on ? "transform:translateY(-6px)" : ""}${p.status === "FNT" ? ";filter:saturate(.3)" : ""}">
     ${on ? `<span style="position:absolute;left:-26px;top:96px;font-size:30px;color:#E5525C;-webkit-text-stroke:3px #fff;paint-order:stroke fill">&#9654;</span>` : ""}
     <div style="position:absolute;left:8px;top:4px;width:170px;height:170px;display:grid;place-items:center"><div style="animation:${on ? "pbob .5s ease-in-out infinite alternate" : `pidle ${2.4 + i * 0.3}s ease-in-out infinite`}">${pic(p.sid, 160)}</div></div>
+    ${p.held ? `<span title="${esc(p.held)}" style="position:absolute;left:14px;top:124px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 8px rgba(30,40,84,.28)"><span style="width:30px;height:30px">${ITEM_ICON(p.held)}</span></span>` : ""}
     <div style="margin-left:168px;display:grid;gap:8px;padding-top:6px">
       <div style="display:flex;align-items:center;gap:6px"><span class="g-title" style="font-size:25px;line-height:1.1">${esc(ourName(p.sid))}</span>${gender(p.gender)}</div>
       <div style="font-weight:900;font-size:20px">Lv. ${p.lv}</div>
@@ -357,9 +358,9 @@ function monCard(p, on, i) {
       <div class="g-hp" style="flex:1"><i style="width:${Math.max(0, f) * 100}%;background:${hpCol(f)}"></i></div><span style="font-weight:900;font-size:19px;font-variant-numeric:tabular-nums">${p.hp}/${p.maxhp}</span></div></div>`;
 }
 screen("party", "Menus", "Your team", {
-  what: "Your six as Let's Go's party cards: each in its own type's colour, its picture moving (the one you're on bouncing), name, level, types, HP. A on one for SUMMARY, SWITCH, FOLLOW ME.",
-  mod: "MenuScreen's POKéMON, with SUMMARY, SWITCH, FOLLOW ME and CANCEL.",
-  tags: ["New look", "Moving pictures"],
+  what: "Your six as Let's Go's party cards: each in its own type's colour, its picture moving (the one you're on bouncing), name, level, types, HP, and what it's holding by its feet. A on one for SUMMARY, SWITCH, FOLLOW ME, and TAKE ITEM when it's holding something.",
+  mod: "MenuScreen's POKéMON, with SUMMARY, SWITCH, FOLLOW ME, TAKE ITEM and CANCEL.",
+  tags: ["New look", "Moving pictures", "New: what they hold"],
   make() {
     swirlBackdrop("lime", { lx: 20, ly: 0, cx: 50, cy: 55 }); const C = ctl();
     header(PICTO.ball("#3DB873"), "POKéMON");
@@ -368,8 +369,10 @@ screen("party", "Menus", "Your team", {
     const grid = box(50, 104, 1180, 560, "", "");
     const draw = () => { grid.innerHTML = `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px 28px">${G.party.map((p, i) => monCard(p, i === sel, i)).join("")}</div>`; [...grid.firstChild.children].forEach((c, i) => c.onclick = () => { sel = i; draw(); menu(); }); };
     const menu = async () => {
-      const i = await C.choose(["SUMMARY", "SWITCH", "FOLLOW ME", "CANCEL"], { x: 950, y: null, bottom: 30, w: 290 });
-      if (i === 0) go("summary", { i: sel });
+      const p = G.party[sel], acts = p.held ? ["SUMMARY", "SWITCH", "FOLLOW ME", "TAKE ITEM", "CANCEL"] : ["SUMMARY", "SWITCH", "FOLLOW ME", "CANCEL"];
+      const i = await C.choose(acts, { x: 950, y: null, bottom: 30, w: 290 });
+      if (acts[i] === "TAKE ITEM") { const was = p.held; bagAdd(was, 1); p.held = null; draw(); C.say([{ text: `You took the **${was}** back from **${ourName(p.sid)}**.` }]); }
+      else if (i === 0) go("summary", { i: sel });
       else if (i === 2) { C.say([{ text: `**${ourName(G.party[sel].sid)}** will follow you now.` }]); }
     };
     draw(); hints([["A", "Choose"], ["B", "Back"]]);
@@ -446,7 +449,7 @@ screen("summary", "Menus", "Summary", {
       if (page === 0) { const lime = "#C9F55A", row = (l, v) => `<div style="font-size:26px;font-weight:700">${esc(l)}: <span style="color:${lime}">${v}</span></div>`;
         right.innerHTML = `<div style="margin-top:34px;padding-left:24px;color:#fff;font-family:Fredoka,system-ui,sans-serif;text-shadow:0 2px 0 rgba(20,24,48,.25),0 0 14px rgba(20,24,48,.35);display:grid;gap:10px">
           <div style="font-size:30px;font-weight:600;color:${lime};padding-bottom:8px;margin-right:-40px;border-bottom:3px solid ${lime};box-shadow:0 3px 0 -1px rgba(20,24,48,.12)">${esc(T("Original Trainer"))}: ${esc(G.name)}</div>
-          ${row(T("ID No."), G.id)}${row(T("Nature"), "Brave")}${row(T("Met"), "ROUTE 1")}${row(T("Level met"), Math.max(2, p.lv - 18))}${row(T("Likes"), "Napping in the sun")}
+          ${row(T("ID No."), G.id)}${row(T("Nature"), "Brave")}${row(T("Met"), "ROUTE 1")}${row(T("Level met"), Math.max(2, p.lv - 18))}${row(T("Likes"), "Napping in the sun")}${row(T("Holding"), p.held ? esc(p.held) : "Nothing")}
           </div>`; }
       else if (page === 1) right.innerHTML = `<div style="display:grid;justify-items:center;margin-top:20px">${statHex(p.stats, p.lv, tc)}</div>`;
       else {
@@ -483,12 +486,15 @@ function moveBar(n, left, on, h = 64, w = 400) {
       <span style="padding:2px 10px;border-radius:7px;background:${darkerHex(c, 0.3)};color:#fff;font-weight:900;font-size:12px;letter-spacing:1.5px">${esc(m.type)}</span>
       <span class="g-title" style="font-size:26px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.22);white-space:nowrap">${esc(title(n))}</span></div></div></div>`;
 }
+// Something put (back) in the bag, in its own pocket.
+function bagAdd(n, k) { const pocket = /BALL$/.test(n) && n !== "SMOKE BALL" && n !== "LIGHT BALL" ? "BALLS" : "ITEMS", l = G.bag[pocket], i = l.findIndex(q => q[0] === n); if (i >= 0) l[i][1] += k; else l.push([n, k, HELD_SAYS[n] || ""]); }
+const HELD_SAYS = { "LEFTOVERS": "Restores HP during battle. (HOLD)", "QUICK CLAW": "Raises 1st strike ratio. (HOLD)", "BERRY": "A self-restore item. (10HP, HOLD)", "CHARCOAL": "Powers up firetype moves. (HOLD)" };
 // The bag's pockets: each its own colour and picture.
 const POCKETS = { "ITEMS": ["#3DB873", "potion"], "BALLS": ["#E5484F", "ball"], "KEY ITEMS": ["#F59A2A", "key"], "TM & HM": ["#3C8DE4", "disc"] };
 screen("bag", "Menus", "Bag", {
   what: "The bag as Let's Go's: one big white page on a sunny backdrop, your money in its corner. The pockets along the top, each a round picture in its colour (the one you're on lifted, a red arrow and a green line under its name); what's in it as tiles below, each with its picture and how many; what it does along the foot.",
   mod: "MenuScreen's BAG: ITEMS, BALLS, KEY ITEMS and TM & HM.",
-  tags: ["New look: Let's Go's"], try: ["Tab, or Q and E, for a pocket; arrows round the items; A to use."],
+  tags: ["New look: Let's Go's", "New: GIVE, TOSS and REGISTER"], try: ["Tab, or Q and E, for a pocket; arrows round the items; A to use, give or throw away.", "GIVE the LEFTOVERS to one of your team, then look at your POKéMON.", "REGISTER a KEY ITEM: G uses it, out in the world."],
   make() {
     swirlBackdrop("lime", { lx: 85, ly: 0 }); const C = ctl();
     const pockets = Object.keys(G.bag); let pk = 0, sel = 0;
@@ -512,10 +518,27 @@ screen("bag", "Menus", "Bag", {
       page.querySelectorAll("[data-p]").forEach(e => e.onclick = () => { pk = +e.dataset.p; sel = 0; draw(); });
       page.querySelectorAll("[data-i]").forEach(e => { e.onmouseenter = () => { sel = +e.dataset.i; draw(); }; e.onclick = () => { sel = +e.dataset.i; use(); }; });
     };
+    const gone = (n, k) => { const l = G.bag[pockets[pk]], i = l.findIndex(q => q[0] === n); if (i < 0) return; l[i][1] -= k; if (l[i][1] <= 0) l.splice(i, 1); sel = Math.max(0, Math.min(sel, l.length - 1)); draw(); };
     const use = async () => {
       const it = G.bag[pockets[pk]][sel]; if (!it) return;
-      const i = await C.choose(pockets[pk] === "KEY ITEMS" ? ["USE", "REGISTER", "CANCEL"] : ["USE", "GIVE", "TOSS", "CANCEL"], { x: 940, y: 300, w: 260 });
-      if (i === 0) C.say([{ text: pockets[pk] === "BALLS" ? "You can only throw that in a battle with a wild POKéMON!" : `Which POKéMON should get the **${it[0]}**?` }]);
+      const n = it[0], P = pockets[pk], hm = /^HM/.test(n);
+      const acts = P === "KEY ITEMS" ? ["USE", G.registered === n ? "UNREGISTER" : "REGISTER", "CANCEL"] : P === "TM & HM" ? (hm ? ["USE", "CANCEL"] : ["USE", "TOSS", "CANCEL"]) : ["USE", "GIVE", "TOSS", "CANCEL"];
+      const act = acts[await C.choose(acts, { x: 940, y: null, bottom: 30, w: 290 })];
+      if (act === "USE") C.say([{ text: P === "BALLS" ? "You can only throw that in a battle with a wild POKéMON!" : /ROD$/.test(n) ? "OAK: **" + G.name + "**! This isn't the time to use that!" : `Which POKéMON should get the **${n}**?` }]);
+      else if (act === "GIVE") {
+        const w = await C.say([{ text: "Give it to which POKéMON?", ask: G.party.map(p => ourName(p.sid)).concat("CANCEL") }]);
+        if (w == null || w < 0 || w >= G.party.length) { draw(); return; }
+        const p = G.party[w], was = p.held, who = ourName(p.sid); p.held = n; gone(n, 1); if (was) bagAdd(was, 1); draw();
+        C.say([{ text: was ? `**${who}** gave back the **${was}**, and it's holding the **${n}** now.` : `**${who}** is holding the **${n}** now.` }]);
+      } else if (act === "TOSS") {
+        const many = it[1] > 1, opts = many ? ["ONE", "ALL " + it[1], "NONE"] : ["YES", "NO"];
+        const w = await C.say([{ text: many ? `Throw away how many **${n}**s?` : `Throw away the **${n}**?`, ask: opts }]);
+        if (w == null || w < 0 || w >= opts.length - 1) { draw(); return; }
+        const k = w === 0 ? 1 : it[1]; gone(n, k); C.say([{ text: `You threw away ${k === 1 ? `a **${n}**` : `${k} **${n}**s`}.` }]);
+      } else if (act === "REGISTER" || act === "UNREGISTER") {
+        G.registered = act === "REGISTER" ? n : null;
+        C.say([{ text: act === "REGISTER" ? `The **${n}** is registered. Its key (G) uses it any time.` : `The **${n}** isn't registered any more.` }]);
+      }
     };
     draw(); hints([["A", "Use"], ["B", "Back"], ["TAB", "Pocket"]]);
     C.push({ key(k) { const items = G.bag[pockets[pk]];
@@ -528,9 +551,9 @@ screen("bag", "Menus", "Bag", {
 // The town's buildings, for the panel (the places file only has the outside of a town).
 const TOWN_HERE = { "PALLET TOWN": ["PROF. OAK's LAB", "Your house", "Rival's house"], "VIRIDIAN CITY": ["POKéMON CENTER", "POKé MART", "GYM"],
   "PEWTER CITY": ["POKéMON CENTER", "POKé MART", "GYM", "MUSEUM"], "CERULEAN CITY": ["POKéMON CENTER", "POKé MART", "GYM", "BIKE SHOP"],
-  "SAFFRON CITY": ["POKéMON CENTER", "POKé MART", "GYM", "SILPH CO."], "VERMILION CITY": ["POKéMON CENTER", "POKé MART", "GYM", "FAN CLUB"],
+  "SAFFRON CITY": ["POKéMON CENTER", "POKé MART", "GYM", "SILPH CO.", "MAGNET TRAIN"], "VERMILION CITY": ["POKéMON CENTER", "POKé MART", "GYM", "FAN CLUB", "FERRY"],
   "LAVENDER TOWN": ["POKéMON CENTER", "POKé MART", "TOWER"], "CELADON CITY": ["POKéMON CENTER", "DEPT. STORE", "GYM", "GAME CORNER"],
-  "FUCHSIA CITY": ["POKéMON CENTER", "POKé MART", "GYM", "SAFARI ZONE"], "CINNABAR ISLAND": ["POKéMON CENTER", "POKé MART", "GYM", "LAB"],
+  "FUCHSIA CITY": ["POKéMON CENTER", "POKé MART", "GYM", "SAFARI ZONE"], "CINNABAR ISLAND": ["POKéMON CENTER", "POKé MART", "GYM", "LAB", "FERRY"],
   "INDIGO PLATEAU": ["POKéMON CENTER", "POKéMON LEAGUE"] };
 const BEEN = ["pallet_town", "route_1", "viridian_city", "route_22", "route_2", "pewter_city"];
 // Kanto and Johto, each its own baked map; Johto lies west, past the end of ROUTE 27.
@@ -624,11 +647,11 @@ screen("map", "Menus", "Town Map", {
     const drawInfo = () => {
       const p = P[sel], been = BEEN.includes(p.key), here = TOWN_HERE[p.name] || p.here || [];
       const wild = p.wild.slice(0, GYMS[p.name] ? 4 : 8);
-      // A picture of the place at the top, as Let's Go's map has. Its own pictures are to come (one for every town,
-      // route and place); until then it's the map itself, close in round it.
+      // A picture of the place at the top, as Let's Go's map has: in the game it's the one taken when you were last there;
+      // for somewhere you haven't been (and here), the map itself, close in round it.
       info.innerHTML = `<div style="position:relative;flex:none;margin:-8px -8px 14px;height:150px;border-radius:18px;overflow:hidden;background:#348CCE;box-shadow:0 0 0 3px #fff,0 6px 14px rgba(30,40,84,.22);transform:rotate(-1.2deg)">
           <canvas id="mapPic" width="544" height="300" style="width:100%;height:100%;display:block"></canvas>
-          <span style="position:absolute;left:10px;bottom:8px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.92);font-size:11.5px;font-weight:900;letter-spacing:1px;color:#6F7A99">PICTURE TO COME</span></div>
+          <span style="position:absolute;left:10px;bottom:8px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.92);font-size:11.5px;font-weight:900;letter-spacing:1px;color:#6F7A99">FROM THE MAP</span></div>
         <div class="g-label" style="flex:none">${p.key === "pallet_town" && region === "kanto" ? "You are here" : (KIND[p.kind] || "Place") + " · " + (region === "johto" ? "JOHTO" : "KANTO")}</div>
         <div class="g-title" style="font-size:${p.name.length > 14 ? 27 : 32}px;line-height:1.1;margin:6px 0 10px">${esc(p.name)}</div>
         ${p.tag ? `<div style="font-size:18px;font-weight:800;line-height:1.45;color:var(--g-text);font-style:italic">"${esc(p.tag)}"</div>` : ""}
@@ -798,15 +821,21 @@ function badgeSvg(i, o = {}) {
     <g clip-path="url(#${u}c)">${BADGE_INNER[i]}<path d="M-10 -10H74V22Q32 30 -10 18Z" fill="#fff" opacity=".16"/>
       ${o.shine ? `<rect x="-40" y="-10" width="18" height="90" fill="#fff" opacity=".55" transform="skewX(-20)"><animate attributeName="x" values="-40;-40;90" keyTimes="0;.55;1" dur="2.6s" repeatCount="indefinite"/></rect>` : ""}</g></svg>`;
 }
-// The gyms, for the Town Map's city panels: leader, type, badge (index into BADGES), and their team's levels.
-const GYMS = { "PEWTER CITY": ["BROCK", "ROCK", 0, "12 to 14"], "CERULEAN CITY": ["MISTY", "WATER", 1, "18 to 21"], "VERMILION CITY": ["LT. SURGE", "ELECTRIC", 2, "18 to 24"],
-  "CELADON CITY": ["ERIKA", "GRASS", 3, "24 to 29"], "FUCHSIA CITY": ["KOGA", "POISON", 4, "37 to 43"], "SAFFRON CITY": ["SABRINA", "PSYCHIC", 5, "37 to 43"],
-  "CINNABAR ISLAND": ["BLAINE", "FIRE", 6, "40 to 47"], "VIRIDIAN CITY": ["GIOVANNI", "GROUND", 7, "42 to 50"] };
+// The gyms, for the Town Map's city panels: leader, type, badge (index into BADGES), and their team's levels, as the mod's
+// trainers have them (data/trainers.tsv). (0.90) JOHTO's eight too.
+const GYMS = { "PEWTER CITY": ["BROCK", "ROCK", 0, "12 to 14"], "CERULEAN CITY": ["MISTY", "WATER", 1, "18 to 21"], "VERMILION CITY": ["LT.SURGE", "ELECTRIC", 2, "28"],
+  "CELADON CITY": ["ERIKA", "GRASS", 3, "30 to 32"], "FUCHSIA CITY": ["KOGA", "POISON", 4, "37 to 43"], "SAFFRON CITY": ["SABRINA", "PSYCHIC", 5, "50"],
+  "CINNABAR ISLAND": ["BLAINE", "FIRE", 6, "48 to 54"], "VIRIDIAN CITY": ["GIOVANNI", "GROUND", 7, "50 to 55"],
+  "VIOLET CITY": ["FALKNER", "FLYING", 8, "7 to 9"], "AZALEA TOWN": ["BUGSY", "BUG", 9, "14 to 16"], "GOLDENROD CITY": ["WHITNEY", "NORMAL", 10, "18 to 20"],
+  "ECRUTEAK CITY": ["MORTY", "GHOST", 11, "21 to 25"], "CIANWOOD CITY": ["CHUCK", "FIGHTING", 12, "27 to 30"], "OLIVINE CITY": ["JASMINE", "STEEL", 13, "30 to 35"],
+  "MAHOGANY TOWN": ["PRYCE", "ICE", 14, "27 to 31"], "BLACKTHORN CITY": ["CLAIR", "DRAGON", 15, "37 to 40"] };
 screen("card", "Menus", "Trainer card", {
   scene: "creator", sceneOpts: () => ({ side: 2.1 }),
-  what: "Your TRAINER CARD: you as you look on the left, on its own soft swirl of light. The card has a coral band with your ID, your name big, money, POKéDEX, time and when you started on pale fields, and the badge case: a dark tray with eight sunken slots, the ones you've won shining in them. A pearly sheen drifts across it now and then.",
-  mod: "MenuScreen's TRAINER CARD with the eight badges.",
-  make() {
+  what: "Your TRAINER CARD: you as you look on the left, on its own soft swirl of light. The card has a coral band with your ID, your name big, money, POKéDEX, time and when you started on pale fields, and the badge case: a dark tray with eight sunken slots, the ones you've won shining in them. Once you've begun again in JOHTO the case has two sides, KANTO's eight and JOHTO's: TAB turns it over. A pearly sheen drifts across it now and then.",
+  mod: "MenuScreen's TRAINER CARD with the eight badges, and JOHTO's on the other side of the case.",
+  tags: ["New: JOHTO's badges"], try: ["Tab, or left and right, for the other side of the badge case."],
+  make(arg) {
+    const J = !!(arg && arg.johto), won = J ? 3 : 8, base = J ? 8 : 0;
     swirlBackdrop("sky", { lx: 15, ly: 10, cx: 22, cy: 62 });
     // The card itself, as a real trainer card: a coral band along the top with its stripes and a ball's outline, your ID
     // in a pill; the details on pale fields; the badge case below, a dark tray with eight sunken slots; a pearly sheen
@@ -823,16 +852,18 @@ screen("card", "Menus", "Trainer card", {
           <div style="grid-column:1/-1;display:flex;align-items:baseline;gap:14px;padding:0 4px 6px;border-bottom:3px dashed #EEF1F8"><span class="g-label">${esc(T("Name"))}</span><span class="g-title" style="font-size:38px">${esc(G.name)}</span></div>
           ${field("Money", money(G.money))}${field("Pokédex", G.caught + " caught")}${field("Play time", G.time)}${field("Started", G.started)}</div>
         <div style="margin:18px 30px 0;padding:14px 18px 12px;border-radius:22px;background:linear-gradient(180deg,#2E3A62,#1E2746);box-shadow:inset 0 3px 8px rgba(0,0,0,.4)">
-          <div style="display:flex;justify-content:space-between;margin-bottom:10px"><span class="g-label" style="color:#C9D3F0">${esc(T("Badges"))}</span><span style="font-weight:900;font-size:14px;color:#FFD45A">${G.badges} / 8</span></div>
-          <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:10px">${BADGES.slice(0, 8).map(([n], i) => `<div title="${n}" style="display:grid;justify-items:center;gap:4px"><span style="width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#161D36,#0E1428);box-shadow:inset 0 3px 6px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.12)">
-            <span style="width:50px;height:50px;${i < G.badges ? "" : "filter:grayscale(1) brightness(.45);opacity:.45"}">${badgeSvg(i)}</span></span><span style="font-size:11px;font-weight:900;color:#8E9AC0">${i + 1}</span></div>`).join("")}</div></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px"><span style="display:flex;align-items:center;gap:16px"><span class="g-label" style="color:#C9D3F0">${esc(T("Badges"))}</span><span data-side style="cursor:pointer;display:flex;border-radius:999px;background:#0E1428;font-weight:900;font-size:13px">${["KANTO", "JOHTO"].map((r, q) => `<span style="width:74px;text-align:center;line-height:25px;border-radius:999px;${q === (J ? 1 : 0) ? "background:#FFD45A;color:#26304A" : "color:#8E9AC0"}">${r}</span>`).join("")}</span></span><span style="font-weight:900;font-size:14px;color:#FFD45A">${won} / 8</span></div>
+          <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:10px">${BADGES.slice(base, base + 8).map(([n], i) => `<div title="${n}" style="display:grid;justify-items:center;gap:4px"><span style="width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#161D36,#0E1428);box-shadow:inset 0 3px 6px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.12)">
+            <span style="width:50px;height:50px;${i < won ? "" : "filter:grayscale(1) brightness(.45);opacity:.45"}">${badgeSvg(base + i)}</span></span><span style="font-size:11px;font-weight:900;color:#8E9AC0">${i + 1}</span></div>`).join("")}</div></div>
         <div style="margin:16px 30px 0;display:flex;align-items:center;gap:14px"><span style="width:58px;height:52px;flex:none">${emblemOf(G.party[0].sid, 58)}</span>
           <div style="display:grid"><span class="g-label">${esc(T("Partner"))}</span><span style="font-size:21px;font-weight:900">${esc(ourName(G.party[0].sid))}</span></div>
           <div style="margin-left:auto;text-align:right;display:grid"><span class="g-label">${esc(T("Hall of Fame"))}</span><span style="font-size:18px;font-weight:900;color:var(--g-muted)">${esc(T("Not yet"))}</span></div></div>
         <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:30px"><div style="position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),rgba(214,190,255,.25),transparent);animation:tcsheen 6s ease-in-out 1s infinite"></div></div>
       </div>`);
-    hints([["B", "Back"]]);
-    return { key: k => { if (k === "b") go("menu", { sel: 5 }); return true; } };
+    const other = () => go("card", { johto: !J });
+    uiRoot.querySelectorAll("[data-side]").forEach(e => e.onclick = other);
+    hints([["TAB", J ? "KANTO's badges" : "JOHTO's badges"], ["B", "Back"]]);
+    return { key: k => { if (k === "tab" || k === "left" || k === "right") other(); else if (k === "a" || k === "b") go("menu", { sel: 5 }); return true; } };
   }
 });
 screen("clothes", "Menus", "Clothes", {

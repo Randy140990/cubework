@@ -669,7 +669,7 @@ const KB = [
 ];
 const ROLE = {
   KeyW: ["game", "Walk north", "In menus: up."], KeyA: ["game", "Walk west", "In menus: left."], KeyS: ["game", "Walk south", "In menus: down."], KeyD: ["game", "Walk east", "In menus: right."],
-  Space: ["game", "Talk, look at things, choose", "In menus: A."], Enter: ["menu", "Choose, in menus (A)", "In the world it opens the menu too, as E does."], Tab: ["game", "Speed up: x1, x2, x3", "In menus: the next tab or pocket. (Moved off R, which reloads shaders.)"],
+  Space: ["game", "Talk, look at things, choose", "In menus: A."], Enter: ["menu", "Choose, in menus (A)", "In the world it opens the menu too, as E does."], Tab: ["game", "Speed up: x1 to x8, and round again", "In menus: the next tab or pocket. (Moved off R, which reloads shaders.)"],
   Escape: ["game", "Pause", "In menus: back."], KeyE: ["game", "Open the menu (START)", "Where Minecraft opens its inventory, E opens ours. Press it again in the menu to close it."],
   KeyQ: ["menu", "Back, in menus (B)", "In the world it would drop what you hold: turned off. On the Town Map, zoom out."], KeyZ: ["menu", "Choose, in menus (A)", ""], KeyX: ["menu", "Back, in menus (B)", "On a name, delete a letter."],
   Backspace: ["menu", "Back, in menus (B)", "On a name, delete a letter."], KeyC: ["menu", "Town Map: back to where you are", ""], KeyV: ["menu", "Pokédex: read the entry out", ""],
@@ -679,13 +679,14 @@ const ROLE = {
   KeyR: ["off", "Reload shaders", "Iris's key. Off: the game's look can't be changed."], KeyK: ["off", "Shaders on or off", "Iris's key. Off: the shaders stay on."], KeyO: ["off", "Shader packs", "Iris's menu. Off."],
   KeyM: ["off", "Other mods' keys", "Every other mod's key is turned off while you play (a map mod on M, for one). The Town Map is in the menu."], KeyJ: ["off", "Map mods", "Off."], KeyL: ["off", "Advancements", "Off."], KeyP: ["off", "Social interactions", "Off."],
   KeyT: ["decide", "Chat", "Off in single player. On servers: to decide."], Slash: ["off", "Commands", "Off, except for whoever runs the server."], KeyF: ["off", "Swap hands", "Off."],
-  ShiftLeft: ["decide", "Crouch", "To decide: off, or run."], ShiftRight: ["decide", "Crouch", "To decide."], ControlLeft: ["decide", "Sprint", "To decide: run, or off."],
+  ShiftLeft: ["game", "Run", "Hold it as you walk. There's no crouching."], ControlLeft: ["game", "Run", "The same as Shift."],
+  KeyG: ["game", "Use your registered item", "Choose it in the BAG: a KEY ITEM, then REGISTER. A rod, facing the water, casts your line."], F6: ["game", "Photo mode", "The camera leaves you, for high shots of the map. F6 again to come back."],
   Digit1: ["off", "Hotbar", "1 to 9: off. There's no hotbar."], Digit2: ["off", "Hotbar", ""], Digit3: ["off", "Hotbar", ""], Digit4: ["off", "Hotbar", ""], Digit5: ["off", "Hotbar", ""], Digit6: ["off", "Hotbar", ""], Digit7: ["off", "Hotbar", ""], Digit8: ["off", "Hotbar", ""], Digit9: ["off", "Hotbar", ""],
 };
 const ROLECOL = { game: ["#41BF84", "#fff", "In game"], menu: ["#FFD34E", "#26304A", "In menus"], dev: ["#8E6BC8", "#fff", "For building"], free: ["#7C8A99", "#fff", "Minecraft's, kept"], off: ["#E5525C", "#fff", "Turned off"], decide: ["#F0B43C", "#26304A", "To decide"] };
 screen("keymap", "Controls", "Key map", {
   what: "Every key: what it does in the world, what it does in menus, and what Retromon turns off (Axiom, shaders on and off, map mods, the hotbar, the inventory, the camera view).",
-  tags: ["New"], mod: "Adventure: SPACE talks, ENTER opens the menu, TAB speeds up, F7 turns Retromon on and off. To come: E opens the menu, and other mods' keys are turned off.",
+  tags: ["New: G, and running"], mod: "KeyMapScreen, from OPTION: every key as the mod has it now.",
   try: ["Point at a key, or move round them with the arrows."],
   make(arg) {
     swirlBackdrop("sky", { lx: 85, ly: 0 });

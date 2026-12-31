@@ -869,7 +869,17 @@ public final class V {
 			"music_mail", "mysteryberry", "nugget", "old_rod", "parlyz_heal", "pearl", "pnk_apricorn", "portraitmail", "potion", "pp_up",
 			"protein", "przcureberry", "psncureberry", "rare_candy", "red_apricorn", "repel", "revive", "sacred_ash", "secretpotion", "soda_pop",
 			"star_piece", "stardust", "sun_stone", "super_potion", "super_repel", "super_rod", "surf_mail", "thunderstone", "water_stone", "wht_apricorn",
-			"x_accuracy", "x_attack", "x_defend", "x_special", "x_speed", "ylw_apricorn");
+			"x_accuracy", "x_attack", "x_defend", "x_special", "x_speed", "ylw_apricorn",
+			// ((0.90) What they hold, and the rest: they all showed a key.)
+			"amulet_coin", "basement_key", "berserk_gene", "big_mushroom", "bike_voucher", "blackbelt", "blackglasses", "brick_piece", "brightpowder",
+			"card_key", "charcoal", "cleanse_tag", "coin_case", "dome_fossil", "dragon_fang", "dragon_scale", "energy_root", "energypowder",
+			"exp_share", "focus_band", "gold_leaf", "gold_teeth", "gorgeous_box", "heal_powder", "helix_fossil", "itemfinder", "king_s_rock",
+			"leftovers", "lift_key", "light_ball", "lost_item", "lucky_egg", "lucky_punch", "machine_part", "magnet", "metal_coat",
+			"metal_powder", "miracle_seed", "mystery_egg", "mystic_water", "nevermeltice", "normal_box", "old_amber", "oran_berry", "pass",
+			"persim_berry", "pink_bow", "poison_barb", "poke_doll", "poke_flute", "polkadot_bow", "quick_claw", "ragecandybar", "rainbow_wing",
+			"razz_berry", "red_scale", "revival_herb", "running_shoes", "s_s_ticket", "scope_lens", "secret_key", "sharp_beak", "silph_scope",
+			"silver_leaf", "silver_wing", "silverpowder", "slowpoketail", "smoke_ball", "soft_sand", "spell_tag", "squirtbottle", "stick",
+			"tea", "teachy_tv", "thick_club", "tinymushroom", "twistedspoon", "up_grade");
 
 	/** An item's name as its picture's (lower case, other letters as _): POKé DOLL is poke_doll. */
 	public static String itemSlug(String name) {

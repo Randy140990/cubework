@@ -247,6 +247,8 @@ public final class Battles {
 				boolean toBox = d.party.size() >= 6;
 				d.add(m);
 				if (toBox) after.add(m.name() + " was sent to BILL's PC.");
+				String judged = Contest.caught(p, m);
+				if (judged != null) after.add(judged);
 				if (s.staticKey != null) staticDone(p, s.staticKey);
 				out.putString("nickname", toBox ? "box" : "party");
 				out.putInt("nicknameIndex", toBox ? d.box.size() - 1 : d.party.size() - 1);

@@ -6,3 +6,4 @@ run/
 *.class
 __pycache__/
 dist/
+javac.*.args

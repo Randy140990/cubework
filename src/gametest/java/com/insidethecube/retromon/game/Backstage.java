@@ -547,6 +547,40 @@ public final class Backstage {
 		return b == null ? null : b.them().species.id() + " " + b.them().level + (b.them().held == null ? "" : " holding " + b.them().held);
 	}
 
+	/** The clock, at mid-morning of a day of your adventure (1 the first). */
+	public static void day(ServerPlayer p, long n) {
+		PlayerData d = Game.data(p);
+		if (d.day0 < 0) d.day0 = 0;
+		p.level().getServer().overworld().setDayTime(d.day0 - Math.floorMod(d.day0, 24000L) + (n - 1) * 24000L + 24000L + 4500);
+		Game.sync(p);
+	}
+
+	public static long today(ServerPlayer p) {
+		return Contest.day(p);
+	}
+
+	/** Goes on day by day to one with a swarm: where it is. */
+	public static String swarmDay(ServerPlayer p) {
+		Game.data(p).story.add("j:fresh");
+		for (long n = 2; n < 60; n++) {
+			day(p, n);
+			if (Contest.swarm(p) != null) return "day " + Contest.day(p) + ", " + Contest.swarm(p);
+		}
+		return null;
+	}
+
+	/** Something from the contest's grass, caught. */
+	public static String bug(ServerPlayer p) {
+		com.insidethecube.retromon.engine.Wild.Table t = com.insidethecube.retromon.engine.Wild.get("national_park_bug_contest", "contest", "any");
+		if (t == null) return "no contest table";
+		Mon m = t.roll(new java.util.Random());
+		return m.species.id() + ": " + Contest.caught(p, m);
+	}
+
+	public static boolean entered(ServerPlayer p) {
+		return Contest.in(p);
+	}
+
 	public static UUID id(ServerPlayer p) {
 		return p.getUUID();
 	}

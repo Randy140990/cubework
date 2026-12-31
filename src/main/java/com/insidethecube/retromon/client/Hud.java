@@ -49,6 +49,7 @@ public final class Hud {
 		});
 		HudElementRegistry.addLast(com.insidethecube.retromon.Retromon.id("money"), (g, delta) -> {
 			if (!Photo.on) Hud.money(g, delta);
+			if (!Photo.on) Hud.news(g, delta);
 		});
 		// (0.53) PHOTO MODE's few words.
 		HudElementRegistry.addLast(com.insidethecube.retromon.Retromon.id("photo"), (g, delta) -> Photo.draw(g));
@@ -308,6 +309,32 @@ public final class Hud {
 		}
 		// It waits for you to be back out in the world (a battle's prize shows once the battle's over).
 		if (moneyTicks >= 0 && mc.screen == null && !BattleScene.active() && cine <= 0.35F && ++moneyTicks > MONEY_SHOW) moneyTicks = -1;
+		if (newsTicks >= 0 && moneyTicks < 0 && mc.screen == null && !BattleScene.active() && cine <= 0.35F && ++newsTicks > NEWS_SHOW) newsTicks = -1;
+	}
+
+	/** (0.90) A word about something going on today (a swarm): a pill at the top middle, as your money's, for a few seconds. */
+	private static String news = "";
+	private static int newsTicks = -1;
+	private static final int NEWS_SHOW = 130;
+
+	public static void news(String text) {
+		if (text.isEmpty()) return;
+		news = text;
+		newsTicks = 0;
+	}
+
+	private static void news(GuiGraphics g, DeltaTracker delta) {
+		Minecraft mc = Minecraft.getInstance();
+		if (!Adventure.active() || BattleScene.active() || newsTicks < 0 || moneyTicks >= 0 || mc.screen != null || mc.options.hideGui || cine > 0.35F) return;
+		V.fit(g.guiWidth(), g.guiHeight());
+		float t = newsTicks + delta.getGameTimeDeltaPartialTick(true), k = Math.max(0, Math.min(1, Math.min(t / 8F, (NEWS_SHOW - t) / 12F)));
+		if (k < 0.02F) return;
+		String s = Look.text(news);
+		float w = 12 + 34 + 12 + V.width(s, 19, true) + 24, y = 96 - (1 - k) * 20;
+		V.panel(g, 640 - w / 2, y, w, 54, 27, true);
+		V.rr(g, 640 - w / 2 + 12, y + 10, 34, 34, 17, Ui.alpha(0xFF41BF84, k));
+		V.centred(g, "!", 640 - w / 2 + 29, y + 15, 21, Ui.alpha(0xFFFFFFFF, k), true);
+		V.text(g, s, 640 - w / 2 + 58, y + 16, 19, Ui.alpha(V.INK, k), true);
 	}
 
 	/** Your money changing (prize money, a sale), as the UI Viewer's notice: a pill popping up at the top middle. */
@@ -474,7 +501,7 @@ public final class Hud {
 		boolean night = Night.nightness() > 0.5F;
 		String clock = "DAY " + day() + "  \u00B7  " + String.format("%d:%02d %s", hour % 12 == 0 ? 12 : hour % 12, minute, hour < 12 ? "AM" : "PM");
 		// (On a SAFARI GAME, 15:29: the steps and SAFARI BALLs left, in place of the time.)
-		if (ClientState.safariSteps >= 0) clock = "STEPS " + ClientState.safariSteps + "/600  \u00B7  BALLS " + ClientState.safariBalls;
+		if (ClientState.safariSteps >= 0) clock = "STEPS " + ClientState.safariSteps + "/" + ClientState.safariOf + "  \u00B7  BALLS " + ClientState.safariBalls;
 		// (The A key's word is what it'd do now: Talk, Pick up, Look.)
 		String aWord = Adventure.prompt() != null ? Adventure.prompt().word() : "Talk";
 		V.hints(g, "SPACE".equals(key(mc.options.keyJump)) ? "SPACE" : key(mc.options.keyJump), aWord, key(Adventure.START), "Menu", key(Adventure.SPEED),

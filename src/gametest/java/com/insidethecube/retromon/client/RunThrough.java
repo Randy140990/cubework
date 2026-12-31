@@ -667,6 +667,73 @@ public final class RunThrough implements FabricClientGameTest {
 		int trees = 0;
 		for (String room : srv(p -> Backstage.with("headbutt"))) if (trees < 2 && butt(room)) trees++;
 		if (trees == 0) bad("no tree found to HEADBUTT");
+		contest();
+	}
+
+	/** The BUG-CATCHING CONTEST from its desk to its prize, and a day with a swarm. */
+	private void contest() {
+		String gate = "route_35_national_park_gate", desk = gate + "_p0";
+		at(p -> Backstage.enter(p, gate));
+		ticks(15);
+		clear();
+		at(p -> Backstage.day(p, 7));
+		ticks(3);
+		boolean asked = false;
+		for (int i = 0; i < 9 && !asked; i++) {
+			int n = i;
+			at(p -> Backstage.day(p, 7 + n));
+			ticks(4);
+			at(p -> Backstage.talk(p, desk));
+			ticks(6);
+			String w = words();
+			say("      day " + srv(Backstage::today) + ": " + w);
+			asked = w.contains("Shall I put your name down");
+			if (!asked) clear();
+		}
+		if (!asked) {
+			bad("the CONTEST's never on");
+			return;
+		}
+		picture("field-contest-desk");
+		for (int k = 0; k < 30 && !Boolean.TRUE.equals(srv(Backstage::entered)); k++) {
+			press(GLFW.GLFW_KEY_SPACE);
+			ticks(5);
+		}
+		clear();
+		if (Boolean.TRUE.equals(srv(Backstage::entered))) ok("in the CONTEST, with " + srv(p -> Backstage.count(p, "park_ball")) + " PARK BALLs");
+		else {
+			bad("couldn't enter the CONTEST");
+			return;
+		}
+		ticks(10);
+		picture("field-contest-hud");
+		for (int i = 0; i < 3; i++) say("      " + srv(Backstage::bug));
+		at(p -> Backstage.talk(p, desk));
+		ticks(8);
+		String said = "";
+		for (int k = 0; k < 60 && !screen().equals("none"); k++) {
+			String w = words();
+			if (w.contains("winner")) said = w;
+			if (k == 12) picture("field-contest-judged");
+			press(GLFW.GLFW_KEY_SPACE);
+			ticks(5);
+		}
+		clear();
+		if (!said.isEmpty() && !Boolean.TRUE.equals(srv(Backstage::entered))) ok("judged: " + said);
+		else bad("the CONTEST wasn't judged (" + screen() + ")");
+		int left = srv(p -> Backstage.count(p, "park_ball"));
+		if (left > 0) bad(left + " PARK BALLs kept after the CONTEST");
+		String swarm = srv(Backstage::swarmDay);
+		if (swarm == null) bad("no swarm in two months of days");
+		else {
+			Integer y = srv(p -> Backstage.top(p, 3000, 3000));
+			at(p -> Backstage.out(p, 3000.5, y == null ? 0 : y, 3000.5));
+			ticks(45);
+			clear();
+			ticks(20);
+			picture("field-swarm-news");
+			ok("a swarm, " + swarm);
+		}
 	}
 
 	private boolean stand(String room, boolean logs) {

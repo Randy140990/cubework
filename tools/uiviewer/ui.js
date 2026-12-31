@@ -23,12 +23,12 @@ const G = {
   opts: { textSpeed: 1, music: 3, sound: 3, voice: 1, nights: 1, wild: 1, effects: 0, style: 0, follower: 1, look: 1, shaders: 1, cycle: 0, battles: 0, travel: 0, photo: 0 },
   party: [], place: "PALLET TOWN",
   bag: {
-    "ITEMS": [["POTION", 5, "Restores 20 HP to one POKéMON."], ["SUPER POTION", 2, "Restores 50 HP to one POKéMON."], ["ANTIDOTE", 3, "Cures a POKéMON of poison."], ["PARLYZ HEAL", 1, "Cures a POKéMON of paralysis."], ["AWAKENING", 1, "Wakes a sleeping POKéMON."], ["ESCAPE ROPE", 1, "Takes you back out of a cave in a flash."], ["REPEL", 4, "Keeps weak wild POKéMON away for 100 steps."]],
+    "ITEMS": [["POTION", 5, "Restores 20 HP to one POKéMON."], ["SUPER POTION", 2, "Restores 50 HP to one POKéMON."], ["ANTIDOTE", 3, "Cures a POKéMON of poison."], ["PARLYZ HEAL", 1, "Cures a POKéMON of paralysis."], ["AWAKENING", 1, "Wakes a sleeping POKéMON."], ["ESCAPE ROPE", 1, "Takes you back out of a cave in a flash."], ["REPEL", 4, "Keeps weak wild POKéMON away for 100 steps."], ["LEFTOVERS", 1, "Restores HP during battle. (HOLD)"], ["QUICK CLAW", 1, "Raises 1st strike ratio. (HOLD)"], ["CHARCOAL", 1, "Powers up firetype moves. (HOLD)"]],
     "BALLS": [["POKé BALL", 12, "A ball for catching wild POKéMON."], ["GREAT BALL", 3, "A better ball, with a higher chance of a catch."], ["ULTRA BALL", 2, "A very good ball: better than a GREAT BALL."],
       ["MASTER BALL", 1, "The best ball there is. It catches any wild POKéMON without fail."], ["SAFARI BALL", 30, "For the SAFARI ZONE only."], ["PARK BALL", 20, "For the Bug-Catching Contest in the NATIONAL PARK."],
       ["LEVEL BALL", 1, "Better the higher your POKéMON's level is than theirs. Made by KURT from an apricorn."], ["LURE BALL", 1, "Good for POKéMON hooked on a rod. Made by KURT."], ["MOON BALL", 1, "Good for POKéMON that evolve with a MOON STONE. Made by KURT."],
       ["FRIEND BALL", 1, "A POKéMON caught in it is friendly to you at once. Made by KURT."], ["LOVE BALL", 1, "Good for a POKéMON of the other gender to yours. Made by KURT."], ["HEAVY BALL", 1, "Better the heavier the POKéMON is. Made by KURT."], ["FAST BALL", 1, "Good for POKéMON that run away. Made by KURT."]],
-    "KEY ITEMS": [["TOWN MAP", 1, "A map of Kanto. Shows where you are."], ["BICYCLE", 1, "A folding bike, for getting about twice as fast."], ["OLD ROD", 1, "An old fishing rod. Fish in any water."]],
+    "KEY ITEMS": [["TOWN MAP", 1, "A map of Kanto. Shows where you are."], ["BICYCLE", 1, "A folding bike, for getting about twice as fast."], ["OLD ROD", 1, "An old fishing rod: stand facing the water and use it."], ["SUPER ROD", 1, "The best there is. What bites with it isn't what bites with an OLD ROD."]],
     "TM & HM": [["TM01 MEGA PUNCH", 1, "Teaches MEGA PUNCH."], ["TM28 DIG", 1, "Teaches DIG."], ["HM01 CUT", 1, "Teaches CUT. Clears small trees outside battle."]],
   },
 };
@@ -50,7 +50,7 @@ Object.defineProperty(G, "look", { get: () => ({ outfit: G.outfit }) });
 const hex = n => "#" + (n >>> 0).toString(16).padStart(6, "0").slice(-6);
 for (const [sid, lv, moves, hp, status] of PARTY) {
   const st = statsAt(sid, lv);
-  G.party.push({ sid, lv, moves, maxhp: st.HP, hp: Math.round(st.HP * hp), status, stats: st, exp: 0.3 + (lv % 5) / 10, gender: sid === "clefairy" ? "F" : (lv % 2 ? "M" : "F") });
+  G.party.push({ sid, held: sid === "pikachu" ? "CHARCOAL" : sid === "cubone" ? "QUICK CLAW" : null, lv, moves, maxhp: st.HP, hp: Math.round(st.HP * hp), status, stats: st, exp: 0.3 + (lv % 5) / 10, gender: sid === "clefairy" ? "F" : (lv % 2 ? "M" : "F") });
 }
 const MOVE = {}; for (const m of DATA.moves) MOVE[m.name] = m;
 // The game's type colours (Ui.typeColor), for pages in a creature's own colour.

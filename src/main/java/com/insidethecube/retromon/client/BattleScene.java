@@ -450,14 +450,19 @@ public final class BattleScene {
 		if (m == null || t == null) return 0;
 		BedrockModel.Def a = BedrockModel.def(m.species), b = BedrockModel.def(t.species);
 		if (a == null || b == null) return 0;
-		double w = Math.max(0.3, Math.min(1.7, a.spanX * a.scale / 32)), other = Math.max(0.2, Math.min(0.9, b.spanX * b.scale / 32));
-		for (double s = 0; s <= 5; s += 0.1) {
+		double other = Math.max(0.2, Math.min(0.9, b.spanX * b.scale / 32));
+		Vec3 on = enemyAt.subtract(mineAt);
+		double onLong = Math.max(1e-3, Math.hypot(on.x, on.z));
+		for (double s = 0; s <= 6; s += 0.1) {
 			Vec3 c = cam.add(axRight.scale(s)), me = mineAt.subtract(c), them = enemyAt.subtract(c);
+			// (As wide as it looks from there: seen from behind, and the further round the more of its length shows too.)
+			double long0 = Math.max(1e-3, Math.hypot(me.x, me.z)), along = Math.abs(me.x * on.x + me.z * on.z) / long0 / onLong, across = Math.sqrt(Math.max(0, 1 - along * along));
+			double w = Math.max(0.3, Math.min(2.3, (along * a.spanX + across * a.spanZ) * a.scale / 32));
 			double am = Math.atan2(me.dot(axRight), -me.dot(axBack)), at = Math.atan2(them.dot(axRight), -them.dot(axBack));
 			double far = Math.max(1, Math.hypot(me.x, me.z)), farther = Math.max(1, Math.hypot(them.x, them.z));
-			if (at - am >= Math.atan2(w + 0.1, far) + Math.atan2(other * 0.8, farther)) return s;
+			if (at - am >= Math.atan2(w + 0.12, far) + Math.atan2(other * 0.8, farther)) return s;
 		}
-		return 5;
+		return 6;
 	}
 
 	/** (0.90) Whether you're battling in a cave: the sky over its walls is the dark, not the day outside. */
