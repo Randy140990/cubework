@@ -441,7 +441,7 @@ ferry_cianwood	person	cianwood_city	-	-2501.50	NaN	764.50	90	placed
 ringer_d1	trainer	team_rocket_base_b1f	team_rocket_base_b1f	24.50	NaN	10.50	180	placed	j:lake !j:depot
 ringer_d2	trainer	team_rocket_base_b1f	team_rocket_base_b1f	5.50	NaN	13.50	0	placed	j:lake !j:depot
 ringer_d3	trainer	team_rocket_base_b2f	team_rocket_base_b2f	18.50	NaN	16.50	90	placed	j:lake !j:depot
-ringer_d4	trainer	team_rocket_base_b2f	team_rocket_base_b2f	22.50	NaN	2.90	90	placed	j:lake !j:depot
+ringer_d4	trainer	team_rocket_base_b2f	team_rocket_base_b2f	22.50	NaN	2.50	90	placed	j:lake !j:depot
 ringer_d5	trainer	team_rocket_base_b3f	team_rocket_base_b3f	33.50	NaN	22.50	90	placed	j:lake !j:depot
 ringer_t2	trainer	radio_tower_2f	radio_tower_2f	11.50	NaN	4.50	90	placed	j:elias !j:hush
 ringer_t3	trainer	radio_tower_3f	radio_tower_3f	14.50	NaN	4.50	270	placed	j:elias !j:hush

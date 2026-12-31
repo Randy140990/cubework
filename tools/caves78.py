@@ -89,7 +89,7 @@ CAVES = {
         # HeartGold's items (its hidden ones left out, as the other caves'; its TM54 and BLACK FLUTE left out: FALSE
         # SWIPE isn't one of the mod's TMs, nor the flute one of its items), on the schematic's tiles (the Violet side's HeartGold (x, z) is about (x + 3, z + 3) at the
         # top, (x + 3, z + 6) at the bottom; the Blackthorn side's (x + 4, z + 3) to (x + 4, z + 6)).
-        "items": {0: [("dark_cave_violet_entrance_potion", "potion", 13, 16), ("dark_cave_violet_entrance_hyper_potion", "hyper_potion", 54, 18),
+        "items": {0: [("dark_cave_violet_entrance_potion", "potion", 9, 16), ("dark_cave_violet_entrance_hyper_potion", "hyper_potion", 54, 18),
                       ("dark_cave_violet_entrance_full_heal", "full_heal", 59, 48), ("dark_cave_violet_entrance_dire_hit", "dire_hit", 49, 57)],
                   1: [("dark_cave_blackthorn_entrance_revive", "revive", 46, 49)]},
         "mons": {},
@@ -254,7 +254,7 @@ def main():
         # side's top right (its level 2, six up), north into the doorway, onto ROUTE 45.
         if key == "dark_cave":
             vi, bl = rooms["dark_cave_violet_entrance"], rooms["dark_cave_blackthorn_entrance"]
-            vi["warps"].append({"kind": "box", "x0": 58.0, "x1": 60.0, "z0": 11.8, "z1": 13.3, "y": 9.0, "to": "dark_cave_blackthorn_entrance",
+            vi["warps"].append({"kind": "box", "x0": 58.0, "x1": 60.0, "z0": 11.8, "z1": 13.7, "y": 9.0, "to": "dark_cave_blackthorn_entrance",
                                 "spawn": {"x": 21.0, "z": 126.4, "y": 0.0, "yaw": 180.0}})
             bl["warps"].append({"kind": "box", "x0": 20.0, "x1": 22.0, "z0": 128.5, "z1": 129.4, "y": 0.0, "to": "dark_cave_violet_entrance",
                                 "spawn": {"x": 59.0, "z": 15.4, "y": 9.0, "yaw": 0.0}})

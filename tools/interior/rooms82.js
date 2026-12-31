@@ -408,7 +408,8 @@
     const lx = []; for (let x = 0; x < F.W; x++) if (kinds[4][x] === "lift") lx.push(x);
     G.box(Math.min(...lx) * S, 0, 4 * S, (Math.max(...lx) + 1) * S, Hh, 5 * S - 0.1, { s: "jdsB1Wall", top: "cap", all: null });
     liftDoor(C, Math.min(...lx), Math.max(...lx) + 1, 5 * S);
-    folk(C);
+    // ((0.90) Three of its four items lay among the stacks, where nobody could get to them: out on the floor beside them.)
+    folk(C, { at: { goldenrod_dept_store_b1f_ether: { x: 8.25, z: 18.75 }, goldenrod_dept_store_b1f_burn_heal: { x: 16.6, z: 8.7 }, goldenrod_dept_store_b1f_ultra_ball: { x: 24.75, z: 16.6 } } });
     R.spawn = { x: (Math.min(...lx) + Math.max(...lx) + 1) / 2 * S, z: 5 * S + 1.0, yaw: FACE.s };
     R.item(F.name + " B1F", "Crystal's stockroom under the DEPT. STORE, a step a block and a half.");
     return R;

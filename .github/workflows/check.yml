@@ -37,6 +37,10 @@ jobs:
               if [ -f "$J" ] && [ $(stat -c %s "$J") -gt 95000000 ]; then split -b 90000000 -d "$J" "$J.part"; rm "$J"; fi
             done
           fi
+          # (0.90) The run-through's code (src/gametest; not in the jar).
+          if [ -d src/gametest ] && grep -q "exit=0" out/compile.txt; then
+            ./gradlew compileGametestJava > out/gametest.txt 2>&1; echo "exit=$?" >> out/gametest.txt
+          fi
           # (0.87) When ci/boot is there: start the mod in a dedicated server (no world of John's, no playing), to read
           # the log of its start-up, e.g. a crash at the 'main' entrypoint.
           if [ -f ci/boot ] && grep -q "exit=0" out/compile.txt; then
@@ -123,3 +127,72 @@ jobs:
           git add -f out
           git commit -m "Compile check for ${GITHUB_SHA}" > /dev/null
           git push -f origin HEAD:$BR
+
+  # (0.90) Retromon played through by itself in a real 1.21.11 client (src/gametest), a part to a machine; what it did and
+  # its pictures go to the 'ci-test-retromon-...' branches. Runs when the commit message has [ingame]. John's own map isn't
+  # used (it stays off this repository): outside there's only flat ground.
+  ingame:
+    if: contains(github.event.head_commit.message, '[ingame]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: ways1a, run: "ways 0 2 1" }
+          - { name: ways1b, run: "ways 1 2 1" }
+          - { name: ways8a, run: "ways 0 2 8" }
+          - { name: ways8b, run: "ways 1 2 8" }
+          - { name: story1, run: "story 88 100" }
+          - { name: story2, run: "story 101 111" }
+          - { name: story3, run: "story 112 121" }
+          - { name: kanto1, run: "story 1 44" }
+          - { name: kanto2, run: "story 45 87" }
+          - { name: travel, run: "travel" }
+          - { name: battles, run: "battles" }
+          - { name: screens, run: "screens" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: A virtual screen and sound card
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb mesa-utils libgl1-mesa-dri pulseaudio imagemagick
+          pulseaudio -D --exit-idle-time=-1 || true
+          pactl load-module module-null-sink sink_name=ci || true
+          pactl set-default-sink ci || true
+      - name: Play
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+          RETROMON_RUN: ${{ matrix.run }}
+          RETROMON_MINUTES: "85"
+        run: |
+          chmod +x gradlew
+          mkdir -p ci-test
+          ./gradlew runClientGameTest --stacktrace 2>&1 | tee ci-test/gradle.txt; test ${PIPESTATUS[0]} -eq 0
+      - name: Save what it did
+        if: always()
+        shell: bash
+        run: |
+          RUN=build/run/clientGameTest
+          mkdir -p /tmp/out/pictures
+          tail -c 3000000 ci-test/gradle.txt > /tmp/out/gradle.txt 2>/dev/null || true
+          grep -h "\[run\]" $RUN/logs/latest.log > /tmp/out/run.txt 2>/dev/null || true
+          grep -v "\[run\]" $RUN/logs/latest.log | tail -c 3000000 > /tmp/out/rest.txt 2>/dev/null || true
+          grep -n "ERROR\|FATAL\|Exception" $RUN/logs/latest.log | cut -c1-400 | head -400 > /tmp/out/errors.txt 2>/dev/null || true
+          (cd $RUN/screenshots 2>/dev/null && mogrify -format jpg -quality 80 -path /tmp/out/pictures *.png) || true
+          cp $RUN/crash-reports/*.txt /tmp/out/ 2>/dev/null || true
+          echo "${GITHUB_SHA}" > /tmp/out/commit.txt
+          git config user.name "retromon-ci"
+          git config user.email "retromon-ci@users.noreply.github.com"
+          git checkout --orphan ci-test-tmp
+          git rm -rf --cached . > /dev/null 2>&1 || true
+          rm -rf ci-test && mkdir ci-test && cp -r /tmp/out/. ci-test/
+          git add -f ci-test
+          git commit -m "Run-through (${{ matrix.name }}) for ${GITHUB_SHA}" > /dev/null
+          git push -f origin HEAD:ci-test-retromon-${{ matrix.name }}

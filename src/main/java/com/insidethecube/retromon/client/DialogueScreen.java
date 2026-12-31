@@ -106,7 +106,11 @@ public class DialogueScreen extends GameScreen {
 			int b = badgeIn(l);
 			if (b >= 0 && (l.contains("received") || l.contains("got")) && !someoneElse(whoNow, l)) {
 				gets.put(at, new Get(null, 1, b, false));
-				out.add("It's pinned to your **TRAINER CARD** now. That's **" + (b + 1) + " of 8**.");
+				// ((0.90) How many of that region's eight you have now, this one with them: a JOHTO one said "9 of 8".)
+				java.util.Set<String> have = new java.util.HashSet<>(ClientState.data.badges);
+				have.add(com.insidethecube.retromon.engine.Badges.ALL.get(b));
+				boolean johto = b >= 8;
+				out.add("It's pinned to your **TRAINER CARD** now. That's **" + com.insidethecube.retromon.engine.Badges.count(have, johto) + " of " + (johto ? "JOHTO's" : "KANTO's") + " 8**.");
 				gets.put(at + 1, new Get(null, 1, b, true));
 				continue;
 			}

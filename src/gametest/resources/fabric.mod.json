@@ -1,0 +1,11 @@
+{
+	"schemaVersion": 1,
+	"id": "retromon-gametest",
+	"version": "1.0.0",
+	"name": "Retromon run-through",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["com.insidethecube.retromon.client.RunThroughInit"],
+		"fabric-client-gametest": ["com.insidethecube.retromon.client.RunThrough"]
+	}
+}

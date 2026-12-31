@@ -31,6 +31,27 @@ loom {
 	}
 }
 
+// (0.90) The run-through (src/gametest, never in the jar): a real client plays the game by itself on the build server
+// (./gradlew runClientGameTest, with RETROMON_RUN saying which part).
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "retromon-gametest"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+loom {
+	runs {
+		clientGameTest {
+			property("fabric.client.gametest.disableNetworkSynchronizer", "true")
+			property("java.awt.headless", "true")
+			vmArg "-Xmx8g"
+		}
+	}
+}
+
 // (0.83) The jar holds more than 65,535 files now (each room block's model is a file of its own): written as a ZIP64
 // archive, which Java (and so Fabric Loader) reads as any other jar.
 tasks.withType(org.gradle.api.tasks.bundling.Zip).configureEach {

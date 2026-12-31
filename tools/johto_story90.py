@@ -179,7 +179,7 @@ step(98, stage=12, name='To WHITNEY', place='Goldenrod GYM', what='WHITNEY, and 
 step(99, stage=13, name='To MORTY', place='Route 36', what="An odd tree stands in the way north. The FLOWER SHOP in GOLDENROD has just the thing for it.", need='PLAINBADGE', get='SQUIRTBOTTLE', before='out:goldenrod_flower_shop',
      inside='xz:-1974,516,90', gives=['item:squirtbottle', 'static:gift:goldenrod_flower_shop_flower_shop_teacher'])
 
-scene(100, 'ash', 'burned_tower_1f', (11, 6, 24, 20), 'wren2 !ash', [('wren', 15.5, None, 13.0, 180)], [
+scene(100, 'ash', 'burned_tower_1f', (11, 6, 24, 20), 'wren2 !ash', [('wren', 13.5, None, 14.25, 270)], [
     say('wren', "Don't come any closer, the floor's rotten! ...Oh, it's you. All right, come closer.", "There are three of them asleep down there, right under us. Put your hand flat. Can you feel how warm it is?",
         "Dad's testing the mast on the hill tonight. Do you think it'll wake them up?"),
     note("Far off, something began to hum. It was too low to hear. You felt it in your teeth."),
