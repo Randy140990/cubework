@@ -168,6 +168,8 @@ public final class Backstage {
 	public static void stopBattle(ServerPlayer p) {
 		Battles.drop(p);
 		Game.afterBattle(p);
+		// (The screen says when it's closed, and the test took it away: nothing wild comes up till then.)
+		Game.AFTER_BATTLE.remove(p.getUUID());
 	}
 
 	/** The line in, if it was still out (a box closed by the test itself says nothing to the server). */
