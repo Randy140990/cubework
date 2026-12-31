@@ -251,6 +251,8 @@ public final class RunThrough implements FabricClientGameTest {
 			if (mc.screen != null) mc.setScreen(null);
 			GameScreen.resume = null;
 			BattleScreen.current = null;
+			// (Its stage too, or you're held still and looking at the last battle.)
+			if (BattleScene.staged()) BattleScene.end();
 		});
 		ticks(2);
 	}

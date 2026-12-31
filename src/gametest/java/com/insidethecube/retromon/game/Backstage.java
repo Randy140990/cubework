@@ -511,7 +511,7 @@ public final class Backstage {
 		if (r == null) return null;
 		ServerLevel l = (ServerLevel) p.level();
 		List<double[]> found = new ArrayList<>();
-		for (int x = 1; x < r.w() - 1 && found.size() < 400; x++) for (int z = 1; z < r.d() - 1; z++) {
+		for (int x = 1; x < r.w() - 1 && (logs || found.size() < 400); x++) for (int z = 1; z < r.d() - 1; z++) {
 			double y = floor(l, r, x + 0.5, 0, z + 0.5);
 			if (Double.isNaN(y)) continue;
 			for (int[] d : FOUR) {
@@ -522,7 +522,11 @@ public final class Backstage {
 				if (good) found.add(new double[] {wx, wy, wz, Math.toDegrees(Math.atan2(-d[0], d[1]))});
 			}
 		}
-		return found.isEmpty() ? null : found.get(found.size() / 2);
+		if (found.isEmpty()) return null;
+		// (A tree near where you come in: one you can get to, not one out at the forest's edge.)
+		double ex = r.ox() + r.ex(), ez = r.oz() + r.ez();
+		if (logs) return found.stream().filter(f -> Math.hypot(f[0] - ex, f[2] - ez) > 5).min(java.util.Comparator.comparingDouble(f -> Math.hypot(f[0] - ex, f[2] - ez))).orElse(found.get(0));
+		return found.get(found.size() / 2);
 	}
 
 	public static void stand(ServerPlayer p, double[] at) {

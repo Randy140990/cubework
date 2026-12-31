@@ -1700,11 +1700,19 @@ public final class Interiors {
 		return false;
 	}
 
-	/** Whether the step from (ax, az) to (bx, bz) goes into a way through's box, or right across it. */
-	/** (0.90) A long step (the game's speeded up) that went over a hole: somewhere along it, in the way's box, there's nothing under you. */
+	/**
+	 * (0.90) Into a hole: somewhere along the step you've just taken, in the way's box, there's nothing under you. A long step
+	 * (the game's speeded up) can go right over one; at a walk you've to have dropped a little below where you last stood,
+	 * so you see yourself fall. (It used to be a drop to the room's own floor: from a ledge three up, as in SEAFOAM ISLANDS,
+	 * you'd reached the ladder on the far wall by then, and climbed out of the other side.)
+	 */
 	private static boolean over(ServerPlayer p, Room r, Warp w, double px, double pz, double lx, double ly, double lz) {
 		double n = Math.hypot(lx - px, lz - pz);
-		if (n < 0.7 || !through(px, pz, lx, lz, w)) return false;
+		if (!through(px, pz, lx, lz, w)) return false;
+		if (n < 0.7) {
+			Vec3 stood = SAFE.get(p.getUUID());
+			if (p.onGround() || stood != null && p.getY() > stood.y - 0.4) return false;
+		}
 		for (double t = 0; t <= n; t += 0.2) {
 			double x = px + (lx - px) * t / n, z = pz + (lz - pz) * t / n;
 			if (x < w.x0() + 0.3 || x > w.x1() - 0.3 || z < w.z0() + 0.3 || z > w.z1() - 0.3) continue;
@@ -1714,6 +1722,7 @@ public final class Interiors {
 		return false;
 	}
 
+	/** Whether the step from (ax, az) to (bx, bz) goes into a way through's box, or right across it. */
 	private static boolean through(double ax, double az, double bx, double bz, Warp w) {
 		return through(ax, az, bx, bz, w.x0(), w.x1(), w.z0(), w.z1());
 	}
