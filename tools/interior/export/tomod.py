@@ -346,7 +346,8 @@ for _i, _g in enumerate(_JG):
     PLACE[_id] = _g["place"]
     for _f, _d in _g["doors"].items():
         _k = "%s_%s" % (_id, _f)
-        DOORS[_k] = {"room": _id, "door": _d["door"], "out": _d["out"], "face": _f, "yaw": _d["yaw"]}
+        # ((0.90) ECRUTEAK's: its west side's door is in the front of the big red-roofed building in the town, facing south.)
+        DOORS[_k] = {"room": _id, "door": _d["door"], "out": _d["out"], "face": _d.get("face", _f), "yaw": _d["yaw"]}
         if _f in _IN: DOORS[_k]["in"] = _IN[_f]
         if _f == "s": MAT_DOOR[_id] = _k
         elif _f == "n": NORTH_DOOR[_id] = _k
@@ -434,6 +435,9 @@ for _id, _d in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.pa
     _cx, _y, _z = (min(_xs) + max(_xs) + 1) / 2.0, float(_d["door"][0][1]), _d["door"][0][2]
     DOORS[_id] = {"room": _id, "door": _d["door"], "out": [_cx, _y, _z + 1.6] if _d["face"] == "s" else [_cx, _y, _z - 0.6],
                   **({"face": "n", "yaw": 180.0} if _d["face"] == "n" else {})}
+    # ((0.90) One you go into sideways, or whose way out is given: GOLDENROD's house behind its railings, by its side gate.)
+    if _d["face"] in ("w", "e"): DOORS[_id].update({"face": _d["face"], "yaw": 90.0 if _d["face"] == "w" else -90.0})
+    if _d.get("out") and _d["face"] in ("w", "e"): DOORS[_id]["out"] = _d["out"]
     MAT_DOOR[_id] = _id
     TILE[_id] = [1.5, 1.5]
 # ((0.88) John's 5 Dec 12:14: "the building on the end, which I've just taken the same building from the Elite 4
@@ -445,6 +449,10 @@ PLACE["johto_safari_gate"] = "johto_safari_gate"
 TILE["johto_safari_gate"] = [1.5, 1.5]
 ENTRY["johto_safari_gate"] = {"x": 5.5, "z": 21.5, "yaw": 180.0}
 DOORS["johto_safari_gate"] = {"room": "johto_safari_gate", "door": [[x, 35, 626] for x in range(-2683, -2679)], "out": [-2681.5, 34.5, 628.6]}
+# (0.90) The ferry's lounge, for both ships while they're at sea (game/Ferry.java takes you on and off): no door of its own.
+ORIGIN["ferry_lounge"] = (28224, 64, 0)
+PLACE["ferry_lounge"] = "ferry_lounge"
+ENTRY["ferry_lounge"] = {"x": 10.0, "z": 13.4, "yaw": 180.0}
 MAT_DOOR["johto_safari_gate"] = "johto_safari_gate"
 START = {"room": "house2", "x": 3.6, "z": 6.4, "yaw": 0.0}
 # People: who they are in the mod (a key from the games' people where there is one, else our own).
@@ -650,7 +658,9 @@ def collision(room):
             if x0 - EPS <= x <= x1 + EPS and z0 - EPS <= z <= z1 + EPS: return True
         return False
     # The floor: a full block under every floor square (not the stairwell).
-    for (x0, z0, x1, z1) in room["floors"]:
+    # ((0.90) And under a doormat that stands out past it: BILL's, where you dropped through as you left.)
+    mats = [(m["x0"], room["D"] - 1.0, m["x1"], room["D"]) for m in room.get("mats", [])]
+    for (x0, z0, x1, z1) in list(room["floors"]) + mats:
         for ix in range(math.floor(x0), math.ceil(x1)):
             for iz in range(math.floor(z0), math.ceil(z1)):
                 if not in_ramp(ix + 0.5, iz + 0.5): add((ix, -1, iz), [0, 0, 0, 16, 16, 16])
@@ -850,15 +860,22 @@ def main():
             continue
         o = ORIGIN[rid]
         warps = []
+        # (0.90) A front doorway whose own wall stands across it (the ledge runs along the whole front: CELADON's diner and
+        # chief's house, SAFFRON's PIDGEY house and fan club, the INDIGO PLATEAU): out as you come up to it, a little
+        # sooner, since you can't walk any further.
+        def mat_z(m):
+            z, xm = room["D"] - 1.0, (m["x0"] + m["x1"]) / 2
+            shut = any(s[0] < xm < s[2] and s[1] <= z + 0.3 < s[3] for s in room["solids"])
+            return round(z - 0.42, 3) if shut else z
         def spawn_of(sp):
             return {"x": sp["x"], "z": sp["z"], "yaw": (180 - math.degrees(sp["yaw"])) % 360}
         for m in room["mats"]:
             # Out to the world (a mat by the front door), or through to another room (the forest and its gates).
             if m.get("to") in (None, "town"):
-                warps.append({"kind": "mat", "x0": m["x0"], "x1": m["x1"], "z": room["D"] - 1.0, "door": MAT_DOOR_X.get((rid, round(m["x0"])), MAT_DOOR.get(rid)), "to": None,
+                warps.append({"kind": "mat", "x0": m["x0"], "x1": m["x1"], "z": mat_z(m), "door": MAT_DOOR_X.get((rid, round(m["x0"])), MAT_DOOR.get(rid)), "to": None,
                               "needs": m.get("needs")})
             else:
-                warps.append({"kind": "mat", "x0": m["x0"], "x1": m["x1"], "z": room["D"] - 1.0, "door": None, "to": m["to"], "spawn": spawn_of(m["spawn"])})
+                warps.append({"kind": "mat", "x0": m["x0"], "x1": m["x1"], "z": mat_z(m), "door": None, "to": m["to"], "spawn": spawn_of(m["spawn"])})
         for m in room.get("passes", []):
             if m.get("to") in (None, "town"):
                 warps.append({"kind": "north", "x0": m["x0"], "x1": m["x1"], "z": 1.0, "door": NORTH_DOOR_X.get((rid, round(m["x0"])), NORTH_DOOR.get(rid)), "to": None, "needs": m.get("needs")})
@@ -880,6 +897,8 @@ def main():
         # (0.53) A way you walk into (SILPH CO.'s stairs, its elevator's doors): to another room; or out of the
         # elevator onto the floor you picked ("lift").
         for bx in room.get("boxes", []):
+            # ((0.90) Not one past the end of the room: the S.S. ANNE's second kitchen door, behind its front wall.)
+            if bx["z0"] > room["D"] - 1.0 and rid == "ss_anne_1f": continue
             w = {"kind": "box", "x0": bx["x0"], "x1": bx["x1"], "z0": bx["z0"], "z1": bx["z1"], "to": bx.get("to"), "choice": "lift" if bx.get("lift") else None,
                  "needs": bx.get("needs")}
             if bx.get("spawn"): w["spawn"] = spawn_of(bx["spawn"])
@@ -894,6 +913,13 @@ def main():
             # laid to rest), and where you're turned back to without it.)
             w = {"kind": s["dir"], "x0": s["x0"], "x1": s.get("x1", s["x0"] + 4), "z0": s["z0"], "z1": s["z0"] + s["depth"], "to": to,
                  "spawn": {"x": sp["x"], "z": sp["z"], "yaw": (180 - math.degrees(sp["yaw"])) % 360}}
+            # (0.90) Which way it goes on (1 east, -1 west), from its steps: its first step takes you (Interiors.flight).
+            for rp in room["ramps"]:
+                rx0, rz0, rx1, rz1 = rp["rect"]
+                if abs(rx0 - w["x0"]) < 0.6 and abs(rx1 - w["x1"]) < 0.6 and rz0 < (w["z0"] + w["z1"]) / 2 < rz1:
+                    a, b = rp["h"][1][1], rp["h"][-2][1]
+                    if s["dir"] == "up": w["dir"] = 1 if b > a else -1
+                    else: w["dir"] = 1 if b < a else -1
             if s.get("needs"): w["needs"] = s["needs"]
             if s.get("foot"): w["foot"] = {"x": s["foot"]["x"], "z": s["foot"]["z"]}
             warps.append(w)

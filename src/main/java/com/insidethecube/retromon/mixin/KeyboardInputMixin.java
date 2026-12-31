@@ -42,7 +42,8 @@ public abstract class KeyboardInputMixin extends ClientInput {
 			player.setYHeadRot(yaw);
 			player.setXRot(10F);
 			this.keyPresses = new Input(true, false, false, false, false, false, false);
-			this.moveVector = new Vec2(0, 1);
+			// ((0.90) Stairs are climbed at a walk at any speed: at TAB's 6x you'd be over the end of them in a step or two.)
+			this.moveVector = new Vec2(0, Adventure.climbing ? 1F / Math.max(1, Adventure.speed) : 1);
 			return;
 		}
 		if (player == null || Adventure.frozen > 0 || com.insidethecube.retromon.client.Device.busy() || com.insidethecube.retromon.client.Photo.on) {
@@ -54,12 +55,21 @@ public abstract class KeyboardInputMixin extends ClientInput {
 		float yaw = Adventure.walkYaw(k.forward(), k.backward(), k.left(), k.right());
 		boolean swimming = player.isInWater();
 		if (Float.isNaN(yaw)) {
+			Adventure.backOff = null;
 			this.keyPresses = new Input(false, false, false, false, swimming, false, false);
 			this.moveVector = Vec2.ZERO;
 			return;
 		}
 		// ((0.60) Not in Cerulean Cave, whose water is the way through: FireRed's SURF, swum.)
 		if (!swimming && waterAhead(player, yaw) && !com.insidethecube.retromon.game.Interiors.swims(player) && !com.insidethecube.retromon.game.Surf.client) {
+			this.keyPresses = new Input(false, false, false, false, false, false, false);
+			this.moveVector = Vec2.ZERO;
+			player.setYRot(yaw);
+			player.setYHeadRot(yaw);
+			return;
+		}
+		// ((0.90) Just off some stairs with the same key still held: not straight back onto them.)
+		if (Adventure.backOff != null && into(player, yaw, Adventure.backOff)) {
 			this.keyPresses = new Input(false, false, false, false, false, false, false);
 			this.moveVector = Vec2.ZERO;
 			player.setYRot(yaw);
@@ -73,6 +83,16 @@ public abstract class KeyboardInputMixin extends ClientInput {
 		player.setXRot(10F);
 		this.keyPresses = new Input(true, false, false, false, swimming, false, run);
 		this.moveVector = new Vec2(0, 1);
+	}
+
+	/** Whether going on that way soon takes you into a box (x0, x1, z0, z1). */
+	private static boolean into(LocalPlayer p, float yaw, double[] b) {
+		double r = Math.toRadians(yaw);
+		for (double d = 0; d <= 2.4; d += 0.2) {
+			double x = p.getX() - Math.sin(r) * d, z = p.getZ() + Math.cos(r) * d;
+			if (x > b[0] && x < b[1] && z > b[2] && z < b[3]) return true;
+		}
+		return false;
 	}
 
 	/** Water just ahead, at your feet or where you'd step down to. */

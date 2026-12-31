@@ -28,7 +28,9 @@ const { chromium } = require('playwright'); const fs = require('fs');
       // (0.73) Last, so the rooms before them keep their blocks as they were.
       "goldenrod_magnet_train_station", "saffron_magnet_train_station", "elms_lab", "elms_house", "nb_house1", "nb_house2", "nb_rival1", "nb_rival2",
       // (0.88) The SAFARI ZONE GATE, after them all.
-      "johto_safari_gate"];
+      "johto_safari_gate",
+      // (0.90) The ferry's lounge.
+      "ferry_lounge"];
     window.__room = id => {
       const rooms = {}, used = window.__used;
 

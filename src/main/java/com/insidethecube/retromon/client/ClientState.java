@@ -168,6 +168,18 @@ public final class ClientState {
 				Adventure.followZ = t.getDoubleOr("z", 0);
 				Adventure.followTicks = t.getIntOr("ticks", 8);
 			}
+			case "climb" -> {
+				// (0.90) Up a flight of stairs (or down one): your feet take you, at a walk whatever the game's speed, till you're there.
+				Adventure.followX = t.getDoubleOr("x", 0);
+				Adventure.followZ = t.getDoubleOr("z", 0);
+				Adventure.followTicks = 80;
+				Adventure.climbing = true;
+			}
+			case "arrived" -> {
+				if (Adventure.climbing) Adventure.followTicks = 0;
+				Adventure.climbing = false;
+				Adventure.backOff = t.contains("x0") ? new double[] {t.getDoubleOr("x0", 0), t.getDoubleOr("x1", 0), t.getDoubleOr("z0", 0), t.getDoubleOr("z1", 0)} : null;
+			}
 			case "hold" -> {
 				// Still a cutscene (someone walking off): the black bars stay, and you stand still.
 				Adventure.frozen = Math.max(Adventure.frozen, t.getIntOr("ticks", 10));

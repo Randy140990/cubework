@@ -53,7 +53,17 @@ public final class Interiors {
 	 * 26 and JOHTO); needs: what you must have to go through (a badge: the League gate's guard).
 	 */
 	public record Warp(String kind, double x0, double x1, double z0, double z1, String door, String to, double sx, double sz, float syaw, String choice, String needs,
-			double sy, double by, double fx, double fz) {}
+			double sy, double by, double fx, double fz, int dir) {
+		/** (0.90) A flight of stairs whose way is known (dir: 1, it goes on east; -1, west): its first step takes you. */
+		public boolean flight() {
+			return dir != 0;
+		}
+
+		/** The end of the flight you come to it by (x). */
+		public double start() {
+			return dir > 0 ? x0 : x1;
+		}
+	}
 
 	/** Someone in a room; role: "nurse" (heals), "clerk" (sells) or null (just talks). */
 	/**
@@ -146,7 +156,9 @@ public final class Interiors {
 			// (0.78, John's 28 Nov 14:54) The DARK CAVE and the ICE PATH (tools/caves78.py).
 			"/retromon/interiors/dark_cave.json", "/retromon/interiors/ice_path.json",
 			// (0.78) The MAGNET TRAIN's ride between the tunnels (tools/trainride.py).
-			"/retromon/interiors/magnet_train_ride.json"};
+			"/retromon/interiors/magnet_train_ride.json",
+			// (0.90) Ways through the caves John hasn't built yet, so nowhere's cut off (tools/tunnels90.py).
+			"/retromon/interiors/tunnels.json"};
 
 	/** (0.60) The rooms whose water you can walk into and swim (Cerulean Cave's: FireRed's SURF, which there isn't yet). (Before the rooms are read.) */
 	private static final java.util.Set<String> SWIM = new java.util.HashSet<>();
@@ -316,7 +328,9 @@ public final class Interiors {
 						// (0.61) How high over the room's floor a box is (MT. SILVER's ways through, on its upper levels): only there.
 						w.has("y") ? num(w, "y", 0) : Double.NaN,
 						// ((0.74) The foot of a flight whose way up needs something: where you're turned back to.)
-						w.has("foot") ? num(w.getAsJsonObject("foot"), "x", 0) : Double.NaN, w.has("foot") ? num(w.getAsJsonObject("foot"), "z", 0) : Double.NaN));
+						w.has("foot") ? num(w.getAsJsonObject("foot"), "x", 0) : Double.NaN, w.has("foot") ? num(w.getAsJsonObject("foot"), "z", 0) : Double.NaN,
+						// ((0.90) Which way a flight of stairs goes on: 1 east, -1 west (tools/roomfix90.py).)
+						w.has("dir") ? w.get("dir").getAsInt() : 0));
 			}
 			List<Person> people = new ArrayList<>();
 			for (JsonElement pe : r.getAsJsonArray("people")) {
@@ -601,6 +615,7 @@ public final class Interiors {
 		COOL.clear();
 		PENDING_T.clear();
 		PENDING.clear();
+		SAFE.clear();
 		LAST.clear();
 	}
 
@@ -647,7 +662,7 @@ public final class Interiors {
 
 	private static String makeSignature(Room r) {
 		StringBuilder b = new StringBuilder();
-		b.append(STATES).append("|p").append(Prop.SIZE).append('|').append(java.util.Arrays.hashCode(r.cells())).append('|').append(r.schem()).append('|').append(r.base()).append('|')
+		b.append(FENCED).append('|').append(r.warps().stream().filter(Warp::flight).toList()).append('|').append(STATES).append("|p").append(Prop.SIZE).append('|').append(java.util.Arrays.hashCode(r.cells())).append('|').append(r.schem()).append('|').append(r.base()).append('|')
 				.append(r.dark()).append('|').append(r.people()).append('|').append(r.balls()).append('|').append(MONS.getOrDefault(r.id(), List.of())).append('|');
 		for (double[] l : r.lights()) b.append(java.util.Arrays.toString(l));
 		return Integer.toHexString(b.toString().hashCode()) + "-" + Math.round(r.w()) + "x" + Math.round(r.d());
@@ -746,6 +761,7 @@ public final class Interiors {
 			level.setBlock(at.set(r.ox() + c[i], r.oy() + c[i + 1], r.oz() + c[i + 2]), Prop.state(c[i + 3]), Block.UPDATE_CLIENTS);
 		// The forest: John's own blocks, as he built them (tools/forest.py), the floor where you stand.
 		if (r.schem() != null) placeBlocks(level, r);
+		fence(level, r);
 		if (r.dark()) {
 			// Always night in there: no lamps, only faint unseen ones over the open ground (moonlight you can see by).
 			BlockState moon = Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, MOONLIGHT);
@@ -760,7 +776,8 @@ public final class Interiors {
 			for (int x = r.ox() + 2; x < r.ox() + W; x += 4)
 				for (int z = r.oz() + 2; z < r.oz() + D; z += 4) {
 					at.set(x, r.oy() + 3, z);
-					if (level.getBlockState(at).isAir()) level.setBlock(at, light, Block.UPDATE_CLIENTS);
+					// ((0.90) An unseen wall gives way to one: a hole a block high in it is no way through.)
+					if (level.getBlockState(at).isAir() || level.getBlockState(at).is(Blocks.BARRIER)) level.setBlock(at, light, Block.UPDATE_CLIENTS);
 				}
 		}
 		// The people inside, and the item balls nobody's picked up.
@@ -1196,7 +1213,9 @@ public final class Interiors {
 			p.teleportTo(level, r.ox() + x, r.oy() + y, r.oz() + z, java.util.Set.of(), yaw, 30F, true);
 			p.setDeltaMovement(Vec3.ZERO);
 			LAST.remove(p.getUUID());
+			SAFE.put(p.getUUID(), new Vec3(r.ox() + x, r.oy() + y, r.oz() + z));
 			settle(p);
+			arrived(p, r, x, z);
 			Game.roomEntered(p, r, fromOutside);
 		};
 		if (!fade) {
@@ -1375,10 +1394,27 @@ public final class Interiors {
 			// Fallen out of a room somehow (under a floor, or off its edge: 20:20, at the Underground Path's far stairs):
 			// back to where you come in.
 			boolean off = lx < -1.5 || lz < -1.5 || lx > r.w() + 1.5 || lz > r.d() + 1.5 || ly < -7;
-			if (off && r.schem() == null || ly < -3 && r.warps().stream().noneMatch(w -> w.kind().equals("down"))) {
+			boolean onStairs = false;
+			for (Warp w : r.warps()) onStairs |= w.flight() && lx > w.x0() - 0.2 && lx < w.x1() + 0.2 && lz > w.z0() - 0.2 && lz < w.z1() + 0.2;
+			// ((0.90) Under the floor beside a stairwell counts as off too: there's nothing down there to stand on.)
+			boolean under = r.schem() == null && ly < -1.2 && !onStairs && !p.onGround();
+			if (off && r.schem() == null || under || ly < -3 && r.warps().stream().noneMatch(w -> w.kind().equals("down"))) {
+				Vec3 safe = SAFE.get(id);
+				if (safe != null && roomAt(safe.x) == r && safe.y > r.oy() - 0.6) {
+					p.teleportTo(safe.x, safe.y, safe.z);
+					p.setDeltaMovement(Vec3.ZERO);
+					LAST.remove(id);
+					COOL.put(id, 6);
+					return true;
+				}
 				go(p, r, r.ex(), r.ez(), r.eyaw(), false);
 				return true;
 			}
+			if (p.onGround() && !onStairs && ly > -0.6) SAFE.put(id, here);
+			// ((0.90) Where you were a tick ago: at TAB's 8x a step's nearly two blocks, so a way through counts when the step
+			// goes across it, not only when it ends on it.)
+			boolean near = last != null && last.distanceToSqr(here) < 16;
+			double px = near ? last.x - r.ox() : lx, pz = near ? last.z - r.oz() : lz;
 			if (ice(p, r, lx, ly, lz, dx, dz, facingNorth, facingSouth, facingEast, facingWest)) return false;
 			if (spin(p, r, lx, ly, lz)) return false;
 			for (Warp w : r.warps()) {
@@ -1416,7 +1452,7 @@ public final class Interiors {
 						double[] lock = PAD_LOCK.get(id);
 						if (lock != null && Math.hypot(lx - lock[0], lz - lock[1]) < 0.75) continue;
 						if (lock != null) PAD_LOCK.remove(id);
-						if (lx > w.x0() && lx < w.x1() && lz > w.z0() && lz < w.z1()) {
+						if (through(lock != null ? lx : px, lock != null ? lz : pz, lx, lz, w)) {
 							PAD_LOCK.put(id, new double[] {w.sx(), w.sz()});
 							// (0.53) SILPH CO.'s: a pad whose partner is on another floor.
 							if (w.to() != null && !w.to().equals(r.id()) && ROOMS.containsKey(w.to())) {
@@ -1439,7 +1475,7 @@ public final class Interiors {
 					case "box" -> {
 						// (0.53) Walking into it (SILPH CO.'s stairs, its elevator's doors): to the room it leads to. Out
 						// of an elevator ("lift"): onto the floor you picked there, or back where you got in.
-						if (lx > w.x0() && lx < w.x1() && lz > w.z0() && lz < w.z1() && (Double.isNaN(w.by()) || Math.abs(ly - w.by()) < 1.6)) {
+						if (through(px, pz, lx, lz, w) && (Double.isNaN(w.by()) || Math.abs(ly - w.by()) < 1.6)) {
 							// (0.60) A way that needs something first (the ELITE FOUR's doors: the one in the room beaten; the
 							// GAME CORNER's hidden stairs: the switch pushed): turned back.
 							if (w.needs() != null && !Game.meets(p, w.needs())) {
@@ -1544,6 +1580,10 @@ public final class Interiors {
 						}
 					}
 					case "up" -> {
+						if (w.flight()) {
+							if (flight(p, r, w, px, pz, lx, ly, lz)) return true;
+							continue;
+						}
 						// (A cave's ladder: walk up to it and you're at the top, no climbing; 14:15.)
 						boolean cave = r.schem() != null;
 						double m = cave ? 0.45 : 0;
@@ -1568,6 +1608,10 @@ public final class Interiors {
 						}
 					}
 					case "down" -> {
+						if (w.flight()) {
+							if (flight(p, r, w, px, pz, lx, ly, lz)) return true;
+							continue;
+						}
 						// A hole with its own box (Mt. Moon's three on 1F): stepping into it, there; else (stairs) at the foot.
 						boolean box = w.z1() > w.z0();
 						if (box ? ly <= -0.4 && lx > w.x0() - 0.3 && lx < w.x1() + 0.3 && lz > w.z0() - 0.3 && lz < w.z1() + 0.3 : ly <= -1.45) {
@@ -1633,6 +1677,132 @@ public final class Interiors {
 			}
 		}
 		return false;
+	}
+
+	/** Whether the step from (ax, az) to (bx, bz) goes into a way through's box, or right across it. */
+	private static boolean through(double ax, double az, double bx, double bz, Warp w) {
+		return through(ax, az, bx, bz, w.x0(), w.x1(), w.z0(), w.z1());
+	}
+
+	private static boolean through(double ax, double az, double bx, double bz, double x0, double x1, double z0, double z1) {
+		if (bx > x0 && bx < x1 && bz > z0 && bz < z1) return true;
+		double t0 = 0, t1 = 1;
+		for (int i = 0; i < 2; i++) {
+			double a = i == 0 ? ax : az, d = (i == 0 ? bx : bz) - a, lo = i == 0 ? x0 : z0, hi = i == 0 ? x1 : z1;
+			if (Math.abs(d) < 1e-9) {
+				if (a <= lo || a >= hi) return false;
+				continue;
+			}
+			double u = (lo - a) / d, v = (hi - a) / d;
+			t0 = Math.max(t0, Math.min(u, v));
+			t1 = Math.min(t1, Math.max(u, v));
+		}
+		return t0 < t1;
+	}
+
+	/** Where each player last stood on a room's floor (not on its stairs): put back there if they're ever off it. */
+	private static final Map<UUID, Vec3> SAFE = new HashMap<>();
+
+	/**
+	 * (0.90, John's 31 Dec 20:04: "There should be the barrier at the top, so you should never be able to fall off, and it
+	 * should automatically trigger you being able to go up unless you're not allowed") A flight of stairs takes you from its
+	 * first step: your feet walk you on up it (or down it) at a walk, whatever speed the game's at, while the screen shuts,
+	 * and you're on the next floor. What you'd need for it and haven't got, you're told at its foot. (It used to wait till
+	 * you were half way, and at 6x you were over the end, or under the floor, before it moved you.)
+	 */
+	private static boolean flight(ServerPlayer p, Room r, Warp w, double px, double pz, double lx, double ly, double lz) {
+		boolean up = w.kind().equals("up");
+		if (up ? ly < -0.4 || ly > 6 : ly > 0.8 || ly < -7) return false;
+		// (From just on its first step to its far end; a little past the top of a flight up, whose end is a wall.)
+		double x0 = w.dir() > 0 ? w.x0() + 0.12 : w.x0() - (up ? 0.3 : 0), x1 = w.dir() > 0 ? w.x1() + (up ? 0.3 : 0) : w.x1() - 0.12;
+		if (!through(px, pz, lx, lz, x0, x1, w.z0() - 0.1, w.z1() - (up ? 0 : 0.06))) return false;
+		UUID id = p.getUUID();
+		double mid = (w.z0() + w.z1()) / 2;
+		if (w.needs() != null && !Game.meets(p, w.needs())) {
+			// Not yet: back at its foot, and why.
+			Vec3 safe = SAFE.get(id);
+			boolean by = safe != null && Math.hypot(safe.x - r.ox() - w.start(), safe.z - r.oz() - mid) < 3;
+			p.teleportTo(by ? safe.x : r.ox() + w.start() - w.dir() * 0.9, r.oy(), by ? safe.z : r.oz() + mid);
+			p.setDeltaMovement(Vec3.ZERO);
+			LAST.remove(id);
+			COOL.put(id, 30);
+			Game.gateBlocked(p, w.needs());
+			return true;
+		}
+		Room to = w.to() == null ? null : ROOMS.get(w.to());
+		if (to == null) return false;
+		CompoundTag c = new CompoundTag();
+		c.putDouble("x", r.ox() + w.start() + w.dir() * Math.max(1, w.x1() - w.x0() - 0.6));
+		c.putDouble("z", r.oz() + mid);
+		Net.send(p, "climb", c);
+		go(p, to, w.sx(), w.sy(), w.sz(), w.syaw(), true);
+		return true;
+	}
+
+	/**
+	 * (0.90) You're in: your feet are your own again, and the stairs you've come by (or any beside where you are) don't take
+	 * a key you've been holding all the while, so holding one down doesn't send you straight back.
+	 */
+	private static void arrived(ServerPlayer p, Room r, double x, double z) {
+		CompoundTag t = new CompoundTag();
+		double best = 2.6;
+		for (Warp w : r.warps()) {
+			if (!w.kind().equals("up") && !w.kind().equals("down") && !w.kind().equals("box")) continue;
+			double gx = Math.max(Math.max(w.x0() - x, x - w.x1()), 0), gz = Math.max(Math.max(w.z0() - z, z - w.z1()), 0);
+			if (Math.hypot(gx, gz) >= best) continue;
+			best = Math.hypot(gx, gz);
+			t.putDouble("x0", r.ox() + w.x0() - 0.1);
+			t.putDouble("x1", r.ox() + w.x1() + 0.1);
+			t.putDouble("z0", r.oz() + w.z0() - 0.1);
+			t.putDouble("z1", r.oz() + w.z1() + 0.1);
+		}
+		Net.send(p, "arrived", t);
+	}
+
+	// ---------- (0.90) unseen walls: round every room, its stairs and its stairwells ----------
+
+	/** Bumped when the unseen walls change, so every room's built again with them. */
+	private static final String FENCED = "f1";
+
+	/**
+	 * Barriers (they can't be seen) where a room of our own has nothing: a ring round it, over its low front wall too; round
+	 * every flight up, over your head as you go by it, so there's no going off its side or its top; and under and round every
+	 * stairwell, so there's nothing to fall into. Only ever where there's air.
+	 */
+	private static void fence(ServerLevel level, Room r) {
+		if (r.schem() != null || r.cells().length == 0) return;
+		BlockState wall = Blocks.BARRIER.defaultBlockState();
+		int W = (int) Math.ceil(r.w() - 1e-6), D = (int) Math.ceil(r.d() - 1e-6);
+		BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+		for (int y = 0; y < 6; y++) {
+			for (int x = -1; x <= W; x++) {
+				bar(level, at.set(r.ox() + x, r.oy() + y, r.oz() - 1), wall);
+				bar(level, at.set(r.ox() + x, r.oy() + y, r.oz() + D), wall);
+			}
+			for (int z = 0; z < D; z++) {
+				bar(level, at.set(r.ox() - 1, r.oy() + y, r.oz() + z), wall);
+				bar(level, at.set(r.ox() + W, r.oy() + y, r.oz() + z), wall);
+			}
+		}
+		for (Warp w : r.warps()) {
+			if (!w.flight()) continue;
+			int x0 = (int) Math.floor(w.x0() + 1e-6), x1 = (int) Math.ceil(w.x1() - 1e-6), z0 = (int) Math.floor(w.z0() + 1e-6), z1 = (int) Math.ceil(w.z1() - 1e-6);
+			boolean up = w.kind().equals("up");
+			for (int x = x0 - 1; x <= x1; x++)
+				for (int z = z0 - 1; z <= z1; z++) {
+					boolean ring = x < x0 || x >= x1 || z < z0 || z >= z1;
+					if (up) {
+						// (Over the heads of anyone walking by it; its foot stays open, and the side of its first step, where the
+						// POKeMON TOWER's are come onto.)
+						if (!ring || (w.dir() > 0 ? x <= x0 : x >= x1 - 1)) continue;
+						for (int y = 2; y < 7; y++) bar(level, at.set(r.ox() + x, r.oy() + y, r.oz() + z), wall);
+					} else for (int y = -7; y <= (ring ? -1 : -5); y++) bar(level, at.set(r.ox() + x, r.oy() + y, r.oz() + z), wall);
+				}
+		}
+	}
+
+	private static void bar(ServerLevel level, BlockPos at, BlockState wall) {
+		if (level.getBlockState(at).isAir()) level.setBlock(at, wall, Block.UPDATE_CLIENTS);
 	}
 
 	/**

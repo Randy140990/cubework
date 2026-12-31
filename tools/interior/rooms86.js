@@ -135,14 +135,23 @@
   });
 
   // ================= The TIN TOWER =================
+  /** Whether a wall step is one of the TIN TOWER's rails: a step beside it hops over it. */
+  function over(id, x, z) {
+    const r = J[id].rows, at = (a, b) => (r[b] || "")[a] || "w";
+    return at(x + 1, z) === "<" || at(x - 1, z) === ">" || at(x, z - 1) === "v" || at(x, z + 1) === "^";
+  }
   function tin(id) {
     const { R } = U.ugRoom(id, {
       wall: "jttWall", H: 4.2,
-      kind: (c) => WALK.has(c.c) ? "floor" : "<>v^".includes(c.c) ? "rail" : "wall",
+      // (0.90) The tower's low rails are crossed from the step beside them (you hop over), so from 3F up its floors are one
+      // after another across them; with walls there, 3F was as far as you got. Each is a gap in the wall with a gold sill.
+      kind: (c, x, z) => WALK.has(c.c) || "<>v^".includes(c.c) ? "floor" : over(id, x, z) ? "sill" : "wall",
       floor: () => "jttFloor",
-      draw: (k, R, x0, z0, x1, z1) => {
-        if (k !== "rail") return false;
-        R.geo.box(x0 + 0.05, 0, z0 + 0.4, x1 - 0.05, 1.0, z1 - 0.4, { all: "jttRail", top: "gold" }); R.solid(x0, z0 + 0.3, x1, z1 - 0.3);
+      draw: (k, R, x0, z0, x1, z1, x, z) => {
+        if (k !== "sill") return false;
+        const F = J[id], ew = "<".includes((F.rows[z] || "")[x + 1] || "w") || ">".includes((F.rows[z] || "")[x - 1] || "w");
+        if (ew) for (const a of [x0 + 0.05, x1 - 0.17]) R.geo.box(a, 0, z0, a + 0.12, 0.1, z1, { all: "jttRail", top: "gold" });
+        else for (const a of [z0 + 0.05, z1 - 0.17]) R.geo.box(x0, 0, a, x1, 0.1, a + 0.12, { all: "jttRail", top: "gold" });
         return true;
       },
       at: { tin_tower_1f_sage1: { name: "Sage" } },

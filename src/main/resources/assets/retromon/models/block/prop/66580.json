@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/st_log_end","st_log_end":"retromon:block/interior/st_log_end"},"elements":[{"from":[9.6,0,0.0],"to":[16.0,0,9.6],"faces":{"up":{"uv":[0,0,16,16],"texture":"#st_log_end","tintindex":144064064}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/man_pillar","man_pillar":"retromon:block/interior/man_pillar"},"elements":[{"from":[3.923,16,7.255],"to":[16.0,16,16.0],"faces":{"down":{"uv":[0,0,16,16],"texture":"#man_pillar","tintindex":144064064}}}]}

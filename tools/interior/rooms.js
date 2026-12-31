@@ -1807,7 +1807,7 @@ const BUILD = {
     R.item("Invisible walls", "FireRed's: walls you can't see. KOGA's stage is shut in but for a gap at its north; find the gaps.");
     gymStatue(R, 4.0, 13.8, ["FUCHSIA CITY POKéMON GYM", "LEADER: KOGA", "WINNING TRAINERS: {rival}"]);
     gymStatue(R, 8.0, 13.8, ["FUCHSIA CITY POKéMON GYM", "LEADER: KOGA", "WINNING TRAINERS: {rival}"]);
-    for (const [x, z] of [[0.8, 1.0], [11.2, 1.0], [0.8, 15.0], [11.2, 15.0]]) plant(R, x, z, 0.9, { pot: "potWhite", lines: ["A bonsai in a white pot."] });
+    for (const [x, z] of [[0.8, 1.0], [11.2, 1.0], [0.8, 14.1], [11.2, 14.1]]) plant(R, x, z, 0.9, { pot: "potWhite", lines: ["A bonsai in a white pot."] });
     R.npcs.push({ name: "Leader Koga", key: "fuchsia_gym_0", role: "leader", x: 6.0, z: 9.2, y: 0.25, yaw: FACE.s, look: { skin: "leader_koga" },
       talk: () => [{ text: "KOGA: Fwahahaha! A mere child like you dares to challenge me?" }, { text: "(In the game: you battle him on his stage, and win the SOULBADGE.)" }] });
     const T = (name, key, x, z, f, skin, line) => R.npcs.push({ name, key, role: "trainer", x, z, yaw: FACE[f], look: { skin }, talk: () => [{ text: line }] });
@@ -1817,7 +1817,7 @@ const BUILD = {
     T("Tamer Phil", "fuchsia_gym_4", 2.6, 10.9, "n", "tamer", "I also study the way of the ninja with master KOGA!");
     T("Tamer Edgar", "fuchsia_gym_5", 4.0, 4.2, "s", "tamer", "Master KOGA comes from a long line of ninjas!");
     T("Juggler Shawn", "fuchsia_gym_6", 8.6, 7.6, "w", "juggler", "Wait! You can't get past the invisible walls without battling me!");
-    R.npcs.push({ name: "Gym guide", key: "fuchsia_gym_p0", x: 9.0, z: 15.0, yaw: FACE.w, look: { skin: "gym_guide" },
+    R.npcs.push({ name: "Gym guide", key: "fuchsia_gym_p0", x: 9.4, z: 14.1, yaw: FACE.w, look: { skin: "gym_guide" },
       talk: () => [{ text: "Yo! Champ in making!" }, { text: "FUCHSIA GYM is riddled with invisible walls! KOGA might appear close, but he's blocked off!" },
         { text: "You have to find gaps in the walls to reach him!" }] });
     doormat(R, 5, 7, { to: "town", mat: "matGate" });
@@ -1832,7 +1832,7 @@ const BUILD = {
     lgGate(R, { south: { to: "town" }, north: { to: "safari_zone", spawn: { x: 168.0, z: 182.4, yaw: FACE.n }, needs: "safari" } });
     const G = R.geo, N = R.Nm;
     G.box(9.6, 0, 4.4 + N, 13.4, 1.05, 5.2 + N, { all: "safariCounter", top: "lab" }); R.solid(9.6, 4.4 + N, 13.4, 5.2 + N);
-    framed(R, 10.0, 1.7, 3.0, 1.4, "safariSign", "e", { act: { label: "Read", lines: ["SAFARI ZONE", "POKéMON-U-CATCH!", "¥500 for 30 SAFARI BALLs and 600 steps."] } });
+    framed(R, 6.6, 1.7, 3.0, 1.4, "safariSign", "e", { act: { label: "Read", lines: ["SAFARI ZONE", "POKéMON-U-CATCH!", "¥500 for 30 SAFARI BALLs and 600 steps."] } });
     R.npcs.push({ name: "Attendant", key: "safari_zone_gate_p0", x: 11.6, z: 3.6 + N, yaw: FACE.s, look: { skin: "safari_zone_worker" },
       talk: () => [{ text: "Welcome to the SAFARI ZONE!" }, { text: "For just ¥500, you can catch all the POKéMON you want in the park! Would you like to join the hunt?" },
         { text: "(In the game: yes, and you pay ¥500 for 30 SAFARI BALLs. The way north takes you into the park.)" }] });
@@ -1884,7 +1884,7 @@ const BUILD = {
     // he gives you HM04 STRENGTH), and a RARE CANDY behind his boulders (STRENGTH and the SOULBADGE move them).
     const R = new Room("fuchsia_house3", { name: "Safari Zone Warden's home", floor: "Fuchsia City", W: 12, D: 11, outsideSize: "10 by 9" });
     fuchsiaHouse(R, { rug: "rugGreen", cupboard: ["A cupboard. Inside: old photos of the SAFARI ZONE, and a box for false teeth (empty)."] });
-    for (const [x, z] of [[1.9, 8.4], [0.8, 7.2]]) { tanRock(R, x, z, 0.8); R.solid(x - 0.5, z - 0.5, x + 0.5, z + 0.5); }
+    for (const [x, z] of [[1.9, 7.9], [0.8, 6.8]]) { tanRock(R, x, z, 0.8); R.solid(x - 0.5, z - 0.5, x + 0.5, z + 0.5); }
     R.npcs.push({ name: "Warden", key: "wardens_house_p0", x: 9.2, z: 4.4, yaw: FACE.w, look: { skin: "warden" },
       talk: () => [{ text: "WARDEN: Hif fuff hefifoo! Ha lof ha feef ee hafahi ho. Heff hee fwee!" }, { text: "(In the game: bring him his GOLD TEETH from the SAFARI ZONE, and he gives you HM04.)" }] });
     R.item("The RARE CANDY", "Behind the boulders in the corner: STRENGTH (HM04, with the SOULBADGE) moves them.");

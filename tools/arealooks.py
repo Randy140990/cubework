@@ -869,6 +869,9 @@ def round50(add, room):
     # (0.88) The SAFARI ZONE GATE's composters heaped with produce.
     import arealooks88
     arealooks88.round88(add)
+    # (0.90) The ways through the caves John hasn't built yet.
+    import arealooks90
+    arealooks90.round90(room)
     # Route 12's piers as Let's Go's: yellow-tan boards in darker frames, steel bolts.
     add("swap", "oak_stairs,oak_planks,oak_slab,oak_fence,spruce_shelf,stripped_oak_wood,stripped_oak_log,stone_button", ROUTE12,
         "block/oak_planks=pier_boards,block/spruce_shelf=pier_frame,block/stripped_oak_log=pier_frame,block/stripped_oak_log_top=pier_frame,block/stone=pier_bolt")

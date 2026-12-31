@@ -1,0 +1,1 @@
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/fl_brass","fl_brass":"retromon:block/interior/fl_brass"},"elements":[{"from":[13.28,16,1.76],"to":[14.24,16,2.72],"faces":{"down":{"uv":[7.32,15.32,7.56,15.56],"texture":"#fl_brass"}}},{"from":[13.28,16,13.28],"to":[14.24,16,14.24],"faces":{"down":{"uv":[7.32,12.44,7.56,12.68],"texture":"#fl_brass"}}}]}

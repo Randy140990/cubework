@@ -74,6 +74,10 @@ public final class Adventure {
 	/** Walking after someone for a few ticks more: where to (x, z). */
 	public static int followTicks;
 	public static double followX, followZ;
+	/** (0.90) Your feet are taking you up (or down) a flight of stairs: at a walk, whatever the game's speed. */
+	public static boolean climbing;
+	/** (0.90) The stairs beside where you've just come in (x0, x1, z0, z1), till you let go of the keys you came in with; or null. */
+	public static double[] backOff;
 	/** The game's speed (1, 2 or 3 times). */
 	public static int speed = 1;
 	private static CameraType before;
@@ -148,7 +152,7 @@ public final class Adventure {
 		if (!active()) return;
 		if (mc.options.getCameraType() != CameraType.THIRD_PERSON_BACK) mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
 		if (frozen > 0 && --frozen == 0 && mc.screen == null) focus(-1);
-		if (followTicks > 0) followTicks--;
+		if (followTicks > 0 && --followTicks == 0) climbing = false;
 		// Lavender Town: night comes on as you walk towards it, and goes as you walk away. ((0.59.7, 15:33) Not in PHOTO
 		// MODE: the camera's pictures are taken by the real time of day, Lavender's too.)
 		float want = Photo.on ? 0 : lavenderNear(mc);
@@ -434,11 +438,24 @@ public final class Adventure {
 		Vec3 from = new Vec3(cam[0], cam[1], cam[2]);
 		for (double up : new double[] {0.9, 1.6}) {
 			Vec3 to = mc.player.position().add(0, up, 0);
-			var hit = mc.level.clip(new net.minecraft.world.level.ClipContext(from, to, net.minecraft.world.level.ClipContext.Block.VISUAL,
-					net.minecraft.world.level.ClipContext.Fluid.NONE, mc.player));
+			var hit = sight(mc.level, from, to, mc.player);
 			if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS || hit.getLocation().distanceToSqr(to) < 0.6) return false;
 		}
 		return true;
+	}
+
+	/** The first thing seen from one spot to another, going by the unseen walls round the rooms (barriers), which nobody sees. */
+	static net.minecraft.world.phys.BlockHitResult sight(net.minecraft.world.level.BlockGetter level, Vec3 from, Vec3 to, Entity who) {
+		Vec3 at = from, way = to.subtract(from).normalize();
+		for (int i = 0; ; i++) {
+			var hit = level.clip(new net.minecraft.world.level.ClipContext(at, to, net.minecraft.world.level.ClipContext.Block.VISUAL,
+					net.minecraft.world.level.ClipContext.Fluid.NONE, who));
+			if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS || i >= 40
+					|| !level.getBlockState(hit.getBlockPos()).is(net.minecraft.world.level.block.Blocks.BARRIER)) return hit;
+			Vec3 on = hit.getLocation().add(way.scale(0.3));
+			if (on.distanceToSqr(from) >= to.distanceToSqr(from)) return net.minecraft.world.phys.BlockHitResult.miss(to, net.minecraft.core.Direction.UP, net.minecraft.core.BlockPos.containing(to));
+			at = on;
+		}
 	}
 
 	/** A town's or route's line from its sign (Pallet Town: "Shades of your journey await!"), or "". */

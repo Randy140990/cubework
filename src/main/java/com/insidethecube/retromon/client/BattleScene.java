@@ -263,8 +263,7 @@ public final class BattleScene {
 	/** How far you can see from a point along a way before a block (up to max). */
 	private static double reach(Vec3 from, Vec3 dir, double max) {
 		Vec3 to = from.add(dir.scale(max));
-		net.minecraft.world.phys.BlockHitResult hit = level.clip(new net.minecraft.world.level.ClipContext(from, to, net.minecraft.world.level.ClipContext.Block.VISUAL,
-				net.minecraft.world.level.ClipContext.Fluid.NONE, Minecraft.getInstance().player));
+		net.minecraft.world.phys.BlockHitResult hit = Adventure.sight(level, from, to, Minecraft.getInstance().player);
 		if (hit == null || hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS) return max;
 		return from.distanceTo(hit.getLocation());
 	}
@@ -272,8 +271,7 @@ public final class BattleScene {
 	/** Where a camera can be on the way from what it looks at towards where it would like to be, short of any wall. */
 	private static Vec3 clear(Vec3 from, Vec3 to) {
 		Minecraft mc = Minecraft.getInstance();
-		net.minecraft.world.phys.BlockHitResult hit = level.clip(new net.minecraft.world.level.ClipContext(from, to, net.minecraft.world.level.ClipContext.Block.VISUAL,
-				net.minecraft.world.level.ClipContext.Fluid.NONE, mc.player));
+		net.minecraft.world.phys.BlockHitResult hit = Adventure.sight(level, from, to, mc.player);
 		if (hit == null || hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS) return to;
 		Vec3 d = to.subtract(from);
 		double len = d.length();

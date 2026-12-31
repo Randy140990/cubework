@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/steel","steel":"retromon:block/interior/steel"},"elements":[{"from":[16,4.96,11.84],"to":[16,7.04,13.76],"faces":{"west":{"uv":[14.96,6.24,15.44,6.76],"texture":"#steel"}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/steel","steel":"retromon:block/interior/steel"},"elements":[{"from":[16,4.96,8.64],"to":[16,7.04,10.56],"faces":{"west":{"uv":[2.16,6.24,2.64,6.76],"texture":"#steel"}}}]}

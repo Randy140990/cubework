@@ -73,7 +73,11 @@ def cut(names, W, H, L, reach=REACH):
 # out of Cerulean Cave B1F's low ground by MEWTWO up onto the shelf (a half block), and a ramp of half blocks up out of
 # Victory Road 1F's basin onto the ledge west of it. (bin x, y, z, block)
 SLAB = "[type=bottom,waterlogged=false]"
+DST = "minecraft:polished_diorite_stairs[facing=north,half=bottom,shape=straight,waterlogged=false]"
 FILLS = {
+    # (0.90) The ICE PATH's way up from ROUTE 44: the notch in the ice for its steps was there, the steps weren't, so the
+    # cave (and BLACKTHORN CITY) was as far as you got. Three steps up it, the cave's own.
+    "ice_path_1f": [b for x in (58, 59) for b in ((x, 7, 73, DST), (x, 7, 72, "minecraft:polished_diorite"), (x, 8, 72, DST), (x, 9, 71, DST))],
     "mt_moon_b1f": [(x, 2, z, "minecraft:andesite") for x in (82, 83) for z in range(16, 22)],
     "cerulean_cave_1f": [(x, 7, z, "minecraft:stone") for x in (40, 41) for z in (54, 55)] + [(x, 8, z, "minecraft:stone_slab" + SLAB) for x in (40, 41) for z in (54, 55)],
     "cerulean_cave_b1f": [(31, 7, z, "minecraft:stone_slab" + SLAB) for z in (36, 37)] + [b for x in (16, 17) for b in (

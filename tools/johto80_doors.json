@@ -557,23 +557,23 @@
   "room": "goldenrod_pp_speech_house",
   "door": [
    [
-    -2059,
-    21,
-    669
-   ],
-   [
-    -2058,
-    21,
-    669
+    -2062,
+    20,
+    666
    ]
   ],
-  "face": "n",
+  "face": "w",
   "origin": [
    23616,
    64,
    0
   ],
-  "place": "goldenrod_city"
+  "place": "goldenrod_city",
+  "out": [
+   -2063.8,
+   20.0,
+   666.5
+  ]
  },
  "goldenrod_dept_store_1f": {
   "room": "goldenrod_dept_store_1f",
@@ -1321,17 +1321,17 @@
   "door": [
    [
     -2223,
-    30,
+    27,
     585
    ],
    [
     -2222,
-    30,
+    27,
     585
    ],
    [
     -2221,
-    30,
+    27,
     585
    ]
   ],
@@ -1341,7 +1341,12 @@
    64,
    0
   ],
-  "place": "olivine_city"
+  "place": "olivine_city",
+  "out": [
+   -2221.5,
+   26.0,
+   588.8
+  ]
  },
  "olivine_lighthouse_2f": {
   "room": "olivine_lighthouse_2f",

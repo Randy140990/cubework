@@ -462,11 +462,28 @@
   "place": "ecruteak_city",
   "axis": "we",
   "sides": [
-   "e"
+   "e",
+   "w"
   ],
-  "a": "the old towers' grounds",
+  "a": "the TIN TOWER's grounds",
   "b": "ECRUTEAK CITY",
   "doors": {
+   "w": {
+    "door": [
+     [
+      -2035,
+      22,
+      367
+     ]
+    ],
+    "out": [
+     -2034.5,
+     22.0,
+     370.6
+    ],
+    "face": "s",
+    "yaw": 0.0
+   },
    "e": {
     "door": [
      [
