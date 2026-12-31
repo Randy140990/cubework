@@ -230,9 +230,8 @@ public final class Hud {
 	// ---------- a badge won: the UI Viewer's notice ----------
 
 	private static int badgeShown = -1, badgeTicks;
-	private static final String[] BADGE_NAMES = {"BOULDERBADGE", "CASCADEBADGE", "THUNDERBADGE", "RAINBOWBADGE", "SOULBADGE", "MARSHBADGE", "VOLCANOBADGE", "EARTHBADGE"};
 
-	/** Shows the notice for badge b (0 to 7) once you're back out in the world. */
+	/** Shows the notice for badge b (0 to 15) once you're back out in the world. */
 	public static void badge(int b) {
 		badgeShown = b;
 		badgeTicks = 0;
@@ -265,11 +264,13 @@ public final class Hud {
 		V.icon(g, "badge_" + badgeShown, x + 12, y + (h - 58) / 2, 58, Ui.alpha(0xFFFFFFFF, a));
 		float tx = x + 12 + 58 + 14;
 		V.label(g, Lang.t("Badge"), tx, y + 12, Ui.alpha(V.MUTED, a));
-		V.text(g, BADGE_NAMES[badgeShown], tx, y + 12 + 18 + 6, 21, Ui.alpha(V.INK, a), true);
+		V.text(g, com.insidethecube.retromon.engine.Badges.ALL.get(badgeShown), tx, y + 12 + 18 + 6, 21, Ui.alpha(V.INK, a), true);
 		java.util.Set<String> have = ClientState.data.badges;
-		for (int j = 0; j < 8; j++)
-			V.icon(g, "badge_" + j, tx + j * 27, y + 12 + 18 + 6 + 21 * 1.36F + 6, 22,
-					Ui.alpha(have.contains(BADGE_NAMES[j]) || j == badgeShown ? 0xFFFFFFFF : 0x808C8C8C, a));
+		// (Its own region's eight.)
+		int first = badgeShown / 8 * 8;
+		for (int j = first; j < first + 8; j++)
+			V.icon(g, "badge_" + j, tx + (j - first) * 27, y + 12 + 18 + 6 + 21 * 1.36F + 6, 22,
+					Ui.alpha(have.contains(com.insidethecube.retromon.engine.Badges.ALL.get(j)) || j == badgeShown ? 0xFFFFFFFF : 0x808C8C8C, a));
 	}
 
 	// ---------- your money, sliding in at the top right when it changes (after a battle, say) ----------

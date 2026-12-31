@@ -33,9 +33,8 @@ public class DialogueScreen extends GameScreen {
 	private int healAt = -1;
 	/** The machine's turn (the viewer's 5.2 s): the balls go on one by one, it works, they come back. */
 	private static final int HEAL_TICKS = 104;
-	private static final String[] BADGES = {"BOULDERBADGE", "CASCADEBADGE", "THUNDERBADGE", "RAINBOWBADGE", "SOULBADGE", "MARSHBADGE", "VOLCANOBADGE", "EARTHBADGE"};
 
-	/** Something got, for the card held up: its name, how many, a badge (0 to 7, -1 for none), and whether it's going into the bag now. */
+	/** Something got, for the card held up: its name, how many, a badge (0 to 15, -1 for none), and whether it's going into the bag now. */
 	private record Get(String name, int n, int badge, boolean away) {}
 	private static final java.util.regex.Pattern DELIVERED = java.util.regex.Pattern.compile("\\bdelivered (?:the )?([^.!]+)[.!]");
 
@@ -446,9 +445,7 @@ public class DialogueScreen extends GameScreen {
 	}
 
 	private static int badgeIn(String line) {
-		String u = line.toUpperCase();
-		for (int i = 0; i < BADGES.length; i++) if (u.contains(BADGES[i])) return i;
-		return -1;
+		return com.insidethecube.retromon.engine.Badges.in(line);
 	}
 
 	/** The picture for something you've got (the viewer's ITEM_ICON): its own, the POKéDEX's, the map's. */

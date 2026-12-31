@@ -179,7 +179,7 @@ screen("badgeget", "In the world", "Getting a badge", {
         // The notice on the HUD: the badge, its name, and the eight slots with this one lit.
         const t = box(870, 96, 386, null, "g-panel bg-get", `<div style="display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;animation:bgtoast .45s ease-out">
           <span style="width:58px;height:58px;flex:none">${badgeSvg(i)}</span><span style="display:grid;gap:6px"><span class="g-label">Badge</span><span style="font-size:21px;font-weight:900">${esc(name)}</span>
-          <span style="display:flex;gap:5px">${BADGES.map((b, j) => `<span style="width:22px;height:22px;${j <= i ? "" : "filter:grayscale(1) brightness(.55);opacity:.5"}">${badgeSvg(j)}</span>`).join("")}</span></span></div>`);
+          <span style="display:flex;gap:5px">${BADGES.slice(0, 8).map((b, j) => `<span style="width:22px;height:22px;${j <= i ? "" : "filter:grayscale(1) brightness(.55);opacity:.5"}">${badgeSvg(j)}</span>`).join("")}</span></span></div>`);
         t.style.borderRadius = "22px";
         later(3800, () => { t.style.transition = "opacity .5s"; t.style.opacity = 0; });
       });
@@ -724,7 +724,12 @@ screen("map", "Menus", "Town Map", {
 // Our own badges, each shaped after its name as the eight are: BOULDER a faceted grey rock, CASCADE a drop of water,
 // THUNDER a burst of light round a bolt, RAINBOW a flower of rainbow petals, SOUL a heart, MARSH rings of gold,
 // VOLCANO a flame, EARTH a leaf. Enamel in the badge's colours inside a polished silver rim, with a shine.
-const BADGES = [["BOULDERBADGE", "#8E8A84"], ["CASCADEBADGE", "#3F86D0"], ["THUNDERBADGE", "#E2B320"], ["RAINBOWBADGE", "#4FA84A"], ["SOULBADGE", "#D04A8E"], ["MARSHBADGE", "#D6962A"], ["VOLCANOBADGE", "#D8443C"], ["EARTHBADGE", "#4E9A3A"]];
+const BADGES = [["BOULDERBADGE", "#8E8A84"], ["CASCADEBADGE", "#3F86D0"], ["THUNDERBADGE", "#E2B320"], ["RAINBOWBADGE", "#4FA84A"], ["SOULBADGE", "#D04A8E"], ["MARSHBADGE", "#D6962A"], ["VOLCANOBADGE", "#D8443C"], ["EARTHBADGE", "#4E9A3A"],
+  // (0.90) JOHTO's eight, our own too, each from its GYM: ZEPHYR a feather on a curl of wind, HIVE three cells of honeycomb,
+  // PLAIN a cow's bell, FOG a moon with mist over it, STORM a breaking wave, MINERAL a cut stone with a lamp in it, GLACIER a
+  // mountain of ice, RISING a dragon's wing before the sun.
+  ["ZEPHYRBADGE", "#5E9BE6"], ["HIVEBADGE", "#EDA52A"], ["PLAINBADGE", "#EFA08E"], ["FOGBADGE", "#7560B8"], ["STORMBADGE", "#2F8FA0"], ["MINERALBADGE", "#8197AC"], ["GLACIERBADGE", "#6EC0E6"], ["RISINGBADGE", "#C8413C"]];
+const HEXA = (cx, cy, r) => { let d = ""; for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 - Math.PI / 2; d += (i ? "L" : "M") + (cx + Math.cos(a) * r).toFixed(1) + " " + (cy + Math.sin(a) * r).toFixed(1); } return d + "Z"; };
 const BURST = (() => { let d = ""; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 - Math.PI / 2, r = i % 2 ? 17 : 27; d += (i ? "L" : "M") + (32 + Math.cos(a) * r).toFixed(1) + " " + (32 + Math.sin(a) * r).toFixed(1); } return d + "Z"; })();
 const PETALS = (() => { const cols = ["#E5484F", "#F59A2A", "#F7D433", "#4FBF5A", "#3C8DE4", "#5A5FD8", "#9A5ADE", "#E86AB8"]; return cols.map((c, i) => { const a = i * Math.PI / 4 - Math.PI / 2; return [32 + Math.cos(a) * 15, 32 + Math.sin(a) * 15, c]; }); })();
 const BADGE_SHAPE = [
@@ -736,6 +741,14 @@ const BADGE_SHAPE = [
   "M7 32a25 25 0 1 0 50 0a25 25 0 1 0 -50 0",
   "M32 4C36 14 47 19 48 33 49 46 41 56 32 58 23 56 15 46 16 33 17 25 22 21 24 14 27 19 28 22 30 23 30 16 30 10 32 4Z",
   "M32 4C46 12 54 26 50 40 46 52 38 58 32 60 26 58 18 52 14 40 10 26 18 12 32 4Z",
+  "M34 7C49 7 58 18 57 32 56 47 45 57 30 57 18 57 9 50 7 41 13 45 22 45 26 41 17 41 8 36 7 26 6 14 18 7 34 7Z",
+  HEXA(32, 18.5, 13.5) + HEXA(20.3, 38.7, 13.5) + HEXA(43.7, 38.7, 13.5),
+  "M26 6H38C40 6 41 8 41 10L42 16C49 19 50 25 51 33L54 48C55 53 53 56 48 56H16C11 56 9 53 10 48L13 33C14 25 15 19 22 16L23 10C23 8 24 6 26 6Z",
+  "M8 32a24 24 0 1 0 48 0a24 24 0 1 0 -48 0",
+  "M6 50C5 27 19 8 39 7 51 7 59 15 58 25 53 18 43 19 41 27 39 36 48 42 59 42 57 52 48 58 35 58H14C9 58 6 55 6 50Z",
+  "M22 6H42L57 20V44L42 58H22L7 44V20Z",
+  "M33 5L45 24 51 19 60 49C61 54 58 57 53 57H11C6 57 3 54 4 49L14 27 21 31Z",
+  "M7 55C6 31 17 12 43 5 40 11 42 16 57 15 51 20 50 26 58 31 50 33 47 38 54 46 45 44 39 47 38 57 31 50 18 47 7 55Z",
 ];
 const BADGE_INNER = [
   // facets of the rock: light up top left, dark down the right
@@ -757,6 +770,22 @@ const BADGE_INNER = [
   `<path d="M32 22C35 29 41 33 41 41 41 48 37 53 32 54 27 53 23 48 23 41 23 36 26 33 28 28 30 31 31 33 32 34 32 30 31 26 32 22Z" fill="#FFB43A"/><path d="M32 36C34 40 37 42 37 46 37 50 35 52 32 52 29 52 27 50 27 46 27 43 30 40 32 36Z" fill="#FFF0A0"/>`,
   // the leaf's veins
   `<path d="M32 10V56" stroke="#D8F5B0" stroke-width="2.4" stroke-linecap="round"/><path d="M32 22l-10 8M32 22l10 8M32 32l-12 9M32 32l12 9M32 42l-9 7M32 42l9 7" stroke="#D8F5B0" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="24" cy="22" rx="4" ry="8" transform="rotate(30 24 22)" fill="#fff" opacity=".3"/>`,
+  // the feather, and the gust under it
+  `<path d="M12 47C24 52 42 50 52 38" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".55"/><path d="M20 43C19 30 27 17 47 14 49 30 40 42 24 43Z" fill="#fff"/><path d="M47 14C36 20 27 30 19 47" fill="none" stroke="#5E9BE6" stroke-width="1.8" stroke-linecap="round"/><path d="M39 19l-1 9M33 24l-.5 9M28 30l0 9M41 27l-8-1M37 34l-8-2" stroke="#9CC4F4" stroke-width="1.4" stroke-linecap="round"/>`,
+  // the cells: one brimming, one half full, one empty
+  `<path d="${HEXA(32, 18.5, 9)}" fill="#FFE07A"/><path d="${HEXA(20.3, 38.7, 9)}" fill="#A9620E"/><path d="${HEXA(43.7, 38.7, 9)}" fill="#A9620E"/><path d="M12.5 40q4-3 7.8 0t7.8 0v3.2l-7.8 4.5-7.8-4.5Z" fill="#FFC93C"/><path d="M27 16l4.5-3" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>`,
+  // the bell: its band, a splash of white, the clapper
+  `<path d="M6 34C20 40 44 40 58 34V41C44 47 20 47 6 41Z" fill="#fff" opacity=".85"/><path d="M6 16H58V21H6Z" fill="#B4574A" opacity=".55"/><circle cx="32" cy="55" r="5.4" fill="#FFD45A" stroke="#B8801A" stroke-width="1.4"/><path d="M19 27c1-4 3-6 6-7" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".75"/>`,
+  // the moon, and the mist across it
+  `<path d="M41 13A17 17 0 1 0 47 41 19 19 0 0 1 41 13Z" fill="#FFF3C4"/><path d="M4 38q7-5 14 0t14 0 14 0 14 0" fill="none" stroke="#D9CFF6" stroke-width="4.2" stroke-linecap="round" opacity=".92"/><path d="M8 47q6-4 12 0t12 0 12 0 12 0" fill="none" stroke="#BBAAE8" stroke-width="3.6" stroke-linecap="round" opacity=".9"/><circle cx="47" cy="20" r="1.9" fill="#fff"/><circle cx="51" cy="29" r="1.3" fill="#fff"/>`,
+  // the wave: foam along its lip, and the swell behind
+  `<path d="M14 58C12 36 22 18 40 14" fill="none" stroke="#9FE0E6" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M23 58C21 42 26 28 36 23" fill="none" stroke="#9FE0E6" stroke-width="2.4" stroke-linecap="round" opacity=".55"/><path d="M58 25C53 18 43 19 41 27 39 36 48 42 59 42" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><circle cx="50" cy="29" r="2.2" fill="#fff"/><circle cx="54" cy="34" r="1.5" fill="#fff"/><path d="M4 52q8-5 16 0t16 0 16 0 16 0V64H4Z" fill="#1F6C7C" opacity=".6"/>`,
+  // the stone's cuts, and the lamp at its heart
+  `<path d="M22 6H42L38 20H26Z" fill="#fff" opacity=".5"/><path d="M42 6L57 20 44 26 38 20Z" fill="#fff" opacity=".22"/><path d="M22 6L7 20 20 26 26 20Z" fill="#fff" opacity=".34"/><path d="M57 20V44L44 38V26Z" fill="#000" opacity=".12"/><path d="M57 44L42 58 38 44 44 38Z" fill="#000" opacity=".24"/><path d="M42 58H22L26 44H38Z" fill="#000" opacity=".18"/><path d="M22 58L7 44 20 38 26 44Z" fill="#000" opacity=".1"/><path d="M26 20H38L44 26V38L38 44H26L20 38V26Z" fill="#FFF1B0"/><circle cx="32" cy="32" r="6.6" fill="#fff"/><path d="M32 22v4M32 38v4M22 32h4M38 32h4" stroke="#F0B43C" stroke-width="2" stroke-linecap="round"/>`,
+  // the ice: snow on the peaks, its lit and shaded sides
+  `<path d="M33 5L45 24 40 30 34 25 28 31 23 27Z" fill="#fff"/><path d="M51 19L56 36 50 32 46 35 45 24Z" fill="#fff"/><path d="M14 27L21 31 18 38 13 35 8 41Z" fill="#fff"/><path d="M33 5L60 57H36Z" fill="#16557A" opacity=".2"/><path d="M21 57L31 38 38 57Z" fill="#fff" opacity=".3"/><path d="M42 57L50 43 55 57Z" fill="#fff" opacity=".22"/>`,
+  // the sun low behind the wing, and the wing's bones
+  `<circle cx="14" cy="50" r="17" fill="#FFC24A" opacity=".85"/><circle cx="14" cy="50" r="10.5" fill="#FFF0B0" opacity=".9"/><path d="M12 46C17 30 26 15 43 7M14 44C26 34 38 22 55 17M16 45C28 40 40 34 56 31M18 47C28 45 40 44 52 45" fill="none" stroke="#7E1B24" stroke-width="2.5" stroke-linecap="round"/><path d="M20 24C25 16 32 11 39 9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".5" fill="none"/>`,
 ];
 let BADGE_N = 0;
 function badgeSvg(i, o = {}) {
@@ -795,7 +824,7 @@ screen("card", "Menus", "Trainer card", {
           ${field("Money", money(G.money))}${field("Pokédex", G.caught + " caught")}${field("Play time", G.time)}${field("Started", G.started)}</div>
         <div style="margin:18px 30px 0;padding:14px 18px 12px;border-radius:22px;background:linear-gradient(180deg,#2E3A62,#1E2746);box-shadow:inset 0 3px 8px rgba(0,0,0,.4)">
           <div style="display:flex;justify-content:space-between;margin-bottom:10px"><span class="g-label" style="color:#C9D3F0">${esc(T("Badges"))}</span><span style="font-weight:900;font-size:14px;color:#FFD45A">${G.badges} / 8</span></div>
-          <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:10px">${BADGES.map(([n], i) => `<div title="${n}" style="display:grid;justify-items:center;gap:4px"><span style="width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#161D36,#0E1428);box-shadow:inset 0 3px 6px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.12)">
+          <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:10px">${BADGES.slice(0, 8).map(([n], i) => `<div title="${n}" style="display:grid;justify-items:center;gap:4px"><span style="width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#161D36,#0E1428);box-shadow:inset 0 3px 6px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.12)">
             <span style="width:50px;height:50px;${i < G.badges ? "" : "filter:grayscale(1) brightness(.45);opacity:.45"}">${badgeSvg(i)}</span></span><span style="font-size:11px;font-weight:900;color:#8E9AC0">${i + 1}</span></div>`).join("")}</div></div>
         <div style="margin:16px 30px 0;display:flex;align-items:center;gap:14px"><span style="width:58px;height:52px;flex:none">${emblemOf(G.party[0].sid, 58)}</span>
           <div style="display:grid"><span class="g-label">${esc(T("Partner"))}</span><span style="font-size:21px;font-weight:900">${esc(ourName(G.party[0].sid))}</span></div>

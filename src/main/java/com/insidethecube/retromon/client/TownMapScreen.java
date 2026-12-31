@@ -68,11 +68,27 @@ public class TownMapScreen extends DeviceScreen {
 		super("Town Map");
 		this.parent = parent;
 		load();
-		var me = net.minecraft.client.Minecraft.getInstance().player;
-		String reg = me != null && me.getX() < JOHTO_X ? "johto" : "kanto";
-		setRegion(reg);
+		double[] me = you();
+		setRegion(me != null && me[0] < JOHTO_X ? "johto" : "kanto");
 		int at = indexOf(mine());
 		pick(Math.max(0, at), false);
+	}
+
+	/**
+	 * Where you are on the map (x, z). (0.90) Inside, it's the door you came in by, else your place's own spot: the rooms are
+	 * in a level of their own, so from any building the map used to open on KANTO, with no arrow, and C only turned it over.
+	 */
+	private double[] you() {
+		var me = net.minecraft.client.Minecraft.getInstance().player;
+		if (me == null) return null;
+		if (me.level().dimension() == net.minecraft.world.level.Level.OVERWORLD) return new double[] {me.getX(), me.getZ()};
+		com.insidethecube.retromon.game.Interiors.Door door = com.insidethecube.retromon.game.Interiors.DOORS.get(ClientState.data.door);
+		String here = mine();
+		Pin pin = null;
+		for (Pin p : pins) if (p.key().equals(here)) pin = p;
+		// (The door only while it's the place's: carried off somewhere else, by lift, train or ship, the place's own spot.)
+		if (door != null && (pin == null || Math.hypot(door.x() - pin.x(), door.z() - pin.z()) < 160)) return new double[] {door.x(), door.z()};
+		return pin == null ? null : new double[] {pin.x(), pin.z()};
 	}
 
 	private static void load() {
@@ -287,24 +303,26 @@ public class TownMapScreen extends DeviceScreen {
 	}
 
 	private boolean youHere() {
-		var me = minecraft == null ? null : minecraft.player;
-		return me != null && me.getX() >= box[0] && me.getX() <= box[2] && me.getZ() >= box[1] && me.getZ() <= box[3];
+		double[] me = you();
+		return me != null && me[0] >= box[0] && me[0] <= box[2] && me[1] >= box[1] && me[1] <= box[3];
 	}
 
 	private void toYou() {
+		double[] me = you();
+		if (me == null) return;
 		if (!youHere()) {
-			flip();
+			// (The other region's: over to it, once.)
+			if (me[0] < JOHTO_X != region.equals("johto")) flip();
 			return;
 		}
-		var me = minecraft.player;
 		int at = indexOf(mine());
 		if (at >= 0) pick(at, false);
 		int n = Math.max(zi, 2);
 		if (n == zi) {
-			tx = me.getX();
-			tz = me.getZ();
+			tx = me[0];
+			tz = me[1];
 			clampC();
-		} else setZoom(n, me.getX(), me.getZ());
+		} else setZoom(n, me[0], me[1]);
 		Sounds.press();
 	}
 
@@ -644,8 +662,9 @@ public class TownMapScreen extends DeviceScreen {
 		}
 		// You: the arrow, the way you face.
 		var me = minecraft == null ? null : minecraft.player;
-		if (me != null && youHere()) {
-			float x = sx(me.getX()), y = sy(me.getZ());
+		double[] at = you();
+		if (me != null && at != null && youHere()) {
+			float x = sx(at[0]), y = sy(at[1]);
 			double a = Math.toRadians(me.getYRot() + 180);
 			float ca = (float) Math.cos(a), sa = (float) Math.sin(a);
 			float[] pts = {0, -11, 8, 8, 0, 4, -8, 8};
@@ -703,18 +722,21 @@ public class TownMapScreen extends DeviceScreen {
 	private static final Map<String, List<String>> TOWN_HERE = Map.ofEntries(Map.entry("PALLET TOWN", List.of("PROF. OAK's LAB", "Your house", "Rival's house")),
 			Map.entry("VIRIDIAN CITY", List.of("POKéMON CENTER", "POKé MART", "GYM")), Map.entry("PEWTER CITY", List.of("POKéMON CENTER", "POKé MART", "GYM", "MUSEUM")),
 			Map.entry("CERULEAN CITY", List.of("POKéMON CENTER", "POKé MART", "GYM", "BIKE SHOP")),
-			Map.entry("SAFFRON CITY", List.of("POKéMON CENTER", "POKé MART", "GYM", "SILPH CO.")),
-			Map.entry("VERMILION CITY", List.of("POKéMON CENTER", "POKé MART", "GYM", "FAN CLUB")), Map.entry("LAVENDER TOWN", List.of("POKéMON CENTER", "POKé MART", "TOWER")),
+			Map.entry("SAFFRON CITY", List.of("POKéMON CENTER", "POKé MART", "GYM", "SILPH CO.", "MAGNET TRAIN")),
+			Map.entry("VERMILION CITY", List.of("POKéMON CENTER", "POKé MART", "GYM", "FAN CLUB", "FERRY")), Map.entry("LAVENDER TOWN", List.of("POKéMON CENTER", "POKé MART", "TOWER")),
 			Map.entry("CELADON CITY", List.of("POKéMON CENTER", "DEPT. STORE", "GYM", "GAME CORNER")),
 			Map.entry("FUCHSIA CITY", List.of("POKéMON CENTER", "POKé MART", "GYM", "SAFARI ZONE")),
-			Map.entry("CINNABAR ISLAND", List.of("POKéMON CENTER", "POKé MART", "GYM", "LAB")), Map.entry("INDIGO PLATEAU", List.of("POKéMON CENTER", "POKéMON LEAGUE")));
-	/** The gyms: leader, type, badge (0 to 7) and their team's levels, by town. */
-	private static final Map<String, String[]> GYMS = Map.of("pewter_city", new String[] {"BROCK", "ROCK", "0", "12 to 14"}, "cerulean_city",
-			new String[] {"MISTY", "WATER", "1", "18 to 21"}, "vermilion_city", new String[] {"LT. SURGE", "ELECTRIC", "2", "18 to 24"}, "celadon_city",
-			new String[] {"ERIKA", "GRASS", "3", "24 to 29"}, "fuchsia_city", new String[] {"KOGA", "POISON", "4", "37 to 43"}, "saffron_city",
-			new String[] {"SABRINA", "PSYCHIC", "5", "37 to 43"}, "cinnabar_island", new String[] {"BLAINE", "FIRE", "6", "40 to 47"}, "viridian_city",
-			new String[] {"GIOVANNI", "GROUND", "7", "42 to 50"});
-	private static final String[] BADGE_NAMES = {"BOULDERBADGE", "CASCADEBADGE", "THUNDERBADGE", "RAINBOWBADGE", "SOULBADGE", "MARSHBADGE", "VOLCANOBADGE", "EARTHBADGE"};
+			Map.entry("CINNABAR ISLAND", List.of("POKéMON CENTER", "POKé MART", "GYM", "LAB", "FERRY")), Map.entry("INDIGO PLATEAU", List.of("POKéMON CENTER", "POKéMON LEAGUE")));
+	/** The gyms: the leader's key (data/trainers.tsv: their name, badge and team are read from there), and the type, by town. */
+	private static final Map<String, String[]> GYMS = Map.ofEntries(Map.entry("pewter_city", new String[] {"pewter_gym_0", "ROCK"}),
+			Map.entry("cerulean_city", new String[] {"cerulean_gym_0", "WATER"}), Map.entry("vermilion_city", new String[] {"vermilion_gym_0", "ELECTRIC"}),
+			Map.entry("celadon_city", new String[] {"celadon_gym_0", "GRASS"}), Map.entry("fuchsia_city", new String[] {"fuchsia_gym_0", "POISON"}),
+			Map.entry("saffron_city", new String[] {"saffron_gym_0", "PSYCHIC"}), Map.entry("cinnabar_island", new String[] {"cinnabar_gym_0", "FIRE"}),
+			Map.entry("viridian_city", new String[] {"viridian_gym_0", "GROUND"}), Map.entry("violet_city", new String[] {"violet_gym_leader", "FLYING"}),
+			Map.entry("azalea_town", new String[] {"azalea_gym_leader", "BUG"}), Map.entry("goldenrod_city", new String[] {"goldenrod_gym_leader", "NORMAL"}),
+			Map.entry("ecruteak_city", new String[] {"ecruteak_gym_leader", "GHOST"}), Map.entry("cianwood_city", new String[] {"cianwood_gym_leader", "FIGHTING"}),
+			Map.entry("olivine_city", new String[] {"olivine_gym_leader", "STEEL"}), Map.entry("mahogany_town", new String[] {"mahogany_gym_leader", "ICE"}),
+			Map.entry("blackthorn_city", new String[] {"blackthorn_gym_1f_leader", "DRAGON"}));
 	/** How a place's POKéMON are found, each its own colour. */
 	private static final Map<String, Integer> HOW_COLS = Map.of("Grass", 0xFFD9F5C8, "Surfing", 0xFFCFE8FF, "Fishing", 0xFFCFF2F0, "Headbutt", 0xFFF3E2C8, "Rock Smash",
 			0xFFE8E2DA, "Swarms", 0xFFFFE3CC, "Bug-Catching Contest", 0xFFEEF6C8);
@@ -794,19 +816,27 @@ public class TownMapScreen extends DeviceScreen {
 		}
 		// Its gym (when there's room for its card).
 		String[] gym = GYMS.get(p.key());
-		if (gym != null && cy + 16 + 26 + 84 > bottom) gym = null;
+		com.insidethecube.retromon.game.Trainers.Trainer leader = gym == null ? null : com.insidethecube.retromon.game.Trainers.get(gym[0]);
+		if (leader == null || leader.badge() == null || cy + 16 + 26 + 84 > bottom) gym = null;
 		if (gym != null) {
 			cy += 16;
 			V.label(g, Lang.t("Gym"), px, cy);
 			cy += 18 + 8;
 			float gh2 = 10 + 64 + 10;
 			V.rr(g, px, cy, cw, gh2, 16, 0xFFF1F4FB);
-			int b = Integer.parseInt(gym[2]);
+			int b = Math.max(0, com.insidethecube.retromon.engine.Badges.in(leader.badge()));
 			V.icon(g, "badge_" + b, px + 12, cy + (gh2 - 58) / 2, 58);
 			float tx0 = px + 12 + 58 + 12;
-			V.text(g, gym[0], tx0, cy + 10, 19, V.INK, true);
-			V.text(g, Lang.t("{0} type", gym[1]) + " · " + BADGE_NAMES[b], tx0, cy + 10 + 26, 14, V.MUTED, true);
-			V.text(g, Lang.t("Team from level {0}", gym[3]), tx0, cy + 10 + 26 + 19, 14, V.TEXT, false);
+			V.text(g, leader.title().replace("LEADER ", ""), tx0, cy + 10, 19, V.INK, true);
+			V.text(g, Lang.t("{0} type", gym[1]) + " · " + com.insidethecube.retromon.engine.Badges.ALL.get(b), tx0, cy + 10 + 26, 14, V.MUTED, true);
+			// ((0.90) Their team's levels as they are, not as they were written down here.)
+			int lo = 100, hi = 1;
+			for (com.insidethecube.retromon.game.Trainers.Member m : leader.team()) {
+				lo = Math.min(lo, m.level());
+				hi = Math.max(hi, m.level());
+			}
+			V.text(g, ClientState.data.badges.contains(leader.badge()) ? Lang.t("You've won this badge") : Lang.t("Team from level {0}", lo == hi ? String.valueOf(lo) : lo + " to " + hi), tx0,
+					cy + 10 + 26 + 19, 14, V.TEXT, false);
 			cy += gh2;
 		}
 		// How its POKéMON are found, and which (when there's room).

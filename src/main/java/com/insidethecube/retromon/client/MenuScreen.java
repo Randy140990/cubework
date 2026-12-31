@@ -3,6 +3,7 @@ package com.insidethecube.retromon.client;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.insidethecube.retromon.engine.Badges;
 import com.insidethecube.retromon.engine.Item;
 import com.insidethecube.retromon.engine.Mon;
 import com.insidethecube.retromon.engine.Move;
@@ -134,7 +135,12 @@ public class MenuScreen extends DeviceScreen {
 				bagAt = 0;
 				view = View.BAG;
 			}
-			case "CARD" -> view = View.CARD;
+			case "CARD" -> {
+				view = View.CARD;
+				// (Open at the side for where you are.)
+				com.insidethecube.retromon.engine.Places.Place here = com.insidethecube.retromon.engine.Places.get(ClientState.data.place);
+				cardJohto = here != null && "johto".equals(here.region());
+			}
 			case "SAVE" -> {
 				yesNo = new Choice(List.of("SAVE YOUR PROGRESS", "BACK TO YOUR ADVENTURE"));
 				view = View.SAVE;
@@ -334,6 +340,10 @@ public class MenuScreen extends DeviceScreen {
 				else if (Ui.isB(e)) view = View.BAG;
 			}
 			case CARD -> {
+				if ((e.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_TAB || Ui.isLeft(e) || Ui.isRight(e)) && johtoCase(ClientState.data)) {
+					cardJohto = !cardJohto;
+					Sounds.select();
+				}
 				if (Ui.isA(e) || Ui.isB(e)) view = View.MENU;
 			}
 			case WAIT -> {
@@ -1294,13 +1304,19 @@ public class MenuScreen extends DeviceScreen {
 	 * Your TRAINER CARD, as the UI Viewer's: you on a stand at the left, the card at the right with your name, ID,
 	 * money, POKéDEX, play time, and the eight badges (our own designs; dark until you've won each).
 	 */
-	/** The gym badges' names, in order (the card's case). */
-	private static final String[] BADGE_NAMES = {"BOULDERBADGE", "CASCADEBADGE", "THUNDERBADGE", "RAINBOWBADGE", "SOULBADGE", "MARSHBADGE", "VOLCANOBADGE", "EARTHBADGE"};
+	/** (0.90) Whether the case is open at JOHTO's eight (TAB, left and right, or a click on it, once you've been there). */
+	private boolean cardJohto;
+
+	/** Whether JOHTO's side of the badge case is there yet. */
+	private static boolean johtoCase(PlayerData d) {
+		return d.story.contains("j:fresh") || Badges.count(d.badges, true) > 0;
+	}
 
 	/**
 	 * The trainer card, as the UI Viewer's: you as you look on the left, on a soft swirl of light. The card has a coral
 	 * band with your ID, your name big, money, POKéDEX, time and when you started on pale fields, and the badge case: a
 	 * dark tray with eight sunken slots, the ones you've won shining in them. A pearly sheen drifts across it now and then.
+	 * ((0.90) Once you've begun again in JOHTO the case has two sides: KANTO's eight and JOHTO's.)
 	 */
 	private void drawCard(GuiGraphics g, PlayerData d) {
 		float secs = (ticks + Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true)) / 20F;
@@ -1362,19 +1378,33 @@ public class MenuScreen extends DeviceScreen {
 		float kx = cx0, ky = fy + 46 * 2 + 10 + 18, kw = cw, kh = 14 + 18 + 10 + 64 + 4 + 15 + 12;
 		V.rr(g, kx, ky, kw, kh, 22, 0xFF141A33);
 		V.rrv(g, kx, ky + 3, kw, kh - 3, 22, 0xFF2A365C, 0xFF1E2746);
+		boolean two = johtoCase(d), johto = two && cardJohto;
 		V.label(g, Lang.t("Badges"), kx + 18, ky + 14 + 2, 0xFFC9D3F0);
-		String got = d.badges.size() + " / 8";
+		if (two) {
+			// The two sides, as a switch: the one that's open lit.
+			float bx = kx + 18 + V.labelWidth(Lang.t("Badges")) + 16, tw = 74;
+			V.pill(g, bx, ky + 9, tw * 2, 25, 0xFF0E1428);
+			V.pill(g, bx + (johto ? tw : 0), ky + 9, tw, 25, 0xFFFFD45A);
+			V.centred(g, "KANTO", bx + tw / 2, V.capsTop(ky + 9 + 12.5F, 13), 13, johto ? 0xFF8E9AC0 : V.INK, true);
+			V.centred(g, "JOHTO", bx + tw * 1.5F, V.capsTop(ky + 9 + 12.5F, 13), 13, johto ? V.INK : 0xFF8E9AC0, true);
+			vhit(kx, ky, kw, kh, () -> {
+				cardJohto = !cardJohto;
+				Sounds.select();
+			});
+		}
+		String got = Badges.count(d.badges, johto) + " / 8";
 		V.right(g, got, kx + kw - 18, ky + 14 + 1, 14, 0xFFFFD45A, true);
 		float colW = (kw - 36 - 70) / 8F, sy = ky + 14 + 18 + 10;
 		for (int i = 0; i < 8; i++) {
-			boolean won = d.badges.contains(BADGE_NAMES[i]);
+			int badge = Badges.first(johto) + i;
+			boolean won = d.badges.contains(Badges.ALL.get(badge));
 			float scx = kx + 18 + i * (colW + 10) + colW / 2, scy = sy + 32;
 			V.ellipse(g, scx, scy + 1, 32, 32, 0x1FFFFFFF);
 			V.ellipse(g, scx, scy, 32, 32, 0xFF0B1022);
 			V.ellipse(g, scx, scy + 1.5F, 30, 30, 0xFF0E1428);
 			V.ellipse(g, scx, scy - 4, 22, 22, 0xFF131A31);
 			V.ellipse(g, scx, scy - 6.4F, 14, 14, 0xFF161D36);
-			V.icon(g, "badge_" + i, scx - 25, scy - 25, 50, won ? 0xFFFFFFFF : 0x73737373);
+			V.icon(g, "badge_" + badge, scx - 25, scy - 25, 50, won ? 0xFFFFFFFF : 0x73737373);
 			V.centred(g, String.valueOf(i + 1), scx, sy + 64 + 4, 11, 0xFF8E9AC0, true);
 		}
 		// Your partner, and the Hall of Fame.
@@ -1387,7 +1417,8 @@ public class MenuScreen extends DeviceScreen {
 		}
 		float rx = cx0 + cw;
 		V.label(g, Lang.t("Hall of Fame"), rx - V.labelWidth(Lang.t("Hall of Fame")), ry + 5);
-		V.right(g, Lang.t("Not yet"), rx, ry + 5 + 18, 18, V.MUTED, true);
+		String fame = d.story.contains("j:hall2") ? "KANTO, JOHTO" : d.story.contains("champion") ? "KANTO" : null;
+		V.right(g, fame == null ? Lang.t("Not yet") : fame, rx, ry + 5 + 18, 18, fame == null ? V.MUTED : 0xFFC8841A, true);
 		// The pearly sheen, now and then (every 6 seconds, crossing in the last 1.8).
 		float cyc = (((secs - 1) % 6) + 6) % 6 / 6F;
 		if (cyc > 0.7F) {
@@ -1404,7 +1435,8 @@ public class MenuScreen extends DeviceScreen {
 			}
 			g.disableScissor();
 		}
-		V.hints(g, "B", "Back");
+		if (two) V.hints(g, "TAB", johto ? "KANTO's badges" : "JOHTO's badges", "B", "Back");
+		else V.hints(g, "B", "Back");
 	}
 
 	@SuppressWarnings("unused")

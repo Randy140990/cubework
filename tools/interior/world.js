@@ -614,6 +614,9 @@ function sideboard(room, X, Z, f, w = 2.4, o = {}) {
 // stands so a room has a mix (o.kind says which); o.pot its pot.
 function plant(room, x, z, s = 1, o = {}) {
   const G = room.geo, p = 0.28 * s, pot = o.pot || "pot";
+  // ((0.90) In a room whose door's in a nook of its own, the floor stops at the front wall, short of the room's depth: a
+  // plant put down by the depth stood out past the wall, in VERMILION's FAN CLUB, LAVENDER's VOLUNTEER HOUSE, the BIKE SHOP.)
+  if (room.Dm && room.Dm < room.D && z > room.Dm - 0.7) z = room.Dm - 0.7;
   const kind = o.kind || ["bush", "fern", "leafy"][Math.abs(Math.round(x * 7 + z * 13)) % 3];
   G.box(x - p, 0, z - p, x + p, 0.5 * s, z + p, { all: pot, top: "soil" });
   G.box(x - p * 1.12, 0.44 * s, z - p * 1.12, x + p * 1.12, 0.56 * s, z + p * 1.12, { all: pot, top: "soil" });

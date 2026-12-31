@@ -111,7 +111,7 @@
     fill(P, r, "#3A3E48", 0.02); for (let x = 1; x < 15; x += 2) { P.rect(x, 3, 1, 8, hx("#5A606C")); P.rect(x, 4 + (x * 5) % 6, 1, 2, hx("#F2F2F2")); }
     for (let x = 2; x < 15; x += 3) P.set(x, 13, hx(["#E2484A", "#5DBB63", "#F2C230"][x % 3]));
   });
-  reg("jrtOnAir", 16, 8, (P, r) => { fill(P, r, "#8E2A2A", 0); P.rect(1, 1, 14, 6, hx("#E2484A")); P.text("ON AIR", 2, 2, hx("#FFF4C8")); }, { fit: true, glow: 0.9 });
+  reg("jrtOnAir", 28, 8, (P, r) => { fill(P, r, "#8E2A2A", 0); P.rect(1, 1, 26, 6, hx("#E2484A")); P.text("ON AIR", 3, 2, hx("#FFF4C8")); }, { fit: true, glow: 0.9 });
 
   // ================= The pieces =================
   const cell = (F, x, z) => { const i = F.ids[z][x]; return { b: i >> 2, q: i & 3, c: F.rows[z][x] }; };
@@ -459,7 +459,7 @@
       G.box(x0, 0.95, zm - 0.03, x1, 2.9, zm + 0.03, { all: "caseGlass" });
       for (let x = x0; x <= x1 + 1e-6; x += S) G.box(Math.min(x, x1 - 0.08), 0.95, zm - 0.06, Math.min(x, x1 - 0.08) + 0.08, 2.95, zm + 0.06, "steel");
       G.box(x0, 2.9, zm - 0.08, x1, 3.0, zm + 0.08, "steel");
-      G.box((x0 + x1) / 2 - 0.45, 3.05, zm - 0.04, (x0 + x1) / 2 + 0.45, 3.5, zm + 0.04, { s: "jrtOnAir", n: "jrtOnAir", all: "steel" });
+      G.box((x0 + x1) / 2 - 0.72, 3.05, zm - 0.04, (x0 + x1) / 2 + 0.72, 3.5, zm + 0.04, { s: "jrtOnAir", n: "jrtOnAir", all: "steel" });
       R.solid(x0, z0 + 0.2, x1, z1 - 0.2);
       R.act([x0, z0 - 0.8, x1, z1 + 0.8], { label: "Look", lines: ["A studio, behind glass. The ON AIR sign's lit."] });
       R.item("Studio", "Behind a wall of glass: a wooden floor, the desk with its microphone and mixing desk, the ON AIR sign over it.");

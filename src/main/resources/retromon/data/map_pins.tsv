@@ -51,54 +51,54 @@ kanto	safari_zone	-505	752	spot	SAFARI ZONE	-	Grass|Fishing	nidoran_m,nidoran_f,
 kanto	pokemon_mansion	-858	890	spot	POKéMON MANSION	-	Grass	rattata,raticate,grimer,growlithe,koffing,vulpix,weezing,charmander,muk,magmar,ditto	-
 kanto	cerulean_cave	-388	240	spot	CERULEAN CAVE	-	Grass|Fishing	golbat,graveler,sandslash,rhyhorn,ditto,gloom,weepinbell,rhydon,electrode,wigglytuff,chansey,lickitung,arbok,raichu,venomoth,parasect,hypno,goldeen,seaking	-
 kanto	tohjo_falls	-1190	742	spot	TOHJO FALLS	-	-	-	-
-johto	new_bark_town	-1452	772	town	NEW BARK TOWN	-	Surfing|Fishing|Headbutt	tentacool,tentacruel,magikarp,chinchou,shellder,lanturn,venonat,abra,venomoth,magnemite	-
+johto	new_bark_town	-1452	772	town	NEW BARK TOWN	-	Surfing|Fishing|Headbutt	tentacool,tentacruel,magikarp,chinchou,shellder,lanturn,venonat,abra,venomoth,magnemite	PROF. ELM's LAB
 johto	route_29	-1588	758	route	ROUTE 29	-	Grass|Fishing|Headbutt	pidgey,sentret,rattata,hoothoot,magikarp,krabby,corsola,staryu,kingler,spearow,aipom,heracross	-
-johto	cherrygrove_city	-1712	770	town	CHERRYGROVE CITY	-	Surfing|Fishing	tentacool,tentacruel,magikarp,krabby,corsola,staryu,kingler	-
-johto	route_30	-1716	640	route	ROUTE 30	-	Grass|Surfing|Fishing|Headbutt	ledyba,weedle,kakuna,pidgey,caterpie,metapod,hoothoot,rattata,spinarak,poliwag,poliwhirl,magikarp,spearow,aipom,heracross	-
+johto	cherrygrove_city	-1712	770	town	CHERRYGROVE CITY	-	Surfing|Fishing	tentacool,tentacruel,magikarp,krabby,corsola,staryu,kingler	POKéMON CENTER|POKé MART|GUIDE GENT's house
+johto	route_30	-1716	640	route	ROUTE 30	-	Grass|Surfing|Fishing|Headbutt	ledyba,weedle,kakuna,pidgey,caterpie,metapod,hoothoot,rattata,spinarak,poliwag,poliwhirl,magikarp,spearow,aipom,heracross	BERRY house|MR. POKéMON's house
 johto	route_31	-1765	556	route	ROUTE 31	-	Grass|Surfing|Fishing|Headbutt	ledyba,weedle,bellsprout,kakuna,pidgey,caterpie,metapod,hoothoot,rattata,spinarak,poliwag,poliwhirl,magikarp,spearow,aipom,heracross	-
-johto	violet_city	-1842	542	town	VIOLET CITY	-	Surfing|Fishing|Headbutt	poliwag,poliwhirl,magikarp,venonat,abra,venomoth,magnemite	-
+johto	violet_city	-1842	542	town	VIOLET CITY	-	Surfing|Fishing|Headbutt	poliwag,poliwhirl,magikarp,venonat,abra,venomoth,magnemite	POKéMON CENTER|POKé MART|GYM|SPROUT TOWER|ACADEMY
 johto	sprout_tower	-1846	478	spot	SPROUT TOWER	-	Grass|Fishing	rattata,gastly,magikarp,krabby,corsola,staryu,kingler	-
-johto	route_32	-1900	672	route	ROUTE 32	-	Grass|Surfing|Fishing|Headbutt	bellsprout,ekans,mareep,hoppip,rattata,wooper,zubat,totodile,tentacool,quagsire,tentacruel,magikarp,qwilfish,spearow,aipom,heracross	-
+johto	route_32	-1900	672	route	ROUTE 32	-	Grass|Surfing|Fishing|Headbutt	bellsprout,ekans,mareep,hoppip,rattata,wooper,zubat,totodile,tentacool,quagsire,tentacruel,magikarp,qwilfish,spearow,aipom,heracross	POKéMON CENTER
 johto	ruins_of_alph	-1982	600	spot	RUINS OF ALPH	-	Grass|Surfing|Fishing	natu,smeargle,unown,wooper,quagsire,magikarp,poliwag,krabby,corsola,staryu,kingler	-
 johto	union_cave	-1912	838	spot	UNION CAVE	-	Grass|Surfing|Fishing	geodude,rattata,zubat,onix,sandshrew,raticate,golbat,wooper,quagsire,tentacool,tentacruel,magikarp,goldeen,seaking,krabby,corsola,staryu,kingler	-
 johto	route_33	-1950	866	route	ROUTE 33	-	Grass|Fishing|Headbutt	hoppip,ekans,spearow,rattata,zubat,magikarp,krabby,corsola,staryu,kingler,aipom,heracross	-
-johto	azalea_town	-2005	866	town	AZALEA TOWN	-	Fishing|Headbutt	magikarp,krabby,corsola,staryu,kingler,caterpie,metapod,exeggcute,butterfree,pineco,weedle,kakuna,beedrill	-
+johto	azalea_town	-2005	866	town	AZALEA TOWN	-	Fishing|Headbutt	magikarp,krabby,corsola,staryu,kingler,caterpie,metapod,exeggcute,butterfree,pineco,weedle,kakuna,beedrill	POKéMON CENTER|POKé MART|GYM|KURT's house|CHARCOAL KILN|SLOWPOKE WELL
 johto	slowpoke_well	-1990	848	spot	SLOWPOKE WELL	-	Grass|Surfing|Fishing|Rock Smash	zubat,slowpoke,golbat,slowbro,magikarp,goldeen,seaking,krabby,shuckle	-
 johto	ilex_forest	-2075	905	spot	ILEX FOREST	-	Grass|Surfing|Fishing|Headbutt	weedle,kakuna,paras,zubat,caterpie,metapod,oddish,psyduck,golduck,magikarp,poliwag,exeggcute,butterfree,pineco,beedrill	-
-johto	route_34	-2100	800	route	ROUTE 34	-	Grass|Surfing|Fishing|Headbutt	drowzee,rattata,abra,ditto,tentacool,tentacruel,magikarp,krabby,corsola,staryu,kingler,caterpie,metapod,exeggcute,butterfree,pineco,weedle,kakuna,beedrill	-
-johto	goldenrod_city	-2100	700	town	GOLDENROD CITY	-	Fishing	magikarp,krabby,corsola,staryu,kingler	-
+johto	route_34	-2100	800	route	ROUTE 34	-	Grass|Surfing|Fishing|Headbutt	drowzee,rattata,abra,ditto,tentacool,tentacruel,magikarp,krabby,corsola,staryu,kingler,caterpie,metapod,exeggcute,butterfree,pineco,weedle,kakuna,beedrill	DAY-CARE
+johto	goldenrod_city	-2100	700	town	GOLDENROD CITY	-	Fishing	magikarp,krabby,corsola,staryu,kingler	POKéMON CENTER|DEPT. STORE|GYM|RADIO TOWER|GAME CORNER|MAGNET TRAIN|BIKE SHOP|UNDERGROUND
 johto	radio_tower	-2140	685	spot	RADIO TOWER	-	-	-	-
 johto	route_35	-2095	600	route	ROUTE 35	-	Grass|Surfing|Fishing|Headbutt|Swarms	nidoran_f,nidoran_m,drowzee,abra,pidgey,ditto,yanma,hoothoot,psyduck,golduck,magikarp,poliwag,caterpie,metapod,exeggcute,butterfree,pineco,weedle,kakuna,beedrill	-
 johto	national_park	-2126	486	spot	NATIONAL PARK	-	Grass|Fishing|Bug-Catching Contest	weedle,kakuna,pidgey,caterpie,metapod,sunkern,togepi,hoothoot,magikarp,krabby,corsola,staryu,kingler,butterfree,beedrill,venonat,paras,scyther,pinsir	-
 johto	route_36	-1975	512	route	ROUTE 36	-	Grass|Fishing|Headbutt	nidoran_f,nidoran_m,pidgey,vulpix,stantler,growlithe,hoothoot,magikarp,krabby,corsola,staryu,kingler,caterpie,metapod,exeggcute,butterfree,pineco,weedle,kakuna,beedrill	-
 johto	route_37	-2040	455	route	ROUTE 37	-	Grass|Fishing|Headbutt	ledyba,stantler,pidgey,vulpix,growlithe,pidgeotto,cyndaquil,hoothoot,spinarak,magikarp,krabby,corsola,staryu,kingler,caterpie,metapod,exeggcute,butterfree,pineco,weedle,kakuna,beedrill	-
-johto	ecruteak_city	-2032	392	town	ECRUTEAK CITY	-	Surfing|Fishing|Headbutt	poliwag,poliwhirl,magikarp,venonat,abra,venomoth,magnemite	-
+johto	ecruteak_city	-2032	392	town	ECRUTEAK CITY	-	Surfing|Fishing|Headbutt	poliwag,poliwhirl,magikarp,venonat,abra,venomoth,magnemite	POKéMON CENTER|POKé MART|GYM|DANCE THEATER|TIN TOWER|BURNED TOWER
 johto	tin_tower	-1980	350	spot	TIN TOWER	-	Grass|Fishing	rattata,gastly,magikarp,krabby,corsola,staryu,kingler	-
 johto	burned_tower	-2066	358	spot	BURNED TOWER	-	Grass|Fishing	rattata,koffing,zubat,raticate,magby,magmar,magikarp,krabby,corsola,staryu,kingler	-
 johto	route_38	-2182	392	route	ROUTE 38	-	Grass|Fishing|Headbutt|Swarms	meowth,raticate,magnemite,farfetch_d,miltank,tauros,snubbull,rattata,magikarp,krabby,corsola,staryu,kingler,caterpie,metapod,exeggcute,butterfree,pineco,weedle,kakuna,beedrill	-
-johto	route_39	-2306	452	route	ROUTE 39	-	Grass|Fishing|Headbutt	meowth,raticate,magnemite,farfetch_d,miltank,tauros,rattata,magikarp,krabby,corsola,staryu,kingler,caterpie,metapod,exeggcute,butterfree,pineco,weedle,kakuna,beedrill	-
-johto	olivine_city	-2268	560	town	OLIVINE CITY	-	Surfing|Fishing	tentacool,tentacruel,magikarp,krabby,corsola,staryu,kingler,chinchou,shellder,lanturn	-
+johto	route_39	-2306	452	route	ROUTE 39	-	Grass|Fishing|Headbutt	meowth,raticate,magnemite,farfetch_d,miltank,tauros,rattata,magikarp,krabby,corsola,staryu,kingler,caterpie,metapod,exeggcute,butterfree,pineco,weedle,kakuna,beedrill	MOOMOO FARM
+johto	olivine_city	-2268	560	town	OLIVINE CITY	-	Surfing|Fishing	tentacool,tentacruel,magikarp,krabby,corsola,staryu,kingler,chinchou,shellder,lanturn	POKéMON CENTER|POKé MART|GYM|LIGHTHOUSE|CAFé|FERRY
 johto	lighthouse	-2222	582	spot	LIGHTHOUSE	-	Fishing	magikarp,krabby,corsola,staryu,kingler	-
 johto	battle_tower	-2390	575	spot	BATTLE TOWER	-	-	-	-
 johto	route_40	-2372	620	route	ROUTE 40	-	Surfing|Fishing|Rock Smash	tentacool,tentacruel,magikarp,krabby,corsola,staryu,kingler,shuckle	-
-johto	whirl_islands	-2432	762	town	WHIRL ISLANDS	-	Grass|Surfing|Fishing	krabby,zubat,seel,golbat,tentacool,horsea,tentacruel,seadra,magikarp,kingler	-
+johto	whirl_islands	-2432	762	spot	WHIRL ISLANDS	-	Grass|Surfing|Fishing	krabby,zubat,seel,golbat,tentacool,horsea,tentacruel,seadra,magikarp,kingler	-
 johto	route_41	-2482	742	route	ROUTE 41	-	Surfing|Fishing	tentacool,tentacruel,mantine,magikarp,chinchou,shellder,lanturn	-
-johto	cianwood_city	-2536	762	town	CIANWOOD CITY	-	Surfing|Fishing|Rock Smash	tentacool,tentacruel,magikarp,krabby,corsola,staryu,kingler,shuckle	-
+johto	cianwood_city	-2536	762	town	CIANWOOD CITY	-	Surfing|Fishing|Rock Smash	tentacool,tentacruel,magikarp,krabby,corsola,staryu,kingler,shuckle	POKéMON CENTER|PHARMACY|GYM|PHOTO STUDIO|FERRY
 johto	route_42	-1935	398	route	ROUTE 42	-	Grass|Surfing|Fishing|Headbutt	mareep,spearow,flaaffy,mankey,zubat,goldeen,seaking,magikarp,aipom,heracross	-
 johto	mt_mortar	-1840	352	spot	MT.MORTAR	-	Grass|Surfing|Fishing|Swarms	zubat,machop,rattata,geodude,marill,tyrogue,graveler,machoke,raticate,golbat,goldeen,seaking,magikarp	-
-johto	mahogany_town	-1762	410	town	MAHOGANY TOWN	-	Fishing|Headbutt	magikarp,krabby,corsola,staryu,kingler,venonat,abra,venomoth,magnemite	-
+johto	mahogany_town	-1762	410	town	MAHOGANY TOWN	-	Fishing|Headbutt	magikarp,krabby,corsola,staryu,kingler,venonat,abra,venomoth,magnemite	POKéMON CENTER|SOUVENIR SHOP|GYM
 johto	route_43	-1772	300	route	ROUTE 43	-	Grass|Surfing|Fishing|Headbutt	flaaffy,girafarig,pidgeotto,mareep,venonat,noctowl,magikarp,poliwag,spearow,aipom,heracross	-
-johto	lake_of_rage	-1780	215	spot	LAKE OF RAGE	-	Surfing|Fishing|Headbutt	magikarp,gyarados,caterpie,metapod,exeggcute,butterfree,pineco,weedle,kakuna,beedrill	-
+johto	lake_of_rage	-1780	215	spot	LAKE OF RAGE	-	Surfing|Fishing|Headbutt	magikarp,gyarados,caterpie,metapod,exeggcute,butterfree,pineco,weedle,kakuna,beedrill	FISHING GURU's house
 johto	route_44	-1640	386	route	ROUTE 44	-	Grass|Surfing|Fishing|Headbutt	tangela,weepinbell,bellsprout,lickitung,poliwag,poliwhirl,magikarp,remoraid,spearow,aipom,heracross	-
 johto	ice_path	-1560	398	spot	ICE PATH	-	Grass|Fishing	swinub,golbat,delibird,zubat,jynx,smoochum,magikarp,dratini,dragonair	-
-johto	blackthorn_city	-1476	372	town	BLACKTHORN CITY	-	Surfing|Fishing|Headbutt	magikarp,poliwag,venonat,abra,venomoth,magnemite	-
+johto	blackthorn_city	-1476	372	town	BLACKTHORN CITY	-	Surfing|Fishing|Headbutt	magikarp,poliwag,venonat,abra,venomoth,magnemite	POKéMON CENTER|POKé MART|GYM|DRAGON'S DEN|MOVE DELETER
 johto	dragons_den	-1482	316	spot	DRAGON'S DEN	-	Surfing|Fishing	magikarp,dratini,dragonair	-
 johto	route_45	-1506	572	route	ROUTE 45	-	Grass|Surfing|Fishing|Headbutt	geodude,graveler,phanpy,skarmory,gligar,teddiursa,magikarp,dratini,dragonair,spearow,aipom,heracross	-
 johto	dark_cave	-1700	546	spot	DARK CAVE	-	Grass|Surfing|Fishing|Rock Smash|Swarms	geodude,zubat,dunsparce,graveler,wobbuffet,golbat,magikarp,goldeen,seaking,krabby,shuckle	-
 johto	route_46	-1585	692	route	ROUTE 46	-	Grass|Fishing|Headbutt	geodude,spearow,rattata,jigglypuff,chikorita,magikarp,krabby,corsola,staryu,kingler,aipom,heracross	-
-johto	silver_cave	-1200	545	spot	SILVER CAVE	-	Grass|Surfing|Fishing	onix,donphan,graveler,golbat,larvitar,ursaring,quagsire,golduck,misdreavus,tangela,ponyta,rapidash,doduo,dodrio,sneasel,seaking,goldeen,poliwhirl,poliwag,magikarp	-
+johto	silver_cave	-1200	545	spot	SILVER CAVE	-	Grass|Surfing|Fishing	onix,donphan,graveler,golbat,larvitar,ursaring,quagsire,golduck,misdreavus,tangela,ponyta,rapidash,doduo,dodrio,sneasel,seaking,goldeen,poliwhirl,poliwag,magikarp	POKéMON CENTER
 johto	johto_safari_zone	-2685	595	spot	SAFARI ZONE	-	-	-	-
-johto	johto_safari_gate	-2682	660	spot	SAFARI ZONE GATE	-	-	-	-
+johto	johto_safari_gate	-2682	660	spot	SAFARI ZONE GATE	-	-	-	POKéMON CENTER|ENTRANCE
 johto	route_48	-2705	750	route	ROUTE 48	-	Grass	farfetch_d,tauros,hoppip,fearow,gloom,growlithe,vulpix,girafarig,diglett	-
 johto	cliff_edge_gate	-2664	727	spot	CLIFF EDGE GATE	-	-	-	-
 johto	cliff_cave	-2625	715	spot	CLIFF CAVE	-	-	-	-

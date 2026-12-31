@@ -431,7 +431,17 @@
 
   // ================= Batch 2 (0.81): the RUINS' RESEARCH CENTER, AZALEA, the DAY-CARE, GOLDENROD =================
   reg("jGrassFloor", 16, 16, (P, r) => { fill(P, r, "#7FBF55", 0.05); for (let i = 0; i < 10; i++) P.set((i * 7) % 16, (i * 5) % 16, hx("#9AD46E")); });
-  reg("jFlowerBed", 16, 16, (P, r) => { fill(P, r, "#4E8F3A", 0.06); for (let i = 0; i < 14; i++) { const x = (i * 7 + 2) % 15, y = (i * 11 + 3) % 15; P.rect(x, y, 2, 2, hx(["#E2484A", "#F7E06A", "#F4F4F4", "#E86AA8"][i % 4])); } });
+  // ((0.90) Its flowers were on two slanting lines, so a row of planters read as green stripes: leaves and blossoms scattered now.)
+  reg("jFlowerBed", 32, 32, (P, r) => {
+    fill(P, r, "#4E8F3A", 0.07);
+    for (let i = 0; i < 70; i++) P.rect((r() * 32) | 0, (r() * 32) | 0, 1 + (r() * 2 | 0), 1, hx(r() < 0.5 ? "#3E7A2E" : "#6CB04E"));
+    const cols = ["#E2484A", "#F7E06A", "#F4F4F4", "#E86AA8", "#B78AF0"];
+    for (let gz = 0; gz < 4; gz++) for (let gx = 0; gx < 4; gx++) {
+      if (r() < 0.12) continue;
+      const x = gx * 8 + 2 + (r() * 4 | 0), y = gz * 8 + 2 + (r() * 4 | 0), c = hx(cols[(r() * cols.length) | 0]);
+      P.rect(x - 1, y, 3, 1, c); P.rect(x, y - 1, 1, 3, c); P.set(x, y, hx(c[0] > 240 && c[2] < 140 ? "#D88A2A" : "#F7D44A"));
+    }
+  }, { per: 2 });
   reg("jPlanter", 16, 16, (P, r) => { fill(P, r, "#8A5A34", 0.03); P.rect(0, 0, 16, 2, hx("#B07A48")); P.rect(0, 14, 16, 2, hx("#5E3A20")); for (const x of [0, 8]) P.rect(x, 2, 1, 12, hx("#6E4628")); });
   reg("jPinkTile", 32, 32, (P, r) => { for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { const d = (Math.abs((x % 16) - 8) + Math.abs((y % 16) - 8)) < 6; P.set(x, y, shadec(hx(d ? "#F6C6D2" : "#FBE3EA"), (r() - 0.5) * 0.02)); } }, { per: 2 });
   reg("jWallGreen", 16, 16, (P, r) => { fill(P, r, "#CFE6B6", 0.012); P.rect(0, 15, 16, 1, hx("#A9C98E")); });

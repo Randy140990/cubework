@@ -13,7 +13,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
     const o = {};
     for (const [k, v] of Object.entries(ICON)) if (typeof v === 'string') o['icon_' + k] = v;
     for (const [k, v] of Object.entries(CMD_ICON)) o['cmd_' + (k.startsWith('POK') ? 'pokemon' : k.toLowerCase())] = v;
-    for (let i = 0; i < 8; i++) o['badge_' + i] = badgeSvg(i);
+    for (let i = 0; i < 16; i++) o['badge_' + i] = badgeSvg(i);
     return o;
   });
   for (const [name, svg] of Object.entries(svgs)) {
