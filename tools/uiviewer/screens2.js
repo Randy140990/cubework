@@ -370,7 +370,7 @@ screen("party", "Menus", "Your team", {
     const draw = () => { grid.innerHTML = `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px 28px">${G.party.map((p, i) => monCard(p, i === sel, i)).join("")}</div>`; [...grid.firstChild.children].forEach((c, i) => c.onclick = () => { sel = i; draw(); menu(); }); };
     const menu = async () => {
       const p = G.party[sel], acts = p.held ? ["SUMMARY", "SWITCH", "FOLLOW ME", "TAKE ITEM", "CANCEL"] : ["SUMMARY", "SWITCH", "FOLLOW ME", "CANCEL"];
-      const i = await C.choose(acts, { x: 950, y: null, bottom: 30, w: 290 });
+      const i = await C.choose(acts, { x: 950, y: null, bottom: 78, w: 290 });
       if (acts[i] === "TAKE ITEM") { const was = p.held; bagAdd(was, 1); p.held = null; draw(); C.say([{ text: `You took the **${was}** back from **${ourName(p.sid)}**.` }]); }
       else if (i === 0) go("summary", { i: sel });
       else if (i === 2) { C.say([{ text: `**${ourName(G.party[sel].sid)}** will follow you now.` }]); }
@@ -523,7 +523,7 @@ screen("bag", "Menus", "Bag", {
       const it = G.bag[pockets[pk]][sel]; if (!it) return;
       const n = it[0], P = pockets[pk], hm = /^HM/.test(n);
       const acts = P === "KEY ITEMS" ? ["USE", G.registered === n ? "UNREGISTER" : "REGISTER", "CANCEL"] : P === "TM & HM" ? (hm ? ["USE", "CANCEL"] : ["USE", "TOSS", "CANCEL"]) : ["USE", "GIVE", "TOSS", "CANCEL"];
-      const act = acts[await C.choose(acts, { x: 940, y: null, bottom: 30, w: 290 })];
+      const act = acts[await C.choose(acts, { x: 940, y: null, bottom: 90, w: 290 })];
       if (act === "USE") C.say([{ text: P === "BALLS" ? "You can only throw that in a battle with a wild POKéMON!" : /ROD$/.test(n) ? "OAK: **" + G.name + "**! This isn't the time to use that!" : `Which POKéMON should get the **${n}**?` }]);
       else if (act === "GIVE") {
         const w = await C.say([{ text: "Give it to which POKéMON?", ask: G.party.map(p => ourName(p.sid)).concat("CANCEL") }]);

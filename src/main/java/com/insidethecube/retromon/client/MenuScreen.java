@@ -674,7 +674,7 @@ public class MenuScreen extends DeviceScreen {
 				if (view == View.PARTY_ACTION) {
 					Choice c = new Choice(partyActions());
 					c.at = Math.min(actionAt, c.options.size() - 1);
-					vchoice(g, c, 950, V.H - 30 - V.choiceHeight(c.options.size()), 290, this::partyAction);
+					vchoice(g, c, 950, V.H - 78 - V.choiceHeight(c.options.size()), 290, this::partyAction);
 					V.hints(g, "A", "Choose", "B", "Back");
 					actionAt = c.at;
 				}

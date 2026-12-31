@@ -470,6 +470,12 @@ public final class Scenes {
 	 * One creature on a round stand, turning gently (the summary, the Pokédex): the viewer's camera at side so it
 	 * stands off to one side, framed by its size.
 	 */
+	/** (0.90) How long (or wide) it is, in blocks: a long, low one was framed by its height alone, and half of it was off the page. */
+	private static double longest(BedrockModel.Def def, double h) {
+		double l = def == null ? h : Math.max(def.spanZ, def.spanX * 0.75F) * def.scale / 16;
+		return Math.max(0.6, Math.min(l, h * 3));
+	}
+
 	public static void model(GuiGraphics g, float secs, String species, double side) {
 		model(g, secs, species, side, secs, 0, false);
 	}
@@ -480,7 +486,7 @@ public final class Scenes {
 	 */
 	public static void model(GuiGraphics g, float secs, String species, double side, float turnSecs, float glow, boolean hide) {
 		BedrockModel.Def def = BedrockModel.def(species);
-		double h = Math.max(0.6, def == null ? 1 : def.height), l = Math.max(0.6, h), d = Math.max(Math.max(h * 3.1, l * 2.3), 3.8);
+		double h = Math.max(0.6, def == null ? 1 : def.height), l = longest(def, h), d = Math.max(Math.max(h * 3.1, l * 2.3), 3.8);
 		Cam cam = new Cam().look(side, h * 0.62 + d * 0.16, d, side, h * 0.5, 0);
 		double sc = Math.max(0.5, Math.min(3, l * 0.55));
 		float[] c = cam.at(0, 0, 0), e = cam.at(1.4 * sc, 0, 0), lo = cam.at(0, -0.16, 0), n = cam.at(0, 0, -1.4 * sc), s = cam.at(0, 0, 1.4 * sc);
@@ -511,7 +517,7 @@ public final class Scenes {
 	 */
 	public static void morph(GuiGraphics g, float secs, String a, String b, float ka, float kb, float white, float glow, float turnSecs) {
 		BedrockModel.Def def = BedrockModel.def(a);
-		double h = Math.max(0.6, def == null ? 1 : def.height), l = Math.max(0.6, h), d = Math.max(Math.max(h * 3.1, l * 2.3), 3.8);
+		double h = Math.max(0.6, def == null ? 1 : def.height), l = longest(def, h), d = Math.max(Math.max(h * 3.1, l * 2.3), 3.8);
 		Cam cam = new Cam().look(0, h * 0.62 + d * 0.16, d, 0, h * 0.5, 0);
 		double sc = Math.max(0.5, Math.min(3, l * 0.55));
 		float[] c = cam.at(0, 0, 0), e = cam.at(1.4 * sc, 0, 0), lo = cam.at(0, -0.16, 0), n = cam.at(0, 0, -1.4 * sc), s0 = cam.at(0, 0, 1.4 * sc);
@@ -547,7 +553,7 @@ public final class Scenes {
 	/** lift: how far up the screen to stand it (canvas pixels), clear of what's in front (the starter's balls). */
 	public static void modelBare(GuiGraphics g, float secs, String species, double side, boolean walk, float lift) {
 		BedrockModel.Def def = BedrockModel.def(species);
-		double h = Math.max(0.6, def == null ? 1 : def.height), l = Math.max(0.6, h), d = Math.max(Math.max(h * 3.1, l * 2.3), 3.8);
+		double h = Math.max(0.6, def == null ? 1 : def.height), l = longest(def, h), d = Math.max(Math.max(h * 3.1, l * 2.3), 3.8);
 		double rise = lift * d / (V.H / 2 / Math.tan(Math.toRadians(17)));
 		Cam cam = new Cam().look(side, h * 0.62 + d * 0.16 - rise, d, side, h * 0.5 - rise, 0);
 		blob(g, cam, 0, 0, Math.max(0.4, l * 0.4), 150);
@@ -563,7 +569,7 @@ public final class Scenes {
 	 */
 	public static void modelCheer(GuiGraphics g, float secs, String species, float lift, float hopPx, float cryAt) {
 		BedrockModel.Def def = BedrockModel.def(species);
-		double h = Math.max(0.6, def == null ? 1 : def.height), l = Math.max(0.6, h), d = Math.max(Math.max(h * 3.1, l * 2.3), 3.8);
+		double h = Math.max(0.6, def == null ? 1 : def.height), l = longest(def, h), d = Math.max(Math.max(h * 3.1, l * 2.3), 3.8);
 		double rise = lift * d / (V.H / 2 / Math.tan(Math.toRadians(17)));
 		Cam cam = new Cam().look(0, h * 0.62 + d * 0.16 - rise, d, 0, h * 0.5 - rise, 0);
 		blob(g, cam, 0, 0, Math.max(0.4, l * 0.4) * (1 - Math.min(0.35, hopPx / Math.max(1, V.k) / 90)), 150);

@@ -77,7 +77,10 @@ public abstract class KeyboardInputMixin extends ClientInput {
 			return;
 		}
 		float now = player.getYRot();
-		float turned = now + Mth.clamp(Mth.wrapDegrees(yaw - now), -45F, 45F);
+		// ((0.90) As sharp a turn at any speed. You walk the way you face, so at TAB's 8x an eighth of a turn a tick swung you
+		// round in an arc blocks wide: off to the side of where you were going, and at the foot of some stairs, onto them.)
+		float most = 45F * Math.max(1, Adventure.speed);
+		float turned = now + Mth.clamp(Mth.wrapDegrees(yaw - now), -most, most);
 		player.setYRot(turned);
 		player.setYHeadRot(turned);
 		player.setXRot(10F);

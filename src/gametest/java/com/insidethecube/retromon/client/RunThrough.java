@@ -246,6 +246,7 @@ public final class RunThrough implements FabricClientGameTest {
 			ticks(2);
 		}
 		if (Boolean.TRUE.equals(srv(Backstage::battling))) at(Backstage::stopBattle);
+		at(Backstage::reel);
 		ctx.runOnClient(mc -> {
 			if (mc.screen != null) mc.setScreen(null);
 			GameScreen.resume = null;
@@ -667,7 +668,10 @@ public final class RunThrough implements FabricClientGameTest {
 			if (tried == 0) bad("no water found to fish with the " + rod);
 		}
 		int swum = 0;
+		at(p -> Backstage.battles(p, true));
 		for (String room : srv(p -> Backstage.with("water"))) if (swum < 3 && swim(room)) swum++;
+		at(p -> Backstage.battles(p, false));
+		if (swum == 0) bad("nothing ever comes up on the water");
 		int trees = 0;
 		for (String room : srv(p -> Backstage.with("headbutt"))) if (trees < 2 && butt(room)) trees++;
 		if (trees == 0) bad("no tree found to HEADBUTT");
@@ -758,9 +762,12 @@ public final class RunThrough implements FabricClientGameTest {
 		String got = null;
 		for (int i = 0; i < 14 && got == null; i++) {
 			if (keys && i == 0) {
-				press(GLFW.GLFW_KEY_SPACE);
-				ticks(6);
-				String q = words();
+				String q = "";
+				for (int k = 0; k < 4 && !q.contains("deep blue"); k++) {
+					press(GLFW.GLFW_KEY_SPACE);
+					ticks(10);
+					q = words();
+				}
 				if (!q.contains("deep blue")) bad("SPACE at the water in " + room + ": " + screen() + " \"" + q + "\"");
 				for (int k = 0; k < 8; k++) {
 					press(GLFW.GLFW_KEY_SPACE);
@@ -937,7 +944,7 @@ public final class RunThrough implements FabricClientGameTest {
 		press(GLFW.GLFW_KEY_G);
 		ticks(8);
 		String w = words();
-		if (w.contains("OAK")) ok("G away from the water: " + w);
+		if (w.contains("isn't the time")) ok("G away from the water: " + w);
 		else bad("G away from the water: " + screen() + " \"" + w + "\"");
 		clear();
 		if (stand("ilex_forest", false)) {

@@ -170,6 +170,11 @@ public final class Backstage {
 		Game.afterBattle(p);
 	}
 
+	/** The line in, if it was still out (a box closed by the test itself says nothing to the server). */
+	public static void reel(ServerPlayer p) {
+		Angling.left(p);
+	}
+
 	/** Rows of POKéMON on some bare ground, to look at: this many a row, this far apart. */
 	public static void parade(ServerPlayer p, List<String> species, String key, double x, double y, double z, int perRow, double gap) {
 		ServerLevel w = p.level().getServer().overworld();
@@ -245,6 +250,11 @@ public final class Backstage {
 			double z1 = w.z1() > 900 ? w.z0() + 1 : w.z1(), z0 = w.z0() < -900 ? w.z1() - 1 : w.z0();
 			double cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, near = Double.isNaN(w.by()) ? 0 : w.by();
 			double ox = Math.min(0.9, (x1 - x0) / 2 - 0.35), oz = Math.min(0.9, (z1 - z0) / 2 - 0.35);
+			if (w.kind().equals("down") && !w.flight()) {
+				// (A hole: well over it, not along its edge.)
+				ox = Math.min(ox, 0.45);
+				oz = Math.min(oz, 0.45);
+			}
 			double[] offX = ox > 0.1 ? new double[] {0, -ox, ox} : new double[] {0}, offZ = oz > 0.1 ? new double[] {0, -oz, oz} : new double[] {0};
 			List<Object[]> tries = new ArrayList<>();
 			// (Where its own door puts you down as you come in: from there, straight back out.)
@@ -266,16 +276,16 @@ public final class Backstage {
 				}
 			} else switch (w.kind()) {
 				case "mat", "key_s" -> {
-					for (double g : new double[] {1.4, 0.8, 0.45}) for (double o : offX) tries.add(new Object[] {cx + o, z0 - g, 's'});
+					for (double g : new double[] {1.4, 0.8, 0.45, -0.15}) for (double o : offX) tries.add(new Object[] {cx + o, z0 - g, 's'});
 				}
 				case "north", "key_n" -> {
-					for (double g : new double[] {1.4, 0.8, 0.45}) for (double o : offX) tries.add(new Object[] {cx + o, z1 + g, 'n'});
+					for (double g : new double[] {1.4, 0.8, 0.45, -0.15}) for (double o : offX) tries.add(new Object[] {cx + o, z1 + g, 'n'});
 				}
 				case "east", "key_e" -> {
-					for (double g : new double[] {1.4, 0.8, 0.45}) for (double o : offZ) tries.add(new Object[] {x0 - g, cz + o, 'e'});
+					for (double g : new double[] {1.4, 0.8, 0.45, -0.15}) for (double o : offZ) tries.add(new Object[] {x0 - g, cz + o, 'e'});
 				}
 				case "west", "key_w" -> {
-					for (double g : new double[] {1.4, 0.8, 0.45}) for (double o : offZ) tries.add(new Object[] {x1 + g, cz + o, 'w'});
+					for (double g : new double[] {1.4, 0.8, 0.45, -0.15}) for (double o : offZ) tries.add(new Object[] {x1 + g, cz + o, 'w'});
 				}
 				default -> {
 					for (double g : new double[] {1.5, 1.0, 0.6, 2.2}) {
@@ -315,6 +325,7 @@ public final class Backstage {
 			f.setAccessible(true);
 			((Map<?, ?>) f.get(null)).remove(p.getUUID());
 		}
+		Ferry.left(p);
 		Interiors.Room r = Interiors.room(room);
 		Interiors.go(p, r, x, y, z, yaw, false);
 	}
@@ -506,7 +517,7 @@ public final class Backstage {
 			for (int[] d : FOUR) {
 				double wx = r.ox() + x + 0.5, wy = r.oy() + y, wz = r.oz() + z + 0.5;
 				BlockPos at = BlockPos.containing(wx + d[0], wy + 0.1, wz + d[1]);
-				boolean good = logs ? l.getBlockState(at).is(net.minecraft.tags.BlockTags.LOGS) && l.getBlockState(at.above()).is(net.minecraft.tags.BlockTags.LOGS)
+				boolean good = logs ? l.getBlockState(at).is(net.minecraft.tags.BlockTags.LOGS) && Angling.leafy(l, at)
 						: l.getFluidState(at.below()).is(net.minecraft.tags.FluidTags.WATER) && l.getBlockState(at).isAir();
 				if (good) found.add(new double[] {wx, wy, wz, Math.toDegrees(Math.atan2(-d[0], d[1]))});
 			}
@@ -533,6 +544,15 @@ public final class Backstage {
 		}
 		m.heal();
 		Game.sync(p);
+	}
+
+	/** BATTLES in OPTION, on or off (off, nothing wild comes up). */
+	public static void battles(ServerPlayer p, boolean on) {
+		CompoundTag t = new CompoundTag();
+		t.putBoolean("battles", on);
+		t.putBoolean("seen", false);
+		t.putBoolean("follow", false);
+		Game.nights(p, t);
 	}
 
 	public static void surf(ServerPlayer p) {

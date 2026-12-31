@@ -194,7 +194,7 @@ public final class Angling {
 	}
 
 	/** Whether it's a tree, not a post: leaves somewhere over it. */
-	private static boolean leafy(ServerLevel lv, BlockPos at) {
+	static boolean leafy(ServerLevel lv, BlockPos at) {
 		for (int y = 1; y <= 12; y++) for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) if (lv.getBlockState(at.offset(x, y, z)).is(BlockTags.LEAVES)) return true;
 		return false;
 	}
