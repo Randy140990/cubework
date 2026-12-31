@@ -1,0 +1,1989 @@
+{
+ "cast": {
+  "wren": {
+   "skin": "wren",
+   "name": "WREN"
+  },
+  "wynn": {
+   "skin": "prof_wynn",
+   "name": "PROF. WYNN"
+  },
+  "elias": {
+   "skin": "elias",
+   "name": "ELIAS"
+  },
+  "director": {
+   "skin": "seraphine",
+   "name": "DIRECTOR CORVANE"
+  },
+  "vance": {
+   "skin": "vance",
+   "name": "VANCE"
+  },
+  "fenn": {
+   "skin": "dr_fenn",
+   "name": "DR. FENN"
+  },
+  "mara": {
+   "skin": "mara",
+   "name": "MARA LISK"
+  },
+  "ringer_a": {
+   "skin": "ringer",
+   "name": "RINGER"
+  },
+  "ringer_b": {
+   "skin": "ringer_f",
+   "name": "RINGER"
+  },
+  "ringer_c": {
+   "skin": "ringer_3",
+   "name": "RINGER"
+  },
+  "ringer_d": {
+   "skin": "ringer_f_3",
+   "name": "RINGER"
+  },
+  "passer_a": {
+   "skin": "crowd_034",
+   "name": "SHOPPER"
+  },
+  "passer_b": {
+   "skin": "crowd_062",
+   "name": "BOY"
+  },
+  "echo": {
+   "skin": "hero",
+   "name": "THE ECHO"
+  }
+ },
+ "battles": {
+  "wren_1": {
+   "team": "s1:5",
+   "song": "rival"
+  },
+  "ringer_1": {
+   "team": "rattata:5,magnemite:6",
+   "song": "crew"
+  },
+  "ringer_2": {
+   "team": "voltorb:8,rattata:8",
+   "song": "crew"
+  },
+  "ringer_3": {
+   "team": "magnemite:9,ekans:9",
+   "song": "crew"
+  },
+  "ringer_4": {
+   "team": "grimer:12,voltorb:12",
+   "song": "crew"
+  },
+  "fenn_1": {
+   "team": "magnemite:13,voltorb:14,porygon:15",
+   "song": "crew"
+  },
+  "wren_2": {
+   "team": "mareep:14,hoothoot:14,s2:16",
+   "song": "rival"
+  },
+  "wren_3": {
+   "team": "noctowl:20,flaaffy:21,furret:20,s2:23",
+   "song": "rival"
+  },
+  "mara_1": {
+   "team": "houndour:25,murkrow:25,sneasel:27",
+   "song": "crew"
+  },
+  "vance_1": {
+   "team": "arbok:30,golbat:31,muk:31,houndoom:33",
+   "song": "crew"
+  },
+  "wren_4": {
+   "team": "noctowl:34,furret:34,ampharos:36,s3:38",
+   "song": "rival"
+  },
+  "fenn_2": {
+   "team": "electrode:36,magneton:37,forretress:37,porygon2:38",
+   "song": "crew"
+  },
+  "director_1": {
+   "team": "skarmory:39,misdreavus:39,alakazam:40,umbreon:40,steelix:42",
+   "song": "crew"
+  },
+  "mara_2": {
+   "team": "murkrow:42,sneasel:43,tyranitar:45,houndoom:44",
+   "song": "crew"
+  },
+  "loreleis_room_0b": {
+   "team": "dewgong:48,piloswine:48,lanturn:49,jynx:49,lapras:51",
+   "song": "final"
+  },
+  "brunos_room_0b": {
+   "team": "hitmontop:49,steelix:49,primeape:50,heracross:50,machamp:52",
+   "song": "final"
+  },
+  "agathas_room_0b": {
+   "team": "misdreavus:50,crobat:50,ariados:50,umbreon:51,gengar:53",
+   "song": "final"
+  },
+  "lances_room_0b": {
+   "team": "kingdra:52,aerodactyl:52,charizard:52,dragonite:53,dragonite:55",
+   "song": "final"
+  },
+  "wren_5": {
+   "team": "noctowl:53,azumarill:53,donphan:54,espeon:54,ampharos:55,s3:57",
+   "song": "final"
+  }
+ },
+ "scenes": [
+  {
+   "n": 85.5,
+   "id": "hall",
+   "where": "hall_of_fame",
+   "at": [
+    0,
+    0,
+    11,
+    9.5
+   ],
+   "needs": [
+    "champion",
+    "!j:hall",
+    "!j:fresh"
+   ],
+   "cast": [
+    {
+     "key": "=hall_of_fame_p0",
+     "x": 6.5,
+     "z": 4.5,
+     "yaw": 0
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "say": "=PROF. OAK",
+     "lines": [
+      "Come in, {player}, come in. It's quieter in here, isn't it?",
+      "Every CHAMPION this LEAGUE has ever had is on these walls. I'm on that one, somewhere near the radiator.",
+      "It isn't you the machine remembers, mind. It's all of you. Set them down there, one at a time."
+     ]
+    },
+    {
+     "first": true,
+     "do": "hall"
+    },
+    {
+     "mark": [
+      "j:hall"
+     ]
+    },
+    {
+     "say": "=PROF. OAK",
+     "lines": [
+      "There. Nobody can ever take that down.",
+      "Now go home, before your MUM hears it from somebody else."
+     ]
+    },
+    {
+     "act": 1,
+     "do": "credits"
+    },
+    {
+     "to": "room:house1@7,9.5,180|home",
+     "do": "go"
+    }
+   ],
+   "song": ""
+  },
+  {
+   "n": 88,
+   "id": "letter",
+   "where": "house1",
+   "at": [
+    0,
+    0,
+    14,
+    12
+   ],
+   "needs": [
+    "champion",
+    "!j:letter"
+   ],
+   "cast": [
+    {
+     "key": "=in_house1_0",
+     "x": 1.5,
+     "z": 4.5,
+     "yaw": 270
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "say": "=MUM",
+     "lines": [
+      "There's my CHAMPION! I've told everyone at the shop. Twice.",
+      "This came for you this morning. It's from JOHTO, look at the stamp!"
+     ]
+    },
+    {
+     "note": [
+      "It's a letter, in small, quick writing.",
+      "\"To KANTO's new CHAMPION. I study how POKéMON choose the people they stay with.\"",
+      "\"I have a question that nobody else can answer for me. Please come and see me, at PROF. ELM's laboratory in NEW BARK TOWN.\"",
+      "\"Yours, HAZEL WYNN.\""
+     ]
+    },
+    {
+     "say": "=MUM",
+     "lines": [
+      "NEW BARK TOWN! That's through the RECEPTION GATE, west of VIRIDIAN, down ROUTE 26 and along the sea.",
+      "Or there's the S.S. ANNE from VERMILION, or the train from SAFFRON, and walk from there.",
+      "Go on, love. Somebody's asked you a question!"
+     ]
+    },
+    {
+     "mark": [
+      "j:letter"
+     ]
+    }
+   ],
+   "song": ""
+  },
+  {
+   "n": 89,
+   "id": "start",
+   "where": "elms_lab",
+   "at": [
+    0,
+    0,
+    16,
+    12.5
+   ],
+   "needs": [
+    "j:letter",
+    "!j:fresh"
+   ],
+   "cast": [
+    {
+     "key": "wynn",
+     "x": 10.5,
+     "z": 5.5,
+     "yaw": 45
+    },
+    {
+     "key": "=elms_lab_elm",
+     "x": 7.5,
+     "z": 3.5,
+     "yaw": 0
+    }
+   ],
+   "mons": [
+    {
+     "key": "pick_chikorita",
+     "species": "chikorita",
+     "x": 6.0,
+     "z": 6.0,
+     "yaw": 0
+    },
+    {
+     "key": "pick_cyndaquil",
+     "species": "cyndaquil",
+     "x": 8.0,
+     "z": 6.5,
+     "yaw": 0
+    },
+    {
+     "key": "pick_totodile",
+     "species": "totodile",
+     "x": 10.0,
+     "z": 6.9,
+     "yaw": 0
+    }
+   ],
+   "beats": [
+    {
+     "say": "=PROF. ELM",
+     "lines": [
+      "Oh! It's you! HAZEL, look, it's the CHAMPION! In MY laboratory!"
+     ]
+    },
+    {
+     "say": "wynn",
+     "lines": [
+      "So it is. Thank you for coming all this way, {player}. I'm HAZEL WYNN.",
+      "I keep a book about how POKéMON choose their people. Not the other way about. How THEY choose.",
+      "And I'm stuck on the last chapter. Did your team win the LEAGUE because you told them to, or because they wanted to?",
+      "You can't say, can you? You've been together too long. Nobody could unpick it now.",
+      "So I'd like to ask for something hard. I'd like you to start again."
+     ]
+    },
+    {
+     "say": "=PROF. ELM",
+     "lines": [
+      "We call it a FRESH START. It's the custom here: no GYM in JOHTO will take on a team that was raised somewhere else.",
+      "Your KANTO team would go home to your MUM. I'm told there's a garden."
+     ]
+    },
+    {
+     "ask": "wynn",
+     "q": "One new partner, no badges, and no name to live up to. Will you do it?",
+     "options": [
+      "YES",
+      "NOT YET"
+     ],
+     "then": [
+      null,
+      "stop"
+     ],
+     "no": [
+      "Of course. It's a great deal to ask. I'll be here, making a mess of PROF. ELM's desk."
+     ]
+    },
+    {
+     "do": "fresh"
+    },
+    {
+     "say": "=PROF. ELM",
+     "lines": [
+      "These three grew up under my desk. Well. One of them grew up in the sink."
+     ]
+    },
+    {
+     "of": [
+      "chikorita",
+      "cyndaquil",
+      "totodile"
+     ],
+     "do": "pick"
+    },
+    {
+     "say": "wynn",
+     "lines": [
+      "Did you see that? It was on its feet before you'd said a word."
+     ]
+    },
+    {
+     "give": "poke_ball",
+     "n": 5
+    },
+    {
+     "give": "potion",
+     "n": 3
+    },
+    {
+     "say": "=PROF. ELM",
+     "lines": [
+      "Off you go, then! And do come back. I shan't sleep till I know how it's getting on."
+     ]
+    },
+    {
+     "mark": [
+      "j:fresh"
+     ]
+    }
+   ],
+   "song": ""
+  },
+  {
+   "n": 90,
+   "id": "wren1",
+   "where": "out",
+   "at": [
+    -1453,
+    757.5,
+    7
+   ],
+   "needs": [
+    "j:fresh",
+    "!j:wren1"
+   ],
+   "cast": [
+    {
+     "key": "wren",
+     "x": -1444.5,
+     "z": 758.5,
+     "yaw": 90
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "walk": "wren",
+     "music": "johto_meet_rival"
+    },
+    {
+     "say": "wren",
+     "lines": [
+      "You're the CHAMPION? I thought you'd be taller.",
+      "I'm WREN. We moved in this morning. My dad's putting up the new mast, for CORVANE WORKS.",
+      "PROF. ELM let me have the one that was left over. I mean the BEST one.",
+      "So you've got a brand new partner, and I've got a brand new partner. For once in your life it's fair. Come on!"
+     ]
+    },
+    {
+     "battle": "wren_1",
+     "by": "wren",
+     "easy": true
+    },
+    {
+     "say": "wren",
+     "lines": [
+      "Huh. All right. That's one.",
+      "It won't matter soon, you know. When the LINK's finished, nobody will ever lose because of a bad day again. My aunt says so.",
+      "See you around, CHAMPION!"
+     ]
+    },
+    {
+     "leave": [
+      "wren"
+     ]
+    },
+    {
+     "mark": [
+      "j:wren1"
+     ]
+    }
+   ],
+   "song": "rival"
+  },
+  {
+   "n": 91,
+   "id": "link",
+   "where": "out",
+   "at": [
+    -1699,
+    764,
+    8
+   ],
+   "needs": [
+    "j:wren1",
+    "!j:link"
+   ],
+   "cast": [
+    {
+     "key": "ringer_a",
+     "x": -1705.5,
+     "z": 763.5,
+     "yaw": 270
+    },
+    {
+     "key": "ringer_b",
+     "x": -1705.5,
+     "z": 766.5,
+     "yaw": 270
+    },
+    {
+     "key": "passer_a",
+     "x": -1701.5,
+     "z": 768.5,
+     "yaw": 180
+    },
+    {
+     "key": "passer_b",
+     "x": -1699.5,
+     "z": 769.5,
+     "yaw": 180
+    }
+   ],
+   "mons": [
+    {
+     "key": "rat",
+     "species": "rattata",
+     "x": -1703.8,
+     "z": 765.0,
+     "yaw": 270
+    }
+   ],
+   "beats": [
+    {
+     "say": "ringer_a",
+     "lines": [
+      "CORVANE LINK! One little ring for your ear, and you can talk to anyone, anywhere! And today, the first one's free!",
+      "And that's not all a ring can do. Watch! RATTATA, sit. RATTATA, turn round. RATTATA, stay."
+     ]
+    },
+    {
+     "note": [
+      "The RATTATA does each thing the moment it's said. There's a grey ring round its neck.",
+      "Its eyes are grey too. It isn't looking at anybody."
+     ]
+    },
+    {
+     "say": "ringer_b",
+     "lines": [
+      "No training! No treats! No asking twice! ...What are you staring at?"
+     ]
+    },
+    {
+     "say": "ringer_a",
+     "lines": [
+      "Oh, not one of those. \"It doesn't look happy.\" It doesn't have to BE happy! Here, I'll show you what it has to be!"
+     ]
+    },
+    {
+     "battle": "ringer_1",
+     "by": "ringer_a"
+    },
+    {
+     "say": "ringer_a",
+     "lines": [
+      "But... it did everything I said! It did EVERYTHING I said!"
+     ]
+    },
+    {
+     "note": [
+      "The ring round the RATTATA's neck clicked open and fell in the dust.",
+      "It blinked. It looked up at you. Then it was off, as fast as its legs would go, into the long grass."
+     ]
+    },
+    {
+     "of": "rat",
+     "do": "gone"
+    },
+    {
+     "leave": [
+      "ringer_a",
+      "ringer_b",
+      "passer_a",
+      "passer_b"
+     ]
+    },
+    {
+     "mark": [
+      "j:link"
+     ]
+    }
+   ],
+   "song": "crew"
+  },
+  {
+   "n": 92,
+   "id": "tower",
+   "where": "sprout_tower_3f",
+   "at": [
+    5,
+    0,
+    15,
+    5.8
+   ],
+   "needs": [
+    "j:fresh",
+    "!j:tower"
+   ],
+   "cast": [
+    {
+     "key": "ringer_c",
+     "x": 7.5,
+     "z": 3.5,
+     "yaw": 90
+    },
+    {
+     "key": "ringer_b",
+     "x": 12.5,
+     "z": 3.5,
+     "yaw": 270
+    },
+    {
+     "key": "=sprout_tower_3f_sage_li",
+     "x": 10.5,
+     "z": 2.5,
+     "yaw": 0
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "say": "ringer_c",
+     "lines": [
+      "Nearly done, grandad. One relay on your beam, and all of VIOLET CITY's on the LINK."
+     ]
+    },
+    {
+     "say": "=ELDER LI",
+     "lines": [
+      "That pillar has swayed in every storm since this tower was built. It bends, and so it stands.",
+      "And you have bolted it still."
+     ]
+    },
+    {
+     "say": "ringer_c",
+     "lines": [
+      "Swaying's bad for the signal. Hello, who's this? A customer!"
+     ]
+    },
+    {
+     "battle": "ringer_2",
+     "by": "ringer_c"
+    },
+    {
+     "say": "ringer_b",
+     "lines": [
+      "Oh, let ME. It's a child with a pet!"
+     ]
+    },
+    {
+     "battle": "ringer_3",
+     "by": "ringer_b"
+    },
+    {
+     "say": "ringer_b",
+     "lines": [
+      "Fine! Keep your wobbly tower!"
+     ]
+    },
+    {
+     "leave": [
+      "ringer_b",
+      "ringer_c"
+     ]
+    },
+    {
+     "note": [
+      "You pulled the relay off the beam.",
+      "High up in the dark, the great pillar began to sway again."
+     ]
+    },
+    {
+     "say": "=ELDER LI",
+     "lines": [
+      "Listen. It's breathing.",
+      "FALKNER is across the pond, looking at the sky. Go and show him what you've shown me."
+     ]
+    },
+    {
+     "give": "rare_candy",
+     "n": 1
+    },
+    {
+     "mark": [
+      "j:tower"
+     ]
+    }
+   ],
+   "song": "crew"
+  },
+  {
+   "n": 94,
+   "id": "well",
+   "where": "slowpoke_well_b1f",
+   "at": [
+    22,
+    0,
+    44,
+    27.5
+   ],
+   "needs": [
+    "j:fresh",
+    "!j:well"
+   ],
+   "cast": [
+    {
+     "key": "fenn",
+     "x": 32.5,
+     "z": 19.5,
+     "yaw": 0
+    },
+    {
+     "key": "ringer_c",
+     "x": 28.5,
+     "z": 23.5,
+     "yaw": 0
+    },
+    {
+     "key": "ringer_d",
+     "x": 36.0,
+     "z": 23.5,
+     "yaw": 0
+    }
+   ],
+   "mons": [
+    {
+     "key": "slow1",
+     "species": "slowpoke",
+     "x": 29.5,
+     "z": 17.5,
+     "yaw": 0
+    },
+    {
+     "key": "slow2",
+     "species": "slowpoke",
+     "x": 31.5,
+     "z": 17.0,
+     "yaw": 0
+    },
+    {
+     "key": "slow3",
+     "species": "slowpoke",
+     "x": 33.8,
+     "z": 17.0,
+     "yaw": 0
+    },
+    {
+     "key": "slow4",
+     "species": "slowpoke",
+     "x": 36.0,
+     "z": 17.5,
+     "yaw": 0
+    }
+   ],
+   "beats": [
+    {
+     "say": "fenn",
+     "lines": [
+      "Subject nine, lift your left foot. Good. Subject ten, your left. Good. Forty SLOWPOKE, and one voice. Beautiful."
+     ]
+    },
+    {
+     "note": [
+      "The SLOWPOKE stand in a row, as still as bottles. Not one of them is yawning."
+     ]
+    },
+    {
+     "say": "fenn",
+     "lines": [
+      "Ah. A visitor. Don't shout, please, it spoils the reading. I am DR. OTHO FENN. I make the rings.",
+      "A bond takes years to grow, and then it dies with you. A TETHER takes one second. Which of us is wasting time?"
+     ]
+    },
+    {
+     "say": "ringer_c",
+     "lines": [
+      "Boss, isn't that the CHAMPION?"
+     ]
+    },
+    {
+     "say": "fenn",
+     "lines": [
+      "Is it? Oh, good. I do like data. You first."
+     ]
+    },
+    {
+     "battle": "ringer_4",
+     "by": "ringer_c",
+     "line": "Me? Right. Right! Mind the machine, boss!"
+    },
+    {
+     "battle": "fenn_1",
+     "by": "fenn",
+     "line": "Thank you, that was no use at all. Now, me. Do try not to drip on the instruments."
+    },
+    {
+     "say": "fenn",
+     "lines": [
+      "Your partner moved before you spoke. Twice. How very untidy.",
+      "I shall have to think about that. Bring the machine. No, leave the machine, it's wet."
+     ]
+    },
+    {
+     "leave": [
+      "fenn",
+      "ringer_c",
+      "ringer_d"
+     ]
+    },
+    {
+     "note": [
+      "The machine ran down with a hiccup.",
+      "Somewhere in the dark a SLOWPOKE yawned. Then the next one did. Then all of them."
+     ]
+    },
+    {
+     "cry": [
+      "slowpoke"
+     ]
+    },
+    {
+     "mark": [
+      "j:well"
+     ]
+    }
+   ],
+   "song": "crew"
+  },
+  {
+   "n": 96,
+   "id": "wren2",
+   "where": "out",
+   "at": [
+    -2036,
+    864.5,
+    6
+   ],
+   "needs": [
+    "HIVEBADGE",
+    "j:wren1",
+    "!j:wren2"
+   ],
+   "cast": [
+    {
+     "key": "wren",
+     "x": -2042.0,
+     "z": 865.5,
+     "yaw": 270
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "walk": "wren",
+     "music": "johto_meet_rival"
+    },
+    {
+     "say": "wren",
+     "lines": [
+      "There you are! Dad says the masts are going up twice as fast as they planned.",
+      "I tried a ring on mine last night. Only for a minute. It went so quiet...",
+      "Never mind! I've been training. PROPERLY. Look!"
+     ]
+    },
+    {
+     "battle": "wren_2",
+     "by": "wren"
+    },
+    {
+     "say": "wren",
+     "lines": [
+      "AGAIN? You don't even shout at them! How do they KNOW?",
+      "...I'm going through the forest. Don't follow me. Well, follow me, it's the only way to GOLDENROD. But not too close!"
+     ]
+    },
+    {
+     "leave": [
+      "wren"
+     ]
+    },
+    {
+     "mark": [
+      "j:wren2"
+     ]
+    }
+   ],
+   "song": "rival"
+  },
+  {
+   "n": 97,
+   "id": "ribbon",
+   "where": "radio_tower_1f",
+   "at": [
+    0,
+    0,
+    27,
+    12
+   ],
+   "needs": [
+    "j:fresh",
+    "!j:ribbon"
+   ],
+   "cast": [
+    {
+     "key": "director",
+     "x": 12.5,
+     "z": 4.5,
+     "yaw": 0
+    },
+    {
+     "key": "vance",
+     "x": 15.5,
+     "z": 4.5,
+     "yaw": 0
+    },
+    {
+     "key": "ringer_a",
+     "x": 9.5,
+     "z": 4.5,
+     "yaw": 0
+    },
+    {
+     "key": "ringer_b",
+     "x": 18.5,
+     "z": 4.5,
+     "yaw": 0
+    },
+    {
+     "key": "passer_a",
+     "x": 10.5,
+     "z": 7.2,
+     "yaw": 180
+    },
+    {
+     "key": "passer_b",
+     "x": 14.5,
+     "z": 7.2,
+     "yaw": 180
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "say": "director",
+     "lines": [
+      "...and so, from tonight, the RADIO TOWER carries the CORVANE LINK to every town in JOHTO. One voice, and everybody listening.",
+      "Ah. We have a real guest. KANTO's CHAMPION, going about with a team you could fit in a shopping bag. How brave.",
+      "I'm SERAPHINE CORVANE. I've read your HALL OF FAME record. I've read it a great many times, in fact.",
+      "Now imagine it without the luck. No sulking, no bad days. Imagine a CHAMPION nobody could ever let down."
+     ]
+    },
+    {
+     "say": "vance",
+     "lines": [
+      "The DIRECTOR's busy. Upstairs is staff only. Off you pop, CHAMPION."
+     ]
+    },
+    {
+     "say": "director",
+     "lines": [
+      "Be nice, VANCE. We'll meet again, {player}. I'd like you to be there when it works."
+     ]
+    },
+    {
+     "mark": [
+      "j:ribbon"
+     ]
+    }
+   ],
+   "song": ""
+  },
+  {
+   "n": 100,
+   "id": "ash",
+   "where": "burned_tower_1f",
+   "at": [
+    11,
+    6,
+    24,
+    20
+   ],
+   "needs": [
+    "j:wren2",
+    "!j:ash"
+   ],
+   "cast": [
+    {
+     "key": "wren",
+     "x": 15.5,
+     "z": 13.0,
+     "yaw": 180
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "say": "wren",
+     "lines": [
+      "Don't come any closer, the floor's rotten! ...Oh, it's you. All right, come closer.",
+      "There are three of them asleep down there, right under us. Put your hand flat. Can you feel how warm it is?",
+      "Dad's testing the mast on the hill tonight. Do you think it'll wake them up?"
+     ]
+    },
+    {
+     "note": [
+      "Far off, something began to hum. It was too low to hear. You felt it in your teeth."
+     ]
+    },
+    {
+     "cry": [
+      "raikou",
+      "entei",
+      "suicune"
+     ]
+    },
+    {
+     "note": [
+      "Under the floor, three voices cried out at once. The whole tower shook.",
+      "Then there was only the wind, and three sets of footprints in the ash, going three different ways."
+     ]
+    },
+    {
+     "say": "wren",
+     "lines": [
+      "They ran. They went straight through the wall! They were running away from the LINK...",
+      "No. No, the LINK's a GOOD thing! It is! Battle me!"
+     ]
+    },
+    {
+     "battle": "wren_3",
+     "by": "wren"
+    },
+    {
+     "say": "wren",
+     "lines": [
+      "I don't understand you. I don't understand ANY of it."
+     ]
+    },
+    {
+     "leave": [
+      "wren"
+     ]
+    },
+    {
+     "mark": [
+      "j:ash"
+     ]
+    }
+   ],
+   "song": "rival"
+  },
+  {
+   "n": 102,
+   "id": "mara",
+   "where": "olivine_lighthouse_1f",
+   "at": [
+    14,
+    17.5,
+    28,
+    25
+   ],
+   "needs": [
+    "FOGBADGE",
+    "!j:mara"
+   ],
+   "cast": [
+    {
+     "key": "mara",
+     "x": 21.5,
+     "z": 19.5,
+     "yaw": 45
+    },
+    {
+     "key": "ringer_a",
+     "x": 24.5,
+     "z": 19.5,
+     "yaw": 45
+    },
+    {
+     "key": "=olivine_lighthouse_1f_sailor",
+     "x": 12.5,
+     "z": 3.5,
+     "yaw": 0
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "say": "mara",
+     "lines": [
+      "Light's closed. CORVANE WORKS is taking over the lamp. The poor beast that runs it is worn out anyway."
+     ]
+    },
+    {
+     "note": [
+      "Up the stairs, a long way off, something bleats. It doesn't sound worn out. It sounds ill."
+     ]
+    },
+    {
+     "say": "mara",
+     "lines": [
+      "I'm MARA LISK. I find things for the DIRECTOR. Rare things.",
+      "You're rather rare yourself, CHAMPION. Hold still. I want to see which way you jump."
+     ]
+    },
+    {
+     "battle": "mara_1",
+     "by": "mara"
+    },
+    {
+     "say": "mara",
+     "lines": [
+      "Good. I do like it when they've some run in them.",
+      "Keep your lamp. There's other ways to light up JOHTO."
+     ]
+    },
+    {
+     "leave": [
+      "mara",
+      "ringer_a"
+     ]
+    },
+    {
+     "mark": [
+      "j:mara"
+     ]
+    }
+   ],
+   "song": "crew"
+  },
+  {
+   "n": 106,
+   "id": "lake",
+   "where": "out",
+   "at": [
+    -1750,
+    266,
+    7
+   ],
+   "needs": [
+    "FOGBADGE",
+    "j:wren2",
+    "!j:lake"
+   ],
+   "cast": [
+    {
+     "key": "wynn",
+     "x": -1746.0,
+     "z": 263.5,
+     "yaw": 45
+    },
+    {
+     "key": "elias",
+     "x": -1743.0,
+     "z": 265.0,
+     "yaw": 90
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "walk": "wynn",
+     "music": ""
+    },
+    {
+     "say": "wynn",
+     "lines": [
+      "{player}! Mind the edge, the whole lake's boiling. What was a MAGIKARP at breakfast is a GYARADOS by tea."
+     ]
+    },
+    {
+     "say": "elias",
+     "lines": [
+      "It's my mast. I'm ELIAS CORVANE, WREN's dad. I built it. They told me it was for telephones.",
+      "It doesn't carry calls. It sends one note, too low to hear. My sister's people call it the HUSH."
+     ]
+    },
+    {
+     "say": "wynn",
+     "lines": [
+      "It's a ring with no ring. Everything that hears it stops choosing. Most go still. That one out there went RED.",
+      "Calm it down if you can. And then somebody has to find where the HUSH comes from."
+     ]
+    },
+    {
+     "say": "elias",
+     "lines": [
+      "Under MAHOGANY TOWN. I've seen the cable go down, behind the counter in the little shop. I wasn't meant to."
+     ]
+    },
+    {
+     "mark": [
+      "j:lake"
+     ]
+    }
+   ],
+   "song": ""
+  },
+  {
+   "n": 107,
+   "id": "depot",
+   "where": "team_rocket_base_b3f",
+   "at": [
+    10.5,
+    2,
+    23,
+    17
+   ],
+   "needs": [
+    "j:lake",
+    "!j:depot"
+   ],
+   "cast": [
+    {
+     "key": "vance",
+     "x": 16.5,
+     "z": 8.5,
+     "yaw": 0
+    },
+    {
+     "key": "ringer_a",
+     "x": 13.5,
+     "z": 10.5,
+     "yaw": 0
+    },
+    {
+     "key": "ringer_d",
+     "x": 19.5,
+     "z": 10.5,
+     "yaw": 0
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "say": "vance",
+     "lines": [
+      "TEAM ROCKET dug this place and never paid a penny for it. We rent it. Which makes you a burglar.",
+      "The DIRECTOR says I'm to be polite. I was polite last time."
+     ]
+    },
+    {
+     "battle": "vance_1",
+     "by": "vance"
+    },
+    {
+     "say": "vance",
+     "lines": [
+      "Keep the depot. We only needed it for the practice.",
+      "The big one's on top of the RADIO TOWER. And your little friend's already there."
+     ]
+    },
+    {
+     "leave": [
+      "vance",
+      "ringer_a",
+      "ringer_d"
+     ]
+    },
+    {
+     "note": [
+      "You pulled out every plug you could find.",
+      "The hum under your feet stopped. You hadn't noticed how loud it was."
+     ]
+    },
+    {
+     "mark": [
+      "j:depot"
+     ]
+    }
+   ],
+   "song": "crew"
+  },
+  {
+   "n": 109,
+   "id": "elias",
+   "where": "out",
+   "at": [
+    -1773,
+    423.5,
+    9
+   ],
+   "needs": [
+    "GLACIERBADGE",
+    "j:depot",
+    "!j:elias"
+   ],
+   "cast": [
+    {
+     "key": "elias",
+     "x": -1764.0,
+     "z": 424.5,
+     "yaw": 90
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "walk": "elias",
+     "music": ""
+    },
+    {
+     "say": "elias",
+     "lines": [
+      "{player}! Thank goodness. WREN's gone to GOLDENROD. She's put one of their rings on her partner.",
+      "And my sister switches on the HUSH tonight, from the RADIO TOWER. Not one lake this time. Everywhere.",
+      "I can't get past the front desk. You can. They've left the stairs open for the engineers.",
+      "Please. She'll listen to you. She talks about you all the time. She'd be furious if she knew I'd said."
+     ]
+    },
+    {
+     "leave": [
+      "elias"
+     ]
+    },
+    {
+     "mark": [
+      "j:elias"
+     ]
+    }
+   ],
+   "song": ""
+  },
+  {
+   "n": 110,
+   "id": "wren4",
+   "where": "radio_tower_4f",
+   "at": [
+    0,
+    2.5,
+    15,
+    12
+   ],
+   "needs": [
+    "j:elias",
+    "!j:wren4"
+   ],
+   "cast": [
+    {
+     "key": "wren",
+     "x": 8.5,
+     "z": 3.8,
+     "yaw": 0
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "say": "wren",
+     "lines": [
+      "Don't look at it like that. It's never been stronger. It hasn't hesitated once."
+     ]
+    },
+    {
+     "note": [
+      "WREN's partner stands quite still beside her. Its eyes are grey."
+     ]
+    },
+    {
+     "say": "wren",
+     "lines": [
+      "This is what I wanted. This IS what I wanted! Battle me, and I'll prove it!"
+     ]
+    },
+    {
+     "battle": "wren_4",
+     "by": "wren"
+    },
+    {
+     "note": [
+      "WREN's partner fell. Then it got up again, because it had been told to."
+     ]
+    },
+    {
+     "say": "wren",
+     "lines": [
+      "Stop. That's enough, you can stop now. I said STOP! Why won't it stop?",
+      "...It isn't listening to me. It never was. It's listening to the RING."
+     ]
+    },
+    {
+     "note": [
+      "You and WREN got your fingers under the ring, and pulled. It came apart like ice.",
+      "Its eyes cleared. It looked at WREN for a long time. Then it leaned against her, all its weight at once."
+     ]
+    },
+    {
+     "say": "wren",
+     "lines": [
+      "I'm sorry. I'm sorry, I'm sorry.",
+      "...She's on the top floor. Go on! We'll keep the stairs clear for you. Both of us."
+     ]
+    },
+    {
+     "mark": [
+      "j:wren4"
+     ]
+    }
+   ],
+   "song": "rival"
+  },
+  {
+   "n": 111,
+   "id": "hush",
+   "where": "radio_tower_5f",
+   "at": [
+    12,
+    2,
+    27,
+    12
+   ],
+   "needs": [
+    "j:wren4",
+    "!j:hush"
+   ],
+   "cast": [
+    {
+     "key": "director",
+     "x": 19.5,
+     "z": 4.0,
+     "yaw": 0
+    },
+    {
+     "key": "fenn",
+     "x": 15.5,
+     "z": 4.0,
+     "yaw": 0
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "say": "director",
+     "lines": [
+      "You're in time. Good. It's better with a witness.",
+      "My great-grandfather made one POKéMON that would obey. The world called it a monster, and him a criminal.",
+      "All he ever wanted was for nobody to be left behind again. Nothing can leave you, {player}, if it can't."
+     ]
+    },
+    {
+     "say": "fenn",
+     "lines": [
+      "Two minutes to the HUSH, DIRECTOR. If I might have the CHAMPION for one of them?"
+     ]
+    },
+    {
+     "battle": "fenn_2",
+     "by": "fenn"
+    },
+    {
+     "say": "fenn",
+     "lines": [
+      "Untidy. So very, very untidy."
+     ]
+    },
+    {
+     "say": "director",
+     "lines": [
+      "Then I'll do it myself. I usually do."
+     ]
+    },
+    {
+     "battle": "director_1",
+     "by": "director"
+    },
+    {
+     "note": [
+      "The needle shook, and dropped.",
+      "All over JOHTO, POKéMON looked up. They looked at their people. And they went home for their tea."
+     ]
+    },
+    {
+     "say": "director",
+     "lines": [
+      "You've pulled out one plug. Shall I tell you what I did with the two minutes? I copied you.",
+      "Every battle you ever won is in the HALL OF FAME's machine. Every choice you ever made. OTHO, has it gone?"
+     ]
+    },
+    {
+     "say": "fenn",
+     "lines": [
+      "Gone, and standing, DIRECTOR. MT. SILVER has the best reception in two regions."
+     ]
+    },
+    {
+     "say": "director",
+     "lines": [
+      "Finish collecting your badges. And then come up the mountain, and meet yourself."
+     ]
+    },
+    {
+     "leave": [
+      "director",
+      "fenn"
+     ]
+    },
+    {
+     "mark": [
+      "j:hush"
+     ]
+    }
+   ],
+   "song": "crew"
+  },
+  {
+   "n": 114,
+   "id": "den",
+   "where": "dragons_den_b1f",
+   "at": [
+    24,
+    14,
+    38,
+    25
+   ],
+   "needs": [
+    "RISINGBADGE",
+    "j:hush",
+    "!j:den"
+   ],
+   "cast": [
+    {
+     "key": "mara",
+     "x": 28.5,
+     "z": 19.5,
+     "yaw": 0
+    },
+    {
+     "key": "ringer_d",
+     "x": 33.5,
+     "z": 19.5,
+     "yaw": 0
+    },
+    {
+     "key": "=dragons_den_elder",
+     "x": 30.5,
+     "z": 16.5,
+     "yaw": 0
+    }
+   ],
+   "mons": [
+    {
+     "key": "dratini",
+     "species": "dratini",
+     "x": 31.0,
+     "z": 18.2,
+     "yaw": 0
+    }
+   ],
+   "beats": [
+    {
+     "say": "=ELDER",
+     "lines": [
+      "Child, stand back. This one has wire in her hands."
+     ]
+    },
+    {
+     "say": "mara",
+     "lines": [
+      "Twenty years I've hunted DRAGONs, and there's a little one here nobody's ever put a name to. It'd look very fine in a ring.",
+      "The DIRECTOR's stopped paying me. This one's for myself."
+     ]
+    },
+    {
+     "battle": "mara_2",
+     "by": "mara"
+    },
+    {
+     "say": "mara",
+     "lines": [
+      "...It got behind you. In all that, it swam to get behind YOU.",
+      "I never once had one do that. Not in twenty years."
+     ]
+    },
+    {
+     "leave": [
+      "mara",
+      "ringer_d"
+     ]
+    },
+    {
+     "say": "=ELDER",
+     "lines": [
+      "She'll think about that for a long while, that one.",
+      "The little one won't go back in the water. It's been watching you since you came in. Will you have it?"
+     ]
+    },
+    {
+     "species": "dratini",
+     "level": 20,
+     "do": "join"
+    },
+    {
+     "mark": [
+      "j:den"
+     ]
+    }
+   ],
+   "song": "crew"
+  },
+  {
+   "n": 115,
+   "id": "eight",
+   "where": "elms_lab",
+   "at": [
+    0,
+    0,
+    16,
+    12.5
+   ],
+   "needs": [
+    "RISINGBADGE",
+    "j:hush",
+    "!j:eight"
+   ],
+   "cast": [
+    {
+     "key": "wynn",
+     "x": 10.5,
+     "z": 5.5,
+     "yaw": 45
+    },
+    {
+     "key": "=elms_lab_elm",
+     "x": 7.5,
+     "z": 3.5,
+     "yaw": 0
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "say": "=PROF. ELM",
+     "lines": [
+      "Eight badges! EIGHT! And you started with one of mine!"
+     ]
+    },
+    {
+     "say": "wynn",
+     "lines": [
+      "So. The same question as before. Did they win because you told them to, or because they wanted to?"
+     ]
+    },
+    {
+     "ask": "wynn",
+     "q": "Take your time.",
+     "options": [
+      "THEY WANTED TO",
+      "WE DECIDED",
+      "I DON'T KNOW"
+     ],
+     "then": [
+      "a",
+      "b",
+      "c"
+     ],
+     "no": []
+    },
+    {
+     "a": {
+      "say": "wynn",
+      "lines": [
+       "Mm. That's what I hoped you'd say. I wonder if they'd say the same about you."
+      ]
+     },
+     "b": {
+      "say": "wynn",
+      "lines": [
+       "WE. Forty years I've been asking, and nobody's ever answered with that word."
+      ]
+     },
+     "c": {
+      "say": "wynn",
+      "lines": [
+       "Ha! The first honest answer I've had in forty years. I'm putting it in the book just like that."
+      ]
+     }
+    },
+    {
+     "say": "=PROF. ELM",
+     "lines": [
+      "There's a letter from the LEAGUE. You're still their CHAMPION, you see. And somebody's beaten the ELITE FOUR, and wants your chair.",
+      "They'd like you to come and defend it. Only the FOUR want a look at the new team first. House rules."
+     ]
+    },
+    {
+     "mark": [
+      "j:eight"
+     ]
+    }
+   ],
+   "song": ""
+  },
+  {
+   "n": 117,
+   "id": "wren5",
+   "where": "champions_room",
+   "at": [
+    0,
+    3,
+    13,
+    12.5
+   ],
+   "needs": [
+    "j:eight",
+    "!j:wren5",
+    "beat:lances_room_0b"
+   ],
+   "cast": [
+    {
+     "key": "wren",
+     "x": 6.5,
+     "z": 7.5,
+     "yaw": 0
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "say": "wren",
+     "lines": [
+      "You came in by the wrong door. You're meant to be the one standing HERE.",
+      "I beat all four of them. With nobody wearing anything. You should have SEEN it!",
+      "I didn't want you to remember the other me. So. This is the real one."
+     ]
+    },
+    {
+     "battle": "wren_5",
+     "by": "wren"
+    },
+    {
+     "say": "wren",
+     "lines": [
+      "...That was the best one. That was the best one EVER!",
+      "Go on through. They'll want to put you on the wall again."
+     ]
+    },
+    {
+     "mark": [
+      "j:wren5"
+     ]
+    }
+   ],
+   "song": "final"
+  },
+  {
+   "n": 118,
+   "id": "hall2",
+   "where": "hall_of_fame",
+   "at": [
+    0,
+    0,
+    11,
+    9.5
+   ],
+   "needs": [
+    "j:wren5",
+    "!j:hall2"
+   ],
+   "cast": [
+    {
+     "key": "=hall_of_fame_p0",
+     "x": 6.5,
+     "z": 4.5,
+     "yaw": 0
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "say": "=PROF. OAK",
+     "lines": [
+      "Twice! I don't believe anyone's ever done it twice, with two different teams. Set them down, set them down."
+     ]
+    },
+    {
+     "do": "hall"
+    },
+    {
+     "note": [
+      "The machine hummed, and stopped, and hummed again. Then it printed a second slip."
+     ]
+    },
+    {
+     "say": "=PROF. OAK",
+     "lines": [
+      "That's odd. It says you've already been in today. From MT. SILVER. With your KANTO team.",
+      "But your KANTO team's in your MUM's garden. ...Isn't it?"
+     ]
+    },
+    {
+     "mark": [
+      "j:hall2"
+     ]
+    },
+    {
+     "to": "room:house1@7,9.5,180|home",
+     "do": "go"
+    }
+   ],
+   "song": ""
+  },
+  {
+   "n": 119,
+   "id": "garden",
+   "where": "house1",
+   "at": [
+    0,
+    0,
+    14,
+    12
+   ],
+   "needs": [
+    "j:hall2",
+    "!j:garden"
+   ],
+   "cast": [
+    {
+     "key": "=in_house1_0",
+     "x": 1.5,
+     "z": 4.5,
+     "yaw": 270
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "say": "=MUM",
+     "lines": [
+      "Oh, love. I was just going to ring you.",
+      "They all stood up at once last night, all of them, and looked at the mountain. And then they went. Right over the fence.",
+      "They weren't frightened. They looked like they do when they hear you at the gate."
+     ]
+    },
+    {
+     "note": [
+      "MT. SILVER is at the end of ROUTE 28, through the RECEPTION GATE."
+     ]
+    },
+    {
+     "mark": [
+      "j:garden"
+     ]
+    }
+   ],
+   "song": ""
+  },
+  {
+   "n": 120,
+   "id": "summit",
+   "where": "silver_cave_room_3",
+   "at": [
+    14,
+    14,
+    34,
+    33
+   ],
+   "needs": [
+    "j:garden",
+    "!j:end"
+   ],
+   "cast": [
+    {
+     "key": "echo",
+     "x": 24.0,
+     "z": 18.5,
+     "yaw": 0
+    },
+    {
+     "key": "director",
+     "x": 19.5,
+     "z": 22.5,
+     "yaw": 315
+    },
+    {
+     "key": "fenn",
+     "x": 28.5,
+     "z": 22.5,
+     "yaw": 45
+    }
+   ],
+   "mons": [],
+   "beats": [
+    {
+     "say": "director",
+     "lines": [
+      "You came up on foot. Of course you did.",
+      "This is the ECHO. Every choice you ever made, and none of the doubt. It has your face, because it had to have one.",
+      "It doesn't get tired. It doesn't get lonely. And it has never once been late for tea."
+     ]
+    },
+    {
+     "say": "fenn",
+     "lines": [
+      "There was one small... irregularity. We gave it a team made of light. Last night a real one walked up the mountain and stood behind it."
+     ]
+    },
+    {
+     "note": [
+      "In the snow behind the ECHO stands your KANTO team.",
+      "They look at it. Then they look at you."
+     ]
+    },
+    {
+     "say": "director",
+     "lines": [
+      "You see? Even they can't tell. Go on. Ask them to choose."
+     ]
+    },
+    {
+     "battle": "hero_echo",
+     "by": "echo",
+     "line": "The ECHO lifts its head. It stands the way you stand. It's already reaching for the first ball."
+    },
+    {
+     "note": [
+      "The ECHO waited for its next order. There wasn't one.",
+      "It looked at you, with your own face, and it seemed about to ask you something. Then it was only snow."
+     ]
+    },
+    {
+     "of": "echo",
+     "do": "gone"
+    },
+    {
+     "say": "fenn",
+     "lines": [
+      "They held back. At the very end. Did you see it? Every one of them held back."
+     ]
+    },
+    {
+     "say": "director",
+     "lines": [
+      "Then they knew. They knew all along which one was you.",
+      "So why climb all this way to stand behind the wrong one?"
+     ]
+    },
+    {
+     "of": [
+      "wynn",
+      "wren"
+     ],
+     "at": [
+      [
+       22.5,
+       27.5
+      ],
+      [
+       25.5,
+       27.5
+      ]
+     ],
+     "do": "arrive"
+    },
+    {
+     "say": "wynn",
+     "lines": [
+      "Because they'd heard you were up here on your own."
+     ]
+    },
+    {
+     "note": [
+      "Your first partner came across the snow, and sat down on your foot."
+     ]
+    },
+    {
+     "say": "director",
+     "lines": [
+      "...Nobody left behind. That's all he ever wanted.",
+      "Thirty years I've been holding the wrong end of it."
+     ]
+    },
+    {
+     "say": "wren",
+     "lines": [
+      "AUNT SERAPHINE? Come home. Please. Dad's made soup."
+     ]
+    },
+    {
+     "leave": [
+      "director",
+      "fenn",
+      "wren",
+      "wynn"
+     ]
+    },
+    {
+     "do": "home"
+    },
+    {
+     "mark": [
+      "j:end"
+     ]
+    },
+    {
+     "act": 2,
+     "do": "credits"
+    },
+    {
+     "to": "room:house1@7,9.5,180|home",
+     "do": "go"
+    },
+    {
+     "say": "=MUM",
+     "lines": [
+      "You're letting the cold in! ...ALL of you?",
+      "Right. I'll get the big pan."
+     ]
+    }
+   ],
+   "song": ""
+  }
+ ]
+}

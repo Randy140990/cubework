@@ -18,15 +18,47 @@ import org.lwjgl.glfw.GLFW;
 
 /**
  * The PARTY PICKER (OPTION, for John's videos, 15:28): on the left, your starter, whether your badges match, the
- * points in KANTO (STARTING OUT, AFTER BROCK ... CHAMPION), CUSTOM and MY OWN PARTY; on the right, the party you'd
+ * points in KANTO (STARTING OUT, AFTER BROCK ... CHAMPION) or, (0.90) with REGION on JOHTO, in JOHTO (A FRESH START ...
+ * MT. SILVER), CUSTOM and MY OWN PARTY; on the right, the party you'd
  * get, each with its picture, level, types and moves. A uses it; R rolls a slightly different one. CUSTOM starts from
  * the party shown and lets you change each one's species and level. Your own party is kept, and MY OWN PARTY brings it
  * (and your badges) back.
  */
 public class PartyPickerScreen extends GameScreen {
 	private final Screen parent;
-	private static final int STARTER = 0, BADGES = 1, FIRST_STAGE = 2, CUSTOM = FIRST_STAGE + Campaign.STAGES.size(), OWN = CUSTOM + 1, ROWS = OWN + 1;
+	private static final int REGION = 0, STARTER = 1, BADGES = 2, FIRST_STAGE = 3;
 	private int row = FIRST_STAGE, starter, stage, slot;
+
+	/** The first of the points on show (KANTO's, or JOHTO's), how many, and the rows under them. */
+	private int first() {
+		return Campaign.johto(stage) ? Campaign.JOHTO : 0;
+	}
+
+	private int points() {
+		return Campaign.johto(stage) ? Campaign.STAGES.size() - Campaign.JOHTO : Campaign.JOHTO;
+	}
+
+	private int custom() {
+		return FIRST_STAGE + points();
+	}
+
+	private int own() {
+		return custom() + 1;
+	}
+
+	private int rows() {
+		return own() + 1;
+	}
+
+	private String[] three() {
+		return Campaign.starters(stage);
+	}
+
+	/** To the other region's points: the same way through it, or as near as there is. */
+	private void region() {
+		int at = stage - first();
+		stage = Campaign.johto(stage) ? Math.min(Campaign.JOHTO - 1, at) : Math.min(Campaign.STAGES.size() - 1, Campaign.JOHTO + at);
+	}
 	private boolean badges = true, editing;
 	/** Each point's roll (R rolls it again). */
 	private final long[] seeds = new long[Campaign.STAGES.size()];
@@ -45,10 +77,13 @@ public class PartyPickerScreen extends GameScreen {
 		java.util.Random r = new java.util.Random();
 		for (int i = 0; i < seeds.length; i++) seeds[i] = r.nextInt(1_000_000);
 		String mine = mineStarter();
-		for (int i = 0; i < Campaign.STARTERS.length; i++) if (Campaign.STARTERS[i].equals(mine)) starter = i;
+		// (In JOHTO, JOHTO's points first.)
+		var me = net.minecraft.client.Minecraft.getInstance().player;
+		if (me != null && me.getX() < -1180) stage = Campaign.JOHTO;
+		for (int i = 0; i < 3; i++) if (Campaign.STARTERS[i].equals(mine) || Campaign.JOHTO_STARTERS[i].equals(mine)) starter = i;
 		if (ClientState.data.picking) {
 			for (int i = 0; i < Campaign.STAGES.size(); i++) if (Campaign.STAGES.get(i).title().equals(ClientState.data.pickedAs)) stage = i;
-			row = FIRST_STAGE + stage;
+			row = FIRST_STAGE + stage - first();
 		}
 	}
 
@@ -71,7 +106,7 @@ public class PartyPickerScreen extends GameScreen {
 	/** The party shown: the point's (worked out as the game will), or CUSTOM's. */
 	private List<Mon> party() {
 		String key = editing ? "custom" + java.util.Arrays.toString(customSp) + java.util.Arrays.toString(customLv) + stage
-				: stage + ":" + Campaign.STARTERS[starter] + ":" + seeds[stage];
+				: stage + ":" + three()[starter] + ":" + seeds[stage];
 		if (!key.equals(shownKey)) {
 			shownKey = key;
 			shown = Campaign.make(entries(), stage, seeds[stage]);
@@ -85,12 +120,12 @@ public class PartyPickerScreen extends GameScreen {
 			for (int i = 0; i < 6; i++) if (customSp[i] != null) out.add(new Campaign.Entry(customSp[i], customLv[i]));
 			return out;
 		}
-		return Campaign.pick(stage, Campaign.STARTERS[starter], seeds[stage]);
+		return Campaign.pick(stage, three()[starter], seeds[stage]);
 	}
 
 	/** CUSTOM begins from the party on show. */
 	private void startCustom() {
-		List<Campaign.Entry> from = Campaign.pick(stage, Campaign.STARTERS[starter], seeds[stage]);
+		List<Campaign.Entry> from = Campaign.pick(stage, three()[starter], seeds[stage]);
 		for (int i = 0; i < 6; i++) {
 			customSp[i] = i < from.size() ? from.get(i).species() : null;
 			customLv[i] = i < from.size() ? from.get(i).level() : Campaign.STAGES.get(stage).lo();
@@ -101,11 +136,11 @@ public class PartyPickerScreen extends GameScreen {
 
 	private void use() {
 		CompoundTag t = new CompoundTag();
-		if (row == OWN) {
+		if (row == own()) {
 			if (!ClientState.data.picking) return;
 			t.putString("mode", "own");
 			say("Your own party is back.");
-		} else if (editing || row == CUSTOM) {
+		} else if (editing || row == custom()) {
 			if (!editing) {
 				startCustom();
 				Sounds.press();
@@ -123,9 +158,9 @@ public class PartyPickerScreen extends GameScreen {
 			t.putString("mode", "custom");
 			t.put("party", l);
 			say("Your party is now your own pick.");
-		} else if (row >= FIRST_STAGE && row < CUSTOM) {
+		} else if (row >= FIRST_STAGE && row < custom()) {
 			t.putString("mode", "point");
-			t.putString("starter", Campaign.STARTERS[starter]);
+			t.putString("starter", three()[starter]);
 			say("Your party is now " + Campaign.STAGES.get(stage).title() + "'s.");
 		} else return;
 		t.putInt("stage", stage);
@@ -180,12 +215,13 @@ public class PartyPickerScreen extends GameScreen {
 			return true;
 		}
 		if (Ui.isUp(e) || Ui.isDown(e)) {
-			row = Math.floorMod(row + (Ui.isUp(e) ? -1 : 1), ROWS);
-			if (row >= FIRST_STAGE && row < CUSTOM) stage = row - FIRST_STAGE;
+			row = Math.floorMod(row + (Ui.isUp(e) ? -1 : 1), rows());
+			if (row >= FIRST_STAGE && row < custom()) stage = first() + row - FIRST_STAGE;
 			Sounds.select();
 		} else if (Ui.isLeft(e) || Ui.isRight(e)) {
 			int step = Ui.isLeft(e) ? -1 : 1;
-			if (row == STARTER) starter = Math.floorMod(starter + step, Campaign.STARTERS.length);
+			if (row == REGION) region();
+			else if (row == STARTER) starter = Math.floorMod(starter + step, 3);
 			else if (row == BADGES) badges = !badges;
 			else return true;
 			Sounds.press();
@@ -193,7 +229,8 @@ public class PartyPickerScreen extends GameScreen {
 			seeds[stage] = new java.util.Random().nextInt(1_000_000);
 			Sounds.press();
 		} else if (Ui.isA(e)) {
-			if (row == STARTER) starter = Math.floorMod(starter + 1, Campaign.STARTERS.length);
+			if (row == REGION) region();
+			else if (row == STARTER) starter = Math.floorMod(starter + 1, 3);
 			else if (row == BADGES) badges = !badges;
 			else {
 				use();
@@ -226,35 +263,39 @@ public class PartyPickerScreen extends GameScreen {
 		// The top: what this is, and what you're using now.
 		V.panel(g, 40, 24, 1200, 80);
 		V.title(g, "PARTY PICKER", 64, V.capsTop(52, 30), 30, V.INK);
-		V.text(g, "For your videos: a party from any point in KANTO, or your own pick. Your own party is kept aside.", 64, 72, 17, V.MUTED, false);
+		V.text(g, "For your videos: a party from any point in KANTO or JOHTO, or your own pick. Your own party is kept aside.", 64, 72, 17, V.MUTED, false);
 		String now = ClientState.data.picking ? "NOW: " + ClientState.data.pickedAs : "NOW: YOUR OWN PARTY";
 		float nw = V.width(now, 16, true) + 32;
 		V.pill(g, 40 + 1200 - 24 - nw, 46, nw, 34, ClientState.data.picking ? V.AMBER : V.GREEN);
 		V.text(g, now, 40 + 1200 - 24 - nw + 16, 54, 16, V.WHITE, true);
 
 		// The left: the rows.
-		float lx = 40, ly = 118, lw = 420, rh = 35;
+		float lx = 40, ly = 112, lw = 420, rh = 33;
+		final int ROWS = rows();
 		V.panel(g, lx, ly, lw, ROWS * rh + 30);
 		for (int r = 0; r < ROWS; r++) {
 			float ry = ly + 15 + r * rh, rx = lx + 14, rw = lw - 28;
 			boolean on = r == row && !editing;
 			String label, right = null;
 			boolean off = false;
-			if (r == STARTER) {
+			if (r == REGION) {
+				label = "REGION";
+				right = Campaign.johto(stage) ? "JOHTO" : "KANTO";
+			} else if (r == STARTER) {
 				label = "STARTER";
-				right = speciesName(Campaign.STARTERS[starter]);
+				right = speciesName(three()[starter]);
 			} else if (r == BADGES) {
 				label = "BADGES";
 				right = badges ? "MATCH" : "KEEP MINE";
-			} else if (r < CUSTOM) label = Campaign.STAGES.get(r - FIRST_STAGE).title();
-			else if (r == CUSTOM) label = "CUSTOM";
+			} else if (r < custom()) label = Campaign.STAGES.get(first() + r - FIRST_STAGE).title();
+			else if (r == custom()) label = "CUSTOM";
 			else {
 				label = "MY OWN PARTY";
 				off = !ClientState.data.picking;
 			}
 			if (V.over(mx, my, rx, ry, rw, rh) && !editing) {
 				row = r;
-				if (r >= FIRST_STAGE && r < CUSTOM) stage = r - FIRST_STAGE;
+				if (r >= FIRST_STAGE && r < custom()) stage = first() + r - FIRST_STAGE;
 			}
 			if (!on && r != row - 1 && r < ROWS - 1) V.rr(g, rx, ry + rh - 1.5F, rw, 1.5F, 0, 0xFFEEF1F8);
 			V.item(g, label, null, rx, ry, rw, rh, on, off, 19);
@@ -268,27 +309,31 @@ public class PartyPickerScreen extends GameScreen {
 			vhit(rx, ry, rw, rh, () -> {
 				if (editing) return;
 				row = rr;
-				if (rr == STARTER) starter = Math.floorMod(starter + 1, Campaign.STARTERS.length);
+				if (rr == REGION) region();
+				else if (rr == STARTER) starter = Math.floorMod(starter + 1, 3);
 				else if (rr == BADGES) badges = !badges;
 				else {
-					if (rr >= FIRST_STAGE && rr < CUSTOM) stage = rr - FIRST_STAGE;
+					if (rr >= FIRST_STAGE && rr < custom()) stage = first() + rr - FIRST_STAGE;
 					use();
 				}
 			});
 		}
 
 		// The right: the party you'd get.
-		float px = 476, py = 118, pw = 764, ph = ROWS * rh + 30;
+		float px = 476, py = 112, pw = 764, ph = ROWS * rh + 30;
 		V.panel(g, px, py, pw, ph);
 		String head, line;
-		if (row == OWN) {
+		if (row == own()) {
 			head = "MY OWN PARTY";
 			line = ClientState.data.picking ? "A brings back your own party and your own badges. Anything you've caught since comes too."
 					: "You're using your own party.";
-		} else if (editing || row == CUSTOM) {
+		} else if (editing || row == custom()) {
 			head = "CUSTOM";
 			line = editing ? "UP/DOWN a slot, LEFT/RIGHT its POKéMON (SHIFT: 10 at a time), - and = its level, DELETE empties it, A uses it."
 					: "A to change each one: it starts from the party of " + Campaign.STAGES.get(stage).title() + ".";
+		} else if (row == REGION) {
+			head = Campaign.johto(stage) ? "JOHTO" : "KANTO";
+			line = Campaign.johto(stage) ? "The points after your FRESH START, with the team you raise there." : "The points from PALLET TOWN to the HALL OF FAME.";
 		} else if (row == STARTER || row == BADGES) {
 			head = row == STARTER ? "YOUR STARTER" : "BADGES";
 			line = row == STARTER ? "The POKéMON whose line leads every party." : "MATCH: the badges you'd have by then (FLY needs the THUNDERBADGE). KEEP MINE: yours.";
@@ -300,7 +345,7 @@ public class PartyPickerScreen extends GameScreen {
 		V.title(g, head, px + 24, V.capsTop(py + 30, 24), 24, V.INK);
 		List<String> ll = V.wrap(line, pw - 48, 16, false);
 		for (int i = 0; i < Math.min(2, ll.size()); i++) V.text(g, ll.get(i), px + 24, py + 50 + i * 21, 16, V.MUTED, false);
-		List<Mon> team = row == OWN ? (ClientState.data.picking ? ClientState.data.ownParty : ClientState.data.party) : party();
+		List<Mon> team = row == own() ? (ClientState.data.picking ? ClientState.data.ownParty : ClientState.data.party) : party();
 		float cw = (pw - 48 - 14) / 2F, ch = (ph - 104 - 20) / 3F;
 		for (int i = 0; i < 6; i++) {
 			float cx = px + 24 + (i % 2) * (cw + 14), cy = py + 98 + (i / 2) * (ch + 10);
@@ -359,6 +404,6 @@ public class PartyPickerScreen extends GameScreen {
 			V.centred(g, done, 640, 619, 18, V.WHITE, true);
 		}
 		if (editing) V.hints(g, "A", "Use this party", "B", "Done");
-		else V.hints(g, "A", row == CUSTOM ? "Change" : "Use this party", "R", "Roll again", "B", "Back");
+		else V.hints(g, "A", row == custom() ? "Change" : "Use this party", "R", "Roll again", "B", "Back");
 	}
 }

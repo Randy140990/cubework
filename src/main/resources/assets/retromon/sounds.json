@@ -5951,5 +5951,13 @@
     "volume": 0.7
    }
   ]
+ },
+ "sfx.horn": {
+  "sounds": [
+   {
+    "name": "retromon:sfx/sfx_horn",
+    "volume": 0.8
+   }
+  ]
  }
 }

@@ -35,9 +35,11 @@ public final class Hud {
 		HudElementRegistry.addLast(com.insidethecube.retromon.Retromon.id("hints"), (g, delta) -> {
 			if (!Photo.on) Hud.hints(g, delta);
 		});
+		// (0.90) A crossing by ship, drawn on the map (under the iris, so it opens and shuts over it).
+		HudElementRegistry.addLast(com.insidethecube.retromon.Retromon.id("voyage"), Voyage::draw);
 		HudElementRegistry.addLast(com.insidethecube.retromon.Retromon.id("fade"), Hud::fade);
 		HudElementRegistry.addLast(com.insidethecube.retromon.Retromon.id("place"), (g, delta) -> {
-			if (!Photo.on) Hud.place(g, delta);
+			if (!Photo.on && !Voyage.mapOn() && !Voyage.shotOn()) Hud.place(g, delta);
 		});
 		HudElementRegistry.addLast(com.insidethecube.retromon.Retromon.id("speed"), (g, delta) -> {
 			if (!Photo.on) Hud.speed(g, delta);
@@ -152,7 +154,13 @@ public final class Hud {
 	/** Whether this door's iris has told the server it's shut. */
 	private static boolean darkSaid;
 
+	/** (0.90) The iris shut (black), waiting on somewhere new: what's to be watched there hasn't begun. */
+	static boolean shut() {
+		return fade > 0 && fadeWords.isEmpty() && fadeLen - fade <= CLOSED + 3;
+	}
+
 	public static void tick(Minecraft mc) {
+		Voyage.tick(mc);
 		dust(mc);
 		cineOld = cine;
 		boolean want = Adventure.active() && !BattleScene.active()

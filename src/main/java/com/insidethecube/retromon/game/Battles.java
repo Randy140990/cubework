@@ -119,7 +119,10 @@ public final class Battles {
 	public static void trainer(ServerPlayer p, Trainers.Trainer t) {
 		PlayerData d = Game.data(p);
 		List<Mon> team = new ArrayList<>();
-		for (Trainers.Member m : t.team()) {
+		// (0.90) The ECHO's: your own KANTO team, as they were.
+		List<Mon> made = Tale.team(p, t);
+		if (made != null) team.addAll(made);
+		else for (Trainers.Member m : t.team()) {
 			Mon mon = new Mon(Species.get(m.species()), m.level(), RNG);
 			team.add(mon);
 			d.seen.add(m.species());
@@ -129,6 +132,9 @@ public final class Battles {
 		// ((0.59.5) In Johto, Crystal's rival and Team Rocket battles; the rest swap themselves on the client.)
 		if (johto(p) && !t.boss() && t.key().startsWith("rival")) music = "johto_rival_battle";
 		else if (johto(p) && t.title().contains("ROCKET")) music = "johto_rocket_battle";
+		// ((0.90) JOHTO's story's battles have their own.)
+		String song = Tale.song(t.key());
+		if (song != null) music = song;
 		begin(p, new Session(b, t, null), music);
 	}
 
@@ -136,7 +142,7 @@ public final class Battles {
 		ON.put(p.getUUID(), s);
 		s.battle.purse = Game.data(p).money;
 		s.battle.badges = Game.data(p).badges.size();
-		s.battle.lenient = s.trainer != null && (s.trainer.key().equals("rival_lab") || s.trainer.key().equals("rival_22") || s.trainer.key().equals("rocket_viridian"));
+		s.battle.lenient = s.trainer != null && (s.trainer.key().equals("rival_lab") || s.trainer.key().equals("rival_22") || s.trainer.key().equals("rocket_viridian") || Tale.easy(s.trainer.key()));
 		List<Event> ev = s.battle.start();
 		CompoundTag t = turn(s, ev);
 		t.putString("music", music);
@@ -252,6 +258,11 @@ public final class Battles {
 					d.healAll();
 					after.addAll(List.of("JESSIE: Ha! Too easy! Now, about that POKéMON of yours...", "JAMES: Jessie! The boss wants us at MT. MOON, right now!",
 							"JESSIE: Ugh! Fine. Count yourself lucky, twerp!", "(Your POKéMON had a rest while they argued.)"));
+				} else if (s.trainer != null && Tale.easy(s.trainer.key())) {
+					// (0.90) WREN's first, in NEW BARK TOWN: no harm done if you lose it.
+					d.beaten.add(s.trainer.key());
+					d.healAll();
+					after.addAll(Tale.lostEasy());
 				} else if (s.trainer != null && s.trainer.key().equals("rival_lab")) {
 					// The first battle with your rival: no harm done if you lose (Oak sees to your Pokémon).
 					d.beaten.add("rival_lab");

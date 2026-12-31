@@ -77,6 +77,8 @@ public final class ClientState {
 			// Through a door, down the stairs: the screen goes black and comes back (the server moves you at the darkest).
 			case "fade" -> Hud.fadeThrough(null, "");
 			case "ride" -> Ride.set(t);
+			// (0.90) A crossing by ship: the look at her, and the crossing on the map.
+			case "voyage" -> Voyage.set(t);
 			case "intro" -> {
 				introPending = true;
 				introStopped = t.getBooleanOr("stop", false);
@@ -211,6 +213,14 @@ public final class ClientState {
 			case "battle_turn" -> {
 				if (BattleScreen.current != null) BattleScreen.current.feed(t);
 			}
+			// (0.90) The HALL OF FAME, the credits, and cries one after another (a scene's).
+			case "hall" -> show(() -> new HallScreen(t));
+			case "credits" -> show(() -> new CreditsScreen(t));
+			case "cries" -> {
+				CRIES.clear();
+				for (Tag e : t.getListOrEmpty("cries")) e.asString().ifPresent(CRIES::add);
+				cryIn = 1;
+			}
 			case "nickname" -> QUEUE.add(() -> new NicknameScreen(t));
 			case "evolve" -> QUEUE.add(() -> new EvolutionScreen(t));
 			case "learn" -> QUEUE.add(() -> new LearnScreen(t));
@@ -226,6 +236,8 @@ public final class ClientState {
 					case "key" -> Music.jingle("get_key_item");
 					// (0.51) A warp pad (the SAFFRON GYM's).
 					case "warp" -> Sounds.sfx("psychic", 1.6F, 0.6F);
+					// (0.90) A ship's horn (the S.S. ANNE's, the S.S. AQUA's).
+					case "ship_horn" -> Sounds.sfx("horn", 1F, 0.9F);
 					default -> {
 					}
 				}
@@ -249,7 +261,15 @@ public final class ClientState {
 		closing = true;
 	}
 
+	/** (0.90) Cries still to come, and the ticks till the next. */
+	private static final java.util.ArrayDeque<String> CRIES = new java.util.ArrayDeque<>();
+	private static int cryIn;
+
 	public static void tick(Minecraft mc) {
+		if (!CRIES.isEmpty() && --cryIn <= 0) {
+			Sounds.cry(CRIES.poll(), 1F);
+			cryIn = 22;
+		}
 		if (closing && mc.player != null && mc.screen == null && QUEUE.isEmpty()) {
 			closing = false;
 			ClientPlayNetworking.send(new Net.Act("battle_closed", new CompoundTag()));

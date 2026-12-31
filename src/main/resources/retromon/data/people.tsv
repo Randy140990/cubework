@@ -412,3 +412,68 @@ route_25_fr_beauty	route_25	beauty	left	stay	This cape is a famous date spot. | 
 route_25_fr_man	route_25	middle_aged_man	left	stay	Hello, are you here alone? If you're out at CERULEAN's cape… | Well, it should be as a couple.	-1	-1
 saffron_city_fr_crush_girl	saffron_city	crush_girl	left_right	walk	This FAN CLUB… No one here has a clue! | How could they not recognize the brilliance that is LANCE? | He stands for justice! He's cool, and yet passionate! He's the greatest, LANCE!	-1	-1
 vermilion_city_fr_scientist	vermilion_city	scientist	any_dir	walk	Oh, hello, {player}! How are you doing? It's me, one of PROF. OAK's AIDES. | Did you meet the other AIDE? He had a package from PROF. OAK for you, {player}. | He said he'd look for you around ROUTE 2, {player}. | If you're in the ROUTE 2 area, please look for him.	-1	-1
+tale_wren	pallet_town	wren	none	stay	...	-1	-1
+tale_wynn	pallet_town	prof_wynn	none	stay	...	-1	-1
+tale_elias	pallet_town	elias	none	stay	...	-1	-1
+tale_director	pallet_town	seraphine	none	stay	...	-1	-1
+tale_vance	pallet_town	vance	none	stay	...	-1	-1
+tale_fenn	pallet_town	dr_fenn	none	stay	...	-1	-1
+tale_mara	pallet_town	mara	none	stay	...	-1	-1
+tale_ringer_a	pallet_town	ringer	none	stay	...	-1	-1
+tale_ringer_b	pallet_town	ringer_f	none	stay	...	-1	-1
+tale_ringer_c	pallet_town	ringer_3	none	stay	...	-1	-1
+tale_ringer_d	pallet_town	ringer_f_3	none	stay	...	-1	-1
+tale_passer_a	pallet_town	crowd_034	none	stay	...	-1	-1
+tale_passer_b	pallet_town	crowd_062	none	stay	...	-1	-1
+jt_new_bark_town_p0	new_bark_town	mum	down	stay	PROF. ELM forgets to eat. I leave a sandwich on his doorstep, and in the morning there's a very happy SENTRET.	-1	-1
+jt_new_bark_town_p1	new_bark_town	little_boy	any_dir	walk	The wind blows here before it blows anywhere else! My grandad says it's how you know something's starting!	-1	-1
+jt_new_bark_town_p2	new_bark_town	fisherman_old	down	stay	People go out from here with one POKéMON and come back with a story. I've stayed put, and I've ALL the stories.	-1	-1
+jt_cherrygrove_city_p0	cherrygrove_city	gramps	any_dir	walk	I walk to the sea and back, twice a day. The sea hasn't noticed.	-1	-1
+jt_cherrygrove_city_p1	cherrygrove_city	teen_girl	down	stay	Everyone at school's got a LINK ring. You can hear everybody, all the time! ...I took mine off. You can hear EVERYBODY. All the TIME.	-1	-1
+jt_cherrygrove_city_p1_after	cherrygrove_city	teen_girl	hush	stay	Nobody wears the rings now. We just shout.	-1	-1
+jt_cherrygrove_city_p2	cherrygrove_city	shopkeeper_f	down	stay	The blossom comes off all at once, in one night. You have to be here for it.	-1	-1
+jt_violet_city_p0	violet_city	sage	any_dir	walk	The bell in SPROUT TOWER is rung by the wind. When it's quiet, that's the wind listening.	-1	-1
+jt_violet_city_p1	violet_city	student_m	down	stay	FALKNER says you can always tell a bird's mood from its shadow. I've been drawing shadows all term.	-1	-1
+jt_violet_city_p2	violet_city	middle_aged_woman	any_dir	walk	They put a mast on the hill and my HOOTHOOT hasn't slept since. It's an owl. It's DAYTIME.	-1	-1
+jt_violet_city_p2_after	violet_city	middle_aged_woman	hush	stay	HOOTHOOT's sleeping like a log! A log that hoots.	-1	-1
+jt_violet_city_p3	violet_city	little_girl	any_dir	walk	I've got a pet pond! You can't take it for walks!	-1	-1
+jt_azalea_town_p0	azalea_town	nan	down	stay	When a SLOWPOKE yawns, it rains. When all of them yawn, bring the washing in and lock the door.	-1	-1
+jt_azalea_town_p1	azalea_town	middle_aged_man	any_dir	walk	KURT's been carving the same APRICORN for three days. I asked if it was finished. He's not speaking to me now.	-1	-1
+jt_azalea_town_p2	azalea_town	boy	any_dir	walk	I followed a SLOWPOKE all morning! It went from there... to there!	-1	-1
+jt_goldenrod_city_p0	goldenrod_city	businessman	any_dir	walk	Everything in this city's the biggest, the tallest or the newest. My feet have never hurt more!	-1	-1
+jt_goldenrod_city_p1	goldenrod_city	reporter	down	stay	I'm covering the CORVANE LINK for the evening programme. "One voice, and everybody listening." It sounds nicer when she says it.	-1	-1
+jt_goldenrod_city_p1_after	goldenrod_city	reporter	hush	stay	I was live on air when it went off. Best silence of my career.	-1	-1
+jt_goldenrod_city_p2	goldenrod_city	musician	down	stay	I play for the people going in, and again for the people coming out. The ones coming out give more.	-1	-1
+jt_goldenrod_city_p3	goldenrod_city	lady	any_dir	walk	Five floors, that shop, and I only went in for a button.	-1	-1
+jt_goldenrod_city_p4	goldenrod_city	skater	any_dir	walk	Don't tell the officer, but the MAGNET TRAIN's steps are the best steps in JOHTO.	-1	-1
+jt_goldenrod_city_p5	goldenrod_city	delivery	any_dir	walk	Parcel for the RADIO TOWER, parcel for the RADIO TOWER... what do they WANT with four hundred grey collars?	-1	-1
+jt_goldenrod_city_p5_after	goldenrod_city	delivery	hush	stay	Four hundred grey collars, all sent back. My poor arms.	-1	-1
+jt_national_park_p0	national_park	photographer	down	stay	I've been waiting for that BUTTERFREE to land since Thursday. I don't even want the picture any more. It's between me and it.	-1	-1
+jt_national_park_p1	national_park	grandad	down	stay	Forty years I've sat on this bench with my GROWLITHE. The grass has grown up round us.	-1	-1
+jt_national_park_p2	national_park	young_mum	any_dir	walk	They never run off in the park. They know the ice cream's here.	-1	-1
+jt_ecruteak_city_p0	ecruteak_city	kimono_girl	down	stay	We dance the old steps slowly and the new ones quickly. My EEVEE does it the other way round.	-1	-1
+jt_ecruteak_city_p1	ecruteak_city	medium	down	stay	Two towers. One burned and one shines. People only ever ask about the fire.	-1	-1
+jt_ecruteak_city_p2	ecruteak_city	sightseer	any_dir	walk	I came for a weekend. That was in the autumn. It's always the autumn here!	-1	-1
+jt_ecruteak_city_p3	ecruteak_city	old_man	any_dir	walk	Three beasts, they say, were asleep under the BURNED TOWER. My mother used to take her shoes off when she walked past.	-1	-1
+jt_ecruteak_city_p3_after	ecruteak_city	old_man	ash	stay	They're awake! I heard them go. Like thunder in slippers.	-1	-1
+jt_olivine_city_p0	olivine_city	sailor_f	down	stay	I've sailed by that lighthouse for years. It isn't a lamp up there, you know. It's a friend.	-1	-1
+jt_olivine_city_p1	olivine_city	cook	any_dir	walk	The secret of OLIVINE soup? It's the sea. And onions. Mostly it's onions.	-1	-1
+jt_olivine_city_p2	olivine_city	twins	down	stay	We wave at every ship! One of them waved BACK!	-1	-1
+jt_olivine_city_p3	olivine_city	gentleman	down	stay	I am waiting for the S.S. AQUA. I'm not going anywhere. I just like to see her come in.	-1	-1
+jt_cianwood_city_p0	cianwood_city	fisher_3	down	stay	Over the sea they say our water's rough. Our water says it's THEIR water.	-1	-1
+jt_cianwood_city_p1	cianwood_city	tuber_m	any_dir	walk	CHUCK broke a boulder with his head! Then he had a lie down.	-1	-1
+jt_cianwood_city_p2	cianwood_city	granny	down	stay	My cousin at the PHARMACY can mend anything that's got a pulse. Bring biscuits.	-1	-1
+jt_mahogany_town_p0	mahogany_town	farmer_f	any_dir	walk	A little shop, with a little counter, and lorries at the back door all night. Now who needs that many souvenirs?	-1	-1
+jt_mahogany_town_p0_after	mahogany_town	farmer_f	depot	stay	It's a proper shop again. I bought a biscuit.	-1	-1
+jt_mahogany_town_p1	mahogany_town	gramps	down	stay	Try a RAGECANDYBAR! No? Everyone says no, now. They used to say yes.	-1	-1
+jt_mahogany_town_p2	mahogany_town	skier	down	stay	PRYCE told me I hold my shoulders like someone who's in a hurry. I've been thinking about it for two years.	-1	-1
+jt_lake_of_rage_p0	lake_of_rage	tourist	down	stay	The brochure said "calm"!	-1	-1
+jt_lake_of_rage_p0_after	lake_of_rage	tourist	lake	stay	NOW it's calm. I might stay.	-1	-1
+jt_blackthorn_city_p0	blackthorn_city	hiker_f	down	stay	People here don't say hello until they've seen you battle. Then they never stop talking.	-1	-1
+jt_blackthorn_city_p1	blackthorn_city	gentleman	any_dir	walk	CLAIR has never lost a staring contest. She did one with a cliff.	-1	-1
+jt_blackthorn_city_p2	blackthorn_city	young_dad	any_dir	walk	You came up through the ICE PATH? In THOSE shoes?	-1	-1
+jt_blackthorn_city_p3	blackthorn_city	girl	any_dir	walk	There's a cave with DRAGONs in it behind the GYM. We're not allowed to go in. I've been in twice.	-1	-1
+jt_johto_safari_gate_p0	johto_safari_gate	safari_zone_worker	down	stay	The gate's up, the shop's open, and the SAFARI ZONE's nearly ready. You can't hurry a savannah.	-1	-1
+ferry_olivine	olivine_city	sailor	down	stay	The S.S. AQUA runs whenever there's someone to run for.	-1	-1
+ferry_cinnabar	cinnabar_island	sailor	down	stay	The ferry's lying just off the point.	-1	-1
+ferry_cianwood	cianwood_city	sailor	down	stay	The ferry lies off the beach. We'd scrape the bottom any nearer.	-1	-1

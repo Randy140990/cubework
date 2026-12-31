@@ -94,6 +94,8 @@ public class Retromon implements ModInitializer {
 		// Read the games' data now, so a mistake in it shows at once.
 		LOG.info("Retromon: {} Pokémon, {} moves, {} items, {} places, {} trainers, {} people", com.insidethecube.retromon.engine.Species.ALL.size(),
 				com.insidethecube.retromon.engine.Move.ALL.size(), Item.ALL.size(), Places.ALL.size(), Trainers.ALL.size(), Trainers.PEOPLE.size());
+		LOG.info("Retromon: {} scenes in JOHTO's story, {} steps in the event picker", com.insidethecube.retromon.game.Tale.size(),
+				com.insidethecube.retromon.game.KantoStory.steps().size());
 		Game.register();
 		Net.register();
 		ServerPlayNetworking.registerGlobalReceiver(Net.Act.TYPE, (payload, ctx) -> act(ctx.player(), payload));
@@ -152,6 +154,10 @@ public class Retromon implements ModInitializer {
 			case "pick_party" -> Game.pickParty(p, t);
 			// (0.71) The EVENT PICKER (OPTION), and a spin of a GAME CORNER slot machine.
 			case "event" -> com.insidethecube.retromon.game.KantoStory.event(p, t);
+			// (0.90) A part of a crossing by ship seen to its end.
+			// (0.90) The HALL OF FAME's screen, or the credits, seen to their end.
+			case "tale_screen" -> com.insidethecube.retromon.game.Tale.screenDone(p);
+			case "voyage_seen" -> com.insidethecube.retromon.game.Ferry.seen(p);
 			case "slot_spin" -> com.insidethecube.retromon.game.KantoStory.spin(p, t);
 			case "place" -> com.insidethecube.retromon.game.Placer.act(p, t);
 			case "placer_open" -> com.insidethecube.retromon.game.Placer.send(p);

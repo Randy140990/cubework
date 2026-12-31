@@ -86,6 +86,7 @@ public class RetromonClient implements ClientModInitializer {
 			Adventure.setOn(false, false);
 			ClientState.reset();
 			BattleScene.end();
+			Voyage.clear();
 			Music.stop();
 			mc.execute(Shaders::leave);
 		});

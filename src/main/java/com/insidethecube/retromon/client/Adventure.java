@@ -236,6 +236,8 @@ public final class Adventure {
 		if (Photo.on) return lastPose = Photo.pose();
 		// (0.73) Riding the MAGNET TRAIN: the camera on the train along the line.
 		if (Ride.on) return lastPose = Ride.pose(partial);
+		// (0.90) Setting off by ship, or coming in: the camera along her side.
+		if (Voyage.shotOn()) return lastPose = Voyage.pose(partial);
 		Vec3 p = e.getPosition(partial);
 		// Across the ground it follows you exactly; up and down (steps, slabs) it eases, so it doesn't bob.
 		if (Double.isNaN(smoothY) || Math.abs(smoothY - p.y) > 6) smoothY = p.y;

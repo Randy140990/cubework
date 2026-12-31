@@ -58,6 +58,13 @@ public class PlayerData {
 	public final Set<String> ownBadges = new LinkedHashSet<>();
 	public boolean picking;
 	public String pickedAs = "";
+	/**
+	 * (0.90) The team that isn't with you, and its box: KANTO's, at home with MUM while you're starting again in JOHTO
+	 * (or JOHTO's, while you've KANTO's out).
+	 */
+	public final List<Mon> awayParty = new ArrayList<>(), awayBox = new ArrayList<>();
+	/** (0.90) Your KANTO team as the HALL OF FAME has it: the ECHO's, on MT. SILVER. */
+	public final List<Mon> hall = new ArrayList<>();
 	/** (0.71) The GAME CORNER's coins, in your COIN CASE (9,999 at most). */
 	public int coins;
 	/**
@@ -166,6 +173,9 @@ public class PlayerData {
 		t.putLong("since", since);
 		t.putLong("day0", day0);
 		t.putInt("coins", coins);
+		if (!awayParty.isEmpty()) t.put("awayParty", MonTag.saveAll(awayParty));
+		if (!awayBox.isEmpty()) t.put("awayBox", MonTag.saveAll(awayBox));
+		if (!hall.isEmpty()) t.put("hall", MonTag.saveAll(hall));
 		if (ownGame != null) {
 			t.put("ownGame", ownGame);
 			if (ownAt != null && ownAt.length >= 4) {
@@ -236,6 +246,9 @@ public class PlayerData {
 		else if (d.started) d.story.add("pokedex");
 		split(t.getStringOr("visited", ""), d.visited);
 		d.coins = Math.max(0, Math.min(9999, t.getIntOr("coins", 0)));
+		d.awayParty.addAll(MonTag.loadAll(t.getListOrEmpty("awayParty")));
+		d.awayBox.addAll(MonTag.loadAll(t.getListOrEmpty("awayBox")));
+		d.hall.addAll(MonTag.loadAll(t.getListOrEmpty("hall")));
 		if (t.get("ownGame") instanceof CompoundTag og) {
 			d.ownGame = og;
 			if (t.get("ownAt") instanceof CompoundTag at)

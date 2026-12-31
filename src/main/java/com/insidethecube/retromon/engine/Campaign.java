@@ -31,7 +31,26 @@ public final class Campaign {
 
 	public static final String[] BADGES = {"BOULDERBADGE", "CASCADEBADGE", "THUNDERBADGE", "RAINBOWBADGE", "SOULBADGE", "MARSHBADGE", "VOLCANOBADGE",
 			"EARTHBADGE"};
-	public static final String[] STARTERS = {"bulbasaur", "charmander", "squirtle"};
+	/** (0.90) JOHTO's, in its GYMs' order. */
+	public static final String[] JOHTO_BADGES = {"ZEPHYRBADGE", "HIVEBADGE", "PLAINBADGE", "FOGBADGE", "STORMBADGE", "MINERALBADGE", "GLACIERBADGE", "RISINGBADGE"};
+	public static final String[] STARTERS = {"bulbasaur", "charmander", "squirtle"}, JOHTO_STARTERS = {"chikorita", "cyndaquil", "totodile"};
+	/** (0.90) The first of JOHTO's points: a FRESH START, with a new team (Tale). */
+	public static final int JOHTO = 10;
+
+	/** Whether a point's one of JOHTO's. */
+	public static boolean johto(int stage) {
+		return stage >= JOHTO;
+	}
+
+	/** The three a point's first partner is one of. */
+	public static String[] starters(int stage) {
+		return johto(stage) ? JOHTO_STARTERS : STARTERS;
+	}
+
+	/** The kinds a point's party comes from: KANTO's 151, or, in JOHTO, all 251. */
+	private static int kinds(int stage) {
+		return johto(stage) ? 251 : 151;
+	}
 
 	// Each point: just after that GYM, so the levels sit round its LEADER's strongest (BROCK's ONIX 14, MISTY's STARMIE
 	// 21, LT.SURGE's RAICHU 28, ERIKA's 32, KOGA's WEEZING 43, SABRINA's ALAKAZAM 50, BLAINE's ARCANINE 54, GIOVANNI's
@@ -57,7 +76,22 @@ public final class Campaign {
 					"omanyte:9 kabuto:9 aerodactyl:7"),
 			new Stage("AFTER GIOVANNI", "All 8 badges. On to VICTORY ROAD and the POKéMON LEAGUE.", 57, 58, 50, 55, 6, 6,
 					"route_23 victory_road_1f victory_road_2f victory_road_3f", ""),
-			new Stage("CHAMPION", "The ELITE FOUR and your rival beaten: the HALL OF FAME.", 66, 68, 58, 64, 6, 6, "", ""));
+			new Stage("CHAMPION", "The ELITE FOUR and your rival beaten: the HALL OF FAME.", 66, 68, 58, 64, 6, 6, "", ""),
+			// (0.90) JOHTO's, with a new team: just after each GYM, round its LEADER's strongest (FALKNER's PIDGEOTTO 9, BUGSY's
+			// SCYTHER 16, WHITNEY's MILTANK 20, MORTY's GENGAR 25, CHUCK's POLIWRATH 30, JASMINE's STEELIX 35, PRYCE's
+			// PILOSWINE 31, CLAIR's KINGDRA 40, WREN's 57), from JOHTO's own places.
+			new Stage("A FRESH START", "JOHTO, with a new partner. No badges here yet.", 6, 7, 3, 5, 2, 3, "route_29 route_30 route_46", ""),
+			new Stage("AFTER FALKNER", "JOHTO's 1st badge: the ZEPHYRBADGE. On to AZALEA TOWN.", 13, 14, 9, 12, 3, 4, "route_31 sprout_tower_1f dark_cave_violet_entrance violet_city", "togepi:3"),
+			new Stage("AFTER BUGSY", "2 badges: the HIVEBADGE. Through ILEX FOREST to GOLDENROD.", 18, 19, 14, 17, 4, 5,
+					"route_32 route_33 union_cave_1f slowpoke_well_b1f ruins_of_alph_outside ilex_forest", ""),
+			new Stage("AFTER WHITNEY", "3 badges: the PLAINBADGE. The odd tree, then ECRUTEAK.", 22, 23, 18, 21, 5, 6, "route_34 route_35 national_park goldenrod_city", "eevee:12"),
+			new Stage("AFTER MORTY", "4 badges: the FOGBADGE. On to OLIVINE and the sea.", 27, 28, 22, 26, 5, 6, "route_36 route_37 burned_tower_1f ecruteak_city", ""),
+			new Stage("AFTER CHUCK", "5 badges: the STORMBADGE. The medicine for AMPHY.", 31, 32, 26, 30, 6, 6, "route_38 route_39 olivine_city route_40 route_41 cianwood_city", "shuckle:3"),
+			new Stage("AFTER JASMINE", "6 badges: the MINERALBADGE. The LAKE OF RAGE.", 35, 36, 29, 33, 6, 6, "route_42 mount_mortar_1f_inside mahogany_town route_43 lake_of_rage", ""),
+			new Stage("AFTER PRYCE", "7 badges: the GLACIERBADGE. The HUSH goes out tonight.", 38, 39, 32, 36, 6, 6, "route_44 ice_path_1f ice_path_b1f", ""),
+			new Stage("AFTER CLAIR", "All 8 of JOHTO's. Home, then the LEAGUE again.", 44, 45, 38, 42, 6, 6, "blackthorn_city dragons_den_b1f route_45 dark_cave_blackthorn_entrance", "dratini:12"),
+			new Stage("CHAMPION AGAIN", "The title defended. Up ROUTE 28 to the mountain.", 57, 58, 51, 55, 6, 6, "route_26 route_27 route_28", ""),
+			new Stage("MT. SILVER", "At the foot of the last climb.", 62, 63, 56, 60, 6, 6, "silver_cave_outside silver_cave_room_1 silver_cave_room_2", ""));
 
 	/** What you can catch with, from which point: the OLD ROD in VERMILION, the GOOD and SUPER RODs by FUCHSIA, SURF after it. */
 	private static int methodFrom(String method) {
@@ -73,6 +107,14 @@ public final class Campaign {
 	/** Which HMs you'd have had: CUT (the S.S.ANNE, before LT. SURGE), FLY (ROUTE 16), STRENGTH and SURF (FUCHSIA). */
 	public static List<String> hms(int stage) {
 		List<String> out = new ArrayList<>();
+		// ((0.90) In JOHTO: CUT from AZALEA, SURF by ECRUTEAK, then the rest of KANTO's you carry with you.)
+		if (johto(stage)) {
+			if (stage >= JOHTO + 2) out.add("cut");
+			if (stage >= JOHTO + 4) out.add("surf");
+			if (stage >= JOHTO + 5) out.add("fly");
+			if (stage >= JOHTO + 5) out.add("strength");
+			return out;
+		}
 		if (stage >= 3) out.add("cut");
 		if (stage >= 4) out.add("fly");
 		if (stage >= 5) out.add("surf");
@@ -82,11 +124,15 @@ public final class Campaign {
 
 	/** The badges you'd have had. */
 	public static List<String> badges(int stage) {
-		return List.of(BADGES).subList(0, Math.min(8, Math.max(0, stage)));
+		List<String> out = new ArrayList<>(List.of(BADGES).subList(0, Math.min(8, Math.max(0, stage))));
+		if (johto(stage)) out.addAll(List.of(JOHTO_BADGES).subList(0, Math.min(8, stage - JOHTO)));
+		return out;
 	}
 
 	/** Whether a stone could be had by then: the MOON STONEs in MT. MOON, the rest from CELADON's store. (No SUN STONEs in KANTO.) */
 	private static boolean stone(String item, int stage) {
+		// ((0.90) Once you've been round KANTO, all of them; in JOHTO the SUN STONE too, from the NATIONAL PARK.)
+		if (johto(stage)) return !item.equals("sun_stone") || stage >= JOHTO + 3;
 		return switch (item) {
 			case "moon_stone" -> stage >= 2;
 			case "fire_stone", "water_stone", "thunderstone", "leaf_stone" -> stage >= 4;
@@ -94,18 +140,28 @@ public final class Campaign {
 		};
 	}
 
-	private static Map<String, String> parent;
+	private static Map<String, String> parent, parentAll;
 
 	/** Its line's first (KANTO's: PIKACHU, not PICHU). */
 	public static String root(String id) {
+		return root(id, 0);
+	}
+
+	/** The same at a point: in JOHTO, the babies too (PICHU). */
+	private static String root(String id, int stage) {
 		if (parent == null) {
-			Map<String, String> p = new HashMap<>();
+			Map<String, String> p = new HashMap<>(), all = new HashMap<>();
 			for (Species s : Species.ALL.values())
-				for (Species.Evolution e : s.evolutions()) if (s.dex() <= 151) p.putIfAbsent(e.into(), s.id());
+				for (Species.Evolution e : s.evolutions()) {
+					if (s.dex() <= 151) p.putIfAbsent(e.into(), s.id());
+					all.putIfAbsent(e.into(), s.id());
+				}
+			parentAll = all;
 			parent = p;
 		}
+		Map<String, String> up = johto(stage) ? parentAll : parent;
 		String at = id;
-		for (int i = 0; i < 4 && parent.containsKey(at); i++) at = parent.get(at);
+		for (int i = 0; i < 4 && up.containsKey(at); i++) at = up.get(at);
 		return at;
 	}
 
@@ -113,6 +169,7 @@ public final class Campaign {
 	public static String starterOf(String id) {
 		String r = root(id);
 		for (String s : STARTERS) if (s.equals(r)) return s;
+		for (String s : JOHTO_STARTERS) if (s.equals(r)) return s;
 		return null;
 	}
 
@@ -122,8 +179,10 @@ public final class Campaign {
 			List<String> can = new ArrayList<>();
 			for (Species.Evolution e : s.evolutions()) {
 				Species into = Species.ALL.get(e.into());
-				if (into == null || into.dex() > 151) continue;
-				if (e.method().equals("level")) {
+				if (into == null || into.dex() > kinds(stage)) continue;
+				// ((0.90) JOHTO's that evolve by being happy with you: by about level 20, and TYROGUE's three ways.)
+				if (johto(stage) && (e.method().equals("happiness") && level >= 20 || e.method().equals("stat") && level >= 20)) can.add(e.into());
+				else if (e.method().equals("level")) {
 					try {
 						if (level >= Integer.parseInt(e.param())) can.add(e.into());
 					} catch (NumberFormatException ignored) {}
@@ -146,7 +205,8 @@ public final class Campaign {
 		if (cached != null) return cached;
 		Map<String, Integer> placeFrom = new HashMap<>();
 		Map<String, Double> gifts = new LinkedHashMap<>();
-		for (int i = 0; i <= stage && i < STAGES.size(); i++) {
+		// ((0.90) JOHTO's team is caught in JOHTO.)
+		for (int i = johto(stage) ? JOHTO : 0; i <= stage && i < STAGES.size(); i++) {
 			Stage s = STAGES.get(i);
 			for (String pl : s.places().split(" ")) if (!pl.isEmpty()) placeFrom.putIfAbsent(pl, i);
 			for (String g : s.gifts().split(" "))
@@ -154,13 +214,13 @@ public final class Campaign {
 		}
 		Map<String, Double> raw = new HashMap<>();
 		for (String[] r : Species.table("wild.tsv")) {
-			if (r.length < 5 || !placeFrom.containsKey(r[0]) || methodFrom(r[1]) > stage) continue;
+			if (r.length < 5 || !placeFrom.containsKey(r[0]) || (johto(stage) ? !r[1].equals("grass") && !(r[1].equals("water") && stage >= JOHTO + 5) : methodFrom(r[1]) > stage)) continue;
 			for (String slot : r[4].split(",")) {
 				String[] p = slot.split(":");
 				if (p.length < 3) continue;
 				Species sp = Species.ALL.get(p[0]);
-				if (sp == null || sp.dex() > 151) continue;
-				String root = root(sp.id());
+				if (sp == null || sp.dex() > kinds(stage)) continue;
+				String root = root(sp.id(), stage);
 				if (starterOf(root) != null) continue;
 				raw.merge(root, Double.parseDouble(p[2]), Double::sum);
 			}
@@ -168,7 +228,7 @@ public final class Campaign {
 		Map<String, Double> out = new LinkedHashMap<>();
 		// (Flattened: the common ones still most often, the rare ones now and then.)
 		for (Map.Entry<String, Double> e : raw.entrySet()) out.put(e.getKey(), Math.sqrt(e.getValue()));
-		for (Map.Entry<String, Double> e : gifts.entrySet()) out.merge(root(e.getKey()), e.getValue(), Math::max);
+		for (Map.Entry<String, Double> e : gifts.entrySet()) out.merge(root(e.getKey(), stage), e.getValue(), Math::max);
 		pools.put(stage, out);
 		return out;
 	}
@@ -197,7 +257,7 @@ public final class Campaign {
 		stage = Math.max(0, Math.min(STAGES.size() - 1, stage));
 		Stage st = STAGES.get(stage);
 		Random rng = new Random(seed * 31 + stage);
-		if (starter == null || Species.ALL.get(starter) == null) starter = "bulbasaur";
+		if (starter == null || Species.ALL.get(starter) == null || !List.of(starters(stage)).contains(starter)) starter = starters(stage)[0];
 		List<Entry> out = new ArrayList<>();
 		int lead = between(rng, st.leadLo(), st.leadHi());
 		out.add(new Entry(grow(Species.get(starter), lead, stage, rng, true).id(), lead));

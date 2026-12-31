@@ -67,6 +67,8 @@ public final class Placer {
 			String[] a = l.split("\t", -1);
 			if (a.length < 9) continue;
 			try {
+				// ((0.90) Only there while the story says so: JOHTO's RINGERS.)
+				if (a.length > 9 && !a[9].isBlank() && !a[9].equals("-")) WHEN.put(a[0], a[9].trim());
 				into.put(a[0], new Spot(a[0], a[1], a[2], a[3].isEmpty() || a[3].equals("-") ? null : a[3], Double.parseDouble(a[4]), Double.parseDouble(a[5]),
 						Double.parseDouble(a[6]), Float.parseFloat(a[7]), a[8].equals("gone")));
 			} catch (NumberFormatException ignored) {}
@@ -173,6 +175,7 @@ public final class Placer {
 				Spot s = r == null ? new Spot(key, th.kind(), th.place(), null, x, y, z, yaw, false)
 						: new Spot(key, th.kind(), th.place(), r.id(), x - r.ox(), y - r.oy(), z - r.oz(), yaw, false);
 				MINE.put(key, s);
+				trainerRooms = null;
 				FLOORS.remove(key);
 				OUT.remove(key);
 				AT_SEA.remove(key);
@@ -240,6 +243,7 @@ public final class Placer {
 	private static boolean showsFor(ServerPlayer p, Spot s) {
 		String w = WHEN.get(s.key());
 		if (w == null) return true;
+		if (w.contains("j:")) return Tale.ok(Game.data(p), w);
 		return w.startsWith("!") ? !Game.meets(p, w.substring(1)) : Game.meets(p, w);
 	}
 
@@ -416,6 +420,18 @@ public final class Placer {
 			default -> {
 			}
 		}
+	}
+
+	/** (0.90) The rooms trainers have been put down in (the RINGERS'): they watch for you there. */
+	private static java.util.Set<String> trainerRooms;
+
+	static boolean trainersIn(String room) {
+		if (trainerRooms == null) {
+			java.util.Set<String> out = new java.util.HashSet<>();
+			for (Spot s : all()) if (s.kind().equals("trainer") && s.room() != null && !s.gone()) out.add(s.room());
+			trainerRooms = out;
+		}
+		return trainerRooms.contains(room);
 	}
 
 	/** Where a room's own person or ball now stands (room coordinates), if the placer's moved it there; or null. */

@@ -274,7 +274,7 @@ arenaDef("power_plant", "Power Plant", ["power_plant"], R => {
   for (const [x, z] of [[3.6, 12.6], [20.4, 12.6]]) { R.geo.box(x - 0.45, 0, z - 0.45, x + 0.45, 3.2, z + 0.45, { all: "ppCoil" }); R.geo.box(x - 0.3, 3.2, z - 0.3, x + 0.3, 3.6, z + 0.3, "arMoonGlow"); }
   for (const z of [3, 7]) R.geo.box(1, 6.8, z, 23, 7.1, z + 0.3, "arPipe");
 });
-arenaDef("ss_anne", "S.S. Anne", ["ss_anne"], R => {
+arenaDef("ss_anne", "S.S. Anne", ["ss_anne", "ferry"], R => {
   // The S.S. ANNE's: its dining hall: boards, the ship's walls with portholes, round white tables, chandeliers.
   aFloor(R, "ssBoards"); aField(R, "arLineGold", { floor: "ssBoards" });
   aRing(R, { bands: (p, a) => p ? [[0, 8, "walnut"]] : [[0, 1, "walnut"], [1, 8, "ssWall"]] }); aCeil(R, "ssWall");

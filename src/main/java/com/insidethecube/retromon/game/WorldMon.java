@@ -172,6 +172,11 @@ public class WorldMon extends PathfinderMob {
 	public void tick() {
 		super.tick();
 		if (!level().isClientSide() && key().startsWith("rocket_meowth:")) followTick();
+		// (0.90) One of a scene's, left over in a save: gone.
+		if (!level().isClientSide() && key().startsWith("tale:") && !Tale.known(this)) {
+			discard();
+			return;
+		}
 		// (15:21) An item ball inside, put in twice (one left from the save): the second goes, so one you take is gone.
 		if (!level().isClientSide() && tickCount % 20 == 1 && key().startsWith("item:") && level().dimension() == Interiors.LEVEL && Game.twin(this, key())) {
 			discard();

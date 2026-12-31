@@ -327,7 +327,8 @@ public final class KantoStory {
 		if (d.statics.contains("gift:ss_anne_captains_room:hm_cut") && !d.statics.contains("ss_anne_sailed") && "vermilion_city".equals(d.place)) {
 			d.statics.add("ss_anne_sailed");
 			sound(p, "ship_horn");
-			Game.message(p, List.of("The S.S.ANNE sounded its horn...", "The S.S.ANNE has set sail!"));
+			// ((0.90) She stays at her berth on John's map, so she doesn't sail for good: she's a ferry from now on.)
+			Game.message(p, List.of("The S.S. ANNE sounded her horn...", "The party's over! From today she's a ferry.", "Talk to the SAILOR on the pier when you'd like to sail."));
 			return;
 		}
 		// Your rival at the foot of NUGGET BRIDGE (FireRed's third battle with him): he comes down off the bridge.
@@ -928,7 +929,10 @@ public final class KantoStory {
 	public static List<Step> steps() {
 		if (steps == null) {
 			List<Step> out = new ArrayList<>();
-			for (String[] r : Species.table("kanto_events.tsv")) {
+			// ((0.90) KANTO's, then JOHTO's.)
+			List<String[]> table = new ArrayList<>(Species.table("kanto_events.tsv"));
+			table.addAll(Species.table("johto_events.tsv"));
+			for (String[] r : table) {
 				if (r.length < 6) continue;
 				try {
 					List<String> g = new ArrayList<>();
@@ -946,14 +950,26 @@ public final class KantoStory {
 			{"pewter_city", "route_3", "mt_moon_1f", "route_4"}, {"cerulean_city", "route_24", "route_25", "route_5", "route_6"},
 			{"vermilion_city", "route_11", "route_9", "route_10"}, {"lavender_town", "celadon_city", "route_7", "route_8"},
 			{"fuchsia_city", "route_12", "route_13", "route_14", "route_15", "route_16", "route_17", "route_18"}, {"saffron_city", "route_19", "route_20"},
-			{"cinnabar_island", "route_21"}, {"route_23", "indigo_plateau"}, {}};
+			{"cinnabar_island", "route_21"}, {"route_23", "indigo_plateau"}, {},
+			// (0.90) JOHTO's.
+			{"route_26", "route_27", "new_bark_town", "route_29", "cherrygrove_city", "route_30", "route_31", "violet_city"}, {"route_32", "union_cave_1f", "route_33", "azalea_town"},
+			{"ilex_forest", "route_34", "goldenrod_city"}, {"route_35", "national_park", "route_36", "route_37", "ecruteak_city"}, {"route_38", "route_39", "olivine_city"},
+			{"route_40", "route_41", "cianwood_city"}, {"route_42", "mahogany_town", "route_43", "lake_of_rage"}, {"route_44"}, {"blackthorn_city", "route_45", "route_46"},
+			{"route_28"}, {"silver_cave_outside"}};
 	/** Supplies for each point: what a player usually carries by then. */
 	private static final String[][] SUPPLIES = {{"poke_ball:10", "potion:5"}, {"poke_ball:10", "potion:5", "antidote:2"},
 			{"great_ball:10", "super_potion:5", "repel:3", "escape_rope:2"}, {"great_ball:10", "super_potion:6", "repel:3", "escape_rope:2"},
 			{"great_ball:15", "super_potion:8", "revive:2", "super_repel:3", "escape_rope:2"}, {"ultra_ball:10", "hyper_potion:6", "revive:3", "super_repel:3", "escape_rope:2"},
 			{"ultra_ball:15", "hyper_potion:8", "revive:4", "max_repel:3", "escape_rope:2"}, {"ultra_ball:15", "hyper_potion:10", "revive:5", "max_repel:3", "escape_rope:2"},
 			{"ultra_ball:20", "full_restore:5", "max_potion:5", "revive:6", "max_repel:5", "escape_rope:3"},
-			{"ultra_ball:20", "full_restore:8", "max_potion:5", "max_revive:4", "max_repel:5", "escape_rope:3"}};
+			{"ultra_ball:20", "full_restore:8", "max_potion:5", "max_revive:4", "max_repel:5", "escape_rope:3"},
+			// (0.90) JOHTO's.
+			{"poke_ball:10", "potion:5"}, {"poke_ball:10", "potion:6", "antidote:2"}, {"great_ball:10", "super_potion:5", "repel:3", "escape_rope:2"},
+			{"great_ball:10", "super_potion:6", "repel:3", "escape_rope:2"}, {"great_ball:15", "super_potion:8", "revive:2", "super_repel:3", "escape_rope:2"},
+			{"great_ball:15", "hyper_potion:5", "revive:2", "super_repel:3", "escape_rope:2"}, {"ultra_ball:10", "hyper_potion:6", "revive:3", "super_repel:3", "escape_rope:2"},
+			{"ultra_ball:15", "hyper_potion:8", "revive:4", "max_repel:3", "escape_rope:2"}, {"ultra_ball:15", "full_restore:4", "max_potion:5", "revive:5", "max_repel:4", "escape_rope:3"},
+			{"ultra_ball:20", "full_restore:6", "max_potion:6", "max_revive:3", "max_repel:5", "escape_rope:3"},
+			{"ultra_ball:20", "full_restore:8", "max_potion:8", "max_revive:4", "max_repel:5", "escape_rope:3"}};
 
 	/** Whether whoever this is runs the game (single player, or an operator): the picker's only for them. */
 	private static boolean runsGame(ServerPlayer p) {
@@ -984,7 +1000,9 @@ public final class KantoStory {
 		if (step == null) return;
 		boolean in = t.getBooleanOr("in", false), keepParty = t.getBooleanOr("keepParty", false);
 		String starter = t.getStringOr("starter", "bulbasaur");
-		if (!List.of(com.insidethecube.retromon.engine.Campaign.STARTERS).contains(starter)) starter = "bulbasaur";
+		// ((0.90) JOHTO's steps have JOHTO's three; KANTO's first is whichever yours was.)
+		boolean johto = com.insidethecube.retromon.engine.Campaign.johto(step.stage());
+		if (!List.of(com.insidethecube.retromon.engine.Campaign.starters(step.stage())).contains(starter)) starter = com.insidethecube.retromon.engine.Campaign.starters(step.stage())[0];
 		Game.clearAround(p);
 		jjDrop(p);
 		CompoundTag own = d.ownGame;
@@ -1044,6 +1062,7 @@ public final class KantoStory {
 			}
 			String first = nd.party.isEmpty() ? starter : com.insidethecube.retromon.engine.Campaign.starterOf(nd.party.get(0).species.id());
 			if (first == null) first = starter;
+			if (johto) first = "charmander";
 			nd.story.add("rival:" + switch (first) {
 				case "bulbasaur" -> "charmander";
 				case "squirtle" -> "bulbasaur";
@@ -1054,6 +1073,7 @@ public final class KantoStory {
 				nd.story.add("townmap");
 			}
 		}
+		Tale.event(nd, stage, "charmander", johto ? starter : "cyndaquil", RNG.nextInt(1_000_000));
 		// Healed at the last town's POKéMON CENTER (a black-out takes you back there).
 		healAt(nd, stage);
 		p.setAttached(Game.DATA, nd);
@@ -1099,7 +1119,10 @@ public final class KantoStory {
 
 	/** The POKéMON CENTER of the last town you'd have reached by then. */
 	private static final String[] CENTERS = {"viridian_center", "pewter_city_center", "cerulean_city_center", "vermilion_city_center", "celadon_city_center",
-			"fuchsia_city_center", "saffron_city_center", "cinnabar_island_center", "viridian_center", "viridian_center"};
+			"fuchsia_city_center", "saffron_city_center", "cinnabar_island_center", "viridian_center", "viridian_center",
+			// (0.90) JOHTO's.
+			"cherrygrove_city_center", "violet_city_center", "azalea_town_center", "goldenrod_city_center", "ecruteak_city_center", "cianwood_city_center", "olivine_city_center",
+			"mahogany_town_center", "blackthorn_city_center", "viridian_center", "silver_cave_outside_center"};
 
 	private static void healAt(PlayerData d, int stage) {
 		Interiors.Door door = Interiors.DOORS.get(CENTERS[Math.min(stage, CENTERS.length - 1)]);
@@ -1114,7 +1137,7 @@ public final class KantoStory {
 	}
 
 	/** Where a step's BEFORE or IN takes you: start, out:door, room:id[@x,z[,yaw]][|door], xz:x,z[,yaw]. */
-	private static void go(ServerPlayer p, PlayerData d, String where) {
+	static void go(ServerPlayer p, PlayerData d, String where) {
 		try {
 			if (where.equals("start")) {
 				Game.toStart(p);

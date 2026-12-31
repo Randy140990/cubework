@@ -271,7 +271,8 @@ public class NpcRenderer extends HumanoidMobRenderer<Npc, NpcRenderer.State, Hum
 		String key = npc.key();
 		// Your rival (wherever he turns up), and you yourself (on the battle stage).
 		if (key.startsWith("rival")) return "blue";
-		if (key.equals("hero")) return "hero";
+		// ((0.90) And the ECHO on MT. SILVER, which has your face.)
+		if (key.equals("hero") || key.equals("tale_echo")) return "hero";
 		// TEAM ROCKET in Viridian: JESSIE (the one you battle) and JAMES.
 		if (key.equals("rocket_viridian")) return "jessie";
 		if (key.equals("rocket_james")) return "james";

@@ -447,6 +447,8 @@ public final class Game {
 			default -> {
 				// (0.71) The story's: your rival at NUGGET BRIDGE, SILPH CO. and ROUTE 22 again, JESSIE and JAMES, the NUGGET BRIDGE ROCKET.
 				Trainers.Trainer s = KantoStory.trainer(p, key);
+				// (0.90) JOHTO's: WREN, CORVANE's people, the ELITE FOUR the second time, the ECHO.
+				if (s == null) s = Tale.trainer(p, key);
 				yield s != null ? s : Trainers.get(key);
 			}
 		};
@@ -603,6 +605,7 @@ public final class Game {
 	static void clearAround(ServerPlayer p) {
 		UUID id = p.getUUID();
 		dropRival(p);
+		Tale.left(p);
 		Walk w = WALKS.remove(id);
 		if (w != null) {
 			w.npc().approaching = 0;
@@ -703,6 +706,8 @@ public final class Game {
 
 	public static void leave(ServerPlayer p) {
 		MagnetTrain.left(p);
+		Ferry.left(p);
+		Tale.left(p);
 		forgetHeal(p.getUUID());
 		photo(p, false, 0, 0, 0);
 		DEVICES.remove(p.getUUID());
@@ -1199,6 +1204,8 @@ public final class Game {
 		if (oldManStops(p, place)) return;
 		d.place = place;
 		if (d.visited.add(place)) sync(p);
+		// (0.90) Into JOHTO: your JOHTO team comes, your KANTO one goes home.
+		Tale.entered(p, place);
 		Places.Place pl = Places.get(place);
 		CompoundTag t = new CompoundTag();
 		t.putString("id", place);
@@ -1265,6 +1272,8 @@ public final class Game {
 			// ((0.79) In the ride's own level without riding, a game saved mid-ride: back to a station.)
 			if (MagnetTrain.strayed(p)) continue;
 			if (s.getTickCount() % 100 == 50) MagnetTrain.sweep(p);
+			// (0.90) Crossing by ship: the same, till you're in her lounge (or ashore).
+			if (Ferry.tick(p)) continue;
 			// Inside a building, the outside's checks (its places, Oak at the town's edge, grass, trainers' sight) don't apply.
 			boolean inside = Interiors.in(p);
 			// (0.72) STRENGTH's boulders: you can't walk through one, and push it with STRENGTH on.
@@ -1285,6 +1294,8 @@ public final class Game {
 			boolean walkabout = inside && Interiors.walkabout(p);
 			if (s.getTickCount() % 5 == 0) story(p);
 			if (s.getTickCount() % 40 == 0) moonlight(p);
+			// (0.90) The three beasts, out in JOHTO once they've woken.
+			if (!inside && s.getTickCount() % 40 == 20) Tale.beasts(p);
 			follower(p);
 			if (s.getTickCount() % 10 == 0) roamers(p);
 			// Kept in Adventure mode (so nothing on the map can be broken, Axiom included) unless map editing is on.
@@ -1393,7 +1404,7 @@ public final class Game {
 
 	/** A battle the story needs (your rival's, TEAM ROCKET's): it happens even with BATTLES OFF. */
 	static boolean storyBattle(Trainers.Trainer t) {
-		return t != null && (t.key().startsWith("rival") || t.key().startsWith("rocket"));
+		return t != null && (t.key().startsWith("rival") || t.key().startsWith("rocket") || Tale.has(t.key()));
 	}
 
 	public static void nights(ServerPlayer p, CompoundTag t) {
@@ -1529,7 +1540,7 @@ public final class Game {
 		}
 	}
 
-	private static void vanish(ServerLevel level, WorldMon w) {
+	static void vanish(ServerLevel level, WorldMon w) {
 		WILD_MONS.remove(w.getId());
 		level.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, w.getX(), w.getY() + 0.4, w.getZ(), 5, 0.2, 0.2, 0.2, 0.01);
 		w.discard();
@@ -1595,7 +1606,7 @@ public final class Game {
 			healFrom = null;
 		}
 		boolean want = d.started && lead != null && !Battles.in(p) && FOLLOW_ON.getOrDefault(uid, true) && !Surf.on(p) && !MagnetTrain.riding(p)
-				&& healFrom == null;
+				&& !Ferry.scene(p) && healFrom == null;
 		java.util.ArrayDeque<Vec3> trail = TRAIL.computeIfAbsent(uid, k -> new java.util.ArrayDeque<>());
 		Vec3 here = p.position();
 		if (trail.isEmpty() || trail.peekFirst().distanceToSqr(here) > 0.04) {
@@ -2015,6 +2026,8 @@ public final class Game {
 			}
 			return;
 		}
+		// (0.90) The story from the HALL OF FAME on, and all of JOHTO's.
+		if (Tale.tick(p)) return;
 		// (0.71) The rest of KANTO's story (your rival at NUGGET BRIDGE and on ROUTE 22 again, JESSIE and JAMES, the S.S. ANNE sailing).
 		KantoStory.tick(p);
 	}
@@ -2472,7 +2485,13 @@ public final class Game {
 		if (needs.equals("BADGES7")) return KantoStory.sevenBadges(d);
 		if (needs.equals("secret_key")) return d.count("secret_key") > 0;
 		// (0.60) The ELITE FOUR's doors (the one in the room beaten), the GAME CORNER's hidden stairs (the switch pushed).
-		if (needs.startsWith("beat:")) return d.beaten.contains(needs.substring(5));
+		if (needs.startsWith("beat:")) {
+			// ((0.90) Defending your title: the ELITE FOUR again, each to be beaten this time.)
+			Boolean now = Tale.beat(d, needs.substring(5));
+			return now != null ? now : d.beaten.contains(needs.substring(5));
+		}
+		// (0.90) A mark of JOHTO's story's.
+		if (needs.startsWith("j:")) return d.story.contains(needs);
 		if (needs.equals("hideout_open")) return d.statics.contains("hideout_open");
 		// (0.61) The POKéMON TOWER's 6F: MAROWAK's ghost bars the stairs up till it's laid to rest.
 		if (needs.equals("marowak_calmed")) return d.statics.contains("marowak_calmed");
@@ -2893,6 +2912,10 @@ public final class Game {
 			case Npc.PERSON -> {
 				// (0.73) The MAGNET TRAIN's OFFICERs.
 				if (MagnetTrain.talk(p, n)) return;
+				// (0.90) The harbours' SAILORs, and the ferry's STEWARD.
+				if (Ferry.talk(p, n)) return;
+				// (0.90) The people in JOHTO's story, and MUM about your other team.
+				if (Tale.talk(p, n)) return;
 				// (0.71) The story's own (the old man's TEACHY TV, MR. FUJI, BILL, the GAME CORNER, the AIDEs, the TEA...).
 				if (KantoStory.talk(p, n, d)) return;
 				// (0.80) Johto's building interiors' people: their gifts, the healer, the trades.
@@ -3067,7 +3090,7 @@ public final class Game {
 					dialogue(p, n, "talk", OLD_MAN_GRUMPY);
 					return;
 				}
-				Trainers.Person person = Trainers.PEOPLE.get(n.key());
+				Trainers.Person person = Tale.now(d, n.key());
 				List<String> lines = new ArrayList<>(person == null ? List.of("...") : fill(p, person.lines()));
 				// Someone with a TM or HM to give (the HM houses, the TM gifts): it's yours.
 				String pl = person == null ? "" : person.place();
@@ -3874,6 +3897,8 @@ public final class Game {
 		if (r == null || Battles.in(p) || BUSY.containsKey(p.getUUID())) return;
 		// (0.71) The GAME CORNER's slot machines, BILL's PC (his CELL SEPARATOR).
 		if (KantoStory.roomUse(p, use)) return;
+		// (0.90) The ferry's bunks.
+		if (Ferry.roomUse(p, use)) return;
 		// (0.78) A cave's cracked rock: ROCK SMASH.
 		if (RockSmash.use(p, use)) return;
 		// (0.52) An item FireRed hides in a room ("hidden:item:key": the COPYCAT's NUGGET by her PC): found once.
@@ -4306,6 +4331,8 @@ public final class Game {
 			return;
 		}
 		if (key.startsWith("wild:")) return;
+		// (0.90) One in a scene of the story's.
+		if (Tale.talkMon(p, w)) return;
 		// (0.72) STRENGTH's boulders and the rocks in the way.
 		if (Boulders.talk(p, w)) return;
 		// (0.71) BILL, mixed up with a CLEFAIRY (FireRed's).
@@ -4459,6 +4486,9 @@ public final class Game {
 		if (KantoStory.answer(p, mode, t, n)) return;
 		// (0.73) The MAGNET TRAIN: YES to the OFFICER, then on board.
 		if (MagnetTrain.answer(p, mode, t, n) || MagnetTrain.onBoard(p, mode, n)) return;
+		// (0.90) Where the SAILOR's to take you, and going ashore.
+		if (Ferry.answer(p, mode, t, n)) return;
+		if (Tale.answer(p, mode, t, n)) return;
 		if (RockSmash.answer(p, mode, t)) return;
 		// (0.83) The UNDERGROUND's shops and its switch room.
 		if (JohtoRooms.answer(p, mode, t, n)) return;
@@ -5509,14 +5539,15 @@ public final class Game {
 		}
 		// The S.S. ANNE: the sailor at the foot of the gangway (z 612 on): no further.
 		// ((0.60) With the S.S.TICKET you're let by, up the gangway to the ship's door, and aboard.)
-		// ((0.71) Once she's sailed (you're off her with HM01), nobody goes up.)
+		// ((0.71) Once her party's over (you're off her with HM01), nobody goes up to it; (0.90) she's the ferry then.)
 		boolean sailed = d.statics.contains("ss_anne_sailed");
 		if (p.getX() > -366 && p.getX() < -340 && p.getZ() > 612.2 && p.getZ() < 620 && p.getY() > 28 && p.getY() < 36 && (d.count("s_s_ticket") <= 0 || sailed)) {
 			p.teleportTo(p.getX(), p.getY(), 611.6);
 			if (!BLOCKED_SAID.containsKey(p.getUUID())) {
 				BLOCKED_SAID.put(p.getUUID(), 100);
-				message(p, sailed ? List.of("SAILOR: The S.S.ANNE has set sail on her voyage round the world.", "SAILOR: She won't be back in VERMILION for a year!")
-						: List.of("SAILOR: Welcome to the S.S.ANNE!", "SAILOR: May I see your S.S.TICKET?", "SAILOR: ...Sorry! You need a ticket to come aboard."));
+				// ((0.90, John's 31 Dec) The party over, she's a ferry: up the gangway, and where are you bound?)
+				if (sailed) Ferry.gangway(p);
+				else message(p, List.of("SAILOR: Welcome to the S.S.ANNE!", "SAILOR: May I see your S.S.TICKET?", "SAILOR: ...Sorry! You need a ticket to come aboard."));
 			}
 		}
 	}

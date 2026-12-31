@@ -551,7 +551,8 @@ public final class Interiors {
 		Room r = roomOf(e);
 		if (r == null) return false;
 		for (Person p : r.people()) if ("trainer".equals(p.role())) return true;
-		return false;
+		// ((0.90) Or one put down in there: the RINGERS.)
+		return Placer.trainersIn(r.id());
 	}
 
 	/** Where someone is in the room they're in (room coordinates: x, height above its floor, z), or null outside. */
@@ -1098,6 +1099,8 @@ public final class Interiors {
 			Boolean story = KantoStory.wants(comer, p.key());
 			// ((0.85) And Johto's: JASMINE at the LIGHTHOUSE till AMPHY's well, then at her GYM.)
 			if (story == null) story = JohtoRooms.wants(comer, p.key());
+			// ((0.90) And the story after: who's in the CHAMPION's room, who's on MT. SILVER.)
+			if (story == null) story = Tale.wants(comer, p.key());
 			if (p.group() == null && p.from() < 0 && story == null) continue;
 			boolean want = (story == null || story) && wanted(level, r, p);
 			boolean in = false;
@@ -1431,6 +1434,13 @@ public final class Interiors {
 							// Through to another room (the forest and its gates).
 							if (w.to() != null && ROOMS.containsKey(w.to())) {
 								go(p, ROOMS.get(w.to()), w.sx(), w.sz(), w.syaw(), true);
+								return true;
+							}
+							// (0.90) The ferry's lounge: ashore, if you'd like.
+							if (r.id().equals(Ferry.LOUNGE)) {
+								p.teleportTo(p.getX(), p.getY(), r.oz() + w.z0() - 1.2);
+								COOL.put(id, 30);
+								Ferry.wayOut(p);
 								return true;
 							}
 							Door d = doorOut(p, w.door());

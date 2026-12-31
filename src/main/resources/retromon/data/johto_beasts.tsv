@@ -1,0 +1,17 @@
+# RAIKOU, ENTEI and SUICUNE, out in JOHTO once they have woken: a place a day, in turn (tools/johto_outside90.py)
+# species	place	x	y	z	yaw
+raikou	route_38	-2161.50	21.00	408.50	231
+raikou	route_42	-1947.50	29.00	390.50	30
+raikou	route_31	-1742.50	22.00	577.50	234
+raikou	route_45	-1512.50	26.00	544.50	138
+raikou	route_36	-2019.50	22.00	481.50	339
+entei	route_37	-2038.50	22.00	441.50	321
+entei	route_44	-1611.50	22.00	405.50	9
+entei	route_34	-2069.50	20.00	820.50	343
+entei	route_46	-1575.50	20.00	704.50	235
+entei	route_30	-1717.50	20.00	669.50	55
+suicune	route_43	-1752.50	24.00	297.50	355
+suicune	lake_of_rage	-1797.50	24.00	253.50	257
+suicune	route_32	-1898.50	21.94	701.50	222
+suicune	route_39	-2295.50	22.00	444.50	222
+suicune	route_29	-1524.50	20.00	775.50	37

@@ -15,7 +15,7 @@ import org.lwjgl.glfw.GLFW;
 
 /**
  * (0.71) The EVENT PICKER (OPTION, John's 18:06: "allow me to select one and I should be transferred to before or in
- * it to experience it"; 18:24: "as an admin for now"): every step of the Kanto Campaign Events sheet down the left,
+ * it to experience it"; 18:24: "as an admin for now"): every step of KANTO's story and, (0.90), JOHTO's down the left,
  * the one you're on on the right (where, what happens, what you need and get), and how to go: BEFORE IT or IN IT,
  * with that point's party (as the PARTY PICKER makes it) or your own, and your starter. A goes. Your own game is kept
  * aside the first time; MY OWN GAME brings it back, and you where you were.
@@ -49,7 +49,7 @@ public class EventPickerScreen extends GameScreen {
 		mine.addAll(ClientState.data.box);
 		for (var m : mine) {
 			String s = Campaign.starterOf(m.species.id());
-			for (int i = 0; i < Campaign.STARTERS.length; i++) if (Campaign.STARTERS[i].equals(s)) {
+			for (int i = 0; i < 3; i++) if (Campaign.STARTERS[i].equals(s) || Campaign.JOHTO_STARTERS[i].equals(s)) {
 				starter = i;
 				break;
 			}
@@ -59,7 +59,9 @@ public class EventPickerScreen extends GameScreen {
 	private static List<Row> rows() {
 		if (ROWS == null) {
 			List<Row> out = new ArrayList<>();
-			for (String[] r : Species.table("kanto_events.tsv")) {
+			List<String[]> table = new ArrayList<>(Species.table("kanto_events.tsv"));
+			table.addAll(Species.table("johto_events.tsv"));
+			for (String[] r : table) {
 				if (r.length < 11) continue;
 				try {
 					out.add(new Row(Integer.parseInt(r[0].trim()), Integer.parseInt(r[1].trim()), r[2].trim().equals("Main"), r[6], r[7], r[8], r[9], r[10]));
@@ -72,6 +74,23 @@ public class EventPickerScreen extends GameScreen {
 
 	private Row row() {
 		return ROWS.isEmpty() ? null : ROWS.get(Math.max(0, Math.min(ROWS.size() - 1, at)));
+	}
+
+	/** (0.90) To the other region's first step (TAB). */
+	private void region() {
+		Row r = row();
+		boolean johto = r != null && r.n() >= 88;
+		for (int i = 0; i < ROWS.size(); i++) if (johto || ROWS.get(i).n() >= 88) {
+			at = johto ? 0 : i;
+			break;
+		}
+		top = Math.min(at, Math.max(0, ROWS.size() - SHOWN));
+		Sounds.press();
+	}
+
+	@Override
+	protected boolean wantsTab() {
+		return true;
 	}
 
 	private void move(int step) {
@@ -90,7 +109,7 @@ public class EventPickerScreen extends GameScreen {
 		t.putInt("step", r.n());
 		t.putBoolean("in", in);
 		t.putBoolean("keepParty", keepParty);
-		t.putString("starter", Campaign.STARTERS[starter]);
+		t.putString("starter", Campaign.starters(r.stage())[starter]);
 		Sounds.press();
 		ClientPlayNetworking.send(new Net.Act("event", t));
 		minecraft.setScreen(null);
@@ -120,9 +139,10 @@ public class EventPickerScreen extends GameScreen {
 			keepParty = !keepParty;
 			Sounds.press();
 		} else if (e.key() == GLFW.GLFW_KEY_S) {
-			starter = Math.floorMod(starter + 1, Campaign.STARTERS.length);
+			starter = Math.floorMod(starter + 1, 3);
 			Sounds.press();
-		} else if (e.key() == GLFW.GLFW_KEY_O) own();
+		} else if (e.key() == GLFW.GLFW_KEY_TAB) region();
+		else if (e.key() == GLFW.GLFW_KEY_O) own();
 		else if (Ui.isA(e)) go();
 		return true;
 	}
@@ -156,7 +176,7 @@ public class EventPickerScreen extends GameScreen {
 		// The top: what this is, and where you are.
 		V.panel(g, 40, 24, 1200, 80);
 		V.title(g, "EVENT PICKER", 64, V.capsTop(52, 30), 30, V.INK);
-		V.text(g, "Go to any step of KANTO's story: just before it, or into it. Your own game is kept aside.", 64, 72, 17, V.MUTED, false);
+		V.text(g, "Go to any step of KANTO's or JOHTO's story: just before it, or into it. Your own game is kept aside.", 64, 72, 17, V.MUTED, false);
 		String now = away ? "NOW: " + ClientState.data.eventAs : "NOW: YOUR OWN GAME";
 		float nw = V.width(now, 16, true) + 32;
 		V.pill(g, 40 + 1200 - 24 - nw, 46, nw, 34, away ? V.AMBER : V.GREEN);
@@ -221,7 +241,7 @@ public class EventPickerScreen extends GameScreen {
 			}
 			// How you go: three rows, each with its value between red arrows.
 			Campaign.Stage st = Campaign.STAGES.get(Math.max(0, Math.min(Campaign.STAGES.size() - 1, r.stage())));
-			String[][] opts = {{"GO TO", in ? "IN IT" : "BEFORE IT"}, {"PARTY", keepParty ? "MY OWN" : st.title()}, {"STARTER", speciesName(Campaign.STARTERS[starter])}};
+			String[][] opts = {{"GO TO", in ? "IN IT" : "BEFORE IT"}, {"PARTY", keepParty ? "MY OWN" : st.title()}, {"STARTER", speciesName(Campaign.starters(r.stage())[starter])}};
 			float oy = py + ph - 24 - 3 * 42 - 52;
 			for (int i = 0; i < 3; i++) {
 				float ry = oy + i * 42, rx = px + 18, rw = pw - 36;
@@ -235,7 +255,7 @@ public class EventPickerScreen extends GameScreen {
 				vhit(rx, ry, rw, 38, () -> {
 					if (ii == 0) in = !in;
 					else if (ii == 1) keepParty = !keepParty;
-					else starter = Math.floorMod(starter + 1, Campaign.STARTERS.length);
+					else starter = Math.floorMod(starter + 1, 3);
 					Sounds.press();
 				});
 			}
@@ -252,8 +272,9 @@ public class EventPickerScreen extends GameScreen {
 				vhit(px + pw - 18 - 240, gy, 240, 40, this::own);
 			}
 		}
-		if (away) V.hints(g, "A", "Go", "P", "Party", "S", "Starter", "O", "My own game", "B", "Back");
-		else V.hints(g, "A", "Go", "P", "Party", "S", "Starter", "B", "Back");
+		String other = r != null && r.n() >= 88 ? "To KANTO" : "To JOHTO";
+		if (away) V.hints(g, "A", "Go", "TAB", other, "P", "Party", "S", "Starter", "O", "My own game", "B", "Back");
+		else V.hints(g, "A", "Go", "TAB", other, "P", "Party", "S", "Starter", "B", "Back");
 	}
 
 	private static String cut(String s, float w) {
