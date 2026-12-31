@@ -1,8 +1,15 @@
-// ---------- creatures: fetched from mons/<sid>.json when first wanted, and measured as they stand ----------
+// ---------- creatures: fetched when first wanted, and measured as they stand ----------
+// (0.90) Six to a file, in the page's own order (tools/monviewer.py).
+const MON_PACKS = {};
+function monPack(sid) {
+  const k = Math.floor(Object.keys(DATA.species).indexOf(sid) / 6);
+  if (!MON_PACKS[k]) MON_PACKS[k] = fetch(`mons/p${k}.json`).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).catch(e => { delete MON_PACKS[k]; throw e; });
+  return MON_PACKS[k].then(p => p[sid]);
+}
 function loadSpecies(sid) {
   const d = DATA.species[sid];
   if (d.ours.geo) return Promise.resolve();
-  if (!d._loading) d._loading = fetch(`mons/${sid}.json`).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+  if (!d._loading) d._loading = monPack(sid)
     .then(j => { Object.assign(d.ours, j.ours); Object.assign(d.theirs, j.theirs); })
     .catch(e => { d._loading = null; throw e; });
   return d._loading;

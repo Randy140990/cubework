@@ -213,6 +213,25 @@ public final class Backstage {
 		return Double.NaN;
 	}
 
+	/** Whether a spot's in (or right by) some other way than the one that's to be tried. */
+	private static boolean byAnother(Interiors.Room r, Interiors.Warp mine, double x, double y, double z) {
+		for (Interiors.Warp w : r.warps()) {
+			if (w == mine || w.kind().equals("mat") || w.kind().equals("north") || w.kind().equals("east") || w.kind().equals("west") || w.x1() > 900) continue;
+			if (!Double.isNaN(w.by()) && Math.abs(w.by() - y) > 1.6) continue;
+			double m = w.kind().equals("up") && !w.flight() ? 1.3 : 0.35;
+			if (x > w.x0() - m && x < w.x1() + m && z > w.z0() - m && z < w.z1() + m) return true;
+		}
+		return false;
+	}
+
+	/** Where somebody is, whatever's round them: the level and the spot in it. */
+	public static String exactly(ServerPlayer p) {
+		Interiors.Room r = Interiors.roomOf(p);
+		String at = Math.round(p.getX() * 10) / 10.0 + "," + Math.round(p.getY() * 10) / 10.0 + "," + Math.round(p.getZ() * 10) / 10.0;
+		return p.level().dimension().toString().replaceAll(".*/ ?|\\]", "") + " " + at + (r == null ? "" : " (" + r.id() + " " + Math.round((p.getX() - r.ox()) * 10) / 10.0 + "," + Math.round((p.getY() - r.oy()) * 10) / 10.0 + ","
+				+ Math.round((p.getZ() - r.oz()) * 10) / 10.0 + ")");
+	}
+
 	/** Every way out of a room there is somewhere to stand in front of: a few spots to try each from, the likeliest first. */
 	public static List<Way> ways(ServerPlayer p, String id, List<String> none) {
 		List<Way> out = new ArrayList<>();
@@ -271,7 +290,7 @@ public final class Backstage {
 			l.getChunk((int) (r.ox() + cx) >> 4, (int) (r.oz() + cz) >> 4);
 			for (Object[] t : tries) {
 				double x = (Double) t[0], z = (Double) t[1], y = floor(l, r, x, t.length > 3 ? (Double) t[3] : near, z);
-				if (Double.isNaN(y)) continue;
+				if (Double.isNaN(y) || byAnother(r, w, x, y, z)) continue;
 				out.add(new Way(id, i, w.kind(), x, y, z, (Character) t[2], w.to(), w.door(), w.flight(), w.sx(), w.sz(), w.choice(), w.needs()));
 				if (++got >= 10) break;
 			}

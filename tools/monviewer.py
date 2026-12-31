@@ -246,6 +246,11 @@ def main(out_path):
     data["moves"] = move_rows(rows, ours)
     write_moves(os.path.join(os.path.dirname(os.path.abspath(out_path)), "moves.json"))
     page = open(os.path.join(HERE, "monviewer.html")).read()
+    # (0.90) Six to a file (mons/p0.json, p1.json...), in the page's own order: fewer files to put up, and going from one to
+    # the next is quicker.
+    order = list(data["species"])
+    for k in range(0, len(order), 6):
+        json.dump({sid: json.load(open(os.path.join(mons_dir, sid + ".json"))) for sid in order[k:k + 6]}, open(os.path.join(mons_dir, "p%d.json" % (k // 6)), "w"), separators=(",", ":"))
     page = page.replace("/*DATA*/null", json.dumps(data, separators=(",", ":")))
     open(out_path, "w").write(page)
     print(out_path, os.path.getsize(out_path) // 1024, "KB")

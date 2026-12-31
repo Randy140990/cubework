@@ -338,9 +338,12 @@ public final class RunThrough implements FabricClientGameTest {
 		});
 		ticks(2);
 		if (!screen().equals("none")) clear();
+		// (Nobody's been holding a key since before they were put here.)
+		ctx.runOnClient(mc -> Adventure.backOff = null);
 		if (speed > 1) ctx.getInput().holdShift();
 		hold(w.hold(), true);
 		String now = w.room();
+		StringBuilder trail = new StringBuilder();
 		boolean moved = false, asked = false;
 		double[] a = null;
 		int t = 0;
@@ -367,7 +370,7 @@ public final class RunThrough implements FabricClientGameTest {
 		if (!moved) {
 			a = srv(Backstage::at);
 			why = "went nowhere (stopped at " + r1(a[0]) + "," + r1(a[1]) + "," + r1(a[2]) + ")";
-		} else if (w.to() != null && !now.equals(w.to())) why = "!led to " + now;
+		} else if (w.to() != null && !now.equals(w.to())) why = "!led to " + now + " [" + srv(Backstage::exactly) + ", after " + t + " ticks]";
 		else if (w.to() == null && w.door() != null && !now.equals("out")) why = "!led to " + now + ", not outside";
 		else if (!now.equals("out")) {
 			if (Boolean.TRUE.equals(srv(Backstage::wedged))) why = "!put down inside something in " + now;
@@ -377,7 +380,8 @@ public final class RunThrough implements FabricClientGameTest {
 			for (int i = 0; i < 24 && why == null; i++) {
 				tick();
 				String s = srv(Backstage::where);
-				if (!w.room().equals(first) && s.equals(w.room())) why = "!sent straight back again after " + (i + 1) + " ticks";
+				if (i % 2 == 0) trail.append(' ').append(srv(Backstage::exactly).replaceAll(".*\\(|\\)", ""));
+				if (!w.room().equals(first) && s.equals(w.room())) why = "!sent straight back again after " + (i + 1) + " ticks [" + trail + "]";
 				String f = srv(Backstage::fallen);
 				if (f != null) why = "!fell: " + f + " in " + s;
 				if (screen().equals("DialogueScreen")) break;
