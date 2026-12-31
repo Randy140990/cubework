@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.kickaroo.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.kickaroo.sleep",
+   "parts": []
   }
  },
  "move": "HI JUMP KICK",

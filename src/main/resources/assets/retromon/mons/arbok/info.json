@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.frillasp.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.frillasp.sleep",
+   "parts": []
   }
  },
  "move": "GLARE",

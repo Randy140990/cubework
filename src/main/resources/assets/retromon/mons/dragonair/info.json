@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.azuribbon.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.azuribbon.sleep",
+   "parts": []
   }
  },
  "move": "DRAGON RAGE",

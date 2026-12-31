@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.vermiclaw.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.vermiclaw.sleep",
+   "parts": []
   }
  },
  "move": "AGILITY",

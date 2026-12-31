@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.surfapir.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.surfapir.sleep",
+   "parts": []
   }
  },
  "move": "WATER GUN",

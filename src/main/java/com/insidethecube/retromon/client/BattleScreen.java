@@ -31,6 +31,8 @@ import org.lwjgl.glfw.GLFW;
 public class BattleScreen extends GameScreen {
 	/** What's on show for one side (it changes as the turn plays back, not all at once). */
 	private static final class Side {
+		/** (0.90) Confused (the pose it stands in). */
+		boolean dazed;
 		String species = "", name = "", status = "", gender = "";
 		int level, max = 1, hpTarget, index = -1;
 		float hp, exp, expTarget;
@@ -280,7 +282,10 @@ public class BattleScreen extends GameScreen {
 		Event.Kind[] kinds = Event.Kind.values();
 		if (e.kind() < 0 || e.kind() >= kinds.length) return;
 		switch (kinds[e.kind()]) {
-			case TEXT -> say(e.text());
+			case TEXT -> {
+				daze(e.text());
+				say(e.text());
+			}
 			case HP -> {
 				Side sd = side(e.side());
 				sd.hpTarget = e.a();
@@ -292,7 +297,15 @@ public class BattleScreen extends GameScreen {
 				if (d != null) {
 					d.dash = close;
 					d.lunge = MonDisplay.LUNGE;
-					if (mv != null && mv.power() <= 0) d.act("cry");
+					// (0.90, John's 31 Dec: "Let's aim for our creatures then") Its own moves: a strike (a harder one for a
+					// critical hit), letting a move go from where it stands, or a status move, by whichever its model has.
+					// They'd been made for every creature of ours and never played here: only the dash and the cry were.
+					BedrockModel.Def def = BedrockModel.def(d.species);
+					String own = def == null ? null : mv != null && mv.power() <= 0 ? def.first("status", "special", "cry")
+							: close ? critAhead() ? def.first("critical", "physical", "attack") : def.first("physical", "attack") : def.first("special", "attack");
+					if (own != null) d.act(own);
+					// (With one of its own for a move from afar, it needn't hop on the spot as well.)
+					if (!close && own != null && !own.equals("cry")) d.lunge = 0;
 				}
 				if (mv == null) Sounds.attack();
 				// (BATTLE EFFECTS off in OPTION: no move animations.)
@@ -346,6 +359,8 @@ public class BattleScreen extends GameScreen {
 					d.red = 0;
 					d.cheer = 0;
 				}
+				sd.dazed = false;
+				mood(e.side(), true);
 				// Yours (and a trainer's) come out of a ball; a wild one is just there.
 				if (e.side() == 0 || !kind.equals("WILD")) {
 					BattleScene.sendOut(e.side());
@@ -413,6 +428,7 @@ public class BattleScreen extends GameScreen {
 				Side sd = side(e.side());
 				List<Mon> list = e.side() == 0 ? mine : theirs;
 				if (sd.index >= 0 && sd.index < list.size()) sd.status = list.get(sd.index).status.tag;
+				mood(e.side(), false);
 			}
 			case STAT -> {
 				Sounds.stat(e.a() > 0);
@@ -433,6 +449,38 @@ public class BattleScreen extends GameScreen {
 	}
 
 	/** Whether the hit coming up is super effective (1), not very effective (-1) or neither (0): its line follows it. */
+	/** (0.90) Whether the blow being struck is a critical one (said a few steps on). */
+	private boolean critAhead() {
+		int n = 0;
+		for (Step st : queue) {
+			if (++n > 5 || st.kind() == Event.Kind.ATTACK.ordinal()) break;
+			if (st.text() != null && st.text().contains("critical hit")) return true;
+		}
+		return false;
+	}
+
+	/** (0.90) How one's standing, by what's the matter with it: asleep, dazed, or frozen where it is. */
+	private void mood(int side, boolean now) {
+		Side sd = side(side);
+		MonDisplay d = BattleScene.display(side);
+		if (d == null || d.down) return;
+		String m = "SLP".equals(sd.status) ? "sleep" : sd.dazed ? "confused" : null;
+		if (now) d.feelNow(m);
+		else d.feel(m);
+		if (!"FRZ".equals(sd.status)) d.still = -1;
+		else if (d.still < 0) d.still = d.tickCount;
+	}
+
+	/** (0.90) Confused, or over it, going by what's just been said of it. */
+	private void daze(String text) {
+		if (text == null) return;
+		boolean on = text.contains(" became confused"), off = text.contains("confused no more");
+		if (!on && !off) return;
+		int side = text.startsWith("Wild ") || text.startsWith("Enemy ") || text.startsWith("GHOST") ? 1 : 0;
+		side(side).dazed = on;
+		mood(side, false);
+	}
+
 	private int effectAhead() {
 		int n = 0;
 		for (Step st : queue) {

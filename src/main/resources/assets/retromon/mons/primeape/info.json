@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.ragemong.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.ragemong.sleep",
+   "parts": []
   }
  },
  "move": "KARATE CHOP",

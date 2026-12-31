@@ -26,6 +26,10 @@
   "faint": {
    "anim": "animation.skimwing.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.skimwing.sleep",
+   "parts": []
   }
  },
  "move": "SONICBOOM",

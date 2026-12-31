@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.lancetail.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.lancetail.sleep",
+   "parts": []
   }
  },
  "move": "WATERFALL",

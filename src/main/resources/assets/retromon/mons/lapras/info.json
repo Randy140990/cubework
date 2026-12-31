@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.tidesiren.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.tidesiren.sleep",
+   "parts": []
   }
  },
  "move": "ICE BEAM",

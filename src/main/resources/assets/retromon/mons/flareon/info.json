@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.blazegenet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.blazegenet.sleep",
+   "parts": []
   }
  },
  "move": "EMBER",

@@ -1,5 +1,5 @@
 {
- "idle": "animation.blisshen.ground_idle",
+ "idle": "animation.blisshen.battle_idle",
  "ground": "animation.blisshen.ground_idle",
  "actions": {
   "cry": "animation.blisshen.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.blisshen.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.blisshen.sleep",
    "parts": []
   }
  },

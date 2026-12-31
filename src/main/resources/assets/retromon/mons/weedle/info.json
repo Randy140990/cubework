@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.stinglet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.stinglet.sleep",
+   "parts": []
   }
  },
  "move": "STRING SHOT",

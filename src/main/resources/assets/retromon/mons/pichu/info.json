@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.zipsy.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.zipsy.sleep",
+   "parts": []
   }
  },
  "move": "THUNDERSHOCK",

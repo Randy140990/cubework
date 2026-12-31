@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.barbcase.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.barbcase.sleep",
+   "parts": []
   }
  },
  "move": "HARDEN",

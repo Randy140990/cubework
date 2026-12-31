@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.genkit.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.genkit.sleep",
+   "parts": []
   }
  },
  "move": "SAND-ATTACK",

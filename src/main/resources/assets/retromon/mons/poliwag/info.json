@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.droptad.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.droptad.sleep",
+   "parts": []
   }
  },
  "move": "HYPNOSIS",

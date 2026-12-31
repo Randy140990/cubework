@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.heelhound.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.heelhound.sleep",
+   "parts": []
   }
  },
  "move": "ROAR",

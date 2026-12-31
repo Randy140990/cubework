@@ -3,7 +3,12 @@
 Copies the Pokémon models, animations, textures and cries Retromon uses out of a Cobblemon jar, for all 251
 Pokémon of Kanto and Johto, plus the Poké Ball model and its textures, into
 src/main/resources/assets/retromon. The idle animations are kept with how the parts stand in that pose (shown, hidden,
-moved), and the one-off animations (cry, recoil, faint, physical, special, status); the JSON is written compactly.
+moved), how it sleeps, walks, runs, swims, flies and hovers, and the one-off animations (cry, recoil, faint, physical,
+special, status); the JSON is written compactly.
+
+((0.90, John's 30 Dec: "I need you to obviously expand the animations of the Cobblemon equivalents") Cobblemon's faints,
+attacks and status moves are written "q.bedrock_primary(...)" in its posers, and only "q.bedrock_stateful(...)" was read, so
+none of them came across, nor its sleeping poses. They all do now: Cobblemon's own, none of them made or changed here.)
 
 Cobblemon's models and textures are licensed CC BY-NC 3.0 by the Cobblemon team: the licence goes with them
 (pokemon/LICENSE-cobblemon-models.txt) and CREDITS.txt says what was changed (only trimmed, renamed and
@@ -16,7 +21,7 @@ Usage: assets.py <Cobblemon jar>
 import json, os, re, shutil, sys, zipfile
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-OUT = os.path.join(ROOT, "src", "main", "resources", "assets", "retromon")
+OUT = os.environ.get("RETROMON_ASSETS") or os.path.join(ROOT, "src", "main", "resources", "assets", "retromon")
 DATA = os.path.join(ROOT, "src", "main", "resources", "retromon", "data", "species.tsv")
 STAND_INS = {"raikou": ("jolteon", 1.6), "entei": ("flareon", 1.7), "suicune": ("vaporeon", 1.6), "celebi": ("bellossom", 1.0)}
 BALLS = ["poke_ball", "great_ball", "ultra_ball", "master_ball", "safari_ball", "fast_ball", "friend_ball", "heavy_ball", "level_ball", "love_ball",
@@ -135,15 +140,23 @@ def main(jar):
             if got:
                 ground, ground_parts = got[2], got[1].get("transformedParts", [])
             # How it walks, flies and hovers (for Pokémon out in the world), each with its parts (Pidgey's wings open to fly).
-            for kind, want in (("walk", "WALK"), ("fly", "FLY"), ("hover", "HOVER")):
-                c = [(n, p) for n, p in poses.items() if not p.get("isBattle") and not p.get("isTouchingWater") and want in p.get("poseTypes", [])]
+            for kind, want in (("walk", "WALK"), ("fly", "FLY"), ("hover", "HOVER"), ("sleep", "SLEEP"), ("run", "WALK"), ("swim", "SWIM")):
+                c = [(n, p) for n, p in poses.items() if (kind in ("sleep", "swim") or not p.get("isBattle") and not p.get("isTouchingWater")) and want in p.get("poseTypes", [])]
                 calm = ("ride", "jump", "run", "sprint", "sleep")
+                if kind in ("sleep", "run", "swim"):
+                    # (Only ones that are that: a run by its name; a swim on the water's top before one under it; a sleep on land.)
+                    words = {"sleep": ("sleep",), "run": ("run", "sprint", "gallop"), "swim": ("swim",)}[kind]
+                    got = pick(c, [lambda n, p, a: any(w in a[1] for w in words) and "surface" in a[1] if kind == "swim" else any(w in a[1] for w in words) and not any(
+                        w in n.lower() or w in a[1] for w in ("water", "ride", "battle")), lambda n, p, a: any(w in a[1] for w in words) and "ride" not in n.lower()])
+                    if got:
+                        moving[kind] = (got[2], got[1].get("transformedParts", []))
+                    continue
                 got = pick(c, [lambda n, p, a: kind in n.lower() and not any(w in n.lower() or w in a[1] for w in calm),
                                lambda n, p, a: not any(w in n.lower() or w in a[1] for w in calm), lambda n, p, a: True])
                 if got:
                     moving[kind] = (got[2], got[1].get("transformedParts", []))
             for name, a in pj.get("animations", {}).items():
-                m = re.match(r"q\.bedrock_stateful\('([a-z0-9_]+)', '([a-z0-9_]+)'\)", a) if isinstance(a, str) else None
+                m = re.match(r"q\.bedrock(?:_stateful|_primary)\('([a-z0-9_]+)', '([a-z0-9_]+)'", a) if isinstance(a, str) else None
                 if m and name in ("cry", "recoil", "faint", "physical", "special", "status"):
                     actions[name] = (m.group(1), m.group(2))
         all_anims = {}
@@ -161,6 +174,13 @@ def main(jar):
         if not idle_k:
             idle_k = ground_k or next((k for k in all_anims if k.endswith(".ground_idle")), None) or next((k for k in all_anims if "idle" in k), None)
         action_k = {n: key(pair) for n, pair in actions.items() if key(pair)}
+        # Some posers leave out ones their animations have (their file names them plainly): those too.
+        stem = (idle_k or ground_k or "").rsplit(".", 1)[0]
+        for n, tries in (("cry", ("cry", "battle_cry")), ("recoil", ("recoil", "hurt", "battle_recoil")), ("faint", ("faint", "battle_faint")),
+                         ("physical", ("physical", "physical1", "physical_attack", "battle_physical")), ("special", ("special", "special1", "special_attack", "battle_special")), ("status", ("status", "status1", "battle_status"))):
+            if n not in action_k and stem:
+                k = next((f"{stem}.{t}" for t in tries if f"{stem}.{t}" in all_anims), None)
+                if k: action_k[n] = k
         def parts_of(lst):
             out = []
             for t in lst or []:
@@ -178,6 +198,12 @@ def main(jar):
         for kind, (pair, plist) in moving.items():
             if key(pair):
                 poses_k[kind] = {"anim": key(pair), "parts": parts_of(plist)}
+        # (And poses its posers write another way, 60 of them walks: by their plain names. Ones marked WIP are left.)
+        for n, tries in (("sleep", ("sleep", "ground_sleep", "sleep_ground")), ("walk", ("ground_walk", "walk")), ("run", ("ground_run", "ground_sprint")), ("fly", ("air_fly",))):
+            if n in poses_k or not stem: continue
+            k = next((f"{stem}.{t}" for t in tries if f"{stem}.{t}" in all_anims), None)
+            pl = ground_parts if n in ("walk", "run") and ground_parts is not None else idle_parts if idle_parts is not None else ground_parts
+            if k and (n != "fly" or not pl): poses_k[n] = {"anim": k, "parts": parts_of(pl)}
         keep = {k: all_anims[k] for k in (idle_k, ground_k, *action_k.values(), *(v["anim"] for v in poses_k.values())) if k}
         open(os.path.join(d, "anim.json"), "wb").write(compact({"format_version": "1.8.0", "animations": keep}))
         layers = []
@@ -242,10 +268,15 @@ def main(jar):
     open(os.path.join(OUT, "pokemon", "CREDITS.txt"), "w").write(
         "Pokemon and Poke Ball models, animations, textures and cries: by the Cobblemon team (https://cobblemon.com),\n"
         "licensed under Creative Commons Attribution-NonCommercial 3.0 (see LICENSE-cobblemon-models.txt).\n"
-        "Changes: trimmed to the idle animations, renamed and repacked for Retromon; the models, animations and textures\n"
+        "Changes: trimmed to the animations Retromon plays, renamed and repacked; the models, animations and textures\n"
         "are otherwise unchanged. Raikou, Entei, Suicune and Celebi use stand-in models until Cobblemon has them.\n"
         "Retromon is free and non-commercial.\n")
+    n = {}
+    for sid in done:
+        i = json.load(open(os.path.join(OUT, "pokemon", sid, "info.json")))
+        for k in list(i["actions"]) + list(i["poses"]): n[k] = n.get(k, 0) + 1
     print(len(done), "Pokémon;", "missing:", missing)
+    print("animations, of 251:", n)
 
 
 main(sys.argv[1])

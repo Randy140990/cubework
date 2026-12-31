@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.magmabison.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.magmabison.sleep",
+   "parts": []
   }
  },
  "move": "FIRE BLAST",

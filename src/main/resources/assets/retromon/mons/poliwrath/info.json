@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.brawltoad.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.brawltoad.sleep",
+   "parts": []
   }
  },
  "move": "WATER GUN",

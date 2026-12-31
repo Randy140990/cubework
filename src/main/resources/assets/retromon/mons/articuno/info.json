@@ -1,5 +1,5 @@
 {
- "idle": "animation.rimefalcon.ground_idle",
+ "idle": "animation.rimefalcon.battle_idle",
  "ground": "animation.rimefalcon.ground_idle",
  "actions": {
   "cry": "animation.rimefalcon.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.rimefalcon.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.rimefalcon.sleep",
    "parts": []
   }
  },

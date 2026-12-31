@@ -1,5 +1,5 @@
 {
- "idle": "animation.cinderkite.ground_idle",
+ "idle": "animation.cinderkite.battle_idle",
  "ground": "animation.cinderkite.ground_idle",
  "actions": {
   "cry": "animation.cinderkite.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.cinderkite.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.cinderkite.sleep",
    "parts": []
   }
  },

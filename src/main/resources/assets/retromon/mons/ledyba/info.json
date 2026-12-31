@@ -26,6 +26,10 @@
   "faint": {
    "anim": "animation.glimmet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.glimmet.sleep",
+   "parts": []
   }
  },
  "move": "SUPERSONIC",

@@ -1,5 +1,5 @@
 {
- "idle": "animation.reedfisher.ground_idle",
+ "idle": "animation.reedfisher.battle_idle",
  "ground": "animation.reedfisher.ground_idle",
  "actions": {
   "cry": "animation.reedfisher.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.reedfisher.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.reedfisher.sleep",
    "parts": []
   }
  },

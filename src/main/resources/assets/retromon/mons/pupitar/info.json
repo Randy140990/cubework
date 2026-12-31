@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.chrysalith.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.chrysalith.sleep",
+   "parts": []
   }
  },
  "move": "SCREECH",

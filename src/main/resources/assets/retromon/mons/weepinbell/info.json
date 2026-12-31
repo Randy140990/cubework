@@ -1,5 +1,5 @@
 {
- "idle": "animation.snapbulb.ground_idle",
+ "idle": "animation.snapbulb.battle_idle",
  "ground": "animation.snapbulb.ground_idle",
  "actions": {
   "cry": "animation.snapbulb.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.snapbulb.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.snapbulb.sleep",
    "parts": []
   }
  },

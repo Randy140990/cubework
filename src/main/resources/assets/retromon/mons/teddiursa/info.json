@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.spectacub.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.spectacub.sleep",
+   "parts": []
   }
  },
  "move": "SWEET SCENT",

@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.bloomstag.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.bloomstag.sleep",
+   "parts": []
   }
  },
  "move": "SOLARBEAM",

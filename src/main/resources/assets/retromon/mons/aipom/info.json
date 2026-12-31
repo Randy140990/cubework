@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.kinkatail.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.kinkatail.sleep",
+   "parts": []
   }
  },
  "move": "BATON PASS",

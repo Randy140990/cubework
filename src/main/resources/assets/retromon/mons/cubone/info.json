@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.skullkit.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.skullkit.sleep",
+   "parts": []
   }
  },
  "move": "BONEMERANG",

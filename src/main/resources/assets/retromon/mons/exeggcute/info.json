@@ -1,5 +1,5 @@
 {
- "idle": "animation.podlings.ground_idle",
+ "idle": "animation.podlings.battle_idle",
  "ground": "animation.podlings.ground_idle",
  "actions": {
   "cry": "animation.podlings.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.podlings.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.podlings.sleep",
    "parts": []
   }
  },

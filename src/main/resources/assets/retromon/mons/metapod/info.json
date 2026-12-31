@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.huskalis.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.huskalis.sleep",
+   "parts": []
   }
  },
  "move": "HARDEN",

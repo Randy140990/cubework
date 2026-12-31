@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.boltrio.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.boltrio.sleep",
+   "parts": []
   }
  },
  "move": "ZAP CANNON",

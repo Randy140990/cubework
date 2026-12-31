@@ -955,6 +955,76 @@
      ]
     }
    }
+  },
+  "animation.boltrio.sleep": {
+   "loop": true,
+   "animation_length": 4.4,
+   "bones": {
+    "body": {
+     "position": [
+      0.0,
+      0.86,
+      0.0
+     ],
+     "scale": [
+      "1 + math.sin(q.anim_time * 81.818 + 0) * 0.012",
+      "1 + math.sin(q.anim_time * 81.818 + 0) * 0.03",
+      "1 + math.sin(q.anim_time * 81.818 + 0) * 0.012"
+     ]
+    },
+    "head": {
+     "rotation": [
+      "7.35 + math.sin(q.anim_time * 81.818 + 40) * 1.4",
+      0.0,
+      5.0
+     ]
+    },
+    "eyelid_right": {
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "fx_stars": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "fx_impact": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "nut2_right": {
+     "rotation": [
+      0.0,
+      0.0,
+      12.12
+     ],
+     "position": [
+      0.0,
+      0.43,
+      0.0
+     ]
+    },
+    "nut2_left": {
+     "rotation": [
+      0.0,
+      0.0,
+      -12.12
+     ],
+     "position": [
+      0.0,
+      -0.43,
+      0.0
+     ]
+    }
+   }
   }
  }
 }

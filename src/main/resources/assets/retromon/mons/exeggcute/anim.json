@@ -1152,6 +1152,95 @@
      ]
     }
    }
+  },
+  "animation.podlings.sleep": {
+   "loop": true,
+   "animation_length": 3.6,
+   "bones": {
+    "body": {
+     "position": [
+      0.0,
+      0.46,
+      0.0
+     ],
+     "scale": [
+      "1 + math.sin(q.anim_time * 100 + 0) * 0.012",
+      "1 + math.sin(q.anim_time * 100 + 0) * 0.03",
+      "1 + math.sin(q.anim_time * 100 + 0) * 0.012"
+     ]
+    },
+    "head": {
+     "rotation": [
+      "9.16 + math.sin(q.anim_time * 100 + 40) * 1.4",
+      0.0,
+      5.0
+     ]
+    },
+    "fx_stars": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "fx_impact": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "pod3": {
+     "rotation": [
+      0.0,
+      6.13,
+      4.7
+     ],
+     "position": [
+      0.0,
+      0.35,
+      0.0
+     ]
+    },
+    "pod4": {
+     "rotation": [
+      0.0,
+      7.88,
+      3.21
+     ],
+     "position": [
+      0.0,
+      0.35,
+      0.0
+     ]
+    },
+    "pod5": {
+     "rotation": [
+      0.0,
+      4.0,
+      -2.5
+     ]
+    },
+    "pod6": {
+     "rotation": [
+      0.0,
+      -2.74,
+      -4.92
+     ],
+     "position": [
+      0.0,
+      -0.35,
+      0.0
+     ]
+    },
+    "jaw": {
+     "rotation": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
   }
  }
 }

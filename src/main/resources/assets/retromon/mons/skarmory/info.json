@@ -1,5 +1,5 @@
 {
- "idle": "animation.bladeheron.ground_idle",
+ "idle": "animation.bladeheron.battle_idle",
  "ground": "animation.bladeheron.ground_idle",
  "actions": {
   "cry": "animation.bladeheron.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.bladeheron.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.bladeheron.sleep",
    "parts": []
   }
  },

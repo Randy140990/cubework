@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.ironwyrm.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.ironwyrm.sleep",
+   "parts": []
   }
  },
  "move": "ROCK SLIDE",

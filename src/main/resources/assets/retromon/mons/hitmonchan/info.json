@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.smashrimp.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.smashrimp.sleep",
+   "parts": []
   }
  },
  "move": "THUNDERPUNCH",

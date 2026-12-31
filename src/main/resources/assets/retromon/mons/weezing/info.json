@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.twinpuff.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.twinpuff.sleep",
+   "parts": []
   }
  },
  "move": "EXPLOSION",

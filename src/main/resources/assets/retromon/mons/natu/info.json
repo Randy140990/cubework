@@ -1,5 +1,5 @@
 {
- "idle": "animation.hooplet.ground_idle",
+ "idle": "animation.hooplet.battle_idle",
  "ground": "animation.hooplet.ground_idle",
  "actions": {
   "cry": "animation.hooplet.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.hooplet.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.hooplet.sleep",
    "parts": []
   }
  },

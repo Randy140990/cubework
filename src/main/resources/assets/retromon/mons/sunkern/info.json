@@ -1,5 +1,5 @@
 {
- "idle": "animation.sunpip.ground_idle",
+ "idle": "animation.sunpip.battle_idle",
  "ground": "animation.sunpip.ground_idle",
  "actions": {
   "cry": "animation.sunpip.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.sunpip.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.sunpip.sleep",
    "parts": []
   }
  },

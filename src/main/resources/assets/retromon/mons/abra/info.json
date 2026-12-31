@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.slumbersier.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.slumbersier.sleep",
+   "parts": []
   }
  },
  "move": "TELEPORT",

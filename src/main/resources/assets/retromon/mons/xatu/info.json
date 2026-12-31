@@ -1,5 +1,5 @@
 {
- "idle": "animation.omenhoop.ground_idle",
+ "idle": "animation.omenhoop.battle_idle",
  "ground": "animation.omenhoop.ground_idle",
  "actions": {
   "cry": "animation.omenhoop.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.omenhoop.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.omenhoop.sleep",
    "parts": []
   }
  },

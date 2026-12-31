@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.pitjaw.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.pitjaw.sleep",
+   "parts": []
   }
  },
  "move": "SEISMIC TOSS",

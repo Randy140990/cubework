@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.brawnox.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.brawnox.sleep",
+   "parts": []
   }
  },
  "move": "TAKE DOWN",

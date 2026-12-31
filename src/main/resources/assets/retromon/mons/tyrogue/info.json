@@ -1,5 +1,5 @@
 {
- "idle": "animation.scrapjoey.ground_idle",
+ "idle": "animation.scrapjoey.battle_idle",
  "ground": "animation.scrapjoey.ground_idle",
  "actions": {
   "cry": "animation.scrapjoey.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.scrapjoey.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.scrapjoey.sleep",
    "parts": []
   }
  },

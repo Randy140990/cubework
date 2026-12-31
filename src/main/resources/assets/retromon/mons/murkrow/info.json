@@ -1,5 +1,5 @@
 {
- "idle": "animation.pilferpie.ground_idle",
+ "idle": "animation.pilferpie.battle_idle",
  "ground": "animation.pilferpie.ground_idle",
  "actions": {
   "cry": "animation.pilferpie.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.pilferpie.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.pilferpie.sleep",
    "parts": []
   }
  },

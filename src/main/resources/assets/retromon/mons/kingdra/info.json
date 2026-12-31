@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.frondking.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.frondking.sleep",
+   "parts": []
   }
  },
  "move": "DRAGONBREATH",

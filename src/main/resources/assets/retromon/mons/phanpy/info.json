@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.hippet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.hippet.sleep",
+   "parts": []
   }
  },
  "move": "DEFENSE CURL",

@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.floretta.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.floretta.sleep",
+   "parts": []
   }
  },
  "move": "SWEET SCENT",

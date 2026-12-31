@@ -26,6 +26,10 @@
   "faint": {
    "anim": "animation.duskbat.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.duskbat.sleep",
+   "parts": []
   }
  },
  "move": "SUPERSONIC",

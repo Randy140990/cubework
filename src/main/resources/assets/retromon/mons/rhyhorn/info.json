@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.clubhorn.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.clubhorn.sleep",
+   "parts": []
   }
  },
  "move": "STOMP",

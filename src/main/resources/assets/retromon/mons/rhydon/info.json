@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.cragsaur.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.cragsaur.sleep",
+   "parts": []
   }
  },
  "move": "EARTHQUAKE",

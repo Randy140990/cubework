@@ -1,5 +1,5 @@
 {
- "idle": "animation.puffchin.ground_idle",
+ "idle": "animation.puffchin.battle_idle",
  "ground": "animation.puffchin.ground_idle",
  "actions": {
   "cry": "animation.puffchin.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.puffchin.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.puffchin.sleep",
    "parts": []
   }
  },

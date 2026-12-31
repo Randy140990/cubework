@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.shroomshell.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.shroomshell.sleep",
+   "parts": []
   }
  },
  "move": "STUN SPORE",

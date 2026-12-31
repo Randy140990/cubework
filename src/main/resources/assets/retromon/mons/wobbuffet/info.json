@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.glumfish.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.glumfish.sleep",
+   "parts": []
   }
  },
  "move": "MIRROR COAT",

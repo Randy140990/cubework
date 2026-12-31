@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.volticuna.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.volticuna.sleep",
+   "parts": []
   }
  },
  "move": "COTTON SPORE",

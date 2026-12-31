@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.leafgrub.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.leafgrub.sleep",
+   "parts": []
   }
  },
  "move": "STRING SHOT",

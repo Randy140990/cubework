@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.duskgenet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.duskgenet.sleep",
+   "parts": []
   }
  },
  "move": "CONFUSE RAY",

@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/cg_wall","cg_wall":"retromon:block/interior/cg_wall"},"elements":[{"from":[0.0,0.0,0],"to":[16,16,0],"faces":{"south":{"uv":[0,0,16,16],"texture":"#cg_wall","tintindex":143064048}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/trash_can","trash_can":"retromon:block/interior/trash_can"},"elements":[{"from":[3.52,16,0.32],"to":[15.68,16,12.48],"faces":{"down":{"uv":[3.52,3.52,15.68,15.68],"texture":"#trash_can"}}}]}

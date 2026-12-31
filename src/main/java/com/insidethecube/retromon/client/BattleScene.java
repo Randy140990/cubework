@@ -886,7 +886,17 @@ public final class BattleScene {
 		if (d == null) return;
 		d.faint = MonDisplay.FAINT;
 		d.down = true;
-		d.act("faint");
+		// (0.90) Its own way of falling, where it has one: a pose that plays through and holds (our creatures'), or a one-off
+		// animation (Cobblemon's). Till now ours were only tipped over, and their own faints never seen.
+		BedrockModel.Def def = BedrockModel.def(d.species);
+		d.still = -1;
+		if (def != null && def.hasPose("faint")) {
+			d.action = null;
+			d.feel("faint");
+		} else {
+			d.feel(null);
+			d.act("faint");
+		}
 		Sounds.faint();
 		// A trainer's is called back; a wild one just lies there till the battle's over.
 		later(30, () -> {

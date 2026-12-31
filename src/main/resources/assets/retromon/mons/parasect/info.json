@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.funguard.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.funguard.sleep",
+   "parts": []
   }
  },
  "move": "SPORE",

@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.antmatron.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.antmatron.sleep",
+   "parts": []
   }
  },
  "move": "DIZZY PUNCH",

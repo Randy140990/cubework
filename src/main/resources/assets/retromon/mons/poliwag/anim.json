@@ -1779,6 +1779,174 @@
      ]
     }
    }
+  },
+  "animation.droptad.sleep": {
+   "loop": true,
+   "animation_length": 3.6,
+   "bones": {
+    "body": {
+     "rotation": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "position": [
+      0.0,
+      -1.01,
+      0.0
+     ],
+     "scale": [
+      "1 + math.sin(q.anim_time * 100 + 0) * 0.012",
+      "1.017 + math.sin(q.anim_time * 100 + 0) * 0.03",
+      "1 + math.sin(q.anim_time * 100 + 0) * 0.012"
+     ]
+    },
+    "head": {
+     "rotation": [
+      "math.sin(q.anim_time * 100 + 40) * 1.4",
+      0.0,
+      5.0
+     ],
+     "position": [
+      0.0,
+      0.19,
+      0.0
+     ]
+    },
+    "jaw": {
+     "rotation": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    },
+    "tail": {
+     "rotation": [
+      -32.61,
+      24.0,
+      0.0
+     ]
+    },
+    "tail2": {
+     "rotation": [
+      0.0,
+      30.0,
+      0.0
+     ]
+    },
+    "tail3": {
+     "rotation": [
+      0.0,
+      30.0,
+      0.0
+     ]
+    },
+    "tail4": {
+     "rotation": [
+      0.0,
+      30.0,
+      0.0
+     ]
+    },
+    "eyelid_right": {
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "eyelid_left": {
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "squint_right": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "squint_left": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "dizzy_right": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "dizzy_left": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "faint_right": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "faint_left": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "fx_stars": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "fx_impact": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "leg_right": {
+     "rotation": [
+      -88.59,
+      9.0,
+      0.0
+     ]
+    },
+    "leg_left": {
+     "rotation": [
+      -88.59,
+      -9.0,
+      0.0
+     ]
+    },
+    "foot_right": {
+     "rotation": [
+      18.0,
+      0.0,
+      0.0
+     ]
+    },
+    "foot_left": {
+     "rotation": [
+      18.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
   }
  }
 }

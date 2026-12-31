@@ -1,5 +1,5 @@
 {
- "idle": "animation.tidapir.ground_idle",
+ "idle": "animation.tidapir.battle_idle",
  "ground": "animation.tidapir.ground_idle",
  "actions": {
   "cry": "animation.tidapir.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.tidapir.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.tidapir.sleep",
    "parts": []
   }
  },

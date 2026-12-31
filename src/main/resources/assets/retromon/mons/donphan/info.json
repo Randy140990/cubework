@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.terrahippo.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.terrahippo.sleep",
+   "parts": []
   }
  },
  "move": "EARTHQUAKE",

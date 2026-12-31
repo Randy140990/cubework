@@ -26,6 +26,10 @@
   "faint": {
    "anim": "animation.gazeweb.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.gazeweb.sleep",
+   "parts": []
   }
  },
  "move": "STRING SHOT",

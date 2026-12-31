@@ -1,1 +1,1 @@
-{"scale":0.8,"idle":"animation.persian.ground_idle","ground":null,"texture":"retromon:textures/pokemon/persian.png","layers":[],"height":1.2,"standIn":null,"parts":[],"actions":{},"poses":{}}
+{"scale":0.8,"idle":"animation.persian.ground_idle","ground":null,"texture":"retromon:textures/pokemon/persian.png","layers":[],"height":1.2,"standIn":null,"parts":[],"actions":{"cry":"animation.persian.cry"},"poses":{"sleep":{"anim":"animation.persian.sleep","parts":[]}}}

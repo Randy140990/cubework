@@ -1,5 +1,5 @@
 {
- "idle": "animation.nesthen.ground_idle",
+ "idle": "animation.nesthen.battle_idle",
  "ground": "animation.nesthen.ground_idle",
  "actions": {
   "cry": "animation.nesthen.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.nesthen.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.nesthen.sleep",
    "parts": []
   }
  },

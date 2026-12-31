@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.pyrobrock.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.pyrobrock.sleep",
+   "parts": []
   }
  },
  "move": "FLAMETHROWER",

@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.snapsprout.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.snapsprout.sleep",
+   "parts": []
   }
  },
  "move": "SLEEP POWDER",

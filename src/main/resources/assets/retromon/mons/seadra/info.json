@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.frondrake.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.frondrake.sleep",
+   "parts": []
   }
  },
  "move": "TWISTER",

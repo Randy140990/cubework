@@ -26,6 +26,10 @@
   "faint": {
    "anim": "animation.snarecast.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.snarecast.sleep",
+   "parts": []
   }
  },
  "move": "SPIDER WEB",

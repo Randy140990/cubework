@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.longmot.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.longmot.sleep",
+   "parts": []
   }
  },
  "move": "QUICK ATTACK",

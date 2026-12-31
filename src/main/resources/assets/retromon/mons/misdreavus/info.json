@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.keenbell.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.keenbell.sleep",
+   "parts": []
   }
  },
  "move": "CONFUSE RAY",

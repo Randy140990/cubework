@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.blazehart.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.blazehart.sleep",
+   "parts": []
   }
  },
  "move": "FIRE SPIN",

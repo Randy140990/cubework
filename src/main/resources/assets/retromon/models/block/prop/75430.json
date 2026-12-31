@@ -1,0 +1,1 @@
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/green_fabric","green_fabric":"retromon:block/interior/green_fabric"},"elements":[{"from":[1.0,0.0,0],"to":[8.0,3.0,0],"faces":{"south":{"uv":[8.25,11.25,10.0,12.0],"texture":"#green_fabric"}}},{"from":[8.0,0.0,0],"to":[16.0,3.0,0],"faces":{"south":{"uv":[10.0,11.25,12.0,12.0],"texture":"#green_fabric"}}}]}

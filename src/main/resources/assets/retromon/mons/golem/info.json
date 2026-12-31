@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.geotitan.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.geotitan.sleep",
+   "parts": []
   }
  },
  "move": "EARTHQUAKE",

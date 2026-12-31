@@ -1,5 +1,5 @@
 {
- "idle": "animation.urchlet.ground_idle",
+ "idle": "animation.urchlet.battle_idle",
  "ground": "animation.urchlet.ground_idle",
  "actions": {
   "cry": "animation.urchlet.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.urchlet.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.urchlet.sleep",
    "parts": []
   }
  },

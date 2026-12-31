@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.shellmander.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.shellmander.sleep",
+   "parts": []
   }
  },
  "move": "PSYCHIC",

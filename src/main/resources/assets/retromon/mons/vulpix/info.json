@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.fennember.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.fennember.sleep",
+   "parts": []
   }
  },
  "move": "EMBER",

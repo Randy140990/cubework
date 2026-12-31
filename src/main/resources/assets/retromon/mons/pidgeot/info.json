@@ -1,5 +1,5 @@
 {
- "idle": "animation.regalquail.ground_idle",
+ "idle": "animation.regalquail.battle_idle",
  "ground": "animation.regalquail.ground_idle",
  "actions": {
   "cry": "animation.regalquail.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.regalquail.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.regalquail.sleep",
    "parts": []
   }
  },

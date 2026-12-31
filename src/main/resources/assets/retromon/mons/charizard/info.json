@@ -30,6 +30,10 @@
   "faint": {
    "anim": "animation.pyribex.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.pyribex.sleep",
+   "parts": []
   }
  },
  "move": "FLAMETHROWER",

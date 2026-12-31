@@ -1,5 +1,5 @@
 {
- "idle": "animation.sunplume.ground_idle",
+ "idle": "animation.sunplume.battle_idle",
  "ground": "animation.sunplume.ground_idle",
  "actions": {
   "cry": "animation.sunplume.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.sunplume.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.sunplume.sleep",
    "parts": []
   }
  },

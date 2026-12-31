@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.hypnala.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.hypnala.sleep",
+   "parts": []
   }
  },
  "move": "PSYCHIC",

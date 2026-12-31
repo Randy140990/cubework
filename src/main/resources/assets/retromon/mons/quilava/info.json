@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.blazesett.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.blazesett.sleep",
+   "parts": []
   }
  },
  "move": "FLAME WHEEL",

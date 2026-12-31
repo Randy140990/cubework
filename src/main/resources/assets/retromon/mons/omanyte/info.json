@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.nautilet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.nautilet.sleep",
+   "parts": []
   }
  },
  "move": "WATER GUN",

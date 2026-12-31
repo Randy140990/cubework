@@ -1,5 +1,5 @@
 {
- "idle": "animation.abyssalba.ground_idle",
+ "idle": "animation.abyssalba.battle_idle",
  "ground": "animation.abyssalba.ground_idle",
  "actions": {
   "cry": "animation.abyssalba.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.abyssalba.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.abyssalba.sleep",
    "parts": []
   }
  },

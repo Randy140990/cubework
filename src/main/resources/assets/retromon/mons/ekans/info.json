@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.coilet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.coilet.sleep",
+   "parts": []
   }
  },
  "move": "ACID",

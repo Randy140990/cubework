@@ -1,5 +1,5 @@
 {
- "idle": "animation.lunabun.ground_idle",
+ "idle": "animation.lunabun.battle_idle",
  "ground": "animation.lunabun.ground_idle",
  "actions": {
   "cry": "animation.lunabun.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.lunabun.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.lunabun.sleep",
    "parts": []
   }
  },

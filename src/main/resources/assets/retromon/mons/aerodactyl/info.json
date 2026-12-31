@@ -26,6 +26,10 @@
   "faint": {
    "anim": "animation.sailcrest.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.sailcrest.sleep",
+   "parts": []
   }
  },
  "move": "SUPERSONIC",

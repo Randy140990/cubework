@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.creasecrane.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.creasecrane.sleep",
+   "parts": []
   }
  },
  "move": "CONVERSION2",

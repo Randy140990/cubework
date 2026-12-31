@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.tsunapir.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.tsunapir.sleep",
+   "parts": []
   }
  },
  "move": "HYDRO PUMP",

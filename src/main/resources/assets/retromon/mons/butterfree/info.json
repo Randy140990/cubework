@@ -26,6 +26,10 @@
   "faint": {
    "anim": "animation.veilmoth.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.veilmoth.sleep",
+   "parts": []
   }
  },
  "move": "CONFUSION",

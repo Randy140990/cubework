@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.emberam.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.emberam.sleep",
+   "parts": []
   }
  },
  "move": "EMBER",

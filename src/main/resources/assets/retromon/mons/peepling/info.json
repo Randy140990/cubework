@@ -1,5 +1,5 @@
 {
- "idle": "animation.peepling.ground_idle",
+ "idle": "animation.peepling.battle_idle",
  "ground": "animation.peepling.ground_idle",
  "actions": {
   "cry": "animation.peepling.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.peepling.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.peepling.sleep",
    "parts": []
   }
  },

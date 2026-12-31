@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.numbolt.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.numbolt.sleep",
+   "parts": []
   }
  },
  "move": "THUNDERPUNCH",

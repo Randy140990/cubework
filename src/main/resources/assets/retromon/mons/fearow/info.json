@@ -1,5 +1,5 @@
 {
- "idle": "animation.galeshrike.ground_idle",
+ "idle": "animation.galeshrike.battle_idle",
  "ground": "animation.galeshrike.ground_idle",
  "actions": {
   "cry": "animation.galeshrike.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.galeshrike.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.galeshrike.sleep",
    "parts": []
   }
  },

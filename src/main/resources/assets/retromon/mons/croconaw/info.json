@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.surgotter.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.surgotter.sleep",
+   "parts": []
   }
  },
  "move": "WATER GUN",

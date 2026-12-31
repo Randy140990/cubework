@@ -26,6 +26,10 @@
   "faint": {
    "anim": "animation.nightmaw.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.nightmaw.sleep",
+   "parts": []
   }
  },
  "move": "CONFUSE RAY",

@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.lashleon.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.lashleon.sleep",
+   "parts": []
   }
  },
  "move": "WRAP",

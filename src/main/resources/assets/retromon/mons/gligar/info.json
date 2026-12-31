@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.duneglide.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.duneglide.sleep",
+   "parts": []
   }
  },
  "move": "SAND-ATTACK",

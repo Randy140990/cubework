@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.nimbuspard.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.nimbuspard.sleep",
+   "parts": []
   }
  },
  "move": "THUNDER",

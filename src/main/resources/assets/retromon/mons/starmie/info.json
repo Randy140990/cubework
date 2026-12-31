@@ -1,5 +1,5 @@
 {
- "idle": "animation.prismurchin.ground_idle",
+ "idle": "animation.prismurchin.battle_idle",
  "ground": "animation.prismurchin.ground_idle",
  "actions": {
   "cry": "animation.prismurchin.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.prismurchin.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.prismurchin.sleep",
    "parts": []
   }
  },

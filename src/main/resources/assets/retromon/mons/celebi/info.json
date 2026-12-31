@@ -26,6 +26,10 @@
   "faint": {
    "anim": "animation.chronomoth.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.chronomoth.sleep",
+   "parts": []
   }
  },
  "move": "ANCIENTPOWER",

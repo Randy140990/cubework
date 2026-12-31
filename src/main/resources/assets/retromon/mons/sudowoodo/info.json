@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.stumpshell.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.stumpshell.sleep",
+   "parts": []
   }
  },
  "move": "MIMIC",

@@ -1,5 +1,5 @@
 {
- "idle": "animation.choruschin.ground_idle",
+ "idle": "animation.choruschin.battle_idle",
  "ground": "animation.choruschin.ground_idle",
  "actions": {
   "cry": "animation.choruschin.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.choruschin.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.choruschin.sleep",
    "parts": []
   }
  },

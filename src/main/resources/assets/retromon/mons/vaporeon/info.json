@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.tidegenet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.tidegenet.sleep",
+   "parts": []
   }
  },
  "move": "WATER GUN",

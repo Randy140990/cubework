@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.reeflet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.reeflet.sleep",
+   "parts": []
   }
  },
  "move": "RECOVER",

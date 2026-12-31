@@ -1,5 +1,5 @@
 {
- "idle": "animation.lunahare.ground_idle",
+ "idle": "animation.lunahare.battle_idle",
  "ground": "animation.lunahare.ground_idle",
  "actions": {
   "cry": "animation.lunahare.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.lunahare.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.lunahare.sleep",
    "parts": []
   }
  },

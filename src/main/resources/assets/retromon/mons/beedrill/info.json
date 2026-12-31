@@ -26,6 +26,10 @@
   "faint": {
    "anim": "animation.lancewasp.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.lancewasp.sleep",
+   "parts": []
   }
  },
  "move": "TWINEEDLE",

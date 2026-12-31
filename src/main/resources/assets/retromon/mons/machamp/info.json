@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.quadrilla.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.quadrilla.sleep",
+   "parts": []
   }
  },
  "move": "SUBMISSION",

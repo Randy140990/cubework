@@ -1,5 +1,5 @@
 {
- "idle": "animation.lunakit.ground_idle",
+ "idle": "animation.lunakit.battle_idle",
  "ground": "animation.lunakit.ground_idle",
  "actions": {
   "cry": "animation.lunakit.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.lunakit.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.lunakit.sleep",
    "parts": []
   }
  },

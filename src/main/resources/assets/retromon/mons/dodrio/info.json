@@ -1,5 +1,5 @@
 {
- "idle": "animation.tricask.ground_idle",
+ "idle": "animation.tricask.battle_idle",
  "ground": "animation.tricask.ground_idle",
  "actions": {
   "cry": "animation.tricask.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.tricask.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.tricask.sleep",
    "parts": []
   }
  },

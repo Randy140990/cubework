@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.tempestlama.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.tempestlama.sleep",
+   "parts": []
   }
  },
  "move": "THUNDER",

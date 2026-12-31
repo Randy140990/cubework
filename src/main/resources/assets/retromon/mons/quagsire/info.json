@@ -1,5 +1,5 @@
 {
- "idle": "animation.bogskipper.ground_idle",
+ "idle": "animation.bogskipper.battle_idle",
  "ground": "animation.bogskipper.ground_idle",
  "actions": {
   "cry": "animation.bogskipper.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.bogskipper.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.bogskipper.sleep",
    "parts": []
   }
  },

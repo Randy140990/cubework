@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.chorustoad.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.chorustoad.sleep",
+   "parts": []
   }
  },
  "move": "HYDRO PUMP",

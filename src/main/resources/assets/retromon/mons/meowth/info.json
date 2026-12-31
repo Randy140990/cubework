@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.lynxkit.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.lynxkit.sleep",
+   "parts": []
   }
  },
  "move": "PAY DAY",

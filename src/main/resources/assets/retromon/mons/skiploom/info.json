@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.twirlkey.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.twirlkey.sleep",
+   "parts": []
   }
  },
  "move": "STUN SPORE",

@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.droopbud.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.droopbud.sleep",
+   "parts": []
   }
  },
  "move": "SLEEP POWDER",

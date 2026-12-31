@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.geobrute.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.geobrute.sleep",
+   "parts": []
   }
  },
  "move": "MAGNITUDE",

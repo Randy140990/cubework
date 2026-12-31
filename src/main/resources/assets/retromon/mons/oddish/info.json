@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.tuberlet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.tuberlet.sleep",
+   "parts": []
   }
  },
  "move": "POISONPOWDER",

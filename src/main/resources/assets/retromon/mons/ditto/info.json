@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.copypus.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.copypus.sleep",
+   "parts": []
   }
  },
  "move": "TRANSFORM",

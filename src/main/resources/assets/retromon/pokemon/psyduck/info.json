@@ -1,1 +1,1 @@
-{"scale":0.8,"idle":"animation.psyduck.ground_idle","ground":null,"texture":"retromon:textures/pokemon/psyduck.png","layers":[],"height":1.0,"standIn":null,"parts":[],"actions":{},"poses":{}}
+{"scale":0.8,"idle":"animation.psyduck.ground_idle","ground":null,"texture":"retromon:textures/pokemon/psyduck.png","layers":[],"height":1.0,"standIn":null,"parts":[],"actions":{"cry":"animation.psyduck.cry","faint":"animation.psyduck.faint"},"poses":{"sleep":{"anim":"animation.psyduck.sleep","parts":[]},"walk":{"anim":"animation.psyduck.ground_walk","parts":[]}}}

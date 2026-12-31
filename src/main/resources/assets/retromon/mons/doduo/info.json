@@ -1,5 +1,5 @@
 {
- "idle": "animation.twincask.ground_idle",
+ "idle": "animation.twincask.battle_idle",
  "ground": "animation.twincask.ground_idle",
  "actions": {
   "cry": "animation.twincask.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.twincask.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.twincask.sleep",
    "parts": []
   }
  },

@@ -26,6 +26,10 @@
   "faint": {
    "anim": "animation.lanternwing.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.lanternwing.sleep",
+   "parts": []
   }
  },
  "move": "LIGHT SCREEN",

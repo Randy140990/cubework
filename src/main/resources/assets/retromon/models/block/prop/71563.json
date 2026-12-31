@@ -1,0 +1,1 @@
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/jrt_band","jrt_band":"retromon:block/interior/jrt_band"},"elements":[{"from":[0,0.0,16],"to":[16.0,16,16],"faces":{"north":{"uv":[0,0,16,16],"texture":"#jrt_band","tintindex":144064064}}}]}

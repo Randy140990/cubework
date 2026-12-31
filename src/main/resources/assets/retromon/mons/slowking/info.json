@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.sagemander.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.sagemander.sleep",
+   "parts": []
   }
  },
  "move": "PSYCHIC",

@@ -1811,6 +1811,150 @@
      ]
     }
    }
+  },
+  "animation.frondking.sleep": {
+   "loop": true,
+   "animation_length": 4.4,
+   "bones": {
+    "body": {
+     "position": [
+      0.0,
+      1.34,
+      0.0
+     ],
+     "scale": [
+      "1 + math.sin(q.anim_time * 81.818 + 0) * 0.012",
+      "1 + math.sin(q.anim_time * 81.818 + 0) * 0.03",
+      "1 + math.sin(q.anim_time * 81.818 + 0) * 0.012"
+     ]
+    },
+    "head": {
+     "rotation": [
+      "17.36 + math.sin(q.anim_time * 81.818 + 40) * 1.4",
+      0.0,
+      5.0
+     ]
+    },
+    "tail": {
+     "rotation": [
+      -25.56,
+      20.8,
+      0.0
+     ]
+    },
+    "tail2": {
+     "rotation": [
+      0.0,
+      26.0,
+      0.0
+     ]
+    },
+    "tail3": {
+     "rotation": [
+      0.0,
+      26.0,
+      0.0
+     ]
+    },
+    "tail4": {
+     "rotation": [
+      0.0,
+      26.0,
+      0.0
+     ]
+    },
+    "tail5": {
+     "rotation": [
+      0.0,
+      26.0,
+      0.0
+     ]
+    },
+    "eyelid_right": {
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "eyelid_left": {
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "squint_right": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "squint_left": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "dizzy_right": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "dizzy_left": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "faint_right": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "faint_left": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "fx_stars": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "fx_impact": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "neck": {
+     "rotation": [
+      44.64,
+      0.0,
+      0.0
+     ]
+    },
+    "jaw": {
+     "rotation": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
   }
  }
 }

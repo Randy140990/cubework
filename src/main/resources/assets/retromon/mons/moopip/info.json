@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.moopip.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.moopip.sleep",
+   "parts": []
   }
  },
  "move": "GROWL",

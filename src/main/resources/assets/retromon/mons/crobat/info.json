@@ -26,6 +26,10 @@
   "faint": {
    "anim": "animation.noctivane.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.noctivane.sleep",
+   "parts": []
   }
  },
  "move": "CONFUSE RAY",

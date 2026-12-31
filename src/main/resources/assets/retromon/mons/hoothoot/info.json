@@ -1,5 +1,5 @@
 {
- "idle": "animation.duskjar.ground_idle",
+ "idle": "animation.duskjar.battle_idle",
  "ground": "animation.duskjar.ground_idle",
  "actions": {
   "cry": "animation.duskjar.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.duskjar.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.duskjar.sleep",
    "parts": []
   }
  },

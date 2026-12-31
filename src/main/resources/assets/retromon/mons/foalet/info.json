@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.foalet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.foalet.sleep",
+   "parts": []
   }
  },
  "move": "TAIL WHIP",

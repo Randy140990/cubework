@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.rimeclaw.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.rimeclaw.sleep",
+   "parts": []
   }
  },
  "move": "ICY WIND",

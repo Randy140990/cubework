@@ -1,5 +1,5 @@
 {
- "idle": "animation.downlet.ground_idle",
+ "idle": "animation.downlet.battle_idle",
  "ground": "animation.downlet.ground_idle",
  "actions": {
   "cry": "animation.downlet.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.downlet.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.downlet.sleep",
    "parts": []
   }
  },

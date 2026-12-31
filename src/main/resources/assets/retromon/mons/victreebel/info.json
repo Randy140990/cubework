@@ -1,5 +1,5 @@
 {
- "idle": "animation.gulptrap.ground_idle",
+ "idle": "animation.gulptrap.battle_idle",
  "ground": "animation.gulptrap.ground_idle",
  "actions": {
   "cry": "animation.gulptrap.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.gulptrap.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.gulptrap.sleep",
    "parts": []
   }
  },

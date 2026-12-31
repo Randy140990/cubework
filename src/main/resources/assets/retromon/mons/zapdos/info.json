@@ -1,5 +1,5 @@
 {
- "idle": "animation.volteagle.ground_idle",
+ "idle": "animation.volteagle.battle_idle",
  "ground": "animation.volteagle.ground_idle",
  "actions": {
   "cry": "animation.volteagle.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.volteagle.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.volteagle.sleep",
    "parts": []
   }
  },

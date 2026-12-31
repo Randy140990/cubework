@@ -1,5 +1,5 @@
 {
- "idle": "animation.glintshell.ground_idle",
+ "idle": "animation.glintshell.battle_idle",
  "ground": "animation.glintshell.ground_idle",
  "actions": {
   "cry": "animation.glintshell.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.glintshell.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.glintshell.sleep",
    "parts": []
   }
  },

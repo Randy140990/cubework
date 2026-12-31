@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.pyronewt.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.pyronewt.sleep",
+   "parts": []
   }
  },
  "move": "FLAMETHROWER",

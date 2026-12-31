@@ -1,5 +1,5 @@
 {
- "idle": "animation.dewvole.ground_idle",
+ "idle": "animation.dewvole.battle_idle",
  "ground": "animation.dewvole.ground_idle",
  "actions": {
   "cry": "animation.dewvole.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.dewvole.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.dewvole.sleep",
    "parts": []
   }
  },

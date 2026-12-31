@@ -1,1 +1,1 @@
-{"scale":0.5,"idle":"animation.shuckle.ground_idle","ground":null,"texture":"retromon:textures/pokemon/shuckle.png","layers":[],"height":1.0,"standIn":null,"parts":[],"actions":{},"poses":{}}
+{"scale":0.5,"idle":"animation.shuckle.ground_idle","ground":null,"texture":"retromon:textures/pokemon/shuckle.png","layers":[],"height":1.0,"standIn":null,"parts":[],"actions":{"cry":"animation.shuckle.cry","faint":"animation.shuckle.faint"},"poses":{"sleep":{"anim":"animation.shuckle.sleep","parts":[]},"walk":{"anim":"animation.shuckle.ground_walk","parts":[]}}}

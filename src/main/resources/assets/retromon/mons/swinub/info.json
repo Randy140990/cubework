@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.musklet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.musklet.sleep",
+   "parts": []
   }
  },
  "move": "MUD-SLAP",

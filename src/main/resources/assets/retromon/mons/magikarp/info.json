@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.splashling.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.splashling.sleep",
+   "parts": []
   }
  },
  "move": "SPLASH",

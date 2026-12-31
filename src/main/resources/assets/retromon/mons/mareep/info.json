@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.zappaca.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.zappaca.sleep",
+   "parts": []
   }
  },
  "move": "THUNDERSHOCK",

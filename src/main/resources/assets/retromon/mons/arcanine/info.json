@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.pyrewolf.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.pyrewolf.sleep",
+   "parts": []
   }
  },
  "move": "FLAME WHEEL",

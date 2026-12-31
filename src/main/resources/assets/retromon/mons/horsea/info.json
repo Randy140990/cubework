@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.driftleaf.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.driftleaf.sleep",
+   "parts": []
   }
  },
  "move": "SMOKESCREEN",

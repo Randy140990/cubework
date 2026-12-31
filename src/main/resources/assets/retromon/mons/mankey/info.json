@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.scrapkit.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.scrapkit.sleep",
+   "parts": []
   }
  },
  "move": "KARATE CHOP",

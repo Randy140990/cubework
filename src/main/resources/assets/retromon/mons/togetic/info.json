@@ -1,5 +1,5 @@
 {
- "idle": "animation.gracedove.ground_idle",
+ "idle": "animation.gracedove.battle_idle",
  "ground": "animation.gracedove.ground_idle",
  "actions": {
   "cry": "animation.gracedove.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.gracedove.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.gracedove.sleep",
    "parts": []
   }
  },

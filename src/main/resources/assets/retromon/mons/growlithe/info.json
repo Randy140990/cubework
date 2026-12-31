@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.kindlepup.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.kindlepup.sleep",
+   "parts": []
   }
  },
  "move": "EMBER",

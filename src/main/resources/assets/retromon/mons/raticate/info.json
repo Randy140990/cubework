@@ -1,5 +1,5 @@
 {
- "idle": "animation.jerbolt.ground_idle",
+ "idle": "animation.jerbolt.battle_idle",
  "ground": "animation.jerbolt.ground_idle",
  "actions": {
   "cry": "animation.jerbolt.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.jerbolt.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.jerbolt.sleep",
    "parts": []
   }
  },

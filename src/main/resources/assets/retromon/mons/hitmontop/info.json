@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.twirlroo.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.twirlroo.sleep",
+   "parts": []
   }
  },
  "move": "TRIPLE KICK",

@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.wisplet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.wisplet.sleep",
+   "parts": []
   }
  },
  "move": "NIGHT SHADE",

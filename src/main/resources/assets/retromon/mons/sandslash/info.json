@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.spirepang.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.spirepang.sleep",
+   "parts": []
   }
  },
  "move": "SANDSTORM",

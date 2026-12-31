@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.tundramusk.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.tundramusk.sleep",
+   "parts": []
   }
  },
  "move": "BLIZZARD",

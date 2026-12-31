@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.embernewt.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.embernewt.sleep",
+   "parts": []
   }
  },
  "move": "SMOG",

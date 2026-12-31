@@ -26,6 +26,10 @@
   "sleep": {
    "anim": "animation.torpoth.sleep",
    "parts": []
+  },
+  "rest": {
+   "anim": "animation.torpoth.rest",
+   "parts": []
   }
  },
  "move": "REST",

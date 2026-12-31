@@ -1,5 +1,5 @@
 {
- "idle": "animation.surgebulb.ground_idle",
+ "idle": "animation.surgebulb.battle_idle",
  "ground": "animation.surgebulb.ground_idle",
  "actions": {
   "cry": "animation.surgebulb.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.surgebulb.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.surgebulb.sleep",
    "parts": []
   }
  },

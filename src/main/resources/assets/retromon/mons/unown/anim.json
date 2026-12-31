@@ -1355,6 +1355,113 @@
      ]
     }
    }
+  },
+  "animation.runelet.sleep": {
+   "loop": true,
+   "animation_length": 3.6,
+   "bones": {
+    "body": {
+     "rotation": [
+      4.0,
+      0.0,
+      7.0
+     ],
+     "position": [
+      0.0,
+      -2.24,
+      0.0
+     ],
+     "scale": [
+      "1 + math.sin(q.anim_time * 100 + 0) * 0.012",
+      "1 + math.sin(q.anim_time * 100 + 0) * 0.03",
+      "1 + math.sin(q.anim_time * 100 + 0) * 0.012"
+     ]
+    },
+    "head": {
+     "rotation": [
+      "1.19 + math.sin(q.anim_time * 100 + 40) * 1.4",
+      0.0,
+      5.0
+     ]
+    },
+    "eyelid_right": {
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "eyelid_left": {
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "squint_right": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "squint_left": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "dizzy_right": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "dizzy_left": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "faint_right": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "faint_left": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "fx_stars": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "fx_impact": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "jaw": {
+     "rotation": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
   }
  }
 }

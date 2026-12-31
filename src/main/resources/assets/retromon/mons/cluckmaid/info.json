@@ -1,5 +1,5 @@
 {
- "idle": "animation.cluckmaid.ground_idle",
+ "idle": "animation.cluckmaid.battle_idle",
  "ground": "animation.cluckmaid.ground_idle",
  "actions": {
   "cry": "animation.cluckmaid.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.cluckmaid.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.cluckmaid.sleep",
    "parts": []
   }
  },

@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.oaktrio.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.oaktrio.sleep",
+   "parts": []
   }
  },
  "move": "EGG BOMB",

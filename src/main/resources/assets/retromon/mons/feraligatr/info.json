@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.maelstrot.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.maelstrot.sleep",
+   "parts": []
   }
  },
  "move": "HYDRO PUMP",

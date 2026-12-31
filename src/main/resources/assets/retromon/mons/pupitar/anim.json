@@ -1038,6 +1038,64 @@
      ]
     }
    }
+  },
+  "animation.chrysalith.sleep": {
+   "loop": true,
+   "animation_length": 4.4,
+   "bones": {
+    "body": {
+     "rotation": [
+      1.5,
+      0.0,
+      0.0
+     ],
+     "position": [
+      0.0,
+      0.17,
+      0.0
+     ],
+     "scale": [
+      "1 + math.sin(q.anim_time * 81.818 + 0) * 0.012",
+      "1 + math.sin(q.anim_time * 81.818 + 0) * 0.03",
+      "1 + math.sin(q.anim_time * 81.818 + 0) * 0.012"
+     ]
+    },
+    "head": {
+     "rotation": [
+      "30 + math.sin(q.anim_time * 81.818 + 40) * 1.4",
+      0.0,
+      5.0
+     ]
+    },
+    "eyelid_right": {
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "fx_stars": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "fx_impact": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "jaw": {
+     "rotation": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
   }
  }
 }

@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.boltnut.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.boltnut.sleep",
+   "parts": []
   }
  },
  "move": "THUNDERSHOCK",

@@ -24,6 +24,9 @@ public class WorldMonRenderer extends EntityRenderer<WorldMon, WorldMonRenderer.
 		float yaw, lift;
 		String pose;
 		boolean asleep;
+		/** (0.90) The pose it's easing out of, and how far into this one it is (0 to 1). */
+		String was;
+		float turn = 1;
 		/** (0.74) The MAGNET TRAIN (cut off at its tunnel's dark back while you ride). */
 		boolean train;
 	}
@@ -75,15 +78,18 @@ public class WorldMonRenderer extends EntityRenderer<WorldMon, WorldMonRenderer.
 		s.lift = 0;
 		s.asleep = e.asleep() && s.model != null;
 		if (s.asleep) s.pose = s.model.def.hasPose("sleep") ? "sleep" : s.model.def.hasPose("ground") ? "ground" : null;
+		// ((0.90) Cobblemon's own SNORLAX has a sleeping pose now, and lies down in it by itself: it isn't laid on its back too.)
+		if (s.asleep && !Look.ours() && "sleep".equals(s.pose)) s.asleep = false;
 		if ((e.roams() || e.scenery() || e.wanders()) && s.model != null) {
 			// Out in the grass or walking with you: walks when it moves, and a bird takes to the air.
 			// Walking when it's been moving these last few ticks (not just this one: the world's updates come in
 			// steps, and a tick without one left it gliding along in its standing pose).
 			double moved = Math.hypot(e.getX() - e.xo, e.getZ() - e.zo);
-			double[] sp = PACE.computeIfAbsent(e, k -> new double[] {0, -1});
+			double[] sp = PACE.computeIfAbsent(e, k -> new double[] {0, -1, e.tickCount});
 			if (sp[1] != e.tickCount) {
 				sp[0] = Math.max(moved, sp[0] * 0.75);
 				sp[1] = e.tickCount;
+				if (sp[0] > 0.012) sp[2] = e.tickCount;
 			}
 			boolean moving = sp[0] > 0.012;
 			s.yaw = Mth.rotLerp(partial, e.yBodyRotO, e.yBodyRot);
@@ -96,9 +102,33 @@ public class WorldMonRenderer extends EntityRenderer<WorldMon, WorldMonRenderer.
 			s.lift = Mth.lerp(partial, e.liftOld, e.liftNow);
 			BedrockModel m = s.model;
 			if (s.lift > 0.3F) s.pose = moving && m.def.hasPose("fly") ? "fly" : m.def.hasPose("hover") ? "hover" : m.def.hasPose("fly") ? "fly" : null;
+			// (0.90) Running to keep up with you, where it has a run (Cobblemon's own; ours walk faster).
+			else if (moving && sp[0] > 0.24 && m.def.hasPose("run")) s.pose = "run";
 			else if (moving && m.def.hasPose("walk")) s.pose = "walk";
+			// (0.90) Yours, if you stand about long enough (three quarters of a minute): it settles down for a nap beside you,
+			// and it's up again as soon as you're off.
+			else if (!e.wild() && e.key().startsWith("follow:") && e.tickCount - sp[2] > 900 && m.def.nap() != null) s.pose = m.def.nap();
 		}
+		// (0.90) From one pose to the next without a jump: a moment for a step off, longer for lying down.
+		Turn t = TURNS.computeIfAbsent(e, k -> new Turn());
+		float now = e.tickCount + partial;
+		if (!java.util.Objects.equals(t.pose, s.pose)) {
+			t.was = t.pose;
+			t.pose = s.pose;
+			t.at = now;
+		}
+		s.was = t.was;
+		s.turn = Math.max(0, Math.min(1, (now - t.at) / ("sleep".equals(t.pose) || "rest".equals(t.pose) ? 22F : "sleep".equals(t.was) || "rest".equals(t.was) ? 9F : 3.5F)));
+		s.turn = s.turn * s.turn * (3 - 2 * s.turn);
 	}
+
+	/** (0.90) Each one's pose, the one before it, and when it changed. */
+	private static final class Turn {
+		String pose, was;
+		float at = -100;
+	}
+
+	private static final java.util.WeakHashMap<WorldMon, Turn> TURNS = new java.util.WeakHashMap<>();
 
 	private static final java.util.WeakHashMap<WorldMon, Integer> TICKED = new java.util.WeakHashMap<>();
 	/** How fast each has been going lately (blocks a tick, easing off) and the tick that was worked out on. */
@@ -130,7 +160,7 @@ public class WorldMonRenderer extends EntityRenderer<WorldMon, WorldMonRenderer.
 		pose.scale(-1F, -1F, 1F);
 		pose.scale(scale, scale, scale);
 		pose.translate(0F, -1.501F, 0F);
-		m.pose(s.ageInTicks / 20.0, s.pose, null, 0);
+		m.pose(s.was, s.ageInTicks / 20.0, s.pose, s.ageInTicks / 20.0, s.turn, null, 0);
 		if (!Float.isNaN(wall)) {
 			// (0.74) The MAGNET TRAIN going into its tunnel (or coming out of it): drawn cut off at the dark back.
 			final int light = s.lightCoords, side = Ride.dir;

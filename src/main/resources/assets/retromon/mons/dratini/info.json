@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.azurlet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.azurlet.sleep",
+   "parts": []
   }
  },
  "move": "THUNDER WAVE",

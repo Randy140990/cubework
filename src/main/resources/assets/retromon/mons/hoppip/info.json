@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.whirlkey.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.whirlkey.sleep",
+   "parts": []
   }
  },
  "move": "POISONPOWDER",

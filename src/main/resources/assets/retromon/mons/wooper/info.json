@@ -1,5 +1,5 @@
 {
- "idle": "animation.mudskip.ground_idle",
+ "idle": "animation.mudskip.battle_idle",
  "ground": "animation.mudskip.ground_idle",
  "actions": {
   "cry": "animation.mudskip.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.mudskip.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.mudskip.sleep",
    "parts": []
   }
  },

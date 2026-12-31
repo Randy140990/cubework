@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.basalwyrm.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.basalwyrm.sleep",
+   "parts": []
   }
  },
  "move": "ROCK THROW",

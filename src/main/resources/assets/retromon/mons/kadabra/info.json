@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.mindsier.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.mindsier.sleep",
+   "parts": []
   }
  },
  "move": "PSYBEAM",

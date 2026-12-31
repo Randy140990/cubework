@@ -1,5 +1,5 @@
 {
- "idle": "animation.humchin.ground_idle",
+ "idle": "animation.humchin.battle_idle",
  "ground": "animation.humchin.ground_idle",
  "actions": {
   "cry": "animation.humchin.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.humchin.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.humchin.sleep",
    "parts": []
   }
  },

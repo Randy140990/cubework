@@ -2301,6 +2301,273 @@
      ]
     }
    }
+  },
+  "animation.blisshen.battle_idle": {
+   "loop": true,
+   "animation_length": 2.2,
+   "bones": {
+    "body": {
+     "rotation": [
+      "6 + math.sin(q.anim_time * 327.273 + 0) * 1.5",
+      "math.sin(q.anim_time * 163.636 + 0) * 3",
+      0
+     ],
+     "position": [
+      0,
+      "-0.927 + math.abs(math.sin(q.anim_time * 327.273 + 0)) * 1.02",
+      0
+     ]
+    },
+    "head": {
+     "rotation": [
+      "-4 + math.sin(q.anim_time * 654.545 + 90) * 2",
+      "math.sin(q.anim_time * 327.273 + 0) * 5",
+      0
+     ]
+    },
+    "wing_right": {
+     "rotation": [
+      0.0,
+      0.0,
+      "30 + math.sin(q.anim_time * 1309.091 + 0) * 4"
+     ]
+    },
+    "wing_left": {
+     "rotation": [
+      0.0,
+      0.0,
+      "-30 + math.sin(q.anim_time * 1309.091 + 0) * -4"
+     ]
+    },
+    "tail": {
+     "rotation": [
+      "-14 + math.sin(q.anim_time * 654.545 + 0) * 4",
+      0,
+      0
+     ]
+    },
+    "leg_right": {
+     "rotation": [
+      "-9 + math.sin(q.anim_time * 327.273 + 0) * 3",
+      0,
+      0
+     ]
+    },
+    "leg_left": {
+     "rotation": [
+      "9 + math.sin(q.anim_time * 327.273 + 180) * 3",
+      0,
+      0
+     ]
+    },
+    "eyelid_right": {
+     "scale": [
+      1,
+      "(q.anim_time > 1.54) * (q.anim_time < 1.68)",
+      1
+     ]
+    },
+    "eyelid_left": {
+     "scale": [
+      1,
+      "(q.anim_time > 1.54) * (q.anim_time < 1.68)",
+      1
+     ]
+    },
+    "squint_right": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "squint_left": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "dizzy_right": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "dizzy_left": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "faint_right": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "faint_left": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "fx_stars": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "fx_impact": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    }
+   }
+  },
+  "animation.blisshen.sleep": {
+   "loop": true,
+   "animation_length": 4.4,
+   "bones": {
+    "body": {
+     "position": [
+      0.0,
+      -1.03,
+      0.0
+     ],
+     "scale": [
+      "1 + math.sin(q.anim_time * 81.818 + 0) * 0.012",
+      "1.021 + math.sin(q.anim_time * 81.818 + 0) * 0.03",
+      "1 + math.sin(q.anim_time * 81.818 + 0) * 0.012"
+     ]
+    },
+    "head": {
+     "rotation": [
+      "34 + math.sin(q.anim_time * 81.818 + 40) * 1.4",
+      12.0,
+      5.0
+     ]
+    },
+    "tail": {
+     "rotation": [
+      -13.28,
+      24.0,
+      0.0
+     ]
+    },
+    "wing_right": {
+     "rotation": [
+      0.0,
+      0.0,
+      2.0
+     ]
+    },
+    "wing_left": {
+     "rotation": [
+      0.0,
+      0.0,
+      -2.0
+     ]
+    },
+    "eyelid_right": {
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "eyelid_left": {
+     "scale": [
+      1,
+      1,
+      1
+     ]
+    },
+    "squint_right": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "squint_left": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "dizzy_right": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "dizzy_left": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "faint_right": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "faint_left": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "fx_stars": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "fx_impact": {
+     "scale": [
+      0.001,
+      0.001,
+      0.001
+     ]
+    },
+    "beak_lower": {
+     "rotation": [
+      2.0,
+      0.0,
+      0.0
+     ]
+    },
+    "leg_right": {
+     "position": [
+      0.0,
+      1.88,
+      0.0
+     ]
+    },
+    "leg_left": {
+     "position": [
+      0.0,
+      1.88,
+      0.0
+     ]
+    }
+   }
   }
  }
 }

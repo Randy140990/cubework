@@ -1,0 +1,1 @@
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/fern","fern":"retromon:block/interior/fern"},"elements":[{"from":[15.04,0.0,4.896],"to":[16.0,6.88,4.896],"faces":{"south":{"uv":[0.0,0.0,0.8571,9.1733],"texture":"#fern"}}},{"from":[15.04,0.0,4.704],"to":[16.0,6.88,4.704],"faces":{"north":{"uv":[15.1429,0.0,16.0,9.1733],"texture":"#fern"}}}]}

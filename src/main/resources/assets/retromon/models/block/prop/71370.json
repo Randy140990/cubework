@@ -1,0 +1,1 @@
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/jlt_wall","jlt_wall":"retromon:block/interior/jlt_wall"},"elements":[{"from":[14.317,16,7.75],"to":[16.0,16,16.0],"faces":{"down":{"uv":[0,0,16,16],"texture":"#jlt_wall","tintindex":144064064}}}]}

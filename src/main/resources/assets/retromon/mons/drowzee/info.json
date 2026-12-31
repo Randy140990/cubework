@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.dozala.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.dozala.sleep",
+   "parts": []
   }
  },
  "move": "HYPNOSIS",

@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.burrball.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.burrball.sleep",
+   "parts": []
   }
  },
  "move": "SELFDESTRUCT",

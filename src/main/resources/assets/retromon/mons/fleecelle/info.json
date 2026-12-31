@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.fleecelle.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.fleecelle.sleep",
+   "parts": []
   }
  },
  "move": "COTTON SPORE",

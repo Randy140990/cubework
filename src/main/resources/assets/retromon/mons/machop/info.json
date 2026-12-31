@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.knucklet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.knucklet.sleep",
+   "parts": []
   }
  },
  "move": "KARATE CHOP",

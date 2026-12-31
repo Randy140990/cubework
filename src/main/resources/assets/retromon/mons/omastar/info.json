@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.spiremonite.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.spiremonite.sleep",
+   "parts": []
   }
  },
  "move": "HYDRO PUMP",

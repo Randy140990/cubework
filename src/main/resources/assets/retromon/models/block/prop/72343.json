@@ -1,0 +1,1 @@
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/nb_beam","nb_beam":"retromon:block/interior/nb_beam"},"elements":[{"from":[7.52,0,5.92],"to":[8.48,0,6.88],"faces":{"up":{"uv":[0,0,16,16],"texture":"#nb_beam","tintindex":144064064}}}]}

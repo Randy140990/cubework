@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.stormglider.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.stormglider.sleep",
+   "parts": []
   }
  },
  "move": "THUNDERBOLT",

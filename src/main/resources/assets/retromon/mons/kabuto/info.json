@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.triloblet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.triloblet.sleep",
+   "parts": []
   }
  },
  "move": "HARDEN",

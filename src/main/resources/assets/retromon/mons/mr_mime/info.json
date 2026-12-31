@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.pantolemur.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.pantolemur.sleep",
+   "parts": []
   }
  },
  "move": "BARRIER",

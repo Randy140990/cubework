@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.archerfin.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.archerfin.sleep",
+   "parts": []
   }
  },
  "move": "LOCK-ON",

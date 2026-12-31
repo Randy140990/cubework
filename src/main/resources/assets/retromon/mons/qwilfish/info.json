@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.lionfrill.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.lionfrill.sleep",
+   "parts": []
   }
  },
  "move": "SPIKES",

@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.frillfrog.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.frillfrog.sleep",
+   "parts": []
   }
  },
  "move": "WATER GUN",

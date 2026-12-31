@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.azurdrake.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.azurdrake.sleep",
+   "parts": []
   }
  },
  "move": "HYPER BEAM",

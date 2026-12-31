@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.triosnout.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.triosnout.sleep",
+   "parts": []
   }
  },
  "move": "EARTHQUAKE",

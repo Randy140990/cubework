@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.miremass.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.miremass.sleep",
+   "parts": []
   }
  },
  "move": "SLUDGE BOMB",

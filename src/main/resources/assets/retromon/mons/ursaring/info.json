@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.spectabear.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.spectabear.sleep",
+   "parts": []
   }
  },
  "move": "SCARY FACE",

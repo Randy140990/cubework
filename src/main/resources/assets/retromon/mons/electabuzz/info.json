@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.stripevolt.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.stripevolt.sleep",
+   "parts": []
   }
  },
  "move": "THUNDERBOLT",

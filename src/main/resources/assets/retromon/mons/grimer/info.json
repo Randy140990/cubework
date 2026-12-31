@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.bogblob.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.bogblob.sleep",
+   "parts": []
   }
  },
  "move": "SLUDGE",

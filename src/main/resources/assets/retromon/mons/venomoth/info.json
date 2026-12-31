@@ -26,6 +26,10 @@
   "faint": {
    "anim": "animation.toxilace.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.toxilace.sleep",
+   "parts": []
   }
  },
  "move": "PSYBEAM",

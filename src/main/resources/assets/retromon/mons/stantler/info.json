@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.kuduspire.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.kuduspire.sleep",
+   "parts": []
   }
  },
  "move": "HYPNOSIS",

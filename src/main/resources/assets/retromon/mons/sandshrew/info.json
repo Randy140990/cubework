@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.pangrit.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.pangrit.sleep",
+   "parts": []
   }
  },
  "move": "SAND-ATTACK",

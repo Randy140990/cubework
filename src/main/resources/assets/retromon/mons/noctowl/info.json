@@ -1,5 +1,5 @@
 {
- "idle": "animation.gloamjar.ground_idle",
+ "idle": "animation.gloamjar.battle_idle",
  "ground": "animation.gloamjar.ground_idle",
  "actions": {
   "cry": "animation.gloamjar.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.gloamjar.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.gloamjar.sleep",
    "parts": []
   }
  },

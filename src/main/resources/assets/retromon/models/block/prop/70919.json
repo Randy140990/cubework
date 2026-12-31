@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/sz_teak_edge","sz_teak_edge":"retromon:block/interior/sz_teak_edge"},"elements":[{"from":[13.28,16,13.28],"to":[14.24,16,14.24],"faces":{"down":{"uv":[15.32,0.44,15.56,0.68],"texture":"#sz_teak_edge"}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/jbt_wall","jbt_wall":"retromon:block/interior/jbt_wall"},"elements":[{"from":[0.0,0.0,0],"to":[16,16,0],"faces":{"south":{"uv":[0,0,16,16],"texture":"#jbt_wall","tintindex":144064064}}}]}

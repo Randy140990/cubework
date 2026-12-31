@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.nidorina.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.nidorina.sleep",
+   "parts": []
   }
  },
  "move": "POISON STING",

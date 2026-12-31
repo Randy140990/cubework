@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.cloverbuck.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.cloverbuck.sleep",
+   "parts": []
   }
  },
  "move": "SYNTHESIS",

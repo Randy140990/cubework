@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.grovadon.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.grovadon.sleep",
+   "parts": []
   }
  },
  "move": "RAZOR LEAF",

@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.barnpurr.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.barnpurr.sleep",
+   "parts": []
   }
  },
  "move": "GROWL",

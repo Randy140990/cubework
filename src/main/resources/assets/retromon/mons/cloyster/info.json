@@ -1,5 +1,5 @@
 {
- "idle": "animation.thornyster.ground_idle",
+ "idle": "animation.thornyster.battle_idle",
  "ground": "animation.thornyster.ground_idle",
  "actions": {
   "cry": "animation.thornyster.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.thornyster.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.thornyster.sleep",
    "parts": []
   }
  },

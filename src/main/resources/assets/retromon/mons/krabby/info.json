@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.pinchlet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.pinchlet.sleep",
+   "parts": []
   }
  },
  "move": "BUBBLE",

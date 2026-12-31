@@ -1,5 +1,5 @@
 {
- "idle": "animation.shriket.ground_idle",
+ "idle": "animation.shriket.battle_idle",
  "ground": "animation.shriket.ground_idle",
  "actions": {
   "cry": "animation.shriket.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.shriket.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.shriket.sleep",
    "parts": []
   }
  },

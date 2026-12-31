@@ -1,5 +1,5 @@
 {
- "idle": "animation.parcelpuff.ground_idle",
+ "idle": "animation.parcelpuff.battle_idle",
  "ground": "animation.parcelpuff.ground_idle",
  "actions": {
   "cry": "animation.parcelpuff.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.parcelpuff.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.parcelpuff.sleep",
    "parts": []
   }
  },

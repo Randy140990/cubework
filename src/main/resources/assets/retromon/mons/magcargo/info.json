@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.magmalimpet.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.magmalimpet.sleep",
+   "parts": []
   }
  },
  "move": "ROCK SLIDE",

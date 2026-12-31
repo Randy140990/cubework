@@ -1,5 +1,5 @@
 {
- "idle": "animation.plumquail.ground_idle",
+ "idle": "animation.plumquail.battle_idle",
  "ground": "animation.plumquail.ground_idle",
  "actions": {
   "cry": "animation.plumquail.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.plumquail.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.plumquail.sleep",
    "parts": []
   }
  },

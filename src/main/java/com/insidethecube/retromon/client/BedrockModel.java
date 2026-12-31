@@ -135,6 +135,22 @@ public final class BedrockModel {
 			return actions.containsKey(action);
 		}
 
+		/** (0.90) How it sleeps on its own two feet's worth of ground, or null (TORPOTH's "sleep" is for lying on its back in the road). */
+		public String nap() {
+			return poses.containsKey("rest") ? "rest" : poses.containsKey("sleep") ? "sleep" : null;
+		}
+
+		/** (0.90) The first of these one-off animations it has, or null. */
+		public String first(String... names) {
+			for (String n : names) if (actions.containsKey(n)) return n;
+			return null;
+		}
+
+		/** (0.90) Whether it falls in its own way when it faints (else the game tips it over). */
+		public boolean faints() {
+			return poses.containsKey("faint") || actions.containsKey("faint");
+		}
+
 		/** How long a one-off animation lasts (seconds), or 0. */
 		public double length(String action) {
 			Anim a = actions.get(action);
@@ -353,6 +369,52 @@ public final class BedrockModel {
 		Anim one = action == null ? null : def.actions.get(action);
 		// (A faint holds its last frame: it stays down.)
 		if (one != null && actionSeconds >= 0 && (actionSeconds <= one.length || "faint".equals(action))) apply(one, actionSeconds, false);
+	}
+
+	private float[] kept;
+
+	/**
+	 * (0.90) Poses it part of the way (k, 0 to 1) from one pose to another, each at its own moment, with a one-off animation
+	 * over the two: how it settles down to sleep, comes round, or breaks from a stand into a walk without a jump.
+	 */
+	public void pose(String from, double fromSeconds, String to, double toSeconds, float k, String action, double actionSeconds) {
+		if (k >= 1 || from == null && to == null) {
+			pose(toSeconds, to, action, actionSeconds);
+			return;
+		}
+		pose(fromSeconds, from, null, 0);
+		int n = parts.size() * 9, i = 0;
+		if (kept == null || kept.length < n) kept = new float[n];
+		for (ModelPart p : parts.values()) {
+			kept[i++] = p.x;
+			kept[i++] = p.y;
+			kept[i++] = p.z;
+			kept[i++] = p.xRot;
+			kept[i++] = p.yRot;
+			kept[i++] = p.zRot;
+			kept[i++] = p.xScale;
+			kept[i++] = p.yScale;
+			kept[i++] = p.zScale;
+		}
+		pose(toSeconds, to, null, 0);
+		i = 0;
+		for (ModelPart p : parts.values()) {
+			p.x = mix(kept[i++], p.x, k);
+			p.y = mix(kept[i++], p.y, k);
+			p.z = mix(kept[i++], p.z, k);
+			p.xRot = mix(kept[i++], p.xRot, k);
+			p.yRot = mix(kept[i++], p.yRot, k);
+			p.zRot = mix(kept[i++], p.zRot, k);
+			p.xScale = mix(kept[i++], p.xScale, k);
+			p.yScale = mix(kept[i++], p.yScale, k);
+			p.zScale = mix(kept[i++], p.zScale, k);
+		}
+		Anim one = action == null ? null : def.actions.get(action);
+		if (one != null && actionSeconds >= 0 && (actionSeconds <= one.length || "faint".equals(action))) apply(one, actionSeconds, false);
+	}
+
+	private static float mix(float a, float b, float k) {
+		return a + (b - a) * k;
 	}
 
 	private void visibility(List<JsonObject> list) {

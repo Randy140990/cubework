@@ -1,1 +1,1 @@
-{"scale":1.2,"idle":"animation.hitmonlee.ground_idle","ground":null,"texture":"retromon:textures/pokemon/hitmonlee.png","layers":[],"height":1.45,"standIn":null,"parts":[],"actions":{},"poses":{}}
+{"scale":1.2,"idle":"animation.hitmonlee.ground_idle","ground":null,"texture":"retromon:textures/pokemon/hitmonlee.png","layers":[],"height":1.45,"standIn":null,"parts":[],"actions":{"cry":"animation.hitmonlee.cry","faint":"animation.hitmonlee.faint"},"poses":{"sleep":{"anim":"animation.hitmonlee.sleep","parts":[]},"walk":{"anim":"animation.hitmonlee.ground_walk","parts":[]}}}

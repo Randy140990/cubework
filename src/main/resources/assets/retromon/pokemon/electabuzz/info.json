@@ -1,1 +1,1 @@
-{"scale":1.0,"idle":"animation.electabuzz.ground_idle","ground":null,"texture":"retromon:textures/pokemon/electabuzz.png","layers":[],"height":1.5,"standIn":null,"parts":[],"actions":{},"poses":{}}
+{"scale":1.0,"idle":"animation.electabuzz.ground_idle","ground":null,"texture":"retromon:textures/pokemon/electabuzz.png","layers":[],"height":1.5,"standIn":null,"parts":[],"actions":{"cry":"animation.electabuzz.cry"},"poses":{"sleep":{"anim":"animation.electabuzz.sleep","parts":[]},"walk":{"anim":"animation.electabuzz.ground_walk","parts":[]}}}

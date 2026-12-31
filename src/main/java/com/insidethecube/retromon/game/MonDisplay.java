@@ -40,6 +40,28 @@ public class MonDisplay extends Entity {
 	/** Celebrating a win: ticks left (hops, a twirl). */
 	public int cheer;
 	public static final int CHEER = 44;
+	/**
+	 * (0.90) How it's standing: "sleep", "confused" or "faint" (a pose of its own, where its model has one), or null as
+	 * usual; how it was before, and the ticks since it changed (it eases from one to the other).
+	 */
+	public String mood, moodWas;
+	public int moodAge = 1000;
+	/** Frozen solid: how far into its idle it was caught (ticks), or -1. */
+	public int still = -1;
+
+	public void feel(String m) {
+		if (java.util.Objects.equals(m, mood)) return;
+		moodWas = mood;
+		mood = m;
+		moodAge = 0;
+	}
+
+	/** Straight into a pose (one just sent out: nothing to ease from). */
+	public void feelNow(String m) {
+		moodWas = mood = m;
+		moodAge = 1000;
+	}
+
 	/** A Poké Ball's texture (which ball it is), or null for a Pokémon. */
 	public String texture;
 	/** Ticks left of a wobble (a ball shaking on the ground). */
@@ -68,6 +90,7 @@ public class MonDisplay extends Entity {
 			setPos(fromX + (toX - fromX) * t, y, fromZ + (toZ - fromZ) * t);
 		}
 		if (wobble > 0) wobble--;
+		moodAge++;
 		sizeOld = size;
 		size += (sizeTarget - size) * 0.25F;
 		if (Math.abs(sizeTarget - size) < 0.01F) size = sizeTarget;

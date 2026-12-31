@@ -1,5 +1,5 @@
 {
- "idle": "animation.frostlet.ground_idle",
+ "idle": "animation.frostlet.battle_idle",
  "ground": "animation.frostlet.ground_idle",
  "actions": {
   "cry": "animation.frostlet.cry",
@@ -21,6 +21,10 @@
   },
   "faint": {
    "anim": "animation.frostlet.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.frostlet.sleep",
    "parts": []
   }
  },

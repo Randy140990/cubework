@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.fernadillo.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.fernadillo.sleep",
+   "parts": []
   }
  },
  "move": "RAZOR LEAF",

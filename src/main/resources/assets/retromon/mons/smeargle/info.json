@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.dabblecoat.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.dabblecoat.sleep",
+   "parts": []
   }
  },
  "move": "SKETCH",

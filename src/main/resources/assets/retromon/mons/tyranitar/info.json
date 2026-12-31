@@ -22,6 +22,10 @@
   "faint": {
    "anim": "animation.cragmoloch.faint",
    "parts": []
+  },
+  "sleep": {
+   "anim": "animation.cragmoloch.sleep",
+   "parts": []
   }
  },
  "move": "ROCK SLIDE",

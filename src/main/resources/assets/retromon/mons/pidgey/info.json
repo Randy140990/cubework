@@ -1,5 +1,5 @@
 {
- "idle": "animation.quailet.ground_idle",
+ "idle": "animation.quailet.battle_idle",
  "ground": "animation.quailet.ground_idle",
  "actions": {
   "cry": "animation.quailet.cry",
@@ -29,6 +29,10 @@
   },
   "faint": {
    "anim": "animation.quailet.faint",
+   "parts": []
+  },
+  "sleep": {
+   "anim": "animation.quailet.sleep",
    "parts": []
   }
  },

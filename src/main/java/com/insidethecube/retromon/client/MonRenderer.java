@@ -22,7 +22,8 @@ public class MonRenderer extends EntityRenderer<MonDisplay, MonRenderer.State> {
 		BedrockModel model;
 		float yaw, size, lunge, lift, wobble, actionSecs, spin, keel, white;
 		boolean hidden, red;
-		String action;
+		String action, pose, was;
+		float turn, moodSecs, secs;
 		Identifier texture;
 	}
 
@@ -71,8 +72,16 @@ public class MonRenderer extends EntityRenderer<MonDisplay, MonRenderer.State> {
 			if (p < 0.8F) s.lift = 0.55F * Math.abs(Mth.sin((float) Math.PI * p / 0.4F));
 			if (p < 0.4F) s.spin = p / 0.4F * 360F;
 		} else s.spin = 0;
+		// (0.90) How it's standing: asleep, confused, fainted (its own poses, where it has them), easing from one to the next.
+		BedrockModel.Def def = s.model == null ? null : s.model.def;
+		s.pose = pose(def, e.mood);
+		s.was = pose(def, e.moodWas);
+		s.turn = ease((e.moodAge + partial) / ("faint".equals(e.mood) ? 3F : "sleep".equals(e.mood) ? 16F : 8F));
+		s.moodSecs = (e.moodAge + partial) / 20F;
+		// (Frozen solid, it's held just as it was.)
+		s.secs = (e.still >= 0 ? e.still : s.ageInTicks) / 20F;
 		s.keel = 0;
-		if (e.faint > 0 || e.down) {
+		if ((e.faint > 0 || e.down) && (def == null || !def.faints())) {
 			// Fainting: sags, then keels over onto its side and settles a little lower (and stays there).
 			float p = e.faint > 0 ? Math.min(1, (MonDisplay.FAINT - e.faint + partial) / MonDisplay.FAINT) : 1;
 			float k = ease(Math.max(0, p - 0.12F) / 0.38F);
@@ -86,6 +95,11 @@ public class MonRenderer extends EntityRenderer<MonDisplay, MonRenderer.State> {
 		s.white = e.white > 0 ? Math.max(0, Math.min(1, (e.white - partial) / MonDisplay.WHITE)) : 0;
 		s.texture = e.texture == null ? null : Identifier.parse(e.texture);
 		s.wobble = e.wobble > 0 ? Mth.sin((12 - e.wobble + partial) / 12F * (float) Math.PI * 2) * 25F : 0;
+	}
+
+	private static String pose(BedrockModel.Def def, String mood) {
+		if (def == null || mood == null) return null;
+		return mood.equals("sleep") ? def.nap() : def.hasPose(mood) ? mood : null;
 	}
 
 	private static float ease(float t) {
@@ -107,7 +121,8 @@ public class MonRenderer extends EntityRenderer<MonDisplay, MonRenderer.State> {
 		pose.scale(-1F, -1F, 1F);
 		pose.scale(scale, scale, scale);
 		pose.translate(0F, -1.501F, 0F);
-		m.pose(s.ageInTicks / 20.0, s.action, s.actionSecs);
+		// (A faint plays once from where it began and stays down; the rest go round with its idle.)
+		m.pose(s.was, s.secs, s.pose, "faint".equals(s.pose) ? s.moodSecs : s.secs, s.turn, s.action, s.actionSecs);
 		// Lit at least a little, so battles at night can still be seen.
 		int light = Math.max(s.lightCoords & 0xFFFF, 11 << 4) | (s.lightCoords & 0xFFFF0000);
 		// Red light as it's drawn into a ball.
