@@ -94,6 +94,8 @@ public final class Battles {
 
 	public static void wild(ServerPlayer p, Mon foe, String staticKey, boolean ghost, boolean noCatch, String intro) {
 		PlayerData d = Game.data(p);
+		// (0.90) Some of them hold something, as the games' do.
+		if (!ghost && staticKey == null && foe.held == null) foe.held = com.insidethecube.retromon.engine.Held.wild(foe.species.id(), RNG);
 		if (!ghost) d.seen.add(foe.species.id());
 		Battle b = new Battle(RNG, name(p), d.party, new ArrayList<>(List.of(foe)), Battle.Kind.WILD, null, 0);
 		b.ghost = ghost;
@@ -175,7 +177,11 @@ public final class Battles {
 			d.take(item);
 		}
 		List<Event> ev = s.battle.choose(new Battle.Choice(act, index, item.isEmpty() ? null : item));
-		if (ev.isEmpty()) return;
+		// ((0.90) Nothing came of it (a move you can't pick): the screen's told so, or it'd wait for ever.)
+		if (ev.isEmpty()) {
+			Net.send(p, "battle_turn", turn(s, ev));
+			return;
+		}
 		CompoundTag out = turn(s, ev);
 		if (s.battle.state == Battle.State.OVER) finish(p, s, out);
 		Net.send(p, "battle_turn", out);
@@ -321,8 +327,18 @@ public final class Battles {
 			events.add(c);
 		}
 		t.put("events", events);
-		t.put("mine", MonTag.saveAll(b.mine));
-		t.put("theirs", MonTag.saveAll(b.theirs));
+		// ((0.90) In whatever shape it's in, with the moves it has now.)
+		List<Mon> yours = b.shown(0);
+		t.put("mine", MonTag.saveAll(yours));
+		t.put("theirs", MonTag.saveAll(b.shown(1)));
+		// (0.90) Which of its moves can't be picked, and why (ENCORE, DISABLE); and whether it's BATON PASS that's waiting for the next.
+		ListTag bars = new ListTag();
+		if (b.active < yours.size()) for (int i = 0; i < yours.get(b.active).moves.size(); i++) {
+			String why = b.barred(i);
+			bars.add(net.minecraft.nbt.StringTag.valueOf(why == null ? "" : why));
+		}
+		t.put("bars", bars);
+		if (b.passing()) t.putBoolean("passing", true);
 		t.putInt("active", b.active);
 		t.putInt("enemy", b.enemy);
 		t.putString("state", b.state.name());

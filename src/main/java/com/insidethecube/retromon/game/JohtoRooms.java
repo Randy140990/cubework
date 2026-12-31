@@ -40,6 +40,9 @@ public final class JohtoRooms {
 			Map.entry("route28_steel_wing_house_celebrity", new Gift(List.of("Oh, dear. You've found me.", "Please don't tell anyone about me.",
 					"I'll give you this for keeping my secret. Please?"), "tm_steel_wing",
 					List.of("It's tough being a top celebrity.", "Everywhere I go, people chase me.", "I just want to be left alone..."))),
+			// (0.90) ILEX FOREST's man who shakes the trees: his HEADBUTT, and it works on them now.
+			Map.entry("ilex_forest_headbutt_man", new Gift(List.of("Hm? What am I doing? I'm knocking on trees, to see who's home.", "You'd be surprised who lives up there. Here, one of yours can learn it."),
+					"tm_headbutt", List.of("Walk up to a tree and give it a good HEADBUTT.", "If nobody comes down, try the next one along."))),
 			Map.entry("route30_berry_house_pokefan_m", new Gift(List.of("You know, POKéMON eat BERRIES.", "Well, my POKéMON got healthier by eating a BERRY.",
 					"Here. I'll share one with you!"), "berry", List.of("Check trees for BERRIES. They just drop right off."))),
 			Map.entry("mr_pokemons_house_mr_pokemon", new Gift(List.of("Hello, hello! You must be {player}.", "PROF. ELM said that you would visit.",

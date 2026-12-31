@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/jog_rock","jog_rock":"retromon:block/interior/jog_rock"},"elements":[{"from":[14.439,16,0.0],"to":[16.0,16,6.473],"faces":{"down":{"uv":[0,0,16,16],"texture":"#jog_rock","tintindex":144064064}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/jcg_stone","jcg_stone":"retromon:block/interior/jcg_stone"},"elements":[{"from":[0.0,16,15.2],"to":[16.0,16,16.0],"faces":{"down":{"uv":[0,0,16,16],"texture":"#jcg_stone","tintindex":144064064}}}]}

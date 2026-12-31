@@ -33,6 +33,9 @@ public final class MonTag {
 		t.putInt("fr", m.friendship);
 		t.putInt("steps", m.steps);
 		if (m.picked) t.putBoolean("pk", true);
+		// (0.90) What it's holding; and, shown in another's shape, its own most HP.
+		if (m.held != null) t.putString("held", m.held);
+		if (m.shownMax > 0) t.putInt("mx", m.shownMax);
 		return t;
 	}
 
@@ -74,6 +77,9 @@ public final class MonTag {
 				m.pp.add(com.insidethecube.retromon.engine.Move.get(id).pp());
 			}
 		}
+		String held = t.getStringOr("held", "");
+		m.held = com.insidethecube.retromon.engine.Item.find(held) == null ? null : held;
+		m.shownMax = t.getIntOr("mx", 0);
 		m.hp = Math.max(0, Math.min(m.maxHp(), t.getIntOr("hp", m.maxHp())));
 		m.friendship = t.getIntOr("fr", 70);
 		m.steps = t.getIntOr("steps", 0);

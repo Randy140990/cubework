@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/jf_ecruteak","jf_ecruteak":"retromon:block/interior/jf_ecruteak"},"elements":[{"from":[0.0,0,0.0],"to":[16.0,0,16.0],"faces":{"up":{"uv":[8.0,6.0,9.0,7.0],"texture":"#jf_ecruteak"}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/aj_wax","aj_wax":"retromon:block/interior/aj_wax"},"elements":[{"from":[4.16,16,0.0],"to":[8.64,16,0.64],"faces":{"down":{"uv":[0,0,16,16],"texture":"#aj_wax","tintindex":144064064}}}]}

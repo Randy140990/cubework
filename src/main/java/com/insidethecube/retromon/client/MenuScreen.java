@@ -26,7 +26,7 @@ import net.minecraft.nbt.CompoundTag;
  */
 public class MenuScreen extends DeviceScreen {
 	private enum View {
-		MENU, PARTY, PARTY_ACTION, SUMMARY, BAG, BAG_ACTION, USE_ON, CARD, SAVE, SAVING, WAIT, OPTION, MESSAGE
+		MENU, PARTY, PARTY_ACTION, SUMMARY, BAG, BAG_ACTION, TOSS, USE_ON, CARD, SAVE, SAVING, WAIT, OPTION, MESSAGE
 	}
 
 	/** Which OPTION row the keys change: 0 text speed, 1 music, 2 the Pokédex voice, 3 nights, 4 wild Pokémon, 5 walking with you, 6 the POKéMON LOOK. */
@@ -83,7 +83,7 @@ public class MenuScreen extends DeviceScreen {
 	/** Lines from the game (an item's effect) shown here, then back to where you were. */
 	public void message(List<String> lines) {
 		message = new TextBox(lines);
-		if (view != View.MESSAGE) afterMessage = view == View.USE_ON || view == View.BAG_ACTION ? View.BAG : view;
+		if (view != View.MESSAGE) afterMessage = view == View.USE_ON || view == View.BAG_ACTION || view == View.TOSS ? View.BAG : view;
 		view = View.MESSAGE;
 	}
 
@@ -185,7 +185,27 @@ public class MenuScreen extends DeviceScreen {
 		view = View.PARTY_ACTION;
 	}
 
+	/** What you can do with one of your team (TAKE ITEM when it's holding something). */
+	private List<String> partyActions() {
+		PlayerData d = ClientState.data;
+		boolean holds = partyAt < d.party.size() && d.party.get(partyAt).held != null;
+		return holds ? List.of("SUMMARY", "SWITCH", "FOLLOW ME", "TAKE ITEM", "CANCEL") : List.of("SUMMARY", "SWITCH", "FOLLOW ME", "CANCEL");
+	}
+
+	/** (0.90) Something from the BAG for one of your team to hold, or ("") what it's holding back. */
+	private void hold(String item, int on) {
+		CompoundTag t = new CompoundTag();
+		t.putString("item", item);
+		t.putInt("i", on);
+		ClientPlayNetworking.send(new Net.Act("hold", t));
+		view = item.isEmpty() ? View.PARTY : View.BAG;
+	}
+
 	private void partyAction(int a) {
+		if (a == 3 && partyActions().size() == 5) {
+			hold("", partyAt);
+			return;
+		}
 		switch (a) {
 			case 0 -> view = View.SUMMARY;
 			case 1 -> {
@@ -217,14 +237,67 @@ public class MenuScreen extends DeviceScreen {
 		view = View.BAG_ACTION;
 	}
 
-	private void bagAction(int a) {
+	/** Giving something to be held (not using it), on "which POKéMON?"; and how many to throw away, being asked. */
+	private boolean giving;
+	private Choice tossing;
+
+	/** (0.90) What you can do with what you're on in the BAG, as the UI Viewer has it. */
+	private List<String> bagActions() {
 		List<String> l = pocketItems();
-		if (bagAt >= l.size() || a == 1) {
+		Item it = bagAt < l.size() ? Item.find(l.get(bagAt)) : null;
+		if (it == null) return List.of("CANCEL");
+		if (it.keyItem()) return List.of("USE", it.id().equals(ClientState.data.registered) ? "UNREGISTER" : "REGISTER", "CANCEL");
+		if (it.teaches()) return it.hm() ? List.of("USE", "CANCEL") : List.of("USE", "TOSS", "CANCEL");
+		return List.of("USE", "GIVE", "TOSS", "CANCEL");
+	}
+
+	private void bagAction(int a) {
+		List<String> l = pocketItems(), acts = bagActions();
+		String act = a >= 0 && a < acts.size() ? acts.get(a) : "CANCEL";
+		if (bagAt >= l.size() || act.equals("CANCEL")) {
 			view = View.BAG;
 			return;
 		}
 		Item it = Item.find(l.get(bagAt));
 		if (it == null) return;
+		giving = false;
+		switch (act) {
+			case "GIVE" -> {
+				if (ClientState.data.party.isEmpty()) say(View.BAG, "You don't have any POKéMON to give it to.");
+				else {
+					giving = true;
+					partyAt = 0;
+					view = View.USE_ON;
+				}
+				return;
+			}
+			case "TOSS" -> {
+				int n = ClientState.data.count(it.id());
+				tossing = new Choice(n > 1 ? List.of("ONE", "ALL " + n, "NONE") : List.of("YES", "NO"));
+				tossing.at = tossing.options.size() - 1;
+				view = View.TOSS;
+				return;
+			}
+			case "REGISTER", "UNREGISTER" -> {
+				CompoundTag t = new CompoundTag();
+				t.putString("item", it.id());
+				ClientPlayNetworking.send(new Net.Act("register", t));
+				view = View.BAG;
+				return;
+			}
+			default -> {
+			}
+		}
+		// (0.90) A rod: put the menu away, and out goes the line.
+		if (it.id().endsWith("_rod")) {
+			String rod = it.id();
+			onClose();
+			CompoundTag t = new CompoundTag();
+			t.putString("item", rod);
+			t.putInt("i", -1);
+			ClientPlayNetworking.send(new Net.Act("use", t));
+			return;
+		}
 		if (it.onPokemon()) {
 			if (ClientState.data.party.isEmpty()) say(View.BAG, "You don't have any POKéMON to use it on.");
 			else {
@@ -242,7 +315,24 @@ public class MenuScreen extends DeviceScreen {
 		else say(View.BAG, "OAK: " + name() + "! This isn't the time to use that!");
 	}
 
+	/** (0.90) How many to throw away: one, all of them, or none after all. */
+	private void toss(int a) {
+		List<String> l = pocketItems();
+		view = View.BAG;
+		if (bagAt >= l.size() || a >= tossing.options.size() - 1) return;
+		CompoundTag t = new CompoundTag();
+		t.putString("item", l.get(bagAt));
+		t.putInt("n", a == 0 ? 1 : ClientState.data.count(l.get(bagAt)));
+		ClientPlayNetworking.send(new Net.Act("toss", t));
+		bagAt = Math.max(0, Math.min(bagAt, l.size() - 1));
+	}
+
 	private void use(String item, int on) {
+		if (giving) {
+			giving = false;
+			hold(item, on);
+			return;
+		}
 		CompoundTag t = new CompoundTag();
 		t.putString("item", item);
 		t.putInt("i", on);
@@ -301,8 +391,9 @@ public class MenuScreen extends DeviceScreen {
 				} else if (Ui.isB(e)) back();
 			}
 			case PARTY_ACTION -> {
-				if (Ui.isUp(e)) actionAt = Math.floorMod(actionAt - 1, 4);
-				else if (Ui.isDown(e)) actionAt = Math.floorMod(actionAt + 1, 4);
+				int n = partyActions().size();
+				if (Ui.isUp(e)) actionAt = Math.floorMod(actionAt - 1, n);
+				else if (Ui.isDown(e)) actionAt = Math.floorMod(actionAt + 1, n);
 				else if (Ui.isA(e)) partyAction(actionAt);
 				else if (Ui.isB(e)) view = View.PARTY;
 			}
@@ -335,9 +426,16 @@ public class MenuScreen extends DeviceScreen {
 				else if (Ui.isB(e)) view = View.MENU;
 			}
 			case BAG_ACTION -> {
-				if (Ui.isUp(e) || Ui.isDown(e)) actionAt ^= 1;
+				int n = bagActions().size();
+				if (Ui.isUp(e)) actionAt = Math.floorMod(actionAt - 1, n);
+				else if (Ui.isDown(e)) actionAt = Math.floorMod(actionAt + 1, n);
 				else if (Ui.isA(e)) bagAction(actionAt);
 				else if (Ui.isB(e)) view = View.BAG;
+			}
+			case TOSS -> {
+				if (tossing.key(e)) return true;
+				if (Ui.isB(e)) view = View.BAG;
+				else if (Ui.isA(e)) toss(tossing.at);
 			}
 			case CARD -> {
 				if ((e.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_TAB || Ui.isLeft(e) || Ui.isRight(e)) && johtoCase(ClientState.data)) {
@@ -542,7 +640,10 @@ public class MenuScreen extends DeviceScreen {
 				if (swapFrom >= 0) swapFrom = -1;
 				else view = View.MENU;
 			}
-			case USE_ON, BAG_ACTION -> view = View.BAG;
+			case USE_ON, BAG_ACTION, TOSS -> {
+				giving = false;
+				view = View.BAG;
+			}
 			case PARTY_ACTION, SUMMARY -> view = View.PARTY;
 			case MESSAGE -> clickAnywhere();
 			default -> view = View.MENU;
@@ -565,25 +666,32 @@ public class MenuScreen extends DeviceScreen {
 				drawParty(g, d);
 				// Moving one, or using an item: a word at the top right (the cards fill the rest).
 				if (view == View.USE_ON || swapFrom >= 0) {
-					String hint = view == View.USE_ON ? "Use on which POKéMON?" : "Move to where?";
+					String hint = view == View.USE_ON ? giving ? "Give it to which POKéMON?" : "Use on which POKéMON?" : "Move to where?";
 					float hw = V.width(hint, 19, true) + 44;
 					V.panel(g, V.W - 30 - hw, 30, hw, 46, 23, true);
 					V.text(g, hint, V.W - 30 - hw + 22, 41, 19, V.TEXT, true);
 				}
 				if (view == View.PARTY_ACTION) {
-					Choice c = new Choice(List.of("SUMMARY", "SWITCH", "FOLLOW ME", "CANCEL"));
-					c.at = actionAt;
-					vchoice(g, c, 950, V.H - 30 - V.choiceHeight(4), 290, this::partyAction);
+					Choice c = new Choice(partyActions());
+					c.at = Math.min(actionAt, c.options.size() - 1);
+					vchoice(g, c, 950, V.H - 30 - V.choiceHeight(c.options.size()), 290, this::partyAction);
 					V.hints(g, "A", "Choose", "B", "Back");
 					actionAt = c.at;
 				}
 			}
 			case SUMMARY -> drawSummary(g, d);
-			case BAG, BAG_ACTION -> {
+			case BAG, BAG_ACTION, TOSS -> {
 				drawBag(g, d);
+				if (view == View.TOSS) {
+					List<String> l = pocketItems();
+					Item it = bagAt < l.size() ? Item.find(l.get(bagAt)) : null;
+					TextBox.still(it == null ? "" : tossing.options.size() == 2 ? "Throw away the " + it.name() + "?" : "Throw away how many " + it.name() + "s?").renderV(g, font, 140, 26, 1000, ticks, partial, false);
+					vchoice(g, tossing, V.W - 140 - 300, V.H - 26 - 150 - V.choiceHeight(tossing.options.size()), 300, this::toss);
+					V.hints(g, "A", "Choose", "B", "Back");
+				}
 				if (view == View.BAG_ACTION) {
-					Choice c = new Choice(List.of("USE", "CANCEL"));
-					c.at = actionAt;
+					Choice c = new Choice(bagActions());
+					c.at = Math.min(actionAt, c.options.size() - 1);
 					vchoice(g, c, 940, 300, 260, this::bagAction);
 					V.hints(g, "A", "Choose", "B", "Back");
 					actionAt = c.at;
@@ -855,10 +963,18 @@ public class MenuScreen extends DeviceScreen {
 				float bob = -1.5F + 1.5F * (float) Math.cos(secs * Math.PI * 2 / (2.4F + i * 0.3F));
 				V.img(g, Look.portrait(mon.species.id()), x + 8 + 5, y + 4 + 5 + bob, 160, 160, 128, 128, fnt ? 0x99FFFFFF : 0xFFFFFFFF);
 			}
+			// (0.90) What it's holding, by its feet.
+			if (mon.item() != null) {
+				V.shadow(g, x + 14, y + 124, 44, 44, 22, 0.6F);
+				V.ellipse(g, x + 36, y + 146, 22, 22, 0xFFFFFFFF);
+				V.icon(g, V.itemIcon(mon.item().name()), x + 21, y + 131, 30);
+			}
 			float tx = x + 4 + 168, ty = y + 4 + 14 + 6;
-			V.title(g, mon.name(), tx, V.capsTop(ty + 14, 25), 25, V.INK);
 			String gm = mon.genderMark();
-			if (gm != null && !gm.isEmpty()) V.text(g, gm, tx + V.titleWidth(mon.name(), 25) + 6, V.capsTop(ty + 14, 22), 22, gm.contains("\u2640") ? 0xFFFF8FB1 : 0xFF7FB8FF, true);
+			// ((0.90) A long name drawn a little smaller, so its mark stays on the card: TEMPESTLAMA's was half off it.)
+			float nameRoom = x + cw - 14 - tx - (gm == null || gm.isEmpty() ? 0 : 6 + V.width(gm, 22, true)), nameSize = 25 * Math.min(1, nameRoom / Math.max(1, V.titleWidth(mon.name(), 25)));
+			V.title(g, mon.name(), tx, V.capsTop(ty + 14, nameSize), nameSize, V.INK);
+			if (gm != null && !gm.isEmpty()) V.text(g, gm, tx + V.titleWidth(mon.name(), nameSize) + 6, V.capsTop(ty + 14, 22), 22, gm.contains("\u2640") ? 0xFFFF8FB1 : 0xFF7FB8FF, true);
 			V.text(g, "Lv. " + mon.level, tx, V.capsTop(ty + 28 + 8 + 15, 20), 20, V.INK, true);
 			float cx = tx, chy = ty + 28 + 8 + 30 + 8;
 			cx += V.type(g, mon.species.type1().label, tc, cx, chy, 0, 13.5F) + 6;
@@ -979,7 +1095,7 @@ public class MenuScreen extends DeviceScreen {
 			int seed = Math.abs((sp.id().hashCode() * 31) ^ (mon.dvAtk * 17 + mon.dvDef * 5 + mon.dvSpe));
 			String[][] rows = {{"ID No.", String.format("%05d", Math.abs(name().hashCode()) % 100000)}, {"Nature", NATURES[seed % NATURES.length]},
 					{"Met", d.place.isEmpty() ? "KANTO" : d.place.toUpperCase().replace('_', ' ')}, {"Level met", String.valueOf(Math.max(2, mon.level - 3))},
-					{"Likes", LIKES[(seed / 7) % LIKES.length]}};
+					{"Likes", LIKES[(seed / 7) % LIKES.length]}, {"Holding", mon.item() == null ? "Nothing" : mon.item().name()}};
 			float yy = ry + 45 + 8 + 10;
 			for (String[] r : rows) {
 				Component lab = V.titleComp(Lang.t(r[0]) + ": ");

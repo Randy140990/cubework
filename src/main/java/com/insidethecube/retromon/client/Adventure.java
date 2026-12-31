@@ -24,7 +24,7 @@ public final class Adventure {
 
 	public static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Retromon.id("retromon"));
 	/** A is the jump key (Space), so it follows your controls. START opens the menu; SPEED speeds the game up. */
-	public static KeyMapping START, SPEED, TOGGLE;
+	public static KeyMapping START, SPEED, TOGGLE, REGISTERED;
 
 	/** On in a Retromon save (the game says so), or switched on with the key to try it in any world. */
 	private static boolean on;
@@ -41,6 +41,7 @@ public final class Adventure {
 
 	/** (0.50) The time of day the sky's drawn at: the real one, or Lavender's night as you come to it. */
 	public static long shownDay(long real) {
+		if (BattleScene.inCave()) return nightOver(real, 1);
 		float k = lavender;
 		return k > 0.001F ? nightOver(real, k) : real;
 	}
@@ -76,8 +77,8 @@ public final class Adventure {
 	public static double followX, followZ;
 	/** (0.90) Your feet are taking you up (or down) a flight of stairs: at a walk, whatever the game's speed. */
 	public static boolean climbing;
-	/** (0.90) The stairs beside where you've just come in (x0, x1, z0, z1), till you let go of the keys you came in with; or null. */
-	public static double[] backOff;
+	/** (0.90) The stairs beside where you've just come in (each x0, x1, z0, z1), till you let go of the keys you came in with; or null. */
+	public static double[][] backOff;
 	/** The game's speed (1, 2 or 3 times). */
 	public static int speed = 1;
 	private static CameraType before;
@@ -113,6 +114,8 @@ public final class Adventure {
 		START = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.retromon.menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_E, CATEGORY));
 		// TAB, not R: shader packs reload on R. (A new name, so the old R setting isn't carried over.)
 		SPEED = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.retromon.fast", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_TAB, CATEGORY));
+		// (0.90) The KEY ITEM you've registered (BAG, KEY ITEMS, REGISTER).
+		REGISTERED = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.retromon.registered", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, CATEGORY));
 		TOGGLE = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.retromon.toggle", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F7, CATEGORY));
 	}
 
@@ -170,6 +173,7 @@ public final class Adventure {
 			while (mc.options.keyJump.consumeClick()) talk(mc);
 			// START: you take your Pokédex out, and the menu comes up on it.
 			while (START.consumeClick()) Device.open(MenuScreen::new);
+			while (REGISTERED.consumeClick()) if (frozen <= 0 && followTicks <= 0 && !BattleScene.active()) registered(mc);
 		} else if (mc.screen == null) {
 			while (mc.options.keyJump.consumeClick()) {
 			}
@@ -196,7 +200,7 @@ public final class Adventure {
 		for (KeyMapping m : mc.options.keyMappings)
 			if (m.getName().startsWith("key.lightlens") && m.matches(e)) return false;
 		var o = mc.options;
-		for (KeyMapping m : new KeyMapping[] {o.keyUp, o.keyDown, o.keyLeft, o.keyRight, o.keyJump, o.keyShift, o.keySprint, START, SPEED, TOGGLE, o.keyScreenshot,
+		for (KeyMapping m : new KeyMapping[] {o.keyUp, o.keyDown, o.keyLeft, o.keyRight, o.keyJump, o.keyShift, o.keySprint, START, SPEED, REGISTERED, TOGGLE, o.keyScreenshot,
 				o.keyFullscreen})
 			if (m != null && m.matches(e)) return false;
 		// The arrow keys walk too.
@@ -247,7 +251,16 @@ public final class Adventure {
 		// Inside a building the camera holds still on the whole room (as the Interior Viewer shows it), not on you.
 		com.insidethecube.retromon.game.Interiors.Room room = com.insidethecube.retromon.game.Interiors.roomOf(e);
 		// (A big one, the forest, you walk about in: the camera follows you there, as outside.)
+		com.insidethecube.retromon.game.Interiors.Room wide = room != null && room.big() && room.schem() == null ? room : null;
 		if (room != null && room.big()) room = null;
+		// (0.90) A big building's floor (SILPH CO.'s, the RADIO TOWER's): it follows you, held in from the walls, so half the
+		// screen isn't the black outside them.
+		if (wide != null) {
+			double f = distance / 30, vis = 2 * distance * Math.tan(Math.toRadians(FOV / 2)) * (16 / 9.0) * 0.92;
+			double lx = wide.w() <= vis - 1 ? wide.w() / 2 : Math.max(vis / 2 - 1.5, Math.min(wide.w() - vis / 2 + 1.5, p.x - wide.ox()));
+			double zn = 11 * f, zs = wide.d() - 6.4 * f, lz = zn > zs ? (zn + zs) / 2 : Math.max(zn, Math.min(zs, p.z - wide.oz()));
+			follow = new Vec3(wide.ox() + lx, smoothY + 0.9, wide.oz() + lz);
+		}
 		// Inside, closer in than the whole room (as the Interior Viewer's game camera): seven tenths as far back (15 at
 		// least), following you up and down the room, and across it when it's wider than the view, held in from the
 		// walls so the room fills the screen.
@@ -488,6 +501,24 @@ public final class Adventure {
 		return false;
 	}
 
+	/** (0.90) The KEY ITEM you've registered: used, as from the BAG. */
+	private static void registered(Minecraft mc) {
+		String id = ClientState.data == null ? "" : ClientState.data.registered;
+		if (id.isEmpty() || ClientState.data.count(id) <= 0) {
+			mc.setScreen(new DialogueScreen(java.util.List.of("Nothing's registered to this key. It's done in the BAG: a KEY ITEM, then REGISTER."), "sign", -1, new CompoundTag()));
+			return;
+		}
+		Sounds.press();
+		if (id.equals("town_map")) {
+			mc.setScreen(new TownMapScreen(null));
+			return;
+		}
+		CompoundTag t = new CompoundTag();
+		t.putString("item", id);
+		t.putInt("i", -1);
+		ClientPlayNetworking.send(new Net.Act("use", t));
+	}
+
 	/** A: read the sign in front of you (its words), a shelf standing in for one (the place's sign) or a mailbox. */
 	private static void readSign(Minecraft mc) {
 		Vec3 look = Vec3.directionFromRotation(0, mc.player.getYRot());
@@ -558,6 +589,15 @@ public final class Adventure {
 		t.putDouble("hx", mc.player.getX() + look.x * 1.2);
 		t.putDouble("hy", mc.player.getY());
 		t.putDouble("hz", mc.player.getZ() + look.z * 1.2);
+		// ((0.90) Or a tree's trunk, to HEADBUTT: the server knows whether there's any use.)
+		for (double d = 0.4; d <= 1.7 && !t.contains("lx"); d += 0.3) for (int dy = 0; dy <= 1; dy++) {
+			net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(mc.player.getX() + look.x * d, mc.player.getY() + dy + 0.2, mc.player.getZ() + look.z * d);
+			if (!mc.level.getBlockState(at).is(net.minecraft.tags.BlockTags.LOGS)) continue;
+			t.putInt("lx", at.getX());
+			t.putInt("ly", at.getY());
+			t.putInt("lz", at.getZ());
+			break;
+		}
 		ClientPlayNetworking.send(new Net.Act("read", t));
 	}
 

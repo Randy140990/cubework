@@ -105,6 +105,10 @@ public class BattleScreen extends GameScreen {
 		newCatch = caughtSpecies != null && !ClientState.data.caught.contains(caughtSpecies);
 	}
 
+	/** (0.90) Why each of its moves can't be picked now ("" when it can); and picking who BATON PASS goes to. */
+	private final List<String> bars = new ArrayList<>();
+	private boolean passing;
+
 	/** A turn from the game: what happened, and where things stand. */
 	public void feed(CompoundTag t) {
 		mine = MonTag.loadAll(t.getListOrEmpty("mine"));
@@ -116,6 +120,9 @@ public class BattleScreen extends GameScreen {
 		kind = t.getStringOr("kind", "WILD");
 		locked = t.getBooleanOr("locked", false);
 		canRun = t.getBooleanOr("canRun", true);
+		bars.clear();
+		for (Tag b : t.getListOrEmpty("bars")) b.asString().ifPresent(bars::add);
+		passing = t.getBooleanOr("passing", false);
 		String r = t.getStringOr("result", "");
 		if (!r.isEmpty()) {
 			result = r;
@@ -435,6 +442,23 @@ public class BattleScreen extends GameScreen {
 				BattleScene.stat(e.side() == 1 ? 1 : 0, e.a() > 0);
 				wait = 8;
 			}
+			case FORM -> {
+				// (0.90) TRANSFORM: a puff, and it's whoever it's looking at (its name stays its own).
+				Side sd = side(e.side());
+				if (e.text() != null && Species.ALL.containsKey(e.text())) {
+					sd.species = e.text();
+					if (d != null) {
+						d.species = e.text();
+						d.size = d.sizeOld = 0.55F;
+						d.sizeTarget = 1;
+						d.flash = 14;
+					}
+					BattleScene.puff(e.side());
+					Sounds.poof();
+					mood(e.side(), true);
+				}
+				wait = 24;
+			}
 			case MONEY -> {
 				// Counting on from what it showed last (a prize, then Pay Day's coins on top).
 				moneyFrom = moneyAt >= 0 ? moneyTo : e.b() - e.a();
@@ -649,6 +673,7 @@ public class BattleScreen extends GameScreen {
 		}
 		if (i >= m.moves.size()) return;
 		if (m.pp.get(i) <= 0) notice("No PP left for this move!", Mode.FIGHT);
+		else if (i < bars.size() && !bars.get(i).isEmpty()) notice(bars.get(i), Mode.FIGHT);
 		else send("MOVE", i, null);
 	}
 
@@ -660,7 +685,7 @@ public class BattleScreen extends GameScreen {
 			return;
 		}
 		if (m.fainted()) notice("There's no will to fight!", Mode.PARTY);
-		else if (i == active && !forced) notice(m.name() + " is already out!", Mode.PARTY);
+		else if (i == active && (!forced || passing)) notice(m.name() + " is already out!", Mode.PARTY);
 		else send("SWITCH", i, null);
 	}
 

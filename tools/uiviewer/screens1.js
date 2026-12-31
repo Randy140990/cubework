@@ -172,19 +172,19 @@ const OPTS = [
   ["NIGHTS", "nights", ["DARK", "SOFT", "BRIGHT"], "How dark nights get outside."],
   ["WILD POKéMON", "wild", ["HIDDEN", "SEEN"], "Whether wild POKéMON show in the grass, or jump out at you."],
   ["BATTLE EFFECTS", "effects", ["ON", "OFF"], "Whether moves play their animations in battle."],
-  ["BATTLE STYLE", "style", ["SWITCH", "SET"], "SWITCH asks if you want to change POKéMON when a trainer's sends out the next one."],
+  ["BATTLE STYLE", "style", ["SWITCH", "SET"], "SWITCH asks if you want to change POKéMON before a trainer sends out their next one. SET doesn't ask."],
   ["WALK WITH YOU", "follower", ["OFF", "ON"], "Whether your partner walks with you."],
   ["POKéMON LOOK", "look", ["COBBLEMON", "RETROMON"], "COBBLEMON shows the POKéMON as Cobblemon draws them; RETROMON shows our own creatures."],
   ["SHADERS", "shaders", ["OFF", "RETROMON"], "RETROMON is our own light: the sun moves with the day, soft shadows, swaying grass, blue nights and glowing lamps. OFF is Minecraft's own."],
   ["DAY AND NIGHT", "cycle", ["ON", "OFF"], "ON lets the day go by, morning to night. OFF holds it at half past ten in the morning (the day count waits too)."],
-  ["BATTLES", "battles", ["ON", "OFF"], "OFF: no wild POKéMON jump out and trainers let you by, to look round quickly. Your rival's and TEAM ROCKET's battles still happen."],
+  ["BATTLES", "battles", ["ON", "OFF"], "OFF: no wild POKéMON jump out and trainers let you by, to look round quickly. The story's battles still happen."],
   ["FAST TRAVEL", "travel", ["OFF", "ON"], "ON: the TOWN MAP takes you anywhere. A on any place goes there, or right-click any spot on the map."],
   ["PHOTO MODE", "photo", ["OFF", "ON"], "ON: the camera leaves you, for high shots of the map (F6 too). WASD move, SPACE/CTRL up and down, Q/E turn, R/F tilt, the wheel zooms, Z/X the lens, P takes a 2K picture."],
 ];
 // (0.72) OPTION's admin pages, as the mod's: each opens its own screen.
 const OPT_PAGES = [
-  ["PARTY PICKER", null, null, "For videos: your party as it would be at any point in KANTO (after BROCK, after MISTY...), or your own pick. Your own party is kept aside. In game only.", "party-picker"],
-  ["EVENT PICKER", null, null, "For videos: go to any step of KANTO's story, just before it or into it, with the badges, items and a party for that point. Your own game is kept aside. In game only.", "event-picker"],
+  ["PARTY PICKER", null, null, "For videos: a party from any point in KANTO or JOHTO (after BROCK, after FALKNER...), or your own pick. Your own party is kept aside. In game only.", "party-picker"],
+  ["EVENT PICKER", null, null, "For videos: go to any step of KANTO's or JOHTO's story, just before it or into it, with the badges, items and a party for that point. Your own game is kept aside. In game only.", "event-picker"],
   ["PLACER", null, null, "Put FireRed's trainers, people, items, hidden items and boulders down where they go on the map: stand on the spot, face its way, place it. For whoever runs the game.", "placer"],
 ];
 screen("options", "Start", "Options", {

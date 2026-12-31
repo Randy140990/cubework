@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/jds_crate","jds_crate":"retromon:block/interior/jds_crate"},"elements":[{"from":[0.0,0,3.068],"to":[3.064,0,16.0],"faces":{"up":{"uv":[0,0,16,16],"texture":"#jds_crate","tintindex":144064064}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/jds_crate","jds_crate":"retromon:block/interior/jds_crate"},"elements":[{"from":[12.936,0,3.068],"to":[16.0,0,16.0],"faces":{"up":{"uv":[0,0,16,16],"texture":"#jds_crate","tintindex":144064064}}}]}

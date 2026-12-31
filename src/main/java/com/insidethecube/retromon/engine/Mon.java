@@ -37,6 +37,19 @@ public class Mon {
 	public int steps;
 	/** One of the PARTY PICKER's (for videos): let go when you put your own party back. */
 	public boolean picked;
+	/** (0.90) The item it's holding (its id), or null. */
+	public String held;
+	/** (0.90) The most HP it has while it's taken another's shape (TRANSFORM keeps its own), or 0: worked out as ever. */
+	public int shownMax;
+
+	public Item item() {
+		return held == null ? null : Item.find(held);
+	}
+
+	/** Whether it's holding this. */
+	public boolean holds(String id) {
+		return id.equals(held);
+	}
 
 	public Mon(Species species, int level, Random rng) {
 		this.species = species;
@@ -88,6 +101,8 @@ public class Mon {
 
 	/** What it would evolve into now, by the way given ("level", "item" with the item, or "trade"), or null. */
 	public Species evolution(String trigger, String item, boolean day) {
+		// (0.90) Holding an EVERSTONE: it stays as it is.
+		if (trigger.equals("level") && holds("everstone")) return null;
 		for (Species.Evolution e : species.evolutions()) {
 			Species into = Species.ALL.get(e.into());
 			if (into == null) continue;
@@ -147,6 +162,7 @@ public class Mon {
 	}
 
 	public int maxHp() {
+		if (shownMax > 0) return shownMax;
 		return ((species.hp() + dvHp()) * 2 + expTerm(statExp[0])) * level / 100 + level + 10;
 	}
 

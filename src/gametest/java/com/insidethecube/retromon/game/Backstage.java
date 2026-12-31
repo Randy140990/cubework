@@ -20,6 +20,9 @@ import net.minecraft.world.phys.Vec3;
 public final class Backstage {
 	private Backstage() {}
 
+	/** The ECHO's battle (MT. SILVER). */
+	public static final String ECHO = Tale.ECHO;
+
 	/** One way out of a room to try: from where, holding which way (n, s, e, w), and where it should end up (and at what spot of it). */
 	public record Way(String room, int index, String kind, double x, double y, double z, char hold, String to, String door, boolean flight, double tx, double tz, String asks, String needs) {
 		public String name() {
@@ -199,16 +202,18 @@ public final class Backstage {
 		return l.noCollision(box) && !l.noCollision(new net.minecraft.world.phys.AABB(x - 0.3, y - 0.6, z - 0.3, x + 0.3, y - 0.02, z + 0.3));
 	}
 
-	/** The floor nearest a height at a spot of a room, or NaN. */
+	/** The floor nearest a height at a spot of a room, or NaN (in a room of our own, never the one under its floor). */
 	private static double floor(ServerLevel l, Interiors.Room r, double x, double near, double z) {
-		for (double d = 0; d <= 3.01; d += 0.0625) for (int s = -1; s <= 1; s += 2) {
+		boolean cave = r.schem() != null;
+		for (double d = 0; d <= (cave ? 30.01 : 1.13); d += 0.0625) for (int s = -1; s <= 1; s += 2) {
 			double y = near + s * d;
+			if (y < -6.5) continue;
 			if (free(l, r.ox() + x, r.oy() + y, r.oz() + z)) return y;
 		}
 		return Double.NaN;
 	}
 
-	/** Every way out of a room there is somewhere to stand in front of. */
+	/** Every way out of a room there is somewhere to stand in front of: a few spots to try each from, the likeliest first. */
 	public static List<Way> ways(ServerPlayer p, String id, List<String> none) {
 		List<Way> out = new ArrayList<>();
 		Interiors.Room r = Interiors.room(id);
@@ -217,40 +222,60 @@ public final class Backstage {
 		int i = -1;
 		for (Interiors.Warp w : r.warps()) {
 			i++;
-			double cx = (w.x0() + w.x1()) / 2, cz = (w.z0() + w.z1()) / 2, near = Double.isNaN(w.by()) ? 0 : w.by();
+			double x1 = w.x1() > 900 ? w.kind().equals("east") ? w.x0() + 1 : w.x0() + 2 : w.x1(), x0 = w.x0() < -900 ? w.x1() - 1 : w.x0();
+			double z1 = w.z1() > 900 ? w.z0() + 1 : w.z1(), z0 = w.z0() < -900 ? w.z1() - 1 : w.z0();
+			double cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, near = Double.isNaN(w.by()) ? 0 : w.by();
+			double ox = Math.min(0.9, (x1 - x0) / 2 - 0.35), oz = Math.min(0.9, (z1 - z0) / 2 - 0.35);
+			double[] offX = ox > 0.1 ? new double[] {0, -ox, ox} : new double[] {0}, offZ = oz > 0.1 ? new double[] {0, -oz, oz} : new double[] {0};
 			List<Object[]> tries = new ArrayList<>();
+			// (Where its own door puts you down as you come in: from there, straight back out.)
+			Interiors.Door d = w.door() == null ? null : Interiors.DOORS.get(w.door());
+			char back = switch (w.kind()) {
+				case "north", "key_n" -> 'n';
+				case "east", "key_e" -> 'e';
+				case "west", "key_w" -> 'w';
+				default -> 's';
+			};
+			if (d != null && d.in() != null && d.room().equals(id)) tries.add(new Object[] {d.in()[0], d.in()[1], back, d.in().length > 3 ? d.in()[3] : near});
 			if (w.flight()) {
-				tries.add(new Object[] {w.start() - w.dir() * 1.6, cz, w.dir() > 0 ? 'e' : 'w'});
-				tries.add(new Object[] {w.start() - w.dir() * 1.0, cz, w.dir() > 0 ? 'e' : 'w'});
+				char on = w.dir() > 0 ? 'e' : 'w';
+				for (double g : new double[] {1.6, 1.0, 0.6, 0.45}) for (double o : offZ) tries.add(new Object[] {w.start() - w.dir() * g, cz + o, on});
+				// (Come onto from the side, at its first step: the POKéMON TOWER's.)
+				for (double g : new double[] {1.2, 0.7, 0.4}) {
+					tries.add(new Object[] {w.start() + w.dir() * 0.4, z1 + g, 'n'});
+					tries.add(new Object[] {w.start() + w.dir() * 0.4, z0 - g, 's'});
+				}
 			} else switch (w.kind()) {
 				case "mat", "key_s" -> {
-					tries.add(new Object[] {cx, w.z0() - 1.4, 's'});
-					tries.add(new Object[] {cx, w.z0() - 0.8, 's'});
+					for (double g : new double[] {1.4, 0.8, 0.45}) for (double o : offX) tries.add(new Object[] {cx + o, z0 - g, 's'});
 				}
 				case "north", "key_n" -> {
-					tries.add(new Object[] {cx, w.z1() + 1.4, 'n'});
-					tries.add(new Object[] {cx, w.z1() + 0.8, 'n'});
+					for (double g : new double[] {1.4, 0.8, 0.45}) for (double o : offX) tries.add(new Object[] {cx + o, z1 + g, 'n'});
 				}
-				case "east", "key_e" -> tries.add(new Object[] {w.x0() - 1.4, cz, 'e'});
-				case "west", "key_w" -> tries.add(new Object[] {w.x1() + 1.4, cz, 'w'});
+				case "east", "key_e" -> {
+					for (double g : new double[] {1.4, 0.8, 0.45}) for (double o : offZ) tries.add(new Object[] {x0 - g, cz + o, 'e'});
+				}
+				case "west", "key_w" -> {
+					for (double g : new double[] {1.4, 0.8, 0.45}) for (double o : offZ) tries.add(new Object[] {x1 + g, cz + o, 'w'});
+				}
 				default -> {
-					for (double g : new double[] {1.5, 1.0, 2.2}) {
-						tries.add(new Object[] {cx, w.z1() + g, 'n'});
-						tries.add(new Object[] {cx, w.z0() - g, 's'});
-						tries.add(new Object[] {w.x0() - g, cz, 'e'});
-						tries.add(new Object[] {w.x1() + g, cz, 'w'});
+					for (double g : new double[] {1.5, 1.0, 0.6, 2.2}) {
+						for (double o : offX) tries.add(new Object[] {cx + o, z1 + g, 'n'});
+						for (double o : offX) tries.add(new Object[] {cx + o, z0 - g, 's'});
+						for (double o : offZ) tries.add(new Object[] {x0 - g, cz + o, 'e'});
+						for (double o : offZ) tries.add(new Object[] {x1 + g, cz + o, 'w'});
 					}
 				}
 			}
-			boolean got = false;
+			int got = 0;
 			l.getChunk((int) (r.ox() + cx) >> 4, (int) (r.oz() + cz) >> 4);
 			for (Object[] t : tries) {
-				double x = (Double) t[0], z = (Double) t[1], y = floor(l, r, x, near, z);
+				double x = (Double) t[0], z = (Double) t[1], y = floor(l, r, x, t.length > 3 ? (Double) t[3] : near, z);
 				if (Double.isNaN(y)) continue;
 				out.add(new Way(id, i, w.kind(), x, y, z, (Character) t[2], w.to(), w.door(), w.flight(), w.sx(), w.sz(), w.choice(), w.needs()));
-				got = true;
+				if (++got >= 10) break;
 			}
-			if (!got) none.add(new Way(id, i, w.kind(), cx, 0, cz, '?', w.to(), w.door(), w.flight(), w.sx(), w.sz(), w.choice(), w.needs()).name());
+			if (got == 0) none.add(new Way(id, i, w.kind(), cx, 0, cz, '?', w.to(), w.door(), w.flight(), w.sx(), w.sz(), w.choice(), w.needs()).name());
 		}
 		return out;
 	}
@@ -259,8 +284,18 @@ public final class Backstage {
 		return new ArrayList<>(Interiors.ROOMS.keySet());
 	}
 
-	/** Straight into a room, without the fade, standing here. */
-	public static void put(ServerPlayer p, String room, double x, double y, double z, float yaw) {
+	/** Whether you've been put down inside something (a wall, a bench). */
+	public static boolean wedged(ServerPlayer p) {
+		return !p.level().noCollision(p, p.getBoundingBox().deflate(0.02));
+	}
+
+	/** Straight into a room, without the fade, standing here (and nothing left over from the last way tried). */
+	public static void put(ServerPlayer p, String room, double x, double y, double z, float yaw) throws ReflectiveOperationException {
+		for (String n : new String[] {"PENDING", "PENDING_T"}) {
+			Field f = Interiors.class.getDeclaredField(n);
+			f.setAccessible(true);
+			((Map<?, ?>) f.get(null)).remove(p.getUUID());
+		}
 		Interiors.Room r = Interiors.room(room);
 		Interiors.go(p, r, x, y, z, yaw, false);
 	}
@@ -412,7 +447,8 @@ public final class Backstage {
 			Game.talk(p, n.getId());
 			return true;
 		}
-		return false;
+		// (Their second time round, "..._0b", it's the same somebody standing there.)
+		return key.endsWith("_0b") && talk(p, key.substring(0, key.length() - 1));
 	}
 
 	/** A battle with a trainer by key, where you are. */
@@ -420,6 +456,95 @@ public final class Backstage {
 		Trainers.Trainer t = Tale.trainer(p, key);
 		if (t == null) t = Trainers.get(key);
 		if (t != null) Battles.trainer(p, t);
+	}
+
+	// ---------- (0.90) fishing, surfing, HEADBUTT, what's held ----------
+
+	/** Rooms (block ones: the caves, the forest, the SAFARI ZONE) with something to meet this way. */
+	public static List<String> with(String method) {
+		List<String> out = new ArrayList<>();
+		for (Interiors.Room r : Interiors.ROOMS.values()) {
+			if (r.schem() == null) continue;
+			for (String t : new String[] {"day", "any", "night", "morn"}) {
+				com.insidethecube.retromon.engine.Wild.Table w = com.insidethecube.retromon.engine.Wild.get(r.id(), method, t);
+				if (w != null && w.place().equals(r.id()) && !out.contains(r.id())) out.add(r.id());
+			}
+		}
+		return out;
+	}
+
+	private static final int[][] FOUR = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
+
+	/** Somewhere in the room you're in to stand facing water (or, with logs, a tree's trunk): x, y, z, yaw in the world; or null. */
+	public static double[] facing(ServerPlayer p, boolean logs) {
+		Interiors.Room r = Interiors.roomOf(p);
+		if (r == null) return null;
+		ServerLevel l = (ServerLevel) p.level();
+		List<double[]> found = new ArrayList<>();
+		for (int x = 1; x < r.w() - 1 && found.size() < 400; x++) for (int z = 1; z < r.d() - 1; z++) {
+			double y = floor(l, r, x + 0.5, 0, z + 0.5);
+			if (Double.isNaN(y)) continue;
+			for (int[] d : FOUR) {
+				double wx = r.ox() + x + 0.5, wy = r.oy() + y, wz = r.oz() + z + 0.5;
+				BlockPos at = BlockPos.containing(wx + d[0], wy + 0.1, wz + d[1]);
+				boolean good = logs ? l.getBlockState(at).is(net.minecraft.tags.BlockTags.LOGS) && l.getBlockState(at.above()).is(net.minecraft.tags.BlockTags.LOGS)
+						: l.getFluidState(at.below()).is(net.minecraft.tags.FluidTags.WATER) && l.getBlockState(at).isAir();
+				if (good) found.add(new double[] {wx, wy, wz, Math.toDegrees(Math.atan2(-d[0], d[1]))});
+			}
+		}
+		return found.isEmpty() ? null : found.get(found.size() / 2);
+	}
+
+	public static void stand(ServerPlayer p, double[] at) {
+		p.teleportTo((ServerLevel) p.level(), at[0], at[1], at[2], java.util.Set.of(), (float) at[3], 10F, true);
+		p.setDeltaMovement(Vec3.ZERO);
+	}
+
+	public static void cast(ServerPlayer p, String rod) {
+		Angling.cast(p, rod);
+	}
+
+	public static void teach(ServerPlayer p, int slot, String... moves) {
+		Mon m = Game.data(p).party.get(slot);
+		m.moves.clear();
+		m.pp.clear();
+		for (String v : moves) {
+			m.moves.add(v);
+			m.pp.add(com.insidethecube.retromon.engine.Move.get(v).pp());
+		}
+		m.heal();
+		Game.sync(p);
+	}
+
+	public static void surf(ServerPlayer p) {
+		Surf.start(p, true);
+	}
+
+	public static boolean surfing(ServerPlayer p) {
+		return Surf.on(p);
+	}
+
+	public static void give(ServerPlayer p, String item, int n) {
+		Game.data(p).give(item, n);
+		Game.sync(p);
+	}
+
+	public static int count(ServerPlayer p, String item) {
+		return Game.data(p).count(item);
+	}
+
+	public static String holding(ServerPlayer p, int slot) {
+		return String.valueOf(Game.data(p).party.get(slot).held);
+	}
+
+	public static String registered(ServerPlayer p) {
+		return Game.data(p).registered;
+	}
+
+	/** Who's on the other side, and what it's holding. */
+	public static String foe(ServerPlayer p) throws ReflectiveOperationException {
+		Battle b = battle(p);
+		return b == null ? null : b.them().species.id() + " " + b.them().level + (b.them().held == null ? "" : " holding " + b.them().held);
 	}
 
 	public static UUID id(ServerPlayer p) {

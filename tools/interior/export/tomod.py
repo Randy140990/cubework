@@ -966,6 +966,8 @@ def main():
     # (0.63) Each battle hall's rooms (by the start of their ids): a battle in any of them is fought in that hall.
     arena_for = {key: serves for key, serves in data.get("arenaFor", {}).items() if key in arenas_out}
     # ((0.67) The shapes once each, and each state's: there are 37 thousand states and only some hundreds of shapes.)
+    from arrivals import fix
+    fix(rooms_out)
     out = {"version": 1, "states": len(state_list), "shapeList": shape_list, "shapeOf": [st[1] for st in state_list], "rooms": rooms_out, "arenas": arenas_out, "arenaFor": arena_for, "doors": DOORS, "start": START}
     json.dump(out, open(os.path.join(res, "retromon/interiors/rooms.json"), "w"), separators=(",", ":"))
     print("textures", len(tex), "models", len(model_list), "shapes", len(shape_list), "states", len(state_list))

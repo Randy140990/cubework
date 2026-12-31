@@ -169,7 +169,7 @@ def main():
     warps = [{"kind": "mat", "x0": ENTRANCE["x0"], "x1": ENTRANCE["x1"], "z": ENTRANCE["z"], "door": None, "to": "safari_gate", "spawn": GATE_FROM_SAFARI}]
     for (dx, dz), rid in HOUSES:
         assert base(dx, FLOOR + 1, dz) == "warped_door", (rid, base(dx, FLOOR + 1, dz))
-        warps.append({"kind": "north", "x0": dx - 0.1, "x1": dx + 2.1, "z": dz + 1.3, "door": None, "to": rid, "spawn": {"x": 6.0, "z": 9.5, "yaw": 180.0}})
+        warps.append({"kind": "north", "x0": dx - 0.1, "x1": dx + 2.1, "z": dz + 1.6, "door": None, "to": rid, "spawn": {"x": 6.0, "z": 9.5, "yaw": 180.0}})
     houses = [{"room": rid, "out": {"x": dx + 1.0, "z": dz + 3.0, "y": (S.get((dx, dz + 3)) or FLOOR) - FLOOR, "yaw": 0.0}} for (dx, dz), rid in HOUSES]
     size = write_bin(os.path.join(RES, "safari_zone.bin"), W, H, L, names)
     # The areas (which place you're in, for its wild POKéMON and the pill): their boxes, the paths between going to the nearer.

@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/jbg_block","jbg_block":"retromon:block/interior/jbg_block"},"elements":[{"from":[16,0.0,0.0],"to":[16,16,16],"faces":{"west":{"uv":[0,0,16,16],"texture":"#jbg_block","tintindex":144064064}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/jbg_edge","jbg_edge":"retromon:block/interior/jbg_edge"},"elements":[{"from":[0,6.4,0],"to":[0,11.2,16.0],"faces":{"east":{"uv":[0.0,0.0,16.0,16.0],"texture":"#jbg_edge"}}}]}

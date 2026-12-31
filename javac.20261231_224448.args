@@ -31,6 +31,7 @@
 /home/claude/retromon/src/main/java/com/insidethecube/retromon/mixin/LoadingScreenMixin.java
 /home/claude/retromon/src/main/java/com/insidethecube/retromon/engine/Battle.java
 /home/claude/retromon/src/main/java/com/insidethecube/retromon/engine/Wild.java
+/home/claude/retromon/src/main/java/com/insidethecube/retromon/engine/Held.java
 /home/claude/retromon/src/main/java/com/insidethecube/retromon/engine/Mon.java
 /home/claude/retromon/src/main/java/com/insidethecube/retromon/engine/Badges.java
 /home/claude/retromon/src/main/java/com/insidethecube/retromon/engine/Item.java
@@ -42,6 +43,7 @@
 /home/claude/retromon/src/main/java/com/insidethecube/retromon/engine/Event.java
 /home/claude/retromon/src/main/java/com/insidethecube/retromon/game/Npc.java
 /home/claude/retromon/src/main/java/com/insidethecube/retromon/game/RoomLight.java
+/home/claude/retromon/src/main/java/com/insidethecube/retromon/game/Angling.java
 /home/claude/retromon/src/main/java/com/insidethecube/retromon/game/Placer.java
 /home/claude/retromon/src/main/java/com/insidethecube/retromon/game/Boulders.java
 /home/claude/retromon/src/main/java/com/insidethecube/retromon/game/RockSmash.java
@@ -137,3 +139,6 @@
 /home/claude/retromon/src/main/java/com/insidethecube/retromon/client/GameScreen.java
 /home/claude/retromon/src/main/java/com/insidethecube/retromon/client/BattleSpot.java
 /home/claude/retromon/src/main/java/com/insidethecube/retromon/client/Voyage.java
+/home/claude/retromon/src/gametest/java/com/insidethecube/retromon/game/Backstage.java
+/home/claude/retromon/src/gametest/java/com/insidethecube/retromon/client/RunThrough.java
+/home/claude/retromon/src/gametest/java/com/insidethecube/retromon/client/RunThroughInit.java

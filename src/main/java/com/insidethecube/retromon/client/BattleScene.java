@@ -414,6 +414,7 @@ public final class BattleScene {
 		if (level == null) return;
 		for (MonDisplay d : new MonDisplay[] {mine, ball, sendBall}) if (d != null) level.removeEntity(d.getId(), Entity.RemovalReason.DISCARDED);
 		mine = ball = sendBall = null;
+		aside = asideOld = 0;
 		Vec3 at = local(centre, 0, 0, -0.5);
 		if (theirs == null) theirs = spawn(at, 0);
 		theirs.snapTo(at.x, at.y, at.z, 0, 0);
@@ -426,6 +427,44 @@ public final class BattleScene {
 		float h = def == null ? 1 : def.height;
 		cam = local(at, 0, 0.9 + h * 0.45, 2.6 + h * 1.1);
 		aim(at.add(0, h * 0.5, 0));
+	}
+
+	/** (0.90) A puff of smoke where a side's stands (TRANSFORM). */
+	static void puff(int side) {
+		if (!active() || level == null) return;
+		Vec3 at = spot(side);
+		float h = height(side);
+		for (int i = 0; i < 26; i++)
+			level.addParticle(ParticleTypes.POOF, at.x + (RNG.nextDouble() - 0.5) * (0.8 + h * 0.5), at.y + 0.2 + RNG.nextDouble() * h, at.z + (RNG.nextDouble() - 0.5) * (0.8 + h * 0.5), 0, 0.03, 0);
+	}
+
+	/**
+	 * (0.90) How far the camera's gone round to the right so yours isn't standing in front of theirs. Behind a small one you
+	 * see over it; a big one (BLASTOISE's shell, our GROVADON) hid the other side altogether. It eases over when yours
+	 * changes.
+	 */
+	private static double aside, asideOld;
+
+	private static double asideWant() {
+		MonDisplay m = mine, t = theirs;
+		if (m == null || t == null) return 0;
+		BedrockModel.Def a = BedrockModel.def(m.species), b = BedrockModel.def(t.species);
+		if (a == null || b == null) return 0;
+		double w = Math.max(0.3, Math.min(1.7, a.spanX * a.scale / 32)), other = Math.max(0.2, Math.min(0.9, b.spanX * b.scale / 32));
+		for (double s = 0; s <= 5; s += 0.1) {
+			Vec3 c = cam.add(axRight.scale(s)), me = mineAt.subtract(c), them = enemyAt.subtract(c);
+			double am = Math.atan2(me.dot(axRight), -me.dot(axBack)), at = Math.atan2(them.dot(axRight), -them.dot(axBack));
+			double far = Math.max(1, Math.hypot(me.x, me.z)), farther = Math.max(1, Math.hypot(them.x, them.z));
+			if (at - am >= Math.atan2(w + 0.1, far) + Math.atan2(other * 0.8, farther)) return s;
+		}
+		return 5;
+	}
+
+	/** (0.90) Whether you're battling in a cave: the sky over its walls is the dark, not the day outside. */
+	static boolean inCave() {
+		if (!active() || level == null) return false;
+		Minecraft mc = Minecraft.getInstance();
+		return mc.player != null && com.insidethecube.retromon.game.Interiors.cave(com.insidethecube.retromon.game.Interiors.roomOf(mc.player));
 	}
 
 	/** The camera's opening sweep: ticks left (from their side, round to behind you). */
@@ -1452,6 +1491,7 @@ public final class BattleScene {
 		hiddenNpc = -1;
 		active = revealed = false;
 		onSpot = false;
+		aside = asideOld = 0;
 		level = null;
 		shake = 0;
 	}
@@ -1566,6 +1606,9 @@ public final class BattleScene {
 			if (mineNow != null && mineNow.cheer <= 0) mineNow.cheer = MonDisplay.CHEER;
 		}
 		if (introTicks > 0) introTicks--;
+		asideOld = aside;
+		double want = asideWant();
+		aside = Math.abs(want - aside) < 0.02 ? want : aside + (want - aside) * 0.09;
 		for (int i = IMPACTS.size() - 1; i >= 0; i--) if (++IMPACTS.get(i).age > IMPACTS.get(i).life) IMPACTS.remove(i);
 		for (int i = ARROWS.size() - 1; i >= 0; i--) if (++ARROWS.get(i).age > Arrows.LIFE) ARROWS.remove(i);
 	}
@@ -1578,6 +1621,17 @@ public final class BattleScene {
 			sy = (RNG.nextDouble() - 0.5) * k;
 		}
 		double x = cam.x, y = cam.y, z = cam.z, yaw = camYaw, pitch = camPitch;
+		double over = asideOld + (aside - asideOld) * partial;
+		if (over > 0.02) {
+			Vec3 c = cam.add(axRight.scale(over));
+			if (!kind.startsWith("@")) c = clear(camTarget, c);
+			x = c.x;
+			y = c.y;
+			z = c.z;
+			Vec3 to = camTarget.subtract(c);
+			yaw = Math.toDegrees(Math.atan2(-to.x, to.z));
+			pitch = Math.toDegrees(Math.atan2(-to.y, Math.sqrt(to.x * to.x + to.z * to.z)));
+		}
 		if (introTicks > 0) {
 			// The opening: low on their side, looking at them (and their trainer), then round and back to you.
 			float t = 1 - (introTicks - partial) / INTRO;

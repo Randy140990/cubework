@@ -197,7 +197,12 @@ public class EventPickerScreen extends GameScreen {
 			V.pill(g, rx + 10, ry + 7, 44, rh - 14, r.main() ? V.BLUE : V.DIM);
 			V.centred(g, num, rx + 32, V.capsTop(ry + rh / 2, 15), 15, V.WHITE, true);
 			String where = r.where();
-			while (V.width(where, 17, on) > rw - 190 && where.length() > 4) where = where.substring(0, where.length() - 2);
+			// ((0.90) Clear of its stage's name at the right, however long that is.)
+			float room = rw - 66 - 12 - 16 - V.width(r.stageName().toUpperCase(), 13, true);
+			if (V.width(where, 17, on) > room) {
+				room -= V.width("...", 17, on);
+				while (V.width(where, 17, on) > room && where.length() > 4) where = where.substring(0, where.length() - 1);
+			}
 			if (!where.equals(r.where())) where = where.trim() + "...";
 			V.text(g, where, rx + 66, V.capsTop(ry + rh / 2, 17), 17, V.INK, on);
 			V.right(g, r.stageName().toUpperCase(), rx + rw - 12, V.capsTop(ry + rh / 2, 13), 13, V.MUTED, true);

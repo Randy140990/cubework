@@ -35,9 +35,11 @@ public class KeyMapScreen extends GameScreen {
 		ROLE.put("KeyD", new String[] {"game", "Walk east", "In menus: right."});
 		ROLE.put("Space", new String[] {"game", "Talk, look at things, choose", "In menus: A."});
 		ROLE.put("Enter", new String[] {"menu", "Choose, in menus (A)", "In the world it opens the menu too, as E does."});
-		ROLE.put("Tab", new String[] {"game", "Speed up: x1, x2, x3", "In menus: the next tab or pocket. (Moved off R, which reloads shaders.)"});
+		ROLE.put("Tab", new String[] {"game", "Speed up: x1 to x8, and round again", "In menus: the next tab or pocket. (Moved off R, which reloads shaders.)"});
 		ROLE.put("Escape", new String[] {"game", "Pause", "In menus: back."});
 		ROLE.put("KeyE", new String[] {"game", "Open the menu (START)", "Where Minecraft opens its inventory, E opens ours. Press it again in the menu to close it."});
+		ROLE.put("KeyG", new String[] {"game", "Use your registered item", "Choose it in the BAG: a KEY ITEM, then REGISTER. A rod, facing the water, casts your line."});
+		ROLE.put("F6", new String[] {"game", "Photo mode", "The camera leaves you, for high shots of the map. F6 again to come back."});
 		ROLE.put("KeyQ", new String[] {"menu", "Back, in menus (B)", "In the world it would drop what you hold: turned off. On the Town Map, zoom out."});
 		ROLE.put("KeyZ", new String[] {"menu", "Choose, in menus (A)", ""});
 		ROLE.put("KeyX", new String[] {"menu", "Back, in menus (B)", "On a name, delete a letter."});
@@ -64,9 +66,8 @@ public class KeyMapScreen extends GameScreen {
 		ROLE.put("KeyT", new String[] {"decide", "Chat", "Off in single player. On servers: to decide."});
 		ROLE.put("Slash", new String[] {"off", "Commands", "Off, except for whoever runs the server."});
 		ROLE.put("KeyF", new String[] {"off", "Swap hands", "Off."});
-		ROLE.put("ShiftLeft", new String[] {"decide", "Crouch", "To decide: off, or run."});
-		ROLE.put("ShiftRight", new String[] {"decide", "Crouch", "To decide."});
-		ROLE.put("ControlLeft", new String[] {"decide", "Sprint", "To decide: run, or off."});
+		ROLE.put("ShiftLeft", new String[] {"game", "Run", "Hold it as you walk. There's no crouching."});
+		ROLE.put("ControlLeft", new String[] {"game", "Run", "The same as Shift."});
 		ROLE.put("Digit1", new String[] {"off", "Hotbar", "1 to 9: off. There's no hotbar."});
 		ROLE.put("Digit2", new String[] {"off", "Hotbar", ""});
 		ROLE.put("Digit3", new String[] {"off", "Hotbar", ""});

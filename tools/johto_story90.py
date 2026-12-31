@@ -203,9 +203,10 @@ scene(102, 'mara', 'olivine_lighthouse_1f', (14, 17.5, 28, 25), 'FOGBADGE !mara'
 
 step(103, stage=14, name='To CHUCK', place='Cianwood GYM', what="Over the sea: SURF by ROUTES 40 and 41, or the ferry once you've been. CHUCK. The PHARMACY has the medicine for AMPHY.", need='SURF', get='STORMBADGE, SECRETPOTION',
      before='out:cianwood_gym', inside='room:cianwood_gym|cianwood_gym', gives=['badge:STORMBADGE', 'beat:cianwood_gym_leader', 'item:secretpotion', 'static:jasmine_explained', 'static:gift:cianwood_pharmacy_cianwood_pharmacist'])
-step(104, stage=15, name='To JASMINE', place='Olivine City, the LIGHTHOUSE', what="Take AMPHY the medicine, and JASMINE goes back to her GYM.", need='SECRETPOTION', before='out:olivine_lighthouse_1f', inside='room:olivine_lighthouse_6f|olivine_lighthouse_1f')
+step(104, stage=15, name='To JASMINE', place='Olivine City, the LIGHTHOUSE', what="Take AMPHY the medicine, and JASMINE goes back to her GYM.", need='SECRETPOTION', get='AMPHY well again', before='out:olivine_lighthouse_1f', inside='room:olivine_lighthouse_6f|olivine_lighthouse_1f',
+     gives=['static:amphy_healed', 'take:secretpotion'])
 step(105, stage=15, name='To JASMINE', place='Olivine GYM', what='JASMINE, and STEELIX.', need='AMPHY well again', get='MINERALBADGE', before='out:olivine_gym', inside='room:olivine_gym|olivine_gym',
-     gives=['badge:MINERALBADGE', 'beat:olivine_gym_leader', 'static:amphy_healed', 'take:secretpotion'])
+     gives=['badge:MINERALBADGE', 'beat:olivine_gym_leader'])
 
 # ---------- the lake, the depot, the tower ----------
 scene(106, 'lake', 'out', (-1750, 266, 7), 'FOGBADGE wren2 !lake', [('wynn', -1746.0, None, 263.5, 45), ('elias', -1743.0, None, 265.0, 90)], [
@@ -305,7 +306,7 @@ scene(119, 'garden', 'house1', (0, 0, 14, 12), 'hall2 !garden', [('=in_house1_0'
     note("MT. SILVER is at the end of ROUTE 28, through the RECEPTION GATE."), mark('garden')],
     stage=19, name='MT. SILVER', place='Pallet Town, your house', what="Your KANTO team has gone over the fence, and off towards the mountain.", before='out:home', inside='room:house1|home')
 
-scene(120, 'summit', 'silver_cave_room_3', (14, 14, 34, 33), 'garden !end', [('echo', 24.0, None, 18.5, 0), ('director', 19.5, None, 22.5, 315), ('fenn', 28.5, None, 22.5, 45)], [
+scene(120, 'summit', 'silver_cave_room_3', (15, 14, 31, 23.5), 'garden !end', [('echo', 24.0, None, 18.5, 0), ('director', 19.5, None, 22.5, 315), ('fenn', 28.5, None, 22.5, 45)], [
     say('director', "You came up on foot. Of course you did.", "This is the ECHO. Every choice you ever made, and none of the doubt. It has your face, because it had to have one.", "It doesn't get tired. It doesn't get lonely. And it has never once been late for tea."),
     say('fenn', "There was one small... irregularity. We gave it a team made of light. Last night a real one walked up the mountain and stood behind it."),
     note("In the snow behind the ECHO stands your KANTO team.", "They look at it. Then they look at you."),

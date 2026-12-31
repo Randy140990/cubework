@@ -194,7 +194,7 @@ public final class Tale {
 		return "wren_1".equals(key);
 	}
 
-	private static final String ECHO = "hero_echo";
+	static final String ECHO = "hero_echo";
 	/** The three, each with its line; WREN's is the one that's strong against yours. */
 	private static final String[][] LINES = {{"chikorita", "bayleef", "meganium"}, {"cyndaquil", "quilava", "typhlosion"}, {"totodile", "croconaw", "feraligatr"}};
 

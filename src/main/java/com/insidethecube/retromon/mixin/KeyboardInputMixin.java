@@ -85,12 +85,12 @@ public abstract class KeyboardInputMixin extends ClientInput {
 		this.moveVector = new Vec2(0, 1);
 	}
 
-	/** Whether going on that way soon takes you into a box (x0, x1, z0, z1). */
-	private static boolean into(LocalPlayer p, float yaw, double[] b) {
+	/** Whether going on that way soon takes you into one of these boxes (x0, x1, z0, z1). */
+	private static boolean into(LocalPlayer p, float yaw, double[][] ways) {
 		double r = Math.toRadians(yaw);
 		for (double d = 0; d <= 2.4; d += 0.2) {
 			double x = p.getX() - Math.sin(r) * d, z = p.getZ() + Math.cos(r) * d;
-			if (x > b[0] && x < b[1] && z > b[2] && z < b[3]) return true;
+			for (double[] b : ways) if (x > b[0] && x < b[1] && z > b[2] && z < b[3]) return true;
 		}
 		return false;
 	}

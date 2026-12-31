@@ -1825,10 +1825,10 @@
    "id": "summit",
    "where": "silver_cave_room_3",
    "at": [
+    15,
     14,
-    14,
-    34,
-    33
+    31,
+    23.5
    ],
    "needs": [
     "j:garden",

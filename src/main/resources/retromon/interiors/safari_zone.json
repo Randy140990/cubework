@@ -49,7 +49,7 @@
      "kind": "north",
      "x0": 175.9,
      "x1": 178.1,
-     "z": 177.3,
+     "z": 177.6,
      "door": null,
      "to": "safari_rest_center",
      "spawn": {
@@ -62,7 +62,7 @@
      "kind": "north",
      "x0": 47.9,
      "x1": 50.1,
-     "z": 146.3,
+     "z": 146.6,
      "door": null,
      "to": "safari_rest_west",
      "spawn": {
@@ -75,7 +75,7 @@
      "kind": "north",
      "x0": 193.9,
      "x1": 196.1,
-     "z": 25.3,
+     "z": 25.6,
      "door": null,
      "to": "safari_rest_north",
      "spawn": {
@@ -88,7 +88,7 @@
      "kind": "north",
      "x0": 317.9,
      "x1": 320.1,
-     "z": 133.3,
+     "z": 133.6,
      "door": null,
      "to": "safari_rest_east",
      "spawn": {
@@ -101,7 +101,7 @@
      "kind": "north",
      "x0": 32.9,
      "x1": 35.1,
-     "z": 123.3,
+     "z": 123.6,
      "door": null,
      "to": "safari_secret_house",
      "spawn": {

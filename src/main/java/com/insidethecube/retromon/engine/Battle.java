@@ -13,8 +13,9 @@ import java.util.Set;
  *
  * The moves follow their Gen 2 effects: stat changes, status, confusion, flinching, multi-hit, recoil,
  * draining, fixed damage, one-hit KOs, two-turn moves (Fly and Dig dodge), recharging, rampages, trapping,
- * weather, screens, Substitute, Protect, Leech Seed, Toxic, Curse, Perish Song and the rest; the few that
- * need things this game doesn't have yet (Transform, Baton Pass) fail.
+ * weather, screens, Substitute, Protect, Leech Seed, Toxic, Curse, Perish Song and the rest. (0.90) And the last
+ * few: Transform, Mimic, Sketch, Encore, Baton Pass, Bide, Beat Up, Rage, Thief, and Roar and Whirlwind against a
+ * trainer; and what a Pokémon holds does what it should (Held).
  */
 public class Battle {
 	public enum Kind {
@@ -73,7 +74,16 @@ public class Battle {
 		boolean seeded, flinched, focus, substitute, protecting, enduring, meanLook, lockOn, foresight, nightmare, cursed, destinyBond, minimized, curled,
 				attracted, transformed;
 		int subHp, protectCount, confusion, toxic, recharge, rampage, trap, trapDamage, disabledSlot = -1, disableTurns, perish, rollout, furyCutter,
-				bideTurns, bideDamage;
+				bideTurns, bideDamage, encore, encoreSlot = -1, rage;
+		/** (0.90) RAGE was the last thing it did: being hit makes it angrier. */
+		boolean raging;
+		/**
+		 * (0.90) Who it's taken the shape of (TRANSFORM: their stats, types and moves, 5 PP each), or itself with a borrowed
+		 * move (MIMIC); null when it's only itself. What it really is stays in your party all the while.
+		 */
+		Mon as;
+		boolean shape;
+		int mimicSlot = -1;
 		String charging, rampageMove, trapMove, lastMove, invulnerable;
 		int chargeSlot = -1, rampageSlot = -1, lastDamage;
 		boolean lastPhysical, tookHit;
@@ -82,7 +92,10 @@ public class Battle {
 		void clear() {
 			java.util.Arrays.fill(stages, 0);
 			seeded = flinched = focus = substitute = protecting = enduring = meanLook = lockOn = foresight = nightmare = cursed = destinyBond = minimized = curled = attracted = transformed = false;
-			subHp = protectCount = confusion = recharge = rampage = trap = trapDamage = disableTurns = perish = rollout = furyCutter = bideTurns = bideDamage = 0;
+			subHp = protectCount = confusion = toxic = recharge = rampage = trap = trapDamage = disableTurns = perish = rollout = furyCutter = bideTurns = bideDamage = encore = rage = 0;
+			raging = shape = false;
+			as = null;
+			mimicSlot = encoreSlot = -1;
 			disabledSlot = -1;
 			charging = rampageMove = trapMove = lastMove = invulnerable = null;
 			chargeSlot = rampageSlot = -1;
@@ -172,17 +185,63 @@ public class Battle {
 		return (kind == Kind.WILD ? "Wild " : "Enemy ") + them().name();
 	}
 
+	/** (0.90) What a side fights as: itself, or whoever it's taken the shape of. */
+	private Mon form(int s) {
+		return field[s].as != null ? field[s].as : side(s);
+	}
+
+	/** (0.90) A side's team as it's shown: the one that's out in the shape it's in, with the moves it has now. */
+	public List<Mon> shown(int s) {
+		List<Mon> team = s == 0 ? mine : theirs;
+		Field f = field[s];
+		if (f.as == null || state == State.OVER) return team;
+		Mon m = side(s), x = copy(f.as);
+		x.nickname = m.name();
+		x.level = m.level;
+		x.shownMax = m.maxHp();
+		x.hp = m.hp;
+		x.status = m.status;
+		x.sleepTurns = m.sleepTurns;
+		x.held = m.held;
+		x.friendship = m.friendship;
+		// (Its EXP. bar as far along as its own.)
+		int a = m.species.growth().expAt(m.level), b = m.level >= 100 ? a + 1 : m.species.growth().expAt(m.level + 1);
+		int c = x.species.growth().expAt(m.level), d = m.level >= 100 ? c + 1 : x.species.growth().expAt(m.level + 1);
+		x.exp = c + (int) ((long) (m.exp - a) * (d - c) / Math.max(1, b - a));
+		List<Mon> out = new ArrayList<>(team);
+		out.set(s == 0 ? active : enemy, x);
+		return out;
+	}
+
+	private static Mon copy(Mon m) {
+		Mon x = new Mon(m.species);
+		x.nickname = m.nickname;
+		x.level = m.level;
+		x.exp = m.exp;
+		x.hp = m.hp;
+		x.dvAtk = m.dvAtk;
+		x.dvDef = m.dvDef;
+		x.dvSpe = m.dvSpe;
+		x.dvSpc = m.dvSpc;
+		x.statExp = m.statExp.clone();
+		x.moves.addAll(m.moves);
+		x.pp.addAll(m.pp);
+		x.held = m.held;
+		x.friendship = m.friendship;
+		return x;
+	}
+
 	private static int firstHealthy(List<Mon> team) {
 		for (int i = 0; i < team.size(); i++) if (!team.get(i).fainted()) return i;
 		return -1;
 	}
 
 	private Type type1(int s) {
-		return field[s].type1Override != null ? field[s].type1Override : side(s).species.type1();
+		return field[s].type1Override != null ? field[s].type1Override : form(s).species.type1();
 	}
 
 	private Type type2(int s) {
-		return field[s].type1Override != null ? field[s].type2Override : side(s).species.type2();
+		return field[s].type1Override != null ? field[s].type2Override : form(s).species.type2();
 	}
 
 	private boolean isType(int s, Type t) {
@@ -197,7 +256,22 @@ public class Battle {
 
 	/** Whether you can run (not from trainers, and not when you're trapped or held by Mean Look). */
 	public boolean canRun() {
-		return kind == Kind.WILD && field[0].trap <= 0 && !field[0].meanLook;
+		return kind == Kind.WILD && !held(0);
+	}
+
+	/** Trapped, or held by Mean Look: no running, and (as in the games, against a trainer too) no changing. */
+	private boolean held(int s) {
+		return field[s].trap > 0 || field[s].meanLook;
+	}
+
+	/** (0.90) Why a move of yours can't be picked now, or null: another's to be repeated (ENCORE), or it's DISABLED. The screen says it. */
+	public String barred(int slot) {
+		Mon m = form(0);
+		if (slot < 0 || slot >= m.moves.size()) return null;
+		Field f = field[0];
+		if (f.encore > 0 && f.encoreSlot != slot && f.encoreSlot < m.moves.size()) return me().name() + " has to do " + Move.get(m.moves.get(f.encoreSlot)).name() + " again!";
+		if (slot == f.disabledSlot) return Move.get(m.moves.get(slot)).name() + " is DISABLED!";
+		return null;
 	}
 
 	public List<Event> start() {
@@ -220,6 +294,8 @@ public class Battle {
 		out.add(Event.sendOut(0, active, me().hp));
 		out.add(Event.text("Go! " + me().name() + "!"));
 		participants.add(active);
+		coin = me().holds("amulet_coin");
+		if (!ghost) for (int s = 0; s < 2; s++) Held.entered(this, s, out);
 		return out;
 	}
 
@@ -230,8 +306,21 @@ public class Battle {
 		if (state == State.OVER) return out;
 		if (state == State.SWITCH) {
 			if (c.act() != Act.SWITCH || c.index() < 0 || c.index() >= mine.size() || mine.get(c.index()).fainted()) return out;
+			// (0.90) BATON PASS: called back, and the next one takes what it had; then the turn goes on.
+			if (passing) {
+				if (c.index() == active) return out;
+				passing = false;
+				state = State.CHOOSE;
+				out.add(Event.of(Event.Kind.RECALL, 0));
+				pass(0, c.index(), out);
+				if (passedMove != Integer.MIN_VALUE && !them().fainted() && !me().fainted()) act(1, passedMove, out);
+				if (state != State.OVER) endOfTurn(out);
+				return out;
+			}
 			sendOut(0, c.index(), out);
 			state = State.CHOOSE;
+			// ((0.90) SPIKES can finish the one that's just come out: then it's the next one's turn, not nobody's.)
+			if (me().fainted()) checkFaints(out);
 			return out;
 		}
 		if (state == State.SHIFT) {
@@ -248,6 +337,7 @@ public class Battle {
 			pendingFoe = -1;
 			state = State.CHOOSE;
 			if (foe >= 0 && foe < theirs.size()) sendOut(1, foe, out);
+			if (me().fainted() || them().fainted()) checkFaints(out);
 			return out;
 		}
 		for (Field f : field) {
@@ -257,6 +347,8 @@ public class Battle {
 			f.tookHit = false;
 		}
 		int enemyMove = enemyChoice();
+		passedMove = Integer.MIN_VALUE;
+		moved = 1;
 		Act act = locked() ? Act.MOVE : c.act();
 		int index = locked() ? -1 : c.index();
 		switch (act) {
@@ -265,12 +357,13 @@ public class Battle {
 					out.add(Event.text("No! There's no running from a trainer battle!"));
 					return out;
 				}
-				if (!canRun()) {
+				boolean smoke = me().holds("smoke_ball");
+				if (!canRun() && !smoke) {
 					out.add(Event.text("Can't escape!"));
 					return out;
 				}
 				runAttempts++;
-				if (ghost || canEscape()) {
+				if (ghost || smoke || canEscape()) {
 					out.add(Event.of(Event.Kind.ESCAPE, 0));
 					out.add(Event.text("Got away safely!"));
 					end(Result.RAN, out);
@@ -326,14 +419,28 @@ public class Battle {
 			}
 			case SWITCH -> {
 				if (index == active || index < 0 || index >= mine.size() || mine.get(index).fainted()) return out;
-				if (!canRun() && kind == Kind.WILD && field[0].trap > 0) {
-					out.add(Event.text("Can't escape!"));
+				if (held(0)) {
+					out.add(Event.text(me().name() + " can't be called back!"));
 					return out;
 				}
 				out.add(Event.text(me().name() + ", come back!"));
-				out.add(Event.of(Event.Kind.RECALL, 0));
-				sendOut(0, index, out);
-				act(1, enemyMove, out);
+				// (0.90) PURSUIT: it gets there first, twice as hard.
+				Move chase = chosenMove(1, enemyMove);
+				if (chase.effect().equals("PURSUIT") && them().status != Mon.Status.SLEEP && them().status != Mon.Status.FREEZE) {
+					pursuit = true;
+					act(1, enemyMove, out);
+					pursuit = false;
+					if (me().fainted() || them().fainted()) {
+						endOfTurn(out);
+						return out;
+					}
+					out.add(Event.of(Event.Kind.RECALL, 0));
+					sendOut(0, index, out);
+				} else {
+					out.add(Event.of(Event.Kind.RECALL, 0));
+					sendOut(0, index, out);
+					if (!me().fainted()) act(1, enemyMove, out);
+				}
 			}
 			case MOVE -> {
 				int mi = index;
@@ -344,16 +451,32 @@ public class Battle {
 					out.add(Event.text("GHOST: Get out... Get out..."));
 					return out;
 				}
-				if (mi >= 0 && (mi >= m.moves.size() || (m.pp.get(mi) <= 0 && anyPp(m)) || mi == field[0].disabledSlot)) return out;
+				Mon as = form(0);
+				if (field[0].encore > 0 && !locked()) mi = field[0].encoreSlot;
+				if (mi >= 0 && mi == field[0].disabledSlot && !locked()) {
+					// ((0.90) The game never answered this, so the battle stood still for good.)
+					out.add(Event.text(Move.get(as.moves.get(mi)).name() + " is DISABLED!"));
+					return out;
+				}
+				if (mi >= 0 && (mi >= as.moves.size() || as.pp.get(mi) <= 0 && anyPp(0))) return out;
 				Move mine = chosenMove(0, mi);
 				Move theirs = chosenMove(1, enemyMove);
-				boolean meFirst = goesFirst(mine, theirs);
+				boolean meFirst = goesFirst(mine, theirs, out);
+				moved = 0;
 				if (meFirst) {
+					passedMove = enemyMove;
 					act(0, mi, out);
+					// (BATON PASS: who comes out next is yours to pick, then the turn goes on from here.)
+					if (state == State.SWITCH) return out;
+					moved = 1;
 					if (state != State.OVER && !them().fainted() && !me().fainted()) act(1, enemyMove, out);
 				} else {
+					Mon was = me();
 					act(1, enemyMove, out);
-					if (state != State.OVER && !them().fainted() && !me().fainted()) act(0, mi, out);
+					moved = 1;
+					// (Blown away by ROAR or WHIRLWIND: the one that's come out has only just got there.)
+					if (state != State.OVER && !them().fainted() && !me().fainted() && me() == was) act(0, mi, out);
+					if (state == State.SWITCH) return out;
 				}
 			}
 		}
@@ -367,16 +490,49 @@ public class Battle {
 		return false;
 	}
 
-	private static boolean anyPp(Mon m) {
-		for (int p : m.pp) if (p > 0) return true;
+	/** Whether a side has a move it can still use (else it's STRUGGLE). */
+	private boolean anyPp(int s) {
+		Mon m = form(s);
+		for (int i = 0; i < m.pp.size(); i++) if (m.pp.get(i) > 0 && i != field[s].disabledSlot) return true;
 		return false;
+	}
+
+	/** (0.90) BATON PASS, waiting for who's next; the other side's move, still to come this turn. */
+	private boolean passing;
+	private int passedMove = Integer.MIN_VALUE;
+	/** (0.90) PURSUIT, catching you on your way out; how many have moved this turn. */
+	private boolean pursuit;
+	private int moved;
+
+	/** (0.90) Whether it's BATON PASS you're picking the next one for (nobody's fainted). */
+	public boolean passing() {
+		return passing;
+	}
+
+	/** BATON PASS: the next one out, with what the one before had built up (its stats, its SUBSTITUTE and the rest). */
+	private void pass(int s, int index, List<Event> out) {
+		Field f = field[s];
+		int[] stages = f.stages.clone();
+		boolean sub = f.substitute, focus = f.focus, seeded = f.seeded, cursed = f.cursed, lockOn = f.lockOn, mean = f.meanLook;
+		int subHp = f.subHp, confusion = f.confusion, perish = f.perish;
+		sendOut(s, index, out);
+		System.arraycopy(stages, 0, f.stages, 0, 7);
+		f.substitute = sub;
+		f.subHp = subHp;
+		f.focus = focus;
+		f.seeded = seeded;
+		f.cursed = cursed;
+		f.lockOn = lockOn;
+		f.meanLook = mean;
+		f.confusion = confusion;
+		f.perish = perish;
 	}
 
 	private Move chosenMove(int s, int slot) {
 		Field f = field[s];
 		if (f.charging != null) return Move.get(f.charging);
 		if (f.rampageMove != null && f.rampage > 0) return Move.get(f.rampageMove);
-		Mon m = side(s);
+		Mon m = form(s);
 		if (slot < 0 || slot >= m.moves.size()) return Move.get("struggle");
 		return Move.get(m.moves.get(slot));
 	}
@@ -385,14 +541,19 @@ public class Battle {
 		if (s == 0) {
 			active = index;
 			participants.add(active);
+			if (mine.get(index).holds("amulet_coin")) coin = true;
 		} else {
 			enemy = index;
 		}
 		Mon m = side(s);
 		// Toxic turns back into ordinary poison when it comes out again.
 		field[s].clear();
+		// (0.90) And what the one before was doing to the other side stops with it.
+		field[1 - s].trap = 0;
+		field[1 - s].meanLook = field[1 - s].attracted = field[1 - s].lockOn = false;
 		out.add(Event.sendOut(s, index, m.hp));
-		out.add(Event.text(s == 0 ? "Go! " + m.name() + "!" : trainer + " sent out " + m.name() + "!"));
+		out.add(Event.text(dragged ? m.name() + " was dragged out!" : s == 0 ? "Go! " + m.name() + "!" : trainer + " sent out " + m.name() + "!"));
+		dragged = false;
 		if (spikes[s] > 0 && !isType(s, Type.FLYING)) {
 			int d = Math.max(1, m.maxHp() / 8);
 			m.hp = Math.max(0, m.hp - d);
@@ -400,12 +561,22 @@ public class Battle {
 			out.add(Event.of(Event.Kind.HIT, s));
 			out.add(Event.hp(s, m.hp, m.maxHp()));
 		}
+		if (!m.fainted()) Held.entered(this, s, out);
 	}
 
-	private boolean goesFirst(Move mine, Move theirs) {
+	/** (0.90) The next one out was blown in (ROAR, WHIRLWIND), not sent. */
+	private boolean dragged;
+
+	private boolean goesFirst(Move mine, Move theirs, List<Event> out) {
 		Field me = field[0], them = field[1];
 		int pa = me.recharge > 0 ? 1 : mine.priority(), pb = them.recharge > 0 ? 1 : theirs == null ? 1 : theirs.priority();
 		if (pa != pb) return pa > pb;
+		// (0.90) A QUICK CLAW, now and then.
+		boolean qa = side(0).holds("quick_claw") && rng.nextInt(256) < 60, qb = side(1).holds("quick_claw") && rng.nextInt(256) < 60;
+		if (qa != qb) {
+			out.add(Event.text(who(qa ? 0 : 1) + "'s QUICK CLAW let it go first!"));
+			return qa;
+		}
 		int sa = effSpeed(0), sb = effSpeed(1);
 		if (sa != sb) return sa > sb;
 		return rng.nextBoolean();
@@ -413,7 +584,7 @@ public class Battle {
 
 	private int effSpeed(int s) {
 		Mon m = side(s);
-		int v = m.speed() * STAT_MULT[field[s].stages[SPE] + 6] / 100;
+		int v = form(s).speed() * STAT_MULT[field[s].stages[SPE] + 6] / 100;
 		if (m.status == Mon.Status.PARALYSIS) v /= 4;
 		return Math.max(1, v);
 	}
@@ -465,7 +636,8 @@ public class Battle {
 
 	/** Which move the other side uses: wild Pokémon pick at random; trainers lean to their strongest hit. */
 	private int enemyChoice() {
-		Mon t = them();
+		Mon t = form(1);
+		if (field[1].encore > 0 && field[1].encoreSlot < t.moves.size()) return field[1].encoreSlot;
 		List<Integer> usable = new ArrayList<>();
 		for (int i = 0; i < t.moves.size(); i++) if (t.pp.get(i) > 0 && i != field[1].disabledSlot) usable.add(i);
 		if (usable.isEmpty()) return -1;
@@ -591,13 +763,15 @@ public class Battle {
 	}
 
 	private void usePp(int s, int slot) {
-		Mon m = side(s);
+		Mon m = form(s), own = side(s);
 		if (slot >= 0 && slot < m.pp.size()) m.pp.set(slot, Math.max(0, m.pp.get(slot) - 1));
+		// (0.90) With a borrowed move (MIMIC), the others are still its own.
+		if (m != own && !field[s].shape && slot >= 0 && slot < own.pp.size() && slot != field[s].mimicSlot) own.pp.set(slot, Math.max(0, own.pp.get(slot) - 1));
 	}
 
 	private int confusionDamage(int s) {
-		Mon m = side(s);
-		int a = m.attack() * STAT_MULT[field[s].stages[ATK] + 6] / 100, d = Math.max(1, m.defense() * STAT_MULT[field[s].stages[DEF] + 6] / 100);
+		Mon m = side(s), as = form(s);
+		int a = as.attack() * STAT_MULT[field[s].stages[ATK] + 6] / 100, d = Math.max(1, as.defense() * STAT_MULT[field[s].stages[DEF] + 6] / 100);
 		return Math.max(1, ((m.level * 2 / 5 + 2) * 40 * a / d) / 50 + 2);
 	}
 
@@ -626,6 +800,9 @@ public class Battle {
 		if (field[t].enduring && d >= def.hp) {
 			d = def.hp - 1;
 			out.add(Event.text(who(t) + " endured the hit!"));
+		} else if (d >= def.hp && Held.hangsOn(def, rng)) {
+			d = def.hp - 1;
+			out.add(Event.text(who(t) + " hung on with its FOCUS BAND!"));
 		}
 		hurt(t, d, out);
 		record(t, d, true);
@@ -647,6 +824,7 @@ public class Battle {
 		f.lastPhysical = physical;
 		f.tookHit = true;
 		if (f.bideTurns > 0) f.bideDamage += d;
+		if (f.raging && d > 0) f.rage = Math.min(7, f.rage + 1);
 	}
 
 	/** The move itself: charging, protection, hitting or missing, damage and what it does besides. */
@@ -668,7 +846,7 @@ public class Battle {
 				other = lastUsed[t] == null ? null : Move.find(lastUsed[t]);
 			} else {
 				List<String> others = new ArrayList<>();
-				for (String id : att.moves) if (!Move.get(id).effect().equals("SLEEP_TALK")) others.add(id);
+				for (String id : form(s).moves) if (!Move.get(id).effect().equals("SLEEP_TALK") && !isTwoTurn(Move.get(id).effect()) && !Move.get(id).effect().equals("BIDE")) others.add(id);
 				if (!others.isEmpty()) other = Move.get(others.get(rng.nextInt(others.size())));
 			}
 			if (other == null || other.effect().equals("MIRROR_MOVE")) {
@@ -683,6 +861,10 @@ public class Battle {
 		}
 		lastUsed[s] = m.id();
 		f.lastMove = m.id();
+		if (!e.equals("RAGE")) {
+			f.raging = false;
+			f.rage = 0;
+		}
 		// Two-turn moves: the first turn charges (Fly and Dig go up or under).
 		if (f.charging == null && isTwoTurn(e) && !(e.equals("SOLARBEAM") && weather == SUN)) {
 			f.charging = m.id();
@@ -734,6 +916,8 @@ public class Battle {
 			} else {
 				int st = Math.max(-6, Math.min(6, f.stages[ACC] - (g.foresight ? Math.min(0, g.stages[EVA]) : g.stages[EVA])));
 				acc = Math.min(255, acc * ACC_MULT[st + 6] / 100);
+				// (0.90) BRIGHTPOWDER: a little harder to hit.
+				if (def.holds("brightpowder")) acc = Math.max(1, acc - 20);
 			}
 			if (e.equals("THUNDER") && weather == RAIN) acc = 255;
 			if (e.equals("THUNDER") && weather == SUN) acc = acc / 2;
@@ -747,7 +931,8 @@ public class Battle {
 			}
 		}
 		f.lockOn = false;
-		if (m.damaging()) hit(s, m, out);
+		// ((0.90) BIDE has no power of its own listed, so it always came out as "But it failed!".)
+		if (m.damaging() || e.equals("BIDE")) hit(s, m, out);
 		else effect(s, m, out);
 	}
 
@@ -772,7 +957,7 @@ public class Battle {
 			case "ATTACK_UP", "ATTACK_UP_2", "DEFENSE_UP", "DEFENSE_UP_2", "SPEED_UP_2", "SP_ATK_UP", "SP_DEF_UP_2", "EVASION_UP", "DEFENSE_CURL", "HEAL",
 					"MORNING_SUN", "SYNTHESIS", "MOONLIGHT", "FOCUS_ENERGY", "MIST", "REFLECT", "LIGHT_SCREEN", "SAFEGUARD", "SUBSTITUTE", "PROTECT", "ENDURE",
 					"BELLY_DRUM", "SPLASH", "TELEPORT", "RAIN_DANCE", "SUNNY_DAY", "SANDSTORM", "HEAL_BELL", "BATON_PASS", "CONVERSION", "RESET_STATS", "BIDE",
-					"SPIKES", "DESTINY_BOND", "PERISH_SONG" -> false;
+					"SPIKES", "DESTINY_BOND", "PERISH_SONG", "TRANSFORM", "MIMIC", "SKETCH" -> false;
 			case "CURSE" -> false;
 			default -> true;
 		};
@@ -794,9 +979,10 @@ public class Battle {
 		Type type = m.type();
 		int power = m.power();
 		if (e.equals("HIDDEN_POWER")) {
-			type = HIDDEN_POWER_TYPES[((att.dvAtk & 3) << 2) | (att.dvDef & 3)];
-			int x = ((att.dvAtk >> 3) << 3) | ((att.dvDef >> 3) << 2) | ((att.dvSpe >> 3) << 1) | (att.dvSpc >> 3);
-			power = (5 * x + (att.dvSpc & 3)) / 2 + 31;
+			Mon as = form(s);
+			type = HIDDEN_POWER_TYPES[((as.dvAtk & 3) << 2) | (as.dvDef & 3)];
+			int x = ((as.dvAtk >> 3) << 3) | ((as.dvDef >> 3) << 2) | ((as.dvSpe >> 3) << 1) | (as.dvSpc >> 3);
+			power = (5 * x + (as.dvSpc & 3)) / 2 + 31;
 		}
 		double eff = type.against(type1(t), type2(t));
 		if (eff == 0 && g.foresight && type1(t) == Type.GHOST || eff == 0 && g.foresight && type2(t) == Type.GHOST) {
@@ -913,6 +1099,19 @@ public class Battle {
 			case "EARTHQUAKE" -> {
 				if ("dig".equals(g.invulnerable)) power *= 2;
 			}
+			case "PURSUIT" -> {
+				if (pursuit) power *= 2;
+			}
+			case "RAGE" -> {
+				// (0.90) Each hit it's taken since it began to RAGE makes the next one harder.
+				if (f.rage > 0) out.add(Event.text(who(s) + "'s RAGE is building!"));
+				power *= 1 + f.rage;
+				f.raging = true;
+			}
+			case "BEAT_UP" -> {
+				beatUp(s, out);
+				return;
+			}
 			case "BIDE" -> {
 				f.bideTurns = 2 + rng.nextInt(2);
 				f.bideDamage = 0;
@@ -938,10 +1137,9 @@ public class Battle {
 			default -> 1;
 		};
 		int total = 0;
-		boolean anyCrit = false;
 		for (int i = 0; i < hits && !def.fainted(); i++) {
 			int p = e.equals("TRIPLE_KICK") ? power * (i + 1) : power;
-			int stage = Math.min(4, (f.focus ? 1 : 0) + (m.highCrit() ? 2 : 0));
+			int stage = Math.min(4, (f.focus ? 1 : 0) + (m.highCrit() ? 2 : 0) + Held.crit(att));
 			boolean crit = !e.equals("FUTURE_SIGHT") && rng.nextInt(256) < CRIT[stage];
 			int dmg = damageOf(s, m, crit, eff, p, type);
 			if (e.equals("FALSE_SWIPE") && dmg >= def.hp) dmg = def.hp - 1;
@@ -953,13 +1151,15 @@ public class Battle {
 			if (g.enduring && dmg >= def.hp) {
 				dmg = def.hp - 1;
 				out.add(Event.text(who(t) + " endured the hit!"));
+			} else if (dmg >= def.hp && Held.hangsOn(def, rng)) {
+				dmg = def.hp - 1;
+				out.add(Event.text(who(t) + " hung on with its FOCUS BAND!"));
 			}
 			dmg = Math.min(dmg, def.hp);
 			hurt(t, dmg, out);
 			record(t, dmg, !type.special());
 			total += dmg;
 			if (crit) {
-				anyCrit = true;
 				out.add(Event.text("A critical hit!"));
 			}
 		}
@@ -967,9 +1167,28 @@ public class Battle {
 		if (eff > 1) out.add(Event.text("It's super effective!"));
 		else if (eff < 1) out.add(Event.text("It's not very effective..."));
 		afterHit(s, m, total, out);
-		if (anyCrit && def.fainted()) {
-			// (Nothing extra: kept for the screen's sake.)
+		// (0.90) KING'S ROCK: it may flinch, if it hasn't moved yet.
+		if (total > 0 && att.holds("kings_rock") && !def.fainted() && !g.substitute && rng.nextInt(256) < 30) g.flinched = true;
+	}
+
+	/** (0.90) BEAT UP: everyone in the party who's well has a go, each with their own strength. */
+	private void beatUp(int s, List<Event> out) {
+		int t = 1 - s, hits = 0;
+		Mon def = side(t);
+		for (Mon m : s == 0 ? mine : theirs) {
+			if (def.fainted() || field[t].substitute && hits > 0 && field[t].subHp <= 0) break;
+			if (m.fainted() || m.status != Mon.Status.NONE && m != side(s)) continue;
+			int d = Math.max(1, (m.level * 2 / 5 + 2) * 10 * m.species.atk() / Math.max(1, form(t).species.def()) / 50 + 2);
+			out.add(Event.text(m.name() + "'s attack!"));
+			if (field[t].substitute) hitSubstitute(t, d, out);
+			else {
+				d = Math.min(d, def.hp);
+				hurt(t, d, out);
+				record(t, d, false);
+			}
+			hits++;
 		}
+		if (hits == 0) out.add(Event.text("But it failed!"));
 	}
 
 	private void noEffect(int t, List<Event> out) {
@@ -992,8 +1211,10 @@ public class Battle {
 			atkStage = Math.max(0, atkStage);
 			defStage = Math.min(0, defStage);
 		}
-		int a = (sp ? att.spAttack() : att.attack()) * STAT_MULT[atkStage + 6] / 100;
-		int d = (sp ? def.spDefense() : def.defense()) * STAT_MULT[defStage + 6] / 100;
+		// ((0.90) In another's shape, with their strength; and what's held can add to its own.)
+		Mon as = form(s), ds = form(t);
+		int a = (sp ? as.spAttack() : as.attack()) * STAT_MULT[atkStage + 6] / 100 * Held.attack(att, sp);
+		int d = (sp ? ds.spDefense() : ds.defense()) * STAT_MULT[defStage + 6] / 100 * Held.defense(def) / 2;
 		if (!sp && att.status == Mon.Status.BURN) a /= 2;
 		if (!crit && ((!sp && reflect[t] > 0) || (sp && lightScreen[t] > 0))) d *= 2;
 		if (m.effect().equals("SELFDESTRUCT")) d = Math.max(1, d / 2);
@@ -1014,6 +1235,7 @@ public class Battle {
 			else if (type == Type.WATER) dmg /= 2;
 		}
 		if (type == type1(s) || type == type2(s)) dmg = dmg * 3 / 2;
+		if (type == Held.boosts(att.held)) dmg = dmg * 11 / 10;
 		dmg = (int) (dmg * eff);
 		if (dmg > 1) dmg = dmg * (217 + rng.nextInt(39)) / 255;
 		return Math.max(1, dmg);
@@ -1072,7 +1294,18 @@ public class Battle {
 				f.trap = 0;
 				spikes[s] = 0;
 			}
-			case "THIEF", "PURSUIT", "BEAT_UP", "RAGE" -> {
+			case "THIEF" -> {
+				// (0.90) What the other's holding, if it has nothing of its own.
+				if (dealt > 0 && att.held == null && def.held != null && !g.substitute && !Held.mail(def.held)) {
+					att.held = def.held;
+					def.held = null;
+					// (Yours to keep; what one of theirs takes comes back to you once the battle's over.)
+					if (s == 1) {
+						robbed = def;
+						robbedOf = att.held;
+					}
+					out.add(Event.text(who(s) + " stole " + att.item().name() + " from " + who(t) + "!"));
+				}
 			}
 			default -> {
 			}
@@ -1139,6 +1372,7 @@ public class Battle {
 			case SLEEP -> " fell asleep!";
 			default -> "";
 		}));
+		Held.cure(this, t, out);
 		return true;
 	}
 
@@ -1150,6 +1384,7 @@ public class Battle {
 		}
 		g.confusion = 2 + rng.nextInt(4);
 		out.add(Event.text(who(t) + " became confused!"));
+		Held.cure(this, t, out);
 	}
 
 	/** A status move (power 0): what it does. */
@@ -1172,8 +1407,12 @@ public class Battle {
 			case "POISON" -> inflict(t, Mon.Status.POISON, out, true);
 			case "TOXIC" -> {
 				if (inflict(t, Mon.Status.POISON, out, true)) {
-					g.toxic = 1;
-					out.set(out.size() - 1, Event.text(who(t) + "'s badly poisoned!"));
+					if (def.status == Mon.Status.POISON) g.toxic = 1;
+					// (Its words come before any berry that cures it.)
+					for (int i = out.size() - 1; i >= 0; i--) if (out.get(i).text() != null && out.get(i).text().endsWith(" was poisoned!")) {
+						out.set(i, Event.text(who(t) + "'s badly poisoned!"));
+						break;
+					}
 				}
 			}
 			case "PARALYZE" -> inflict(t, Mon.Status.PARALYSIS, out, true);
@@ -1323,7 +1562,7 @@ public class Battle {
 				}
 			}
 			case "DISABLE" -> {
-				int slot = g.lastMove == null ? -1 : def.moves.indexOf(g.lastMove);
+				int slot = g.lastMove == null ? -1 : form(t).moves.indexOf(g.lastMove);
 				if (slot < 0 || g.disableTurns > 0) out.add(Event.text("But it failed!"));
 				else {
 					g.disabledSlot = slot;
@@ -1332,11 +1571,13 @@ public class Battle {
 				}
 			}
 			case "SPITE" -> {
-				int slot = g.lastMove == null ? -1 : def.moves.indexOf(g.lastMove);
-				if (slot < 0 || def.pp.get(slot) <= 0) out.add(Event.text("But it failed!"));
+				Mon ds = form(t);
+				int slot = g.lastMove == null ? -1 : ds.moves.indexOf(g.lastMove);
+				if (slot < 0 || ds.pp.get(slot) <= 0) out.add(Event.text("But it failed!"));
 				else {
-					int by = Math.min(def.pp.get(slot), 2 + rng.nextInt(4));
-					def.pp.set(slot, def.pp.get(slot) - by);
+					int by = Math.min(ds.pp.get(slot), 2 + rng.nextInt(4));
+					ds.pp.set(slot, ds.pp.get(slot) - by);
+					if (ds != def && !g.shape && slot != g.mimicSlot) def.pp.set(slot, Math.max(0, def.pp.get(slot) - by));
 					out.add(Event.text("Reduced " + who(t) + "'s " + Move.get(g.lastMove).name() + " by " + by + "!"));
 				}
 			}
@@ -1354,7 +1595,88 @@ public class Battle {
 					end(Result.RAN, out);
 					return;
 				}
-				out.add(Event.text("But it failed!"));
+				// (0.90) Against a trainer: another of theirs (or yours) is dragged out, if they've moved already.
+				int next = e.equals("TELEPORT") || moved == 0 ? -1 : anyOther(t);
+				if (next < 0) {
+					out.add(Event.text("But it failed!"));
+					return;
+				}
+				out.add(Event.of(Event.Kind.RECALL, t));
+				dragged = true;
+				sendOut(t, next, out);
+			}
+			case "BATON_PASS" -> {
+				int next = anyOther(s);
+				if (next < 0) {
+					out.add(Event.text("But it failed!"));
+					return;
+				}
+				if (s == 1) {
+					out.add(Event.of(Event.Kind.RECALL, 1));
+					pass(1, next, out);
+				} else {
+					passing = true;
+					state = State.SWITCH;
+					// (Moving second, there's nothing of theirs still to come.)
+					if (moved > 0) passedMove = Integer.MIN_VALUE;
+				}
+			}
+			case "TRANSFORM" -> {
+				if (g.shape || g.invulnerable != null) {
+					out.add(Event.text("But it failed!"));
+					return;
+				}
+				Mon x = copy(form(t));
+				for (int i = 0; i < x.pp.size(); i++) x.pp.set(i, 5);
+				f.as = x;
+				f.shape = true;
+				f.mimicSlot = -1;
+				f.disabledSlot = f.encoreSlot = -1;
+				f.disableTurns = f.encore = 0;
+				f.type1Override = g.type1Override;
+				f.type2Override = g.type2Override;
+				System.arraycopy(g.stages, 0, f.stages, 0, 7);
+				out.add(new Event(Event.Kind.FORM, s, x.species.id(), 0, 0));
+				out.add(Event.text(who(s) + " transformed into " + x.species.name() + "!"));
+			}
+			case "MIMIC", "SKETCH" -> {
+				Move last = g.lastMove == null ? null : Move.find(g.lastMove);
+				Mon as = form(s);
+				int slot = as.moves.indexOf(m.id());
+				boolean sketch = e.equals("SKETCH");
+				if (last == null || slot < 0 || last.id().equals("struggle") || last.effect().equals("METRONOME") || last.effect().equals("SKETCH") || as.moves.contains(last.id())
+						|| g.substitute || g.invulnerable != null || sketch && f.shape) {
+					out.add(Event.text("But it failed!"));
+					return;
+				}
+				if (sketch) {
+					// For good: it's its own now.
+					att.moves.set(slot, last.id());
+					att.pp.set(slot, last.pp());
+					if (f.as != null) {
+						f.as.moves.set(slot, last.id());
+						f.as.pp.set(slot, last.pp());
+					}
+					out.add(Event.text(who(s) + " SKETCHED " + last.name() + "!"));
+				} else {
+					if (f.as == null) f.as = copy(att);
+					f.as.moves.set(slot, last.id());
+					f.as.pp.set(slot, 5);
+					f.mimicSlot = slot;
+					out.add(Event.text(who(s) + " learned " + last.name() + "!"));
+				}
+			}
+			case "ENCORE" -> {
+				Mon ds = form(t);
+				int slot = g.lastMove == null ? -1 : ds.moves.indexOf(g.lastMove);
+				if (slot < 0 || g.encore > 0 || ds.pp.get(slot) <= 0 || slot == g.disabledSlot || g.lastMove.equals("struggle") || Move.get(g.lastMove).effect().equals("ENCORE")
+						|| Move.get(g.lastMove).effect().equals("MIRROR_MOVE")) {
+					out.add(Event.text("But it failed!"));
+					return;
+				}
+				g.encore = 3 + rng.nextInt(4);
+				g.encoreSlot = slot;
+				out.add(Event.text(who(t) + " got an ENCORE!"));
 			}
 			case "LOCK_ON" -> {
 				f.lockOn = true;
@@ -1419,7 +1741,7 @@ public class Battle {
 			}
 			case "CONVERSION" -> {
 				List<Type> types = new ArrayList<>();
-				for (String id : att.moves) {
+				for (String id : form(s).moves) {
 					Type ty = Move.get(id).type();
 					if (ty != Type.CURSE && !isType(s, ty) && !types.contains(ty)) types.add(ty);
 				}
@@ -1439,6 +1761,10 @@ public class Battle {
 				}
 				List<Type> resist = new ArrayList<>();
 				for (Type ty : Type.values()) if (ty != Type.CURSE && last.type().against(ty, null) < 1) resist.add(ty);
+				if (resist.isEmpty()) {
+					out.add(Event.text("But it failed!"));
+					return;
+				}
 				Type ty = resist.get(rng.nextInt(resist.size()));
 				f.type1Override = ty;
 				f.type2Override = null;
@@ -1447,6 +1773,15 @@ public class Battle {
 			case "SPLASH" -> out.add(Event.text("But nothing happened!"));
 			default -> out.add(Event.text("But it failed!"));
 		}
+	}
+
+	/** Somebody else on a side who can fight, at random, or -1. */
+	private int anyOther(int s) {
+		List<Mon> team = s == 0 ? mine : theirs;
+		if (kind == Kind.WILD && s == 1) return -1;
+		List<Integer> can = new ArrayList<>();
+		for (int i = 0; i < team.size(); i++) if (i != (s == 0 ? active : enemy) && !team.get(i).fainted()) can.add(i);
+		return can.isEmpty() ? -1 : can.get(rng.nextInt(can.size()));
 	}
 
 	private void setWeather(int w, String text, List<Event> out) {
@@ -1539,6 +1874,11 @@ public class Battle {
 					out.add(Event.hp(s, 0, m.maxHp()));
 				}
 			}
+			if (f.encore > 0 && (--f.encore == 0 || f.encoreSlot < 0 || f.encoreSlot >= form(s).pp.size() || form(s).pp.get(f.encoreSlot) <= 0)) {
+				f.encore = 0;
+				f.encoreSlot = -1;
+				out.add(Event.text(who(s) + "'s ENCORE ended!"));
+			}
 			if (f.disableTurns > 0 && --f.disableTurns == 0) {
 				f.disabledSlot = -1;
 				out.add(Event.text(who(s) + " is no longer DISABLED!"));
@@ -1555,6 +1895,8 @@ public class Battle {
 			if (safeguard[s] > 0 && --safeguard[s] == 0) out.add(Event.text(who(s) + "'s SAFEGUARD faded!"));
 			if (mist[s] > 0) mist[s]--;
 		}
+		// (0.90) LEFTOVERS, and the berries that are eaten when they're needed.
+		for (int s = 0; s < 2; s++) if (!side(s).fainted()) Held.endOfTurn(this, s, out);
 		checkFaints(out);
 	}
 
@@ -1572,7 +1914,14 @@ public class Battle {
 					if (kind == Kind.TRAINER && !me().fainted() && otherHealthy()) {
 						pendingFoe = next;
 						state = State.SHIFT;
-					} else sendOut(1, next, out);
+					} else {
+						sendOut(1, next, out);
+						// (SPIKES again: straight on to the one after.)
+						if (them().fainted()) {
+							checkFaints(out);
+							return;
+						}
+					}
 				}
 			}
 			if (next < 0) {
@@ -1580,6 +1929,8 @@ public class Battle {
 				if (kind == Kind.TRAINER) {
 					out.add(Event.text("You defeated " + trainer + "!"));
 					prize = prizeBase * them().level;
+					// (0.90) An AMULET COIN on anyone who fought: twice as much.
+					if (coin) prize *= 2;
 					if (prize > 0) {
 						out.add(new Event(Event.Kind.MONEY, 0, null, prize, purse + prize));
 						out.add(Event.text(playerName + " got " + money(prize) + " for winning!"));
@@ -1622,19 +1973,30 @@ public class Battle {
 		}
 	}
 
+	/** (0.90) Someone holding an AMULET COIN has been out. */
+	private boolean coin;
+
 	private void giveExp(List<Event> out) {
 		Mon foe = them();
-		List<Integer> who = new ArrayList<>();
+		List<Integer> who = new ArrayList<>(), share = new ArrayList<>();
 		for (int i : participants) if (i < mine.size() && !mine.get(i).fainted()) who.add(i);
-		if (who.isEmpty()) return;
+		// (0.90) Whoever holds an EXP.SHARE has half of it between them, whether they fought or not.
+		for (int i = 0; i < mine.size(); i++) if (mine.get(i).holds("exp_share") && !mine.get(i).fainted() && mine.get(i).level < 100) share.add(i);
+		if (who.isEmpty() && share.isEmpty()) return;
 		int base = foe.species.baseExp() * foe.level / 7;
 		if (kind == Kind.TRAINER) base = base * 3 / 2;
-		int each = Math.max(1, base / who.size());
+		int fought = share.isEmpty() ? base : base / 2;
 		int[] bases = {foe.species.hp(), foe.species.atk(), foe.species.def(), foe.species.spe(), foe.species.spa()};
-		for (int i : who) {
+		Set<Integer> all = new LinkedHashSet<>(who);
+		all.addAll(share);
+		for (int i : all) {
 			Mon m = mine.get(i);
 			for (int k = 0; k < 5; k++) m.statExp[k] = Math.min(65535, m.statExp[k] + bases[k]);
 			if (m.level >= 100) continue;
+			int each = (who.contains(i) ? fought / who.size() : 0) + (share.contains(i) ? base / 2 / share.size() : 0);
+			// (0.90) A LUCKY EGG: half as much again.
+			if (m.holds("lucky_egg")) each = each * 3 / 2;
+			each = Math.max(1, each);
 			m.exp += each;
 			out.add(new Event(Event.Kind.EXP, 0, null, each, i));
 			out.add(Event.text(m.name() + " gained " + each + " EXP. Points!"));
@@ -1660,8 +2022,53 @@ public class Battle {
 		}
 	}
 
+	/** (0.90) Which of yours THIEF took something from, and what (it's given back after). */
+	private Mon robbed;
+	private String robbedOf;
+
 	private void end(Result r, List<Event> out) {
 		result = r;
 		state = State.OVER;
+		if (robbed != null && robbed.held == null) {
+			robbed.held = robbedOf;
+			if (robbedOf.equals(them().held)) them().held = null;
+		}
+	}
+
+	// ---------- (0.90) for Held ----------
+
+	Mon at(int s) {
+		return side(s);
+	}
+
+	Mon formOf(int s) {
+		return form(s);
+	}
+
+	String called(int s) {
+		return who(s);
+	}
+
+	boolean confused(int s) {
+		return field[s].confusion > 0;
+	}
+
+	void clearHead(int s) {
+		field[s].confusion = 0;
+	}
+
+	void daze(int s, List<Event> out) {
+		if (field[s].confusion <= 0) {
+			field[s].confusion = 3 + rng.nextInt(4);
+			out.add(Event.text(who(s) + " became confused!"));
+		}
+	}
+
+	void raise(int s, int which, int by, List<Event> out) {
+		stat(s, which, by, out, true);
+	}
+
+	void mend(int s, int amount, List<Event> out) {
+		heal(s, amount, out);
 	}
 }

@@ -1,10 +1,12 @@
 {
 	"key.category.retromon.retromon": "Retromon",
 	"key.retromon.start": "Start (menu)",
-	"key.retromon.fast": "Game speed (1x to 4x)",
+	"key.retromon.fast": "Game speed (1x to 8x)",
 	"key.retromon.toggle": "Adventure camera (outside a Retromon save)",
 	"entity.retromon.npc": "Person",
 	"entity.retromon.mon_display": "Pokémon",
 	"entity.retromon.world_mon": "Pokémon",
-	"block.retromon.mailbox": "Mailbox"
+	"block.retromon.mailbox": "Mailbox",
+	"key.retromon.menu": "Start (menu)",
+	"key.retromon.registered": "Use registered item"
 }

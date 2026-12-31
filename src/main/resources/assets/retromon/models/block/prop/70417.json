@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/jf_mahogany","jf_mahogany":"retromon:block/interior/jf_mahogany"},"elements":[{"from":[0.0,0,0.0],"to":[16.0,0,16.0],"faces":{"up":{"uv":[7.0,10.0,8.0,11.0],"texture":"#jf_mahogany"}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/jf_mahogany","jf_mahogany":"retromon:block/interior/jf_mahogany"},"elements":[{"from":[0.0,0,0.0],"to":[16.0,0,16.0],"faces":{"up":{"uv":[9.0,3.0,10.0,4.0],"texture":"#jf_mahogany"}}}]}

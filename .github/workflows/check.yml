@@ -151,6 +151,7 @@ jobs:
           - { name: travel, run: "travel" }
           - { name: battles, run: "battles" }
           - { name: screens, run: "screens" }
+          - { name: field, run: "field" }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5

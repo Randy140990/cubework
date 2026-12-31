@@ -148,6 +148,8 @@ public final class Hud {
 	/** The level a door's iris began in (an interior is a level of its own), and ticks to stay black once it's changed. */
 	private static Object doorLevel;
 	private static int doorHold;
+	/** (0.90) How long Minecraft's loading screen has been up over something you're looking on at from afar (ticks). */
+	private static int awayTicks;
 	/** Where you were when the iris shut (a door within the same level: a room to the next, up the stairs): it stays shut till you've been moved. */
 	private static net.minecraft.world.phys.Vec3 darkAt;
 	private static int darkWait;
@@ -189,6 +191,12 @@ public final class Hud {
 				} else if (darkWait-- > 0) hold = true;
 				else darkAt = null;
 			}
+			// (0.90) Looking on from afar (a ship coming in, the train): Minecraft's loading screen waits for the ground at your
+			// own feet to be drawn, and nobody's looking at that, so it stayed black till it gave up, half a minute on. It's
+			// put away once what's being looked at is in.
+			if (mc.level != null && mc.screen instanceof net.minecraft.client.gui.screens.LevelLoadingScreen && (Voyage.shotOn() || Ride.on)) {
+				if (++awayTicks > 100 || awayTicks > 20 && Voyage.there(mc) && mc.levelRenderer.hasRenderedAllSections()) mc.setScreen(null);
+			} else awayTicks = 0;
 			boolean loading = mc.level == null || mc.screen != null && !(mc.screen instanceof GameScreen) && !(mc.screen instanceof net.minecraft.client.gui.screens.PauseScreen);
 			if (fadeLen - fade >= CLOSED + 2 && (loading || doorHold > 0)) {
 				hold = true;
@@ -299,13 +307,13 @@ public final class Hud {
 			moneyTicks = 0;
 		}
 		// It waits for you to be back out in the world (a battle's prize shows once the battle's over).
-		if (moneyTicks >= 0 && mc.screen == null && !BattleScene.active() && ++moneyTicks > MONEY_SHOW) moneyTicks = -1;
+		if (moneyTicks >= 0 && mc.screen == null && !BattleScene.active() && cine <= 0.35F && ++moneyTicks > MONEY_SHOW) moneyTicks = -1;
 	}
 
 	/** Your money changing (prize money, a sale), as the UI Viewer's notice: a pill popping up at the top middle. */
 	private static void money(GuiGraphics g, DeltaTracker delta) {
 		Minecraft mc = Minecraft.getInstance();
-		if (!Adventure.active() || BattleScene.active() || moneyTicks < 0 || mc.screen != null || mc.options.hideGui) return;
+		if (!Adventure.active() || BattleScene.active() || moneyTicks < 0 || mc.screen != null || mc.options.hideGui || cine > 0.35F) return;
 		V.fit(g.guiWidth(), g.guiHeight());
 		float t = moneyTicks + delta.getGameTimeDeltaPartialTick(true);
 		float k = Math.max(0, Math.min(1, Math.min(t / 8F, (MONEY_SHOW - t) / 10F)));
@@ -458,6 +466,8 @@ public final class Hud {
 	private static void hints(GuiGraphics g, DeltaTracker delta) {
 		Minecraft mc = Minecraft.getInstance();
 		if (!Adventure.active() || BattleScene.active() || mc.screen != null || mc.level == null || mc.options.hideGui || Device.busy()) return;
+		// (0.90) Not over a cutscene (the train, a ship, somebody walking off): there's nothing to press.
+		if (cine > 0.35F || Voyage.shotOn() || Voyage.mapOn()) return;
 		V.fit(g.guiWidth(), g.guiHeight());
 		long t = Math.floorMod(mc.level.getDayTime(), 24000L);
 		int hour = (int) ((t / 1000 + 6) % 24), minute = (int) ((t % 1000) * 60 / 1000);

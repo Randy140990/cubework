@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/jcg_stone","jcg_stone":"retromon:block/interior/jcg_stone"},"elements":[{"from":[0.0,16,15.2],"to":[16,16,16.0],"faces":{"down":{"uv":[0,0,16,16],"texture":"#jcg_stone","tintindex":144064064}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/jf_cianwood","jf_cianwood":"retromon:block/interior/jf_cianwood"},"elements":[{"from":[0.0,0,0.0],"to":[16.0,0,16.0],"faces":{"up":{"uv":[5.0,8.0,6.0,9.0],"texture":"#jf_cianwood"}}}]}

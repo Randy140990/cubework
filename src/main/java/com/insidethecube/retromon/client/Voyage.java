@@ -113,6 +113,16 @@ public final class Voyage {
 			mc.level.addAlwaysVisibleParticle(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, true, funnel.x + (RNG.nextDouble() - 0.5) * 5, funnel.y, funnel.z + (RNG.nextDouble() - 0.5) * 2, 0, 0.06, 0);
 	}
 
+	/** Whether the land along her run is in (not only on its way), so the look at her can begin. */
+	static boolean there(Minecraft mc) {
+		if (!shot || mc.level == null) return true;
+		for (double k = 0; k <= 1; k += 0.25) {
+			Vec3 t = a.lerp(b, k);
+			if (!mc.level.hasChunk((int) Math.floor(t.x) >> 4, (int) Math.floor(t.z) >> 4)) return false;
+		}
+		return true;
+	}
+
 	private static float through(float partial) {
 		return Math.max(0, Math.min(1, (atOld + (at - atOld) * partial) / ticks));
 	}

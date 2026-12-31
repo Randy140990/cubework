@@ -128,6 +128,10 @@ public class Retromon implements ModInitializer {
 			case "buy" -> Game.buy(p, t);
 			case "sell" -> Game.sell(p, t);
 			case "use" -> Game.use(p, t);
+			// (0.90) Something for one of yours to hold (or back from it), thrown away, or put on its own key.
+			case "hold" -> Game.holdItem(p, t);
+			case "toss" -> Game.toss(p, t);
+			case "register" -> Game.register(p, t);
 			case "starter" -> Game.starter(p, t);
 			case "nickname" -> Game.nickname(p, t);
 			case "evolve" -> Game.evolve(p, t);

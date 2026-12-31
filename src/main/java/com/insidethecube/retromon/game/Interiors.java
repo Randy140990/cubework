@@ -576,6 +576,16 @@ public final class Interiors {
 		return in(e) ? roomAt(e.getX()) : null;
 	}
 
+	/** (0.90) The schematics that are caves, dark overhead (the forests, the SAFARI ZONE and the RUINS are under the sky). */
+	private static final java.util.List<String> CAVES = java.util.List.of("cerulean_cave", "dark_cave", "digletts", "ice_path", "mt_moon", "silver_cave", "rock_tunnel", "seafoam",
+			"union_cave", "tohjo_falls", "cliff_cave", "mount_mortar", "whirl_island", "dragons_den", "slowpoke_well", "victory_road");
+
+	public static boolean cave(Room r) {
+		if (r == null || r.schem() == null) return false;
+		for (String c : CAVES) if (r.id().startsWith(c)) return true;
+		return false;
+	}
+
 	/** (0.78) Whether a room is one FLASH lights (the DARK CAVE's floors). */
 	public static boolean flashRoom(Room r) {
 		return r != null && FLASH.contains(r.id());
@@ -1597,7 +1607,7 @@ public final class Interiors {
 						// (A cave's ladder: walk up to it and you're at the top, no climbing; 14:15.)
 						boolean cave = r.schem() != null;
 						double m = cave ? 0.45 : 0;
-						if ((ly >= 1.2 || cave && ly > -0.6) && lx > w.x0() - m - 0.3 && lx < w.x1() + m + 0.6 && lz > w.z0() - 0.6 && lz < w.z1() + 0.6) {
+						if ((ly >= 1.2 || cave && ly > -0.6) && through(px, pz, lx, lz, w.x0() - m - 0.3, w.x1() + m + 0.6, w.z0() - 0.6, w.z1() + 0.6)) {
 							// ((0.74) A flight's way up that needs something (the POKéMON TOWER's 6F: MAROWAK laid to rest):
 							// without it, back down at the foot of the flight.)
 							if (w.needs() != null && !Game.meets(p, w.needs())) {
@@ -1623,8 +1633,9 @@ public final class Interiors {
 							continue;
 						}
 						// A hole with its own box (Mt. Moon's three on 1F): stepping into it, there; else (stairs) at the foot.
+						// ((0.90) At TAB's 6x and 8x a step's as long as the hole's wide, and you ran clean over it: a step across it counts.)
 						boolean box = w.z1() > w.z0();
-						if (box ? ly <= -0.4 && lx > w.x0() - 0.3 && lx < w.x1() + 0.3 && lz > w.z0() - 0.3 && lz < w.z1() + 0.3 : ly <= -1.45) {
+						if (box ? ly <= -0.4 && lx > w.x0() - 0.3 && lx < w.x1() + 0.3 && lz > w.z0() - 0.3 && lz < w.z1() + 0.3 || over(p, r, w, px, pz, lx, ly, lz) : ly <= -1.45) {
 							go(p, ROOMS.get(w.to()), w.sx(), w.sy(), w.sz(), w.syaw(), true);
 							return true;
 						}
@@ -1690,6 +1701,19 @@ public final class Interiors {
 	}
 
 	/** Whether the step from (ax, az) to (bx, bz) goes into a way through's box, or right across it. */
+	/** (0.90) A long step (the game's speeded up) that went over a hole: somewhere along it, in the way's box, there's nothing under you. */
+	private static boolean over(ServerPlayer p, Room r, Warp w, double px, double pz, double lx, double ly, double lz) {
+		double n = Math.hypot(lx - px, lz - pz);
+		if (n < 0.7 || !through(px, pz, lx, lz, w)) return false;
+		for (double t = 0; t <= n; t += 0.2) {
+			double x = px + (lx - px) * t / n, z = pz + (lz - pz) * t / n;
+			if (x < w.x0() + 0.3 || x > w.x1() - 0.3 || z < w.z0() + 0.3 || z > w.z1() - 0.3) continue;
+			net.minecraft.world.phys.AABB down = new net.minecraft.world.phys.AABB(r.ox() + x - 0.25, r.oy() - 0.9, r.oz() + z - 0.25, r.ox() + x + 0.25, p.getY() + 0.1, r.oz() + z + 0.25);
+			if (p.level().noCollision(down)) return true;
+		}
+		return false;
+	}
+
 	private static boolean through(double ax, double az, double bx, double bz, Warp w) {
 		return through(ax, az, bx, bz, w.x0(), w.x1(), w.z0(), w.z1());
 	}
@@ -1755,17 +1779,22 @@ public final class Interiors {
 	 */
 	private static void arrived(ServerPlayer p, Room r, double x, double z) {
 		CompoundTag t = new CompoundTag();
-		double best = 2.6;
+		int n = 0;
 		for (Warp w : r.warps()) {
-			if (!w.kind().equals("up") && !w.kind().equals("down") && !w.kind().equals("box")) continue;
+			boolean stairs = w.kind().equals("up") || w.kind().equals("down") && w.z1() > w.z0();
+			if (!stairs && !w.kind().equals("box") || w.x1() > 900) continue;
 			double gx = Math.max(Math.max(w.x0() - x, x - w.x1()), 0), gz = Math.max(Math.max(w.z0() - z, z - w.z1()), 0);
-			if (Math.hypot(gx, gz) >= best) continue;
-			best = Math.hypot(gx, gz);
-			t.putDouble("x0", r.ox() + w.x0() - 0.1);
-			t.putDouble("x1", r.ox() + w.x1() + 0.1);
-			t.putDouble("z0", r.oz() + w.z0() - 0.1);
-			t.putDouble("z1", r.oz() + w.z1() + 0.1);
+			if (Math.hypot(gx, gz) >= 2.6) continue;
+			// (Every one near you, not only the nearest: the LIGHTHOUSE's come in pairs, and the MANSION's 2F has the next
+			// flight up two steps from the last. A cave's ladder takes you from a little further off.)
+			double m = stairs && !w.flight() ? 0.8 : 0.1;
+			t.putDouble("x0" + n, r.ox() + w.x0() - m);
+			t.putDouble("x1" + n, r.ox() + w.x1() + m);
+			t.putDouble("z0" + n, r.oz() + w.z0() - m);
+			t.putDouble("z1" + n, r.oz() + w.z1() + m);
+			n++;
 		}
+		t.putInt("n", n);
 		Net.send(p, "arrived", t);
 	}
 

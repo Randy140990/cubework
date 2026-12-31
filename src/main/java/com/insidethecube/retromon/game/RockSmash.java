@@ -90,7 +90,10 @@ public final class RockSmash {
 		level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, Blocks.COBBLED_DEEPSLATE.defaultBlockState()),
 				cx, cy, cz, 40, 0.6, 0.5, 0.6, 0.12);
 		level.playSound(null, BlockPos.containing(cx, cy, cz), net.minecraft.sounds.SoundEvents.STONE_BREAK, net.minecraft.sounds.SoundSource.BLOCKS, 1F, 0.7F);
-		Game.message(p, List.of(m.name().toUpperCase() + " used ROCK SMASH!"));
+		// ((0.90) And now and then there's something living under it.)
+		Mon foe = Game.data(p).anyHealthy() ? Angling.underRock(p) : null;
+		if (foe != null) Angling.surprise(p, foe, List.of(m.name().toUpperCase() + " used ROCK SMASH!", "Something was under it!"));
+		else Game.message(p, List.of(m.name().toUpperCase() + " used ROCK SMASH!"));
 		return true;
 	}
 

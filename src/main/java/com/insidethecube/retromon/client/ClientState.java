@@ -180,7 +180,9 @@ public final class ClientState {
 			case "arrived" -> {
 				if (Adventure.climbing) Adventure.followTicks = 0;
 				Adventure.climbing = false;
-				Adventure.backOff = t.contains("x0") ? new double[] {t.getDoubleOr("x0", 0), t.getDoubleOr("x1", 0), t.getDoubleOr("z0", 0), t.getDoubleOr("z1", 0)} : null;
+				double[][] by = new double[t.getIntOr("n", 0)][];
+				for (int i = 0; i < by.length; i++) by[i] = new double[] {t.getDoubleOr("x0" + i, 0), t.getDoubleOr("x1" + i, 0), t.getDoubleOr("z0" + i, 0), t.getDoubleOr("z1" + i, 0)};
+				Adventure.backOff = by.length == 0 ? null : by;
 			}
 			case "hold" -> {
 				// Still a cutscene (someone walking off): the black bars stay, and you stand still.

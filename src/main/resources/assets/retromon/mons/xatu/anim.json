@@ -2419,14 +2419,14 @@
      "rotation": [
       0.0,
       0.0,
-      "60 + math.sin(q.anim_time * 1309.091 + 0) * 4"
+      "50 + math.sin(q.anim_time * 1309.091 + 0) * 4"
      ]
     },
     "wing_left": {
      "rotation": [
       0.0,
       0.0,
-      "-60 + math.sin(q.anim_time * 1309.091 + 0) * -4"
+      "-50 + math.sin(q.anim_time * 1309.091 + 0) * -4"
      ]
     },
     "wing_mid_right": {
@@ -2533,14 +2533,14 @@
     },
     "wing_right": {
      "rotation": [
-      18.0,
+      12.0,
       0.0,
       0.0
      ]
     },
     "wing_left": {
      "rotation": [
-      18.0,
+      12.0,
       0.0,
       0.0
      ]

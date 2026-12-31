@@ -9,7 +9,9 @@ public record Event(Kind kind, int side, String text, int a, int b) {
 	public enum Kind {
 		TEXT, HP, ATTACK, HIT, FAINT, SEND_OUT, RECALL, BALL, CAUGHT, ESCAPE, EXP, LEVEL, STATUS, STAT,
 		/** Your money changing (a: by how much, b: what you have after). */
-		MONEY
+		MONEY,
+		/** (0.90) It's taken another's shape (TRANSFORM): text, the species it looks like now. */
+		FORM
 	}
 
 	public static Event text(String t) {

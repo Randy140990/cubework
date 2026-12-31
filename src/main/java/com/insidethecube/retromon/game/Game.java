@@ -152,6 +152,7 @@ public final class Game {
 			return;
 		}
 		p.setGameMode(GameType.ADVENTURE);
+		Angling.empty(p);
 		// A new adventure starts in Pallet Town, with empty pockets. Moving you to your room waits a few ticks: this
 		// runs while the game is still placing you in the world, and taking you to another dimension part way
 		// through that leaves you counted in both (which crashes the server the first time you go back outside).
@@ -707,6 +708,7 @@ public final class Game {
 	public static void leave(ServerPlayer p) {
 		MagnetTrain.left(p);
 		Ferry.left(p);
+		Angling.left(p);
 		Tale.left(p);
 		forgetHeal(p.getUUID());
 		photo(p, false, 0, 0, 0);
@@ -1274,6 +1276,8 @@ public final class Game {
 			if (s.getTickCount() % 100 == 50) MagnetTrain.sweep(p);
 			// (0.90) Crossing by ship: the same, till you're in her lounge (or ashore).
 			if (Ferry.tick(p)) continue;
+			// (0.90) With a line out: you wait for a bite.
+			if (Angling.tick(p)) continue;
 			// Inside a building, the outside's checks (its places, Oak at the town's edge, grass, trainers' sight) don't apply.
 			boolean inside = Interiors.in(p);
 			// (0.72) STRENGTH's boulders: you can't walk through one, and push it with STRENGTH on.
@@ -1510,7 +1514,7 @@ public final class Game {
 		}
 		if (!seenMode(p) || !d.started || !d.anyHealthy() || d.place == null || d.place.isEmpty() || out.size() >= SEEN_MAX || Battles.in(p)
 				|| AFTER_BATTLE.containsKey(p.getUUID()) || COOLDOWN.containsKey(p.getUUID())) return;
-		if (RNG.nextInt(100) >= 40) return;
+		if (RNG.nextInt(100) >= (d.lead() != null && d.lead().holds("cleanse_tag") ? 27 : 40)) return;
 		Wild.Table table = Wild.get(d.place, "grass", Wild.timeOfDay(level.getDayTime()));
 		if (table == null || table.ratePer256() <= 0 || !Wild.has(d.place)) return;
 		for (int tries = 0; tries < 14; tries++) {
@@ -1695,14 +1699,16 @@ public final class Game {
 	public static void read(ServerPlayer p, CompoundTag t) {
 		int bx = t.getIntOr("x", p.getBlockX()), bz = t.getIntOr("z", p.getBlockZ());
 		if (t.getBooleanOr("hidden", false)) {
+			// (0.90) Or at a tree's trunk, with somebody who can HEADBUTT it.
+			if (t.contains("lx") && !BUSY.containsKey(p.getUUID()) && Angling.tree(p, new BlockPos(t.getIntOr("lx", 0), t.getIntOr("ly", 0), t.getIntOr("lz", 0)))) return;
 			// (0.72) A in front of nothing: one of FireRed's hidden items there, found once.
 			if (!Battles.in(p) && !BUSY.containsKey(p.getUUID()))
 				Placer.hidden(p, t.getDoubleOr("hx", p.getX()), t.getDoubleOr("hy", p.getY()), t.getDoubleOr("hz", p.getZ()));
 			return;
 		}
 		if (t.getBooleanOr("water", false)) {
-			// (0.61) Facing the water: SURF, if one of your team can.
-			Surf.ask(p);
+			// (0.61) Facing the water: SURF, if one of your team can. ((0.90) Or fish, with a rod.)
+			Angling.water(p);
 			return;
 		}
 		if (t.getBooleanOr("tree", false)) {
@@ -1909,12 +1915,24 @@ public final class Game {
 		if (d.repel > 0 && --d.repel == 0) message(p, List.of("REPEL's effect wore off."));
 		if (d.daycare != null) daycareStep(d.daycare);
 		if (!d.started || !d.anyHealthy() || COOLDOWN.containsKey(p.getUUID()) || d.place.isEmpty() || battlesOff(p)) return;
+		// (0.90) Over the water (SURF, or a cave's you swim): what lives in it comes up, as often as in the games. ((0.90) Nothing
+		// ever had: the tables were there, and nobody looked at them.)
+		if (Surf.on(p) || Interiors.in(p) && Interiors.swims(p) && p.isInWater()) {
+			Wild.Table sea = Angling.table(p, "water");
+			if (sea == null || RNG.nextInt(256) >= Math.max(8, sea.ratePer256())) return;
+			Mon foe = sea.roll(RNG), first = d.lead();
+			if (d.repel > 0 && first != null && foe.level < first.level) return;
+			Battles.wild(p, foe, null);
+			return;
+		}
 		// Seen in the grass (as Let's Go): you meet them by walking into them, not at random.
 		if (seenMode(p)) return;
 		boolean inGrass = grass(p.level().getBlockState(pos)) || grass(p.level().getBlockState(pos.above())) || Interiors.inGrass(p);
 		if (!inGrass && !anywhere(d.place)) return;
 		Wild.Table table = Wild.get(d.place, "grass", Wild.timeOfDay(p.level().getDayTime()));
 		if (table == null || table.ratePer256() <= 0 || !Wild.has(d.place)) return;
+		// ((0.90) A CLEANSE TAG at the front of your team: a third of them stay away.)
+		if (d.lead() != null && d.lead().holds("cleanse_tag") && RNG.nextInt(3) == 0) return;
 		if (RNG.nextInt(256) >= table.ratePer256()) return;
 		Mon foe = table.roll(RNG);
 		// A REPEL keeps away wild Pokémon weaker than your lead.
@@ -4490,6 +4508,8 @@ public final class Game {
 		if (Ferry.answer(p, mode, t, n)) return;
 		if (Tale.answer(p, mode, t, n)) return;
 		if (RockSmash.answer(p, mode, t)) return;
+		// (0.90) Fishing, and HEADBUTT.
+		if (Angling.answer(p, mode, t)) return;
 		// (0.83) The UNDERGROUND's shops and its switch room.
 		if (JohtoRooms.answer(p, mode, t, n)) return;
 		if (mode.equals("strength")) {
@@ -5046,6 +5066,11 @@ public final class Game {
 		if (it == null || d.count(it.id()) <= 0 || Battles.in(p)) return;
 		// (0.71) The COIN CASE and the TEACHY TV.
 		if (KantoStory.useItem(p, it.id())) return;
+		// (0.90) A rod: cast it, facing the water.
+		if (it.id().endsWith("_rod")) {
+			Angling.cast(p, it.id());
+			return;
+		}
 		int i = t.getIntOr("i", -1);
 		if (it.repelSteps() > 0) {
 			d.take(it.id());
@@ -5092,6 +5117,51 @@ public final class Game {
 			return;
 		}
 		sync(p);
+	}
+
+	/** (0.90) GIVE: one of your team holds something from your BAG (what it had comes back); no item, TAKE: it's yours again. */
+	public static void holdItem(ServerPlayer p, CompoundTag t) {
+		PlayerData d = data(p);
+		int i = t.getIntOr("i", -1);
+		if (i < 0 || i >= d.party.size() || Battles.in(p)) return;
+		Mon m = d.party.get(i);
+		Item was = m.item(), it = Item.find(t.getStringOr("item", ""));
+		if (it == null) {
+			if (was == null) return;
+			d.give(was.id(), 1);
+			m.held = null;
+			sync(p);
+			message(p, List.of("You took the " + was.name() + " back from " + m.name() + "."));
+			return;
+		}
+		if (!com.insidethecube.retromon.engine.Held.holdable(it) || d.count(it.id()) <= 0) return;
+		d.take(it.id());
+		if (was != null) d.give(was.id(), 1);
+		m.held = it.id();
+		sync(p);
+		message(p, List.of(was == null ? m.name() + " is holding the " + it.name() + " now." : m.name() + " gave back the " + was.name() + ", and it's holding the " + it.name() + " now."));
+	}
+
+	/** (0.90) TOSS: some of something, gone for good (never a KEY ITEM or an HM). */
+	public static void toss(ServerPlayer p, CompoundTag t) {
+		PlayerData d = data(p);
+		Item it = Item.find(t.getStringOr("item", ""));
+		int n = it == null ? 0 : Math.min(d.count(it.id()), Math.max(1, t.getIntOr("n", 1)));
+		if (n <= 0 || it.keyItem() || it.hm() || Battles.in(p)) return;
+		for (int k = 0; k < n; k++) d.take(it.id());
+		sync(p);
+		message(p, List.of("You threw away " + (n == 1 ? "a " + it.name() : n + " " + it.name() + "s") + "."));
+	}
+
+	/** (0.90) REGISTER: a KEY ITEM on its own key (the same one again takes it off). */
+	public static void register(ServerPlayer p, CompoundTag t) {
+		PlayerData d = data(p);
+		Item it = Item.find(t.getStringOr("item", ""));
+		if (it == null || !it.keyItem() || d.count(it.id()) <= 0) return;
+		boolean off = it.id().equals(d.registered);
+		d.registered = off ? "" : it.id();
+		sync(p);
+		message(p, List.of(off ? "The " + it.name() + " isn't registered any more." : "The " + it.name() + " is registered. Its key uses it any time."));
 	}
 
 	public static void starter(ServerPlayer p, CompoundTag t) {

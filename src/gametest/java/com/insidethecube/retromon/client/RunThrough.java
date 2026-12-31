@@ -96,6 +96,7 @@ public final class RunThrough implements FabricClientGameTest {
 				case "travel" -> travel();
 				case "battles" -> battles();
 				case "screens" -> screens();
+				case "field" -> field();
 				default -> say("no part called " + a[0]);
 			}
 		} catch (Late e) {
@@ -358,7 +359,8 @@ public final class RunThrough implements FabricClientGameTest {
 			String said = words();
 			hold(w.hold(), false);
 			if (speed > 1) ctx.getInput().releaseShift();
-			if (w.asks() == null) why = "!stopped by \"" + said + "\"";
+			// (The SAFARI ZONE's warden asks for his money, and the SAILOR whether you're going ashore: as they should.)
+			if (w.asks() == null && !"safari".equals(w.needs()) && !w.room().equals("ferry_lounge")) why = "!stopped by \"" + said + "\"";
 			clear();
 			return why;
 		}
@@ -368,6 +370,7 @@ public final class RunThrough implements FabricClientGameTest {
 		} else if (w.to() != null && !now.equals(w.to())) why = "!led to " + now;
 		else if (w.to() == null && w.door() != null && !now.equals("out")) why = "!led to " + now + ", not outside";
 		else if (!now.equals("out")) {
+			if (Boolean.TRUE.equals(srv(Backstage::wedged))) why = "!put down inside something in " + now;
 			// Still holding the key down: not back again, not off the edge of anything.
 			at(p -> Backstage.cool(p, 10));
 			String first = now;
@@ -562,8 +565,8 @@ public final class RunThrough implements FabricClientGameTest {
 		String[][] where = {{"violet_gym", "violet_gym_leader"}, {"azalea_gym", "azalea_gym_leader"}, {"goldenrod_gym", "goldenrod_gym_leader"}, {"ecruteak_gym", "ecruteak_gym_leader"},
 				{"cianwood_gym", "cianwood_gym_leader"}, {"olivine_gym", "olivine_gym_leader"}, {"mahogany_gym", "mahogany_gym_leader"}, {"blackthorn_gym_1f", "blackthorn_gym_1f_leader"},
 				{"burned_tower_1f", "wren_3"}, {"radio_tower_5f", "director_1"}, {"team_rocket_base_b3f", "vance_1"}, {"olivine_lighthouse_1f", "mara_1"}, {"goldenrod_underground", "fenn_1"},
-				{"dance_theater", "wren_2"}, {"ferry_lounge", "ferry_sailor_bram"}, {"champions_room", "wren_5"}, {"silver_cave_room_3", "echo"}, {"pewter_gym", "pewter_gym_leader"},
-				{"cerulean_gym", "cerulean_gym_leader"}, {"cinnabar_gym", "cinnabar_gym_leader"}};
+				{"dance_theater", "wren_2"}, {"ferry_lounge", "ferry_sailor_bram"}, {"champions_room", "wren_5"}, {"silver_cave_room_3", com.insidethecube.retromon.game.Backstage.ECHO}, {"pewter_gym", "pewter_gym_0"},
+				{"cerulean_gym", "cerulean_gym_0"}, {"cinnabar_gym", "cinnabar_gym_0"}, {"dark_cave_violet_entrance", "fenn_1"}, {"pokemon_mansion_1f", "pokemon_mansion_1f_0"}};
 		String[] mine = {"charizard", "blastoise", "venusaur", "pidgeot", "snorlax", "gengar"};
 		int n = 0;
 		for (String[] w : where) {
@@ -637,6 +640,274 @@ public final class RunThrough implements FabricClientGameTest {
 
 	private static void look(boolean ours) {
 		Settings.set("look", ours ? 1 : 0);
+	}
+
+	// ---------- (0.90) fishing, surfing, HEADBUTT, what's held, the registered item ----------
+
+	private void field() {
+		at(Backstage::begin);
+		ticks(10);
+		clear();
+		at(Backstage::allDone);
+		ticks(30);
+		clear();
+		at(p -> Backstage.team(p, 40, "lapras", "ampharos"));
+		at(p -> Backstage.teach(p, 0, "surf", "headbutt", "rock_smash", "ice_beam"));
+		bag();
+		for (String rod : new String[] {"old_rod", "good_rod", "super_rod"}) {
+			int tried = 0;
+			for (String room : srv(p -> Backstage.with(rod))) {
+				if (tried >= 3) break;
+				if (fish(room, rod, tried == 0)) tried++;
+			}
+			if (tried == 0) bad("no water found to fish with the " + rod);
+		}
+		int swum = 0;
+		for (String room : srv(p -> Backstage.with("water"))) if (swum < 3 && swim(room)) swum++;
+		int trees = 0;
+		for (String room : srv(p -> Backstage.with("headbutt"))) if (trees < 2 && butt(room)) trees++;
+		if (trees == 0) bad("no tree found to HEADBUTT");
+	}
+
+	private boolean stand(String room, boolean logs) {
+		at(p -> Backstage.enter(p, room));
+		ticks(12);
+		clear();
+		double[] at = srv(p -> Backstage.facing(p, logs));
+		if (at == null) return false;
+		at(p -> Backstage.stand(p, at));
+		ticks(12);
+		clear();
+		return true;
+	}
+
+	/** At the water's edge: SPACE and FISH once (by the keys), then casts till something bites. */
+	private boolean fish(String room, String rod, boolean keys) {
+		if (!stand(room, false)) return false;
+		String got = null;
+		for (int i = 0; i < 14 && got == null; i++) {
+			if (keys && i == 0) {
+				press(GLFW.GLFW_KEY_SPACE);
+				ticks(6);
+				String q = words();
+				if (!q.contains("deep blue")) bad("SPACE at the water in " + room + ": " + screen() + " \"" + q + "\"");
+				for (int k = 0; k < 8; k++) {
+					press(GLFW.GLFW_KEY_SPACE);
+					ticks(4);
+				}
+				picture("field-water-asked");
+				clear();
+			}
+			at(p -> Backstage.cast(p, rod));
+			ticks(20);
+			if (i == 0) picture("field-cast-" + rod + "-" + room);
+			for (int t = 0; t < 160 && screen().equals("none"); t++) tick();
+			String w = words();
+			if (w.contains("A bite")) {
+				if (i < 3) picture("field-bite-" + rod);
+				for (int t = 0; t < 60 && !Boolean.TRUE.equals(srv(Backstage::battling)); t++) {
+					if (t % 5 == 4) press(GLFW.GLFW_KEY_SPACE);
+					tick();
+				}
+				got = srv(Backstage::foe);
+				if (got == null) {
+					bad("a bite in " + room + " with the " + rod + ", and no battle (" + screen() + ")");
+					clear();
+					return true;
+				}
+				ticks(90);
+				picture("field-battle-" + rod + "-" + room);
+			} else if (!w.contains("nibble")) {
+				bad("the " + rod + " in " + room + ": " + screen() + " \"" + w + "\"");
+				clear();
+				return true;
+			}
+			clear();
+		}
+		if (got == null) bad("14 casts of the " + rod + " in " + room + " and nothing bit");
+		else ok("fished up " + got + " with the " + rod + " in " + room);
+		return true;
+	}
+
+	private boolean swim(String room) {
+		if (!stand(room, false)) return false;
+		at(Backstage::surf);
+		ticks(20);
+		clear();
+		if (!Boolean.TRUE.equals(srv(Backstage::surfing))) {
+			say("      couldn't SURF from there in " + room);
+			return false;
+		}
+		picture("field-surf-" + room);
+		char[] round = {'n', 'e', 's', 'w'};
+		String got = null;
+		for (int i = 0; i < 60 && got == null && Boolean.TRUE.equals(srv(Backstage::surfing)); i++) {
+			char c = round[i % 4];
+			hold(c, true);
+			for (int t = 0; t < 14 && got == null; t++) {
+				tick();
+				if (Boolean.TRUE.equals(srv(Backstage::battling))) got = srv(Backstage::foe);
+			}
+			hold(c, false);
+		}
+		if (got != null) {
+			ticks(80);
+			picture("field-surf-battle-" + room);
+			ok("met " + got + " on the water in " + room);
+		} else say("      nothing came up on the water in " + room);
+		clear();
+		at(p -> Backstage.enter(p, room));
+		ticks(5);
+		clear();
+		return got != null;
+	}
+
+	private boolean butt(String room) {
+		if (!stand(room, true)) return false;
+		String got = null;
+		for (int i = 0; i < 25 && got == null; i++) {
+			press(GLFW.GLFW_KEY_SPACE);
+			ticks(6);
+			String q = words();
+			if (!q.contains("in this tree")) {
+				bad("SPACE at a tree in " + room + ": " + screen() + " \"" + q + "\"");
+				clear();
+				return true;
+			}
+			if (i == 0) picture("field-tree");
+			for (int t = 0; t < 90 && !Boolean.TRUE.equals(srv(Backstage::battling)) && !screen().equals("none"); t++) {
+				if (t % 5 == 4) press(GLFW.GLFW_KEY_SPACE);
+				tick();
+			}
+			ticks(3);
+			if (Boolean.TRUE.equals(srv(Backstage::battling))) {
+				got = srv(Backstage::foe);
+				ticks(80);
+				picture("field-tree-battle-" + room);
+			}
+			clear();
+		}
+		if (got == null) bad("25 HEADBUTTs in " + room + " and nobody came down");
+		else ok("HEADBUTT brought down " + got + " in " + room);
+		return true;
+	}
+
+	/** GIVE, TAKE ITEM, TOSS and REGISTER, by the keys. */
+	private void bag() {
+		for (String i : new String[] {"leftovers", "quick_claw", "potion", "old_rod", "super_rod"}) at(p -> Backstage.give(p, i, i.equals("potion") ? 5 : 1));
+		at(p -> Backstage.enter(p, "ecruteak_gym"));
+		ticks(15);
+		clear();
+		int had = srv(p -> Backstage.count(p, "potion"));
+		open(0, "leftovers");
+		press(GLFW.GLFW_KEY_SPACE);
+		ticks(6);
+		picture("field-bag-actions");
+		press(GLFW.GLFW_KEY_S);
+		press(GLFW.GLFW_KEY_SPACE);
+		ticks(8);
+		picture("field-give-to");
+		press(GLFW.GLFW_KEY_SPACE);
+		ticks(10);
+		picture("field-given");
+		String h = srv(p -> Backstage.holding(p, 0));
+		if ("leftovers".equals(h)) ok("GIVE: it's holding LEFTOVERS");
+		else bad("GIVE: it's holding " + h);
+		clear();
+		ctx.runOnClient(mc -> {
+			mc.setScreen(new MenuScreen());
+			set(mc.screen, "view", "PARTY");
+		});
+		ticks(12);
+		picture("field-party-holding");
+		press(GLFW.GLFW_KEY_SPACE);
+		ticks(5);
+		picture("field-party-actions");
+		press(GLFW.GLFW_KEY_SPACE);
+		ticks(10);
+		picture("field-summary-holding");
+		press(GLFW.GLFW_KEY_X);
+		ticks(5);
+		press(GLFW.GLFW_KEY_SPACE);
+		ticks(5);
+		for (int k = 0; k < 3; k++) press(GLFW.GLFW_KEY_S);
+		press(GLFW.GLFW_KEY_SPACE);
+		ticks(10);
+		h = srv(p -> Backstage.holding(p, 0));
+		if ("null".equals(h)) ok("TAKE ITEM: it's back in the bag");
+		else bad("TAKE ITEM: it's still holding " + h);
+		clear();
+		open(0, "potion");
+		press(GLFW.GLFW_KEY_SPACE);
+		ticks(5);
+		for (int k = 0; k < 2; k++) press(GLFW.GLFW_KEY_S);
+		press(GLFW.GLFW_KEY_SPACE);
+		ticks(8);
+		picture("field-toss");
+		for (int k = 0; k < 1; k++) press(GLFW.GLFW_KEY_S);
+		press(GLFW.GLFW_KEY_SPACE);
+		ticks(10);
+		int now = srv(p -> Backstage.count(p, "potion"));
+		if (now == had - 1) ok("TOSS: one POTION fewer");
+		else bad("TOSS: " + had + " POTIONs, then " + now);
+		clear();
+		open(2, "super_rod");
+		press(GLFW.GLFW_KEY_SPACE);
+		ticks(5);
+		picture("field-key-item");
+		press(GLFW.GLFW_KEY_S);
+		press(GLFW.GLFW_KEY_SPACE);
+		ticks(10);
+		String reg = srv(Backstage::registered);
+		if ("super_rod".equals(reg)) ok("REGISTER: the SUPER ROD");
+		else bad("REGISTER: " + reg);
+		clear();
+		// Its key, with no water about: OAK's words; and by the water it casts.
+		press(GLFW.GLFW_KEY_G);
+		ticks(8);
+		String w = words();
+		if (w.contains("OAK")) ok("G away from the water: " + w);
+		else bad("G away from the water: " + screen() + " \"" + w + "\"");
+		clear();
+		if (stand("ilex_forest", false)) {
+			press(GLFW.GLFW_KEY_G);
+			ticks(25);
+			picture("field-registered-cast");
+			for (int t = 0; t < 160 && screen().equals("none"); t++) tick();
+			w = words();
+			if (w.contains("nibble") || w.contains("bite")) ok("G by the water casts: " + w);
+			else bad("G by the water: " + screen() + " \"" + w + "\"");
+			clear();
+		}
+	}
+
+	/** The menu, open at something in the BAG. */
+	private void open(int pocket, String item) {
+		ctx.runOnClient(mc -> {
+			mc.setScreen(new MenuScreen());
+			set(mc.screen, "view", "BAG");
+			set(mc.screen, "pocket", pocket);
+			try {
+				java.lang.reflect.Method m = MenuScreen.class.getDeclaredMethod("pocketItems");
+				m.setAccessible(true);
+				set(mc.screen, "bagAt", Math.max(0, ((List<?>) m.invoke(mc.screen)).indexOf(item)));
+			} catch (ReflectiveOperationException e) {
+				LOG.error("[run] the bag", e);
+			}
+		});
+		ticks(12);
+		picture("field-bag-" + item);
+	}
+
+	@SuppressWarnings({"unchecked", "rawtypes"})
+	private static void set(Object o, String field, Object v) {
+		try {
+			Field f = o.getClass().getDeclaredField(field);
+			f.setAccessible(true);
+			f.set(o, f.getType().isEnum() ? Enum.valueOf((Class) f.getType(), (String) v) : v);
+		} catch (ReflectiveOperationException e) {
+			LOG.error("[run] " + field, e);
+		}
 	}
 
 	// ---------- the menus, and everybody's models in the game ----------

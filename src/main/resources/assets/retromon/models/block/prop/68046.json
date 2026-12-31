@@ -1,1 +1,1 @@
-{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/aj_pod","aj_pod":"retromon:block/interior/aj_pod"},"elements":[{"from":[4.8,16,11.2],"to":[14.4,16,16.0],"faces":{"down":{"uv":[0,0,16,16],"texture":"#aj_pod","tintindex":144064064}}}]}
+{"ambientocclusion":false,"textures":{"particle":"retromon:block/interior/ar_moss","ar_moss":"retromon:block/interior/ar_moss"},"elements":[{"from":[0,0.0,16],"to":[16.0,16.0,16],"faces":{"north":{"uv":[0,0,16,16],"texture":"#ar_moss","tintindex":144064064}}}]}

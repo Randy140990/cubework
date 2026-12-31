@@ -67,6 +67,8 @@ public class PlayerData {
 	public final List<Mon> hall = new ArrayList<>();
 	/** (0.71) The GAME CORNER's coins, in your COIN CASE (9,999 at most). */
 	public int coins;
+	/** (0.90) The KEY ITEM you've REGISTERed (its key uses it out in the world), or "". */
+	public String registered = "";
 	/**
 	 * (0.71) The EVENT PICKER: while you're at a step of the story, your own game kept aside (its save), where you were
 	 * (x, y, z, yaw: in the world, or in the room ownRoom, from its corner) and which step you're at.
@@ -86,6 +88,12 @@ public class PlayerData {
 
 	public boolean hasDex() {
 		return story.contains("pokedex");
+	}
+
+	/** (0.90) The first of your team who can fight, or null. */
+	public Mon lead() {
+		for (Mon m : party) if (!m.fainted()) return m;
+		return null;
 	}
 
 	public boolean anyHealthy() {
@@ -173,6 +181,7 @@ public class PlayerData {
 		t.putLong("since", since);
 		t.putLong("day0", day0);
 		t.putInt("coins", coins);
+		if (!registered.isEmpty()) t.putString("registered", registered);
 		if (!awayParty.isEmpty()) t.put("awayParty", MonTag.saveAll(awayParty));
 		if (!awayBox.isEmpty()) t.put("awayBox", MonTag.saveAll(awayBox));
 		if (!hall.isEmpty()) t.put("hall", MonTag.saveAll(hall));
@@ -246,6 +255,7 @@ public class PlayerData {
 		else if (d.started) d.story.add("pokedex");
 		split(t.getStringOr("visited", ""), d.visited);
 		d.coins = Math.max(0, Math.min(9999, t.getIntOr("coins", 0)));
+		d.registered = t.getStringOr("registered", "");
 		d.awayParty.addAll(MonTag.loadAll(t.getListOrEmpty("awayParty")));
 		d.awayBox.addAll(MonTag.loadAll(t.getListOrEmpty("awayBox")));
 		d.hall.addAll(MonTag.loadAll(t.getListOrEmpty("hall")));
