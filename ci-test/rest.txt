@@ -1,0 +1,111 @@
+[00:00:07] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[00:00:07] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 256 reached during a single frame. New capacity will be 512.
+[00:00:07] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[00:00:11] [Render thread/INFO] (Retromon) Retromon music: johto_wild_battle on UI at 100%
+[00:00:24] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 19690ms or 393 ticks behind
+[00:00:27] [Render thread/INFO] (Retromon) Retromon music: union_cave on UI at 100%
+[00:00:33] [Render thread/INFO] (Minecraft) Loaded 12 advancements
+[00:00:45] [Render thread/INFO] (Retromon) Retromon music: johto_wild_battle on UI at 100%
+[00:00:57] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 18647ms or 372 ticks behind
+[00:01:14] [Server thread/INFO] (Retromon) Retromon: silver_cave_room_1 built (82802 blocks)
+[00:01:14] [Server thread/INFO] (Retromon) Retromon: silver_cave_room_1 built (259 ms)
+[00:01:14] [Render thread/INFO] (Retromon) Retromon music: lighthouse on UI at 100%
+[00:01:15] [Server thread/INFO] (Retromon) Retromon: silver_cave_room_2 built (175194 blocks)
+[00:01:15] [Server thread/INFO] (Retromon) Retromon: silver_cave_room_2 built (261 ms)
+[00:01:22] [Render thread/INFO] (Retromon) Retromon music: johto_wild_battle on UI at 100%
+[00:01:25] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 12766ms or 255 ticks behind
+[00:01:33] [Server thread/INFO] (Retromon) Retromon: silver_cave_room_3 built (75612 blocks)
+[00:01:33] [Server thread/INFO] (Retromon) Retromon: silver_cave_room_3 built (128 ms)
+[00:01:33] [Render thread/INFO] (Retromon) Retromon music: lighthouse on UI at 100%
+[00:01:35] [Server thread/INFO] (Retromon) Retromon: silver_cave_item_rooms built (50908 blocks)
+[00:01:35] [Server thread/INFO] (Retromon) Retromon: silver_cave_item_rooms built (137 ms)
+[00:01:36] [Server thread/INFO] (Retromon) Retromon: dark_cave_violet_entrance built (299905 blocks)
+[00:01:36] [Server thread/INFO] (Retromon) Retromon: dark_cave_violet_entrance built (445 ms)
+[00:01:36] [Render thread/INFO] (Retromon) Retromon music: dark_cave on UI at 100%
+[00:01:45] [Render thread/INFO] (Retromon) Retromon music: johto_wild_battle on UI at 100%
+[00:01:47] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 6355ms or 127 ticks behind
+[00:01:56] [Render thread/INFO] (Retromon) Retromon music: union_cave on UI at 100%
+[00:02:07] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 5578ms or 111 ticks behind
+[00:02:12] [Render thread/INFO] (Retromon) Retromon music: johto_wild_battle on UI at 100%
+[00:02:40] [Render thread/INFO] (Retromon) Retromon music: lighthouse on UI at 100%
+[00:02:42] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 19817ms or 396 ticks behind
+[00:02:53] [Render thread/INFO] (Retromon) Retromon music: johto_wild_battle on UI at 100%
+[00:03:04] [Render thread/INFO] (Retromon) Retromon music: lighthouse on UI at 100%
+[00:03:07] [Server thread/INFO] (Retromon) Retromon: dark_cave_violet_entrance built (299905 blocks)
+[00:03:07] [Server thread/INFO] (Retromon) Retromon: dark_cave_violet_entrance built (723 ms)
+[00:03:07] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2490ms or 49 ticks behind
+[00:03:07] [Render thread/INFO] (Retromon) Retromon music: dark_cave on UI at 100%
+[00:03:21] [Render thread/INFO] (Retromon) Retromon music: johto_wild_battle on UI at 100%
+[00:03:27] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 4677ms or 93 ticks behind
+[00:03:32] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b3f built (35736 blocks)
+[00:03:32] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b3f built (155 ms)
+[00:03:32] [Render thread/INFO] (Retromon) Retromon music: dungeon2 on UI at 100%
+[00:03:41] [Render thread/INFO] (Retromon) Retromon music: wild_battle on UI at 100%
+[00:03:52] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b4f built (33464 blocks)
+[00:03:52] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b4f built (93 ms)
+[00:03:52] [Render thread/INFO] (Retromon) Retromon music: dungeon2 on UI at 100%
+[00:03:58] [Render thread/INFO] (Retromon) Retromon music: wild_battle on UI at 100%
+[00:03:59] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2015ms or 40 ticks behind
+[00:04:09] [Render thread/INFO] (Retromon) Retromon music: union_cave on UI at 100%
+[00:04:19] [Render thread/INFO] (Retromon) Retromon music: johto_wild_battle on UI at 100%
+[00:04:21] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 6234ms or 124 ticks behind
+[00:04:44] [Render thread/INFO] (Retromon) Retromon music: dungeon2 on UI at 100%
+[00:04:50] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 14262ms or 285 ticks behind
+[00:05:22] [Render thread/INFO] (Retromon) Retromon music: wild_battle on UI at 100%
+[00:05:33] [Render thread/INFO] (Retromon) Retromon music: dungeon2 on UI at 100%
+[00:05:33] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b4f built (33464 blocks)
+[00:05:33] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b4f built (92 ms)
+[00:06:18] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b4f built (33464 blocks)
+[00:06:18] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b4f built (62 ms)
+[00:06:19] [Render thread/INFO] (Retromon) Retromon music: union_cave on UI at 100%
+[00:06:22] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 3570ms or 71 ticks behind
+[00:06:30] [Render thread/INFO] (Retromon) Retromon music: lighthouse on UI at 100%
+[00:06:36] [Server thread/INFO] (Retromon) Retromon: dark_cave_violet_entrance built (299905 blocks)
+[00:06:36] [Server thread/INFO] (Retromon) Retromon: dark_cave_violet_entrance built (542 ms)
+[00:06:36] [Render thread/INFO] (Retromon) Retromon music: dark_cave on UI at 100%
+[00:06:47] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 9469ms or 189 ticks behind
+[00:06:54] [Render thread/INFO] (Retromon) Retromon music: johto_wild_battle on UI at 100%
+[00:07:05] [Server thread/INFO] (Retromon) Retromon: dark_cave_violet_entrance built (299905 blocks)
+[00:07:05] [Server thread/INFO] (Retromon) Retromon: dark_cave_violet_entrance built (480 ms)
+[00:07:05] [Render thread/INFO] (Retromon) Retromon music: dark_cave on UI at 100%
+[00:07:06] [Server thread/INFO] (Retromon) Retromon: dark_cave_blackthorn_entrance built (258141 blocks)
+[00:07:06] [Server thread/INFO] (Retromon) Retromon: dark_cave_blackthorn_entrance built (389 ms)
+[00:07:11] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 4633ms or 92 ticks behind
+[00:07:56] [Server thread/INFO] (Retromon) Retromon: dark_cave_blackthorn_entrance built (258141 blocks)
+[00:07:56] [Server thread/INFO] (Retromon) Retromon: dark_cave_blackthorn_entrance built (398 ms)
+[00:07:57] [Server thread/INFO] (Retromon) Retromon: union_cave_1f built (38582 blocks)
+[00:07:57] [Server thread/INFO] (Retromon) Retromon: union_cave_1f built (141 ms)
+[00:07:57] [Render thread/INFO] (Retromon) Retromon music: union_cave on UI at 100%
+[00:08:01] [Server thread/INFO] (Retromon) Retromon: dragons_den_b1f built (32482 blocks)
+[00:08:01] [Server thread/INFO] (Retromon) Retromon: dragons_den_b1f built (159 ms)
+[00:08:01] [Render thread/INFO] (Retromon) Retromon music: dragons_den on UI at 100%
+[00:08:06] [Server thread/INFO] (Retromon) Retromon: slowpoke_well_b1f built (22644 blocks)
+[00:08:06] [Server thread/INFO] (Retromon) Retromon: slowpoke_well_b1f built (82 ms)
+[00:08:06] [Render thread/INFO] (Retromon) Retromon music: dark_cave on UI at 100%
+[00:08:11] [Render thread/INFO] (Retromon) Retromon music: union_cave on UI at 100%
+[00:08:11] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2026ms or 40 ticks behind
+[00:08:20] [Render thread/INFO] (Retromon) Retromon music: johto_wild_battle on UI at 100%
+[00:08:46] [Server thread/INFO] (Retromon) Retromon: route_35_national_park_gate built (73 ms)
+[00:08:47] [Render thread/INFO] (Retromon) Retromon music: goldenrod_city on UI at 100%
+[00:08:48] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 21651ms or 433 ticks behind
+[00:09:01] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[00:09:01] [Server thread/INFO] (Minecraft) Player0 left the game
+[00:09:01] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[00:09:01] [Server thread/INFO] (Minecraft) Stopping server
+[00:09:01] [Server thread/INFO] (Minecraft) Saving players
+[00:09:01] [Server thread/INFO] (Minecraft) Saving worlds
+[00:09:01] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[00:09:01] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[00:09:01] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/retromon:interiors
+[00:09:02] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[00:09:02] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/retromon:ride
+[00:09:02] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (New World): All chunks are saved
+[00:09:02] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[00:09:02] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (interiors): All chunks are saved
+[00:09:02] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[00:09:02] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (ride): All chunks are saved
+[00:09:02] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[00:09:02] [Render thread/ERROR] (Minecraft) ########## GL ERROR ##########
+[00:09:02] [Render thread/ERROR] (Minecraft) @ Render
+[00:09:02] [Render thread/ERROR] (Minecraft) 65547: X11: Standard cursor shape unavailable
+[00:09:02] [Render thread/INFO] (Minecraft) Stopping!

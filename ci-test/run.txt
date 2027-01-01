@@ -1,0 +1,29 @@
+[00:00:11] [Test thread/INFO] (runthrough) [run] ok    G by the water casts: Oh! A bite!
+[00:01:13] [Test thread/INFO] (runthrough) [run] ok    fished up poliwag 10 with the old_rod in ilex_forest
+[00:01:33] [Test thread/INFO] (runthrough) [run] ok    fished up goldeen 10 with the old_rod in silver_cave_room_2
+[00:01:56] [Test thread/INFO] (runthrough) [run] ok    fished up magikarp 10 with the old_rod in dark_cave_violet_entrance
+[00:02:40] [Test thread/INFO] (runthrough) [run] ok    fished up poliwag 20 with the good_rod in ilex_forest
+[00:03:04] [Test thread/INFO] (runthrough) [run] ok    fished up goldeen 20 with the good_rod in silver_cave_room_2
+[00:03:32] [Test thread/INFO] (runthrough) [run] ok    fished up goldeen 20 with the good_rod in dark_cave_violet_entrance
+[00:03:52] [Test thread/INFO] (runthrough) [run] ok    fished up staryu 40 with the super_rod in seafoam_islands_b3f
+[00:04:09] [Test thread/INFO] (runthrough) [run] ok    fished up staryu 40 holding stardust with the super_rod in seafoam_islands_b4f
+[00:04:44] [Test thread/INFO] (runthrough) [run] ok    fished up poliwag 40 with the super_rod in ilex_forest
+[00:05:26] [Test thread/INFO] (runthrough) [run] ok    met staryu 30 holding stardust on the water in seafoam_islands_b3f
+[00:06:18] [Test thread/INFO] (runthrough) [run]       nothing came up on the water in seafoam_islands_b4f
+[00:06:29] [Test thread/INFO] (runthrough) [run]       nothing came up on the water in ilex_forest
+[00:06:35] [Test thread/INFO] (runthrough) [run]       nothing came up on the water in silver_cave_room_2
+[00:06:58] [Test thread/INFO] (runthrough) [run] ok    met magikarp 15 on the water in dark_cave_violet_entrance
+[00:07:55] [Test thread/INFO] (runthrough) [run]       nothing came up on the water in dark_cave_blackthorn_entrance
+[00:08:01] [Test thread/INFO] (runthrough) [run]       nothing came up on the water in union_cave_1f
+[00:08:05] [Test thread/INFO] (runthrough) [run]       nothing came up on the water in dragons_den_b1f
+[00:08:10] [Test thread/INFO] (runthrough) [run]       nothing came up on the water in slowpoke_well_b1f
+[00:08:46] [Test thread/INFO] (runthrough) [run] ok    HEADBUTT brought down exeggcute 10 in ilex_forest
+[00:08:48] [Test thread/INFO] (runthrough) [run]       day 8: The BUG-CATCHING CONTEST is on a TUESDAY, a THURSDAY and a SATURDAY. / It's MONDAY today, so the next one's tomorrow.
+[00:08:49] [Test thread/INFO] (runthrough) [run]       day 9: There's a BUG-CATCHING CONTEST in the park today! The best bug wins a prize. / You get 20 PARK BALLs and 500 steps, and you keep whatever you catch. / Shall I put your name down?
+[00:08:52] [Test thread/INFO] (runthrough) [run] ok    in the CONTEST, with 20 PARK BALLs
+[00:08:52] [Test thread/INFO] (runthrough) [run]       scyther: That's 326 points: your best so far!
+[00:08:52] [Test thread/INFO] (runthrough) [run]       kakuna: That's 244 points. Your SCYTHER is still your best, with 326.
+[00:08:52] [Test thread/INFO] (runthrough) [run]       venonat: That's 291 points. Your SCYTHER is still your best, with 326.
+[00:08:57] [Test thread/INFO] (runthrough) [run] ok    judged: The judging's done! Here's how it came out. / Third, with 276 points: GRANDAD WILF and the WEEDLE! / Second, with 307 points: YOUNGSTER OSCAR and the VENONAT! / And the winner, with 326 points: you and your SCYTHER! / Congratulations! Here's a prize for you: a SUN STONE. And your SCYTHER's yours to keep.
+[00:09:01] [Test thread/INFO] (runthrough) [run] ok    a swarm, day 4, route_38
+[00:09:02] [Test thread/INFO] (runthrough) [run] RESULT field: 21 passed, 0 to look at, 59 pictures, 10 minutes
