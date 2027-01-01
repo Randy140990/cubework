@@ -1,0 +1,93 @@
+[00:00:04] [Test thread/INFO] (runthrough) [run] step 13: room:viridian_forest -> [visit:viridian_forest] | viridian_forest @64.0,0.0,139.6 team bulbasaur7 pidgey5 nidoran_f3
+[00:00:04] [Test thread/INFO] (runthrough) [run] ok    step 13 done: viridian_forest @64.0,0.0,139.6 team bulbasaur7 pidgey5 nidoran_f3
+[00:00:09] [Test thread/INFO] (runthrough) [run] step 14: room:museum_1f -> [story:museum_paid, static:gift:old_amber, item:old_amber] | museum_1f @14.5,0.0,9.4 team bulbasaur8 rattata3 spearow6
+[00:00:09] [Test thread/INFO] (runthrough) [run] ok    step 14 done: museum_1f @14.5,0.0,9.4 team bulbasaur8 rattata3 spearow6 | not got: [story:museum_paid, static:gift:old_amber, item:old_amber]
+[00:00:11] [Test thread/INFO] (runthrough) [run] step 15: xz:-754,306,270 -> [] | out @-753.5,-60.0,306.5 team bulbasaur7 nidoran_f3
+[00:00:11] [Test thread/INFO] (runthrough) [run] ok    step 15 done: out @-753.5,-60.0,306.5 team bulbasaur7 nidoran_f3
+[00:00:14] [Test thread/INFO] (runthrough) [run] step 16: room:pewter_gym -> [badge:BOULDERBADGE, beat:pewter_gym_0, static:gift:pewter_gym:tm_bide, item:tm_bide] | pewter_gym @7.0,0.0,16.5 team bulbasaur7 pidgey6 nidoran_m5
+[00:00:15] [Test thread/INFO] (runthrough) [run]       says: I'm BROCK! I'm PEWTER's GYM LEADER! / I believe in rock hard defense and determination! / That's why my POKéMON are all the rock-type! / Do you still ...
+[00:00:16] [Test thread/INFO] (runthrough) [run]       battle: geodude 12 onix 14
+[00:00:50] [Test thread/INFO] (runthrough) [run] ok    step 16 done: pewter_gym @7.5,0.5,4.1 team bulbasaur100 pidgey100 nidoran_m100
+[00:00:51] [Test thread/INFO] (runthrough) [run]       says: Oh, SAM! I've been looking for you! / It's me, one of the ever-present AIDES to PROF. OAK. / PROF. OAK asked me to give you these. Here you go! / SAM ...
+[00:00:55] [Test thread/INFO] (runthrough) [run] step 17: xz:-750,306,270 -> [story:running_shoes, item:running_shoes] | out @-753.2,-60.0,306.5 team bulbasaur15 mankey10 pidgey12
+[00:00:55] [Test thread/INFO] (runthrough) [run] ok    step 17 done: out @-753.2,-60.0,306.5 team bulbasaur15 mankey10 pidgey12
+[00:00:58] [Test thread/INFO] (runthrough) [run] step 18: room:center|route_4_center -> [] | center @9.0,0.0,12.5 team bulbasaur15 mankey10 rattata11 beedrill11
+[00:00:58] [Test thread/INFO] (runthrough) [run] ok    step 18 done: center @9.0,0.0,12.5 team bulbasaur15 mankey10 rattata11 beedrill11
+[00:01:00] [Test thread/INFO] (runthrough) [run] step 19: xz:-531,256 -> [] | out @-530.5,-60.0,256.5 team bulbasaur15 pidgey12 butterfree10 rattata11
+[00:01:01] [Test thread/INFO] (runthrough) [run] ok    step 19 done: out @-530.5,-60.0,256.5 team bulbasaur15 pidgey12 butterfree10 rattata11
+[00:01:04] [Test thread/INFO] (runthrough) [run] step 20: room:mt_moon_b2f -> [beat:rocket_jj_mtmoon,mt_moon_b2f_0, static:item:mt_moon_b2f_dome_fossil, item:dome_fossil] | mt_moon_b2f @15.0,0.0,25.5 team ivysaur16 mankey10 butterfree11 rattata10
+[00:01:05] [Test thread/INFO] (runthrough) [run]       says: There you are, twerp! We told you we'd be back! / JAMES: The fossils in this mountain are TEAM ROCKET's now! / MEOWTH: Mrowr! / And this time, your PO...
+[00:01:06] [Test thread/INFO] (runthrough) [run]       battle: ekans 12 koffing 12
+[00:01:37] [Test thread/INFO] (runthrough) [run]       says: This isn't over, twerp! TEAM ROCKET never gives up!
+[00:01:39] [Test thread/INFO] (runthrough) [run]       says: Hey, stop! / I found these fossils! They're both mine!
+[00:01:40] [Test thread/INFO] (runthrough) [run]       battle: grimer 12 voltorb 12 koffing 12
+[00:02:23] [Test thread/INFO] (runthrough) [run] ok    step 20 done: mt_moon_b2f @31.5,2.0,28.1 team ivysaur100 mankey100 butterfree100 rattata100 | not got: [static:item:mt_moon_b2f_dome_fossil, item:dome_fossil]
+[00:02:25] [Test thread/INFO] (runthrough) [run] step 21: xz:-352,243 -> [beat:rival_cerulean] | out @-351.5,-60.0,243.5 team bulbasaur15 butterfree10 nidoran_m11
+[00:02:26] [Test thread/INFO] (runthrough) [run]       nobody here called rival_cerulean
+[00:02:26] [Test thread/INFO] (runthrough) [run] ok    step 21 done: out @-351.5,-60.0,243.5 team bulbasaur15 butterfree10 nidoran_m11 | not got: [beat:rival_cerulean]
+[00:02:28] [Test thread/INFO] (runthrough) [run] step 22: xz:-352,200 -> [beat:route_24_1,route_24_2,route_24_3,route_24_4,route_24_5,route_24_0, static:gift:route_24:nugget, item:nugget] | out @-351.5,-60.0,200.5 team bulbasaur15 spearow10 rattata11 nidoran_f10
+[00:02:28] [Test thread/INFO] (runthrough) [run]       nobody here called route_24_1
+[00:02:28] [Test thread/INFO] (runthrough) [run]       nobody here called route_24_2
+[00:02:28] [Test thread/INFO] (runthrough) [run]       nobody here called route_24_3
+[00:02:28] [Test thread/INFO] (runthrough) [run]       nobody here called route_24_4
+[00:02:28] [Test thread/INFO] (runthrough) [run]       nobody here called route_24_5
+[00:02:28] [Test thread/INFO] (runthrough) [run]       says: Congratulations! You beat our 5 contest trainers! / You just earned a fabulous prize! / SAM received a NUGGET! / **{N}** put the **NUGGET** in the **I...
+[00:02:32] [Test thread/INFO] (runthrough) [run]       battle: ekans 15 zubat 15
+[00:03:02] [Test thread/INFO] (runthrough) [run]       says: I'm second! Now it's serious!
+[00:03:02] [Test thread/INFO] (runthrough) [run]       battle: pidgey 12 oddish 12 bellsprout 12
+[00:03:44] [Test thread/INFO] (runthrough) [run] ok    step 22 done: out @-344.5,-60.0,176.2 team bulbasaur100 spearow100 rattata100 nidoran_f100 | not got: [beat:route_24_1,route_24_2,route_24_3,route_24_4,route_24_5,route_24_0]
+[00:03:46] [Test thread/INFO] (runthrough) [run] step 23: room:bills_house -> [static:bill_in_pod, static:bill_separated, static:pet:bills_house_clefairy, static:gift:bills_house:s_s_ticket, item:s_s_ticket] | bills_house @7.5,0.0,9.5 team ivysaur16 nidoran_f11 rattata10 spearow10
+[00:03:47] [Test thread/INFO] (runthrough) [run] ok    step 23 done: bills_house @7.5,0.0,9.5 team ivysaur16 nidoran_f11 rattata10 spearow10 | not got: [static:bill_in_pod, static:bill_separated, static:pet:bills_house_clefairy, static:gift:bills_house:s_s_ticket, item:s_s_ticket]
+[00:03:49] [Test thread/INFO] (runthrough) [run] step 24: out:cerulean_house1_back -> [beat:cerulean_city_0, static:gift:cerulean_city:tm_dig, item:tm_dig] | out @-380.0,15.2,240.2 team ivysaur16 spearow12 nidoran_f10
+[00:03:50] [Test thread/INFO] (runthrough) [run]       says: ROCKET wants to battle!
+[00:03:50] [Test thread/INFO] (runthrough) [run]       battle: machop 17 drowzee 17
+[00:04:21] [Test thread/INFO] (runthrough) [run] ok    step 24 done: out @-331.5,-60.0,239.8 team ivysaur100 spearow100 nidoran_f100
+[00:04:24] [Test thread/INFO] (runthrough) [run] step 25: room:cerulean_gym -> [badge:CASCADEBADGE, beat:cerulean_gym_0, static:gift:cerulean_gym:tm_bubblebeam, item:tm_bubblebeam] | cerulean_gym @7.0,0.0,17.5 team bulbasaur15 nidoran_m12 pidgey11 beedrill13
+[00:04:25] [Test thread/INFO] (runthrough) [run]       says: Hi, you're a new face! / What's your policy on POKéMON? What is your approach? / My policy is an all-out offensive with water-type POKéMON! / MISTY, t...
+[00:04:27] [Test thread/INFO] (runthrough) [run]       battle: staryu 18 starmie 21
+[00:05:00] [Test thread/INFO] (runthrough) [run] ok    step 25 done: cerulean_gym @7.6,-0.6,6.3 team bulbasaur100 nidoran_m100 pidgey100 beedrill100
+[00:05:02] [Test thread/INFO] (runthrough) [run] step 26: room:gate_r5|gate_r5_b -> [] | gate_r5 @7.0,0.0,12.5 team ivysaur23 paras17 nidoking18 zubat18 bellsprout17
+[00:05:02] [Test thread/INFO] (runthrough) [run] ok    step 26 done: gate_r5 @7.0,0.0,12.5 team ivysaur23 paras17 nidoking18 zubat18 bellsprout17
+[00:05:05] [Test thread/INFO] (runthrough) [run] step 27: room:daycare -> [] | daycare @7.0,0.0,9.5 team ivysaur22 magikarp17 butterfree17 geodude19
+[00:05:05] [Test thread/INFO] (runthrough) [run] ok    step 27 done: daycare @7.0,0.0,9.5 team ivysaur22 magikarp17 butterfree17 geodude19
+[00:05:07] [Test thread/INFO] (runthrough) [run] step 28: room:ug_r5 -> [] | ug_r5 @7.0,0.0,10.5 team ivysaur22 fearow20 nidoqueen17 zubat16
+[00:05:07] [Test thread/INFO] (runthrough) [run] ok    step 28 done: ug_r5 @7.0,0.0,10.5 team ivysaur22 fearow20 nidoqueen17 zubat16
+[00:05:10] [Test thread/INFO] (runthrough) [run] step 29: room:pokemon_fan_club -> [static:bike_voucher, item:bike_voucher] | pokemon_fan_club @7.0,0.0,10.5 team ivysaur23 pidgeotto18 beedrill16 geodude19
+[00:05:11] [Test thread/INFO] (runthrough) [run] ok    step 29 done: pokemon_fan_club @7.0,0.0,10.5 team ivysaur23 pidgeotto18 beedrill16 geodude19 | not got: [static:bike_voucher, item:bike_voucher]
+[00:05:13] [Test thread/INFO] (runthrough) [run] step 30: room:bike_shop -> [take:bike_voucher, item:bicycle] | bike_shop @7.0,0.0,9.5 team ivysaur22 zubat16 bellsprout20 sandshrew17
+[00:05:13] [Test thread/INFO] (runthrough) [run] ok    step 30 done: bike_shop @7.0,0.0,9.5 team ivysaur22 zubat16 bellsprout20 sandshrew17 | not got: [item:bicycle]
+[00:05:16] [Test thread/INFO] (runthrough) [run] step 31: room:vermilion_old_rod_house -> [item:old_rod] | vermilion_old_rod_house @6.0,0.0,9.5 team ivysaur23 geodude17 oddish17 magikarp19
+[00:05:16] [Test thread/INFO] (runthrough) [run] ok    step 31 done: vermilion_old_rod_house @6.0,0.0,9.5 team ivysaur23 geodude17 oddish17 magikarp19 | not got: [item:old_rod]
+[00:05:18] [Test thread/INFO] (runthrough) [run] step 32: out:ss_anne_gangway -> [] | out @-353.0,12.2,611.0 team ivysaur23 bellsprout20 butterfree18 spearow17
+[00:05:19] [Test thread/INFO] (runthrough) [run] ok    step 32 done: out @-353.0,10.7,611.0 team ivysaur23 bellsprout20 butterfree18 spearow17
+[00:05:21] [Test thread/INFO] (runthrough) [run] step 33: room:ss_anne_2f|ss_anne_gangway -> [beat:rival_ssanne] | ss_anne_2f @2.5,0.0,3.5 team ivysaur23 pidgey16 zubat17 mankey17 magikarp16
+[00:05:21] [Test thread/INFO] (runthrough) [run]       nobody here called rival_ssanne
+[00:05:21] [Test thread/INFO] (runthrough) [run] ok    step 33 done: ss_anne_2f @2.5,0.0,3.5 team ivysaur23 pidgey16 zubat17 mankey17 magikarp16 | not got: [beat:rival_ssanne]
+[00:05:24] [Test thread/INFO] (runthrough) [run] step 34: room:ss_anne_captains_room|ss_anne_gangway -> [static:gift:ss_anne_captains_room:hm_cut, item:hm_cut] | ss_anne_captains_room @3.5,0.0,8.6 team ivysaur23 zubat16 beedrill19 kadabra20
+[00:05:24] [Test thread/INFO] (runthrough) [run] ok    step 34 done: ss_anne_captains_room @3.5,0.0,8.6 team ivysaur23 zubat16 beedrill19 kadabra20 | not got: [static:gift:ss_anne_captains_room:hm_cut, item:hm_cut]
+[00:05:26] [Test thread/INFO] (runthrough) [run]       says: The S.S. ANNE sounded her horn... / The party's over! From today she's a ferry. / Talk to the SAILOR on the pier when you'd like to sail.
+[00:05:27] [Test thread/INFO] (runthrough) [run] step 35: out:ss_anne_gangway -> [static:ss_anne_sailed] | out @-353.0,-21.5,611.0 team ivysaur23 beedrill19 geodude18 rattata19
+[00:05:27] [Test thread/INFO] (runthrough) [run] ok    step 35 done: out @-353.0,-23.8,611.0 team ivysaur23 beedrill19 geodude18 rattata19
+[00:05:30] [Test thread/INFO] (runthrough) [run] step 36: room:vermilion_gym -> [badge:THUNDERBADGE, beat:vermilion_gym_0, static:gift:vermilion_gym:tm_thunderbolt, item:tm_thunderbolt] | vermilion_gym @5.5,0.0,17.5 team ivysaur23 beedrill17 zubat17 rattata16 sandshrew19
+[00:05:30] [Test thread/INFO] (runthrough) [run]       says: Ten-hut! Welcome to VERMILION GYM! / Will you look at that, a pint-size challenger! / Hahaha! You've got big and brassy nerves to take me on with your...
+[00:05:32] [Test thread/INFO] (runthrough) [run]       battle: raichu 28
+[00:05:53] [Test thread/INFO] (runthrough) [run] ok    step 36 done: vermilion_gym @5.5,0.1,2.1 team ivysaur100 beedrill100 zubat100 rattata100 sandshrew100
+[00:05:55] [Test thread/INFO] (runthrough) [run] step 37: room:route2_gate -> [static:gift:route_2_gate:hm_flash, item:hm_flash, caught:10] | route2_gate @7.0,0.0,12.5 team ivysaur29 beedrill23 clefable26 golbat25 fearow23
+[00:05:56] [Test thread/INFO] (runthrough) [run] ok    step 37 done: route2_gate @7.0,0.0,12.5 team ivysaur29 beedrill23 clefable26 golbat25 fearow23 | not got: [static:gift:route_2_gate:hm_flash, item:hm_flash]
+[00:05:58] [Test thread/INFO] (runthrough) [run] step 38: out:route_10_center -> [] | out @-126.5,15.2,286.6 team ivysaur30 raticate25 pidgeotto25 nidoking26 golbat25 sandslash24
+[00:05:58] [Test thread/INFO] (runthrough) [run] ok    step 38 done: out @-126.5,13.7,286.6 team ivysaur30 raticate25 pidgeotto25 nidoking26 golbat25 sandslash24
+[00:06:01] [Test thread/INFO] (runthrough) [run]       says: It's pitch black in here... / A POKéMON that knows FLASH could light the way.
+[00:06:02] [Test thread/INFO] (runthrough) [run] step 39: room:rock_tunnel_1f -> [] | rock_tunnel_1f @43.0,0.0,13.5 team ivysaur29 raticate25 parasect27 mankey23 dugtrio27
+[00:06:02] [Test thread/INFO] (runthrough) [run] ok    step 39 done: rock_tunnel_1f @43.0,0.0,13.5 team ivysaur29 raticate25 parasect27 mankey23 dugtrio27
+[00:06:05] [Test thread/INFO] (runthrough) [run] step 40: room:pokemon_tower_2f -> [beat:rival_tower] | pokemon_tower_2f @4.5,0.0,11.5 team ivysaur29 beedrill25 mankey26 pidgeotto24 gyarados23 parasect26
+[00:06:05] [Test thread/INFO] (runthrough) [run]       nobody here called rival_tower
+[00:06:05] [Test thread/INFO] (runthrough) [run] ok    step 40 done: pokemon_tower_2f @4.5,0.0,11.5 team ivysaur29 beedrill25 mankey26 pidgeotto24 gyarados23 parasect26 | not got: [beat:rival_tower]
+[00:06:08] [Test thread/INFO] (runthrough) [run] step 41: room:pokemon_tower_3f -> [] | pokemon_tower_3f @4.5,0.0,11.6 team ivysaur30 gloom25 beedrill26 fearow24 butterfree23
+[00:06:09] [Test thread/INFO] (runthrough) [run] ok    step 41 done: pokemon_tower_3f @4.5,0.0,11.6 team ivysaur30 gloom25 beedrill26 fearow24 butterfree23
+[00:06:11] [Test thread/INFO] (runthrough) [run] step 42: room:pokemon_tower_6f -> [] | pokemon_tower_6f @11.5,0.0,17.5 team ivysaur30 beedrill23 mankey27 mr_mime27 nidorina24
+[00:06:12] [Test thread/INFO] (runthrough) [run] ok    step 42 done: pokemon_tower_6f @11.5,0.0,17.5 team ivysaur30 beedrill23 mankey27 mr_mime27 nidorina24
+[00:06:14] [Test thread/INFO] (runthrough) [run] step 43: room:ug_r8 -> [] | ug_r8 @7.0,0.0,10.5 team ivysaur30 weepinbell24 clefable27 pidgeotto23 geodude23 beedrill27
+[00:06:15] [Test thread/INFO] (runthrough) [run] ok    step 43 done: ug_r8 @7.0,0.0,10.5 team ivysaur30 weepinbell24 clefable27 pidgeotto23 geodude23 beedrill27
+[00:06:17] [Test thread/INFO] (runthrough) [run] step 44: room:celadon_mansion_1f -> [static:gift:celadon_mansion_1f:tea, item:tea] | celadon_mansion_1f @12.5,0.0,18.5 team ivysaur29 butterfree25 fearow23 weepinbell26 pidgeotto26
+[00:06:17] [Test thread/INFO] (runthrough) [run] ok    step 44 done: celadon_mansion_1f @12.5,0.0,18.5 team ivysaur29 butterfree25 fearow23 weepinbell26 pidgeotto26 | not got: [static:gift:celadon_mansion_1f:tea, item:tea]
+[00:06:20] [Test thread/INFO] (runthrough) [run] RESULT story 1 44: 44 passed, 0 to look at, 67 pictures, 7 minutes
