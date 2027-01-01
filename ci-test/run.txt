@@ -1,0 +1,19 @@
+[00:00:05] [Test thread/INFO] (runthrough) [run] ok    screen 720-menu
+[00:00:08] [Test thread/INFO] (runthrough) [run] ok    screen 720-map-from-a-gym
+[00:00:13] [Test thread/INFO] (runthrough) [run] ok    screen 720-pokedex
+[00:00:14] [Test thread/INFO] (runthrough) [run] ok    screen 720-clothes
+[00:00:15] [Test thread/INFO] (runthrough) [run] ok    screen 720-pc
+[00:00:16] [Test thread/INFO] (runthrough) [run] ok    screen 720-keys
+[00:00:17] [Test thread/INFO] (runthrough) [run] ok    screen 720-events
+[00:00:18] [Test thread/INFO] (runthrough) [run] ok    screen 720-party-picker
+[00:00:19] [Test thread/INFO] (runthrough) [run] ok    screen 720-mart
+[00:00:20] [Test thread/INFO] (runthrough) [run] ok    screen 720-menu-1
+[00:00:26] [Test thread/INFO] (runthrough) [run] ok    screen 720-menu-2
+[00:00:29] [Test thread/INFO] (runthrough) [run] ok    screen 720-menu-3
+[00:00:32] [Test thread/INFO] (runthrough) [run] ok    screen 720-menu-4
+[00:00:34] [Test thread/INFO] (runthrough) [run] ok    screen 720-menu-5
+[00:00:39] [Test thread/INFO] (runthrough) [run] ok    screen 720-menu-6
+[00:00:42] [Test thread/INFO] (runthrough) [run] ok    screen 720-menu-7
+[00:00:45] [Test thread/INFO] (runthrough) [run] ok    screen 720-menu-8
+[00:01:33] [Test thread/INFO] (runthrough) [run] ok    pictures of all 251 in both looks
+[00:01:35] [Test thread/INFO] (runthrough) [run] RESULT screens: 35 passed, 0 to look at, 78 pictures, 3 minutes
