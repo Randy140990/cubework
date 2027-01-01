@@ -1,0 +1,36 @@
+[00:00:04] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 35.9,0.0,55.0): victory_road_1f 1 mat to door victory_road_west, from 35.9,0.0,55.0 holding s
+[00:00:43] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 25.7,0.0,17.0): victory_road_3f 0 down to victory_road_2f, from 25.7,0.0,17.0 holding w
+[00:01:21] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 83.7,3.0,31.0): victory_road_3f 1 down to victory_road_2f, from 83.7,3.0,31.0 holding w
+[00:02:00] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 89.7,0.0,33.0): victory_road_3f 2 down to victory_road_2f, from 89.7,0.0,33.0 holding w
+[00:02:38] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 93.7,0.0,47.0): victory_road_3f 3 down to victory_road_2f, from 93.7,0.0,47.0 holding w
+[00:03:17] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 83.6,5.0,49.0): victory_road_3f 4 down to victory_road_2f, from 83.6,5.0,49.0 holding w
+[00:03:17] [Test thread/INFO] (runthrough) [run] room 301 of 323, 403 ways tried, 59 to look at
+[00:03:56] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 47.5,0.0,77.0): silver_cave_room_2 0 box to silver_cave_room_1, from 47.5,0.0,77.0 holding w
+[00:04:34] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 35.5,15.0,25.0): silver_cave_room_2 1 box to silver_cave_room_3, from 35.5,15.0,25.0 holding w
+[00:05:13] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 39.5,9.0,57.0): silver_cave_room_2 2 box to silver_cave_item_rooms, from 39.5,9.0,57.0 holding w
+[00:05:51] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 59.5,18.0,21.0): silver_cave_room_2 3 box to silver_cave_item_rooms, from 59.5,18.0,21.0 holding w
+[00:06:30] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 35.5,0.0,17.0): silver_cave_item_rooms 0 box to silver_cave_room_2, from 35.5,0.0,17.0 holding w
+[00:07:09] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 23.5,3.0,41.0): silver_cave_item_rooms 1 box to silver_cave_room_2, from 23.5,3.0,41.0 holding w
+[00:08:00] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 17.7,9.0,60.1): dark_cave_violet_entrance 0 mat to door dark_cave_route_31, from 17.7,9.0,60.1 holding s
+[00:08:50] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 117.7,0.0,126.1): dark_cave_violet_entrance 1 mat to door dark_cave_route_46, from 117.7,0.0,126.1 holding s
+[00:09:39] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 61.5,15.0,12.8): dark_cave_violet_entrance 2 box to dark_cave_blackthorn_entrance, from 61.5,15.0,12.8 holding w
+[00:10:21] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 109.7,3.0,23.0): ice_path_1f 0 down to ice_path_b1f, from 109.7,3.0,23.0 holding w
+[00:11:03] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 109.7,0.0,49.0): ice_path_1f 1 down to ice_path_b1f, from 109.7,0.0,49.0 holding w
+[00:11:44] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 19.7,0.0,126.1): ice_path_1f 2 mat to door ice_path_route_44, from 19.7,0.0,126.1 holding s
+[00:12:26] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 107.7,0.0,90.1): ice_path_1f 3 mat to door ice_path_blackthorn, from 107.7,0.0,90.1 holding s
+[00:13:06] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 56.3,0.0,23.0): ice_path_b2f_mahogany_side 0 up to ice_path_b1f, from 56.4,0.0,23.0 holding n
+[00:13:45] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 39.7,3.0,35.0): ice_path_b2f_mahogany_side 1 down to ice_path_b3f, from 39.7,3.0,35.0 holding w
+[00:14:24] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 18.3,0.0,31.0): ice_path_b3f 0 up to ice_path_b2f_mahogany_side, from 18.4,0.0,31.0 holding n
+[00:15:03] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 56.3,0.0,33.0): ice_path_b3f 1 up to ice_path_b2f_blackthorn_side, from 56.4,0.0,33.0 holding n
+[00:15:42] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 13.7,0.0,50.1): union_cave_1f 0 mat to door union_cave_route_32, from 13.7,0.0,50.1 holding s
+[00:16:20] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 63.7,0.0,50.1): union_cave_1f 1 mat to door union_cave_route_33, from 63.7,0.0,50.1 holding s
+[00:16:59] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 41.7,0.0,44.1): cliff_edge_gate 0 mat to door cliff_edge_gate_cianwood, from 41.7,0.0,44.1 holding s
+[00:17:38] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 11.7,4.0,44.1): cliff_edge_gate 1 mat to door cliff_edge_gate_route_47, from 11.7,4.0,44.1 holding s
+[00:18:17] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 13.7,0.0,56.1): mount_mortar_1f_inside 0 mat to door mt_mortar_west, from 13.7,0.0,56.1 holding s
+[00:18:55] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 45.7,0.0,56.1): mount_mortar_1f_inside 1 mat to door mt_mortar_middle, from 45.7,0.0,56.1 holding s
+[00:19:34] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 67.7,4.0,56.1): mount_mortar_1f_inside 2 mat to door mt_mortar_upper, from 67.7,4.0,56.1 holding s
+[00:20:12] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 87.7,0.0,56.1): mount_mortar_1f_inside 3 mat to door mt_mortar_east, from 87.7,0.0,56.1 holding s
+[00:20:51] [Test thread/INFO] (runthrough) [run] LOOK  went nowhere (stopped at 31.7,0.0,52.1): dragons_den_b1f 0 mat to door dragons_den, from 31.7,0.0,52.1 holding s
+[00:20:51] [Test thread/INFO] (runthrough) [run] room 321 of 323, 429 ways tried, 85 to look at
+[00:20:51] [Test thread/INFO] (runthrough) [run] 429 ways tried at 1x
+[00:20:52] [Test thread/INFO] (runthrough) [run] RESULT ways 1 2 1: 348 passed, 85 to look at, 12 pictures, 66 minutes
