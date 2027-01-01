@@ -1,0 +1,3 @@
+461:[00:13:05] [Render thread/ERROR] (Minecraft) ########## GL ERROR ##########
+462:[00:13:05] [Render thread/ERROR] (Minecraft) @ Render
+463:[00:13:05] [Render thread/ERROR] (Minecraft) 65547: X11: Standard cursor shape unavailable

@@ -1,0 +1,448 @@
+[00:00:00] [Server thread/INFO] (Retromon) Retromon: gate_r16n built (90 ms)
+[00:00:00] [Render thread/INFO] (Retromon) Retromon music: routes3 on UI at 100%
+[00:00:04] [Server thread/INFO] (Retromon) Retromon: gate_r16_2f built (89 ms)
+[00:00:06] [Server thread/INFO] (Retromon) Retromon: gate_r18 built (72 ms)
+[00:00:09] [Server thread/INFO] (Retromon) Retromon: gate_r18_2f built (114 ms)
+[00:00:11] [Server thread/INFO] (Retromon) Retromon: route16_house built (54 ms)
+[00:00:12] [Render thread/INFO] (Retromon) Retromon music: routes4 on UI at 100%
+[00:00:15] [Render thread/INFO] (Retromon) Retromon music: routes3 on UI at 100%
+[00:00:18] [Server thread/INFO] (Retromon) Retromon: fighting_dojo built (87 ms)
+[00:00:18] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2017ms or 40 ticks behind
+[00:00:18] [Render thread/INFO] (Retromon) Retromon music: gym on UI at 100%
+[00:00:19] [Server thread/INFO] (Retromon) Retromon: copycats_house_1f built (75 ms)
+[00:00:19] [Render thread/INFO] (Retromon) Retromon music: cities1 on UI at 100%
+[00:00:22] [Server thread/INFO] (Retromon) Retromon: copycats_house_2f built (75 ms)
+[00:00:24] [Server thread/INFO] (Retromon) Retromon: mr_psychics_house built (67 ms)
+[00:00:26] [Server thread/INFO] (Retromon) Retromon: silph_co_2f built (151 ms)
+[00:00:26] [Render thread/INFO] (Retromon) Retromon music: silph_co on UI at 100%
+[00:00:27] [Server thread/INFO] (Retromon) Retromon: silph_co_3f built (82 ms)
+[00:00:29] [Server thread/INFO] (Retromon) Retromon: silph_co_8f built (125 ms)
+[00:00:32] [Server thread/INFO] (Retromon) Retromon: silph_co_6f built (55 ms)
+[00:00:39] [Server thread/INFO] (Retromon) Retromon: silph_co_1f built (38 ms)
+[00:00:42] [Server thread/INFO] (Retromon) Retromon: silph_co_elevator built (31 ms)
+[00:00:49] [Server thread/INFO] (Retromon) Retromon: silph_co_4f built (19 ms)
+[00:00:53] [Server thread/INFO] (Retromon) Retromon: silph_co_10f built (94 ms)
+[00:01:00] [Server thread/INFO] (Retromon) Retromon: silph_co_5f built (31 ms)
+[00:01:18] [Server thread/INFO] (Retromon) Retromon: silph_co_7f built (16 ms)
+[00:01:37] [Server thread/INFO] (Retromon) Retromon: silph_co_9f built (17 ms)
+[00:01:55] [Server thread/INFO] (Retromon) Retromon: silph_co_11f built (50 ms)
+[00:02:07] [Server thread/INFO] (Retromon) Retromon: game_corner_prize_room built (65 ms)
+[00:02:07] [Render thread/INFO] (Retromon) Retromon music: celadon on UI at 100%
+[00:02:08] [Server thread/INFO] (Retromon) Retromon: game_corner built (16 ms)
+[00:02:10] [Server thread/INFO] (Retromon) Retromon: celadon_mart_2f built (86 ms)
+[00:02:11] [Server thread/INFO] (Retromon) Retromon: celadon_mart_1f built (11 ms)
+[00:02:13] [Server thread/INFO] (Retromon) Retromon: celadon_mart_3f built (43 ms)
+[00:02:16] [Server thread/INFO] (Retromon) Retromon: celadon_mart_elevator built (84 ms)
+[00:02:18] [Server thread/INFO] (Retromon) Retromon: celadon_mart_4f built (24 ms)
+[00:02:21] [Server thread/INFO] (Retromon) Retromon: celadon_mart_5f built (24 ms)
+[00:02:25] [Server thread/INFO] (Retromon) Retromon: celadon_mart_roof built (12 ms)
+[00:02:28] [Server thread/INFO] (Retromon) Retromon: cinnabar_gym built (45 ms)
+[00:02:28] [Render thread/INFO] (Retromon) Retromon music: gym on UI at 100%
+[00:02:30] [Server thread/INFO] (Retromon) Retromon: cinnabar_lab_trade_room built (135 ms)
+[00:02:30] [Render thread/INFO] (Retromon) Retromon music: cinnabar on UI at 100%
+[00:02:30] [Render thread/INFO] (Retromon) Retromon music: oaks_lab on UI at 100%
+[00:02:31] [Server thread/INFO] (Retromon) Retromon: cinnabar_lab built (27 ms)
+[00:02:31] [Render thread/INFO] (Retromon) Retromon music: cinnabar on UI at 100%
+[00:02:31] [Render thread/INFO] (Retromon) Retromon music: oaks_lab on UI at 100%
+[00:02:32] [Server thread/INFO] (Retromon) Retromon: cinnabar_lab_fossil_room built (58 ms)
+[00:02:32] [Render thread/INFO] (Retromon) Retromon music: cinnabar on UI at 100%
+[00:02:32] [Render thread/INFO] (Retromon) Retromon music: oaks_lab on UI at 100%
+[00:02:34] [Render thread/INFO] (Retromon) Retromon music: cinnabar on UI at 100%
+[00:02:34] [Render thread/INFO] (Retromon) Retromon music: oaks_lab on UI at 100%
+[00:02:35] [Server thread/INFO] (Retromon) Retromon: pokemon_mansion_2f built (73 ms)
+[00:02:35] [Render thread/INFO] (Retromon) Retromon music: cinnabar_mansion on UI at 100%
+[00:02:36] [Server thread/INFO] (Retromon) Retromon: pokemon_mansion_3f built (77 ms)
+[00:02:41] [Server thread/INFO] (Retromon) Retromon: pokemon_mansion_1f built (36 ms)
+[00:02:46] [Server thread/INFO] (Retromon) Retromon: pokemon_mansion_b1f built (31 ms)
+[00:02:49] [Server thread/INFO] (Retromon) Retromon: sprout_tower_2f built (77 ms)
+[00:02:49] [Render thread/INFO] (Retromon) Retromon music: sprout_tower on UI at 100%
+[00:02:49] [Server thread/INFO] (Retromon) Retromon: sprout_tower_1f built (13 ms)
+[00:03:01] [Server thread/INFO] (Retromon) Retromon: sprout_tower_3f built (45 ms)
+[00:03:03] [Server thread/INFO] (Retromon) Retromon: earls_pokemon_academy built (31 ms)
+[00:03:03] [Render thread/INFO] (Retromon) Retromon music: violet_city on UI at 100%
+[00:03:04] [Server thread/INFO] (Retromon) Retromon: route_36_national_park_gate built (61 ms)
+[00:03:04] [Render thread/INFO] (Retromon) Retromon music: goldenrod_city on UI at 100%
+[00:03:07] [Server thread/INFO] (Retromon) Retromon: jgate_r43n built (141 ms)
+[00:03:07] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2022ms or 40 ticks behind
+[00:03:07] [Render thread/INFO] (Retromon) Retromon music: lake_of_rage on UI at 100%
+[00:03:10] [Server thread/INFO] (Retromon) Retromon: jgate_r31 built (65 ms)
+[00:03:10] [Render thread/INFO] (Retromon) Retromon music: route_30 on UI at 100%
+[00:03:13] [Server thread/INFO] (Retromon) Retromon: jgate_r32 built (66 ms)
+[00:03:15] [Server thread/INFO] (Retromon) Retromon: ruins_of_alph built (202071 blocks)
+[00:03:15] [Server thread/INFO] (Retromon) Retromon: ruins_of_alph built (594 ms)
+[00:03:16] [Render thread/INFO] (Retromon) Retromon music: union_cave on UI at 100%
+[00:03:18] [Server thread/INFO] (Retromon) Retromon: jgate_r42 built (58 ms)
+[00:03:18] [Render thread/INFO] (Retromon) Retromon music: lake_of_rage on UI at 100%
+[00:03:21] [Server thread/INFO] (Retromon) Retromon: jgate_r35 built (84 ms)
+[00:03:21] [Render thread/INFO] (Retromon) Retromon music: route_36 on UI at 100%
+[00:03:24] [Server thread/INFO] (Retromon) Retromon: viridian_gym built (116 ms)
+[00:03:24] [Render thread/INFO] (Retromon) Retromon music: gym on UI at 100%
+[00:03:25] [Server thread/INFO] (Retromon) Retromon: indigo_plateau_lobby built (55 ms)
+[00:03:25] [Render thread/INFO] (Retromon) Retromon music: indigo_plateau on UI at 100%
+[00:03:28] [Server thread/INFO] (Retromon) Retromon: loreleis_room built (42 ms)
+[00:03:30] [Server thread/INFO] (Retromon) Retromon: brunos_room built (32 ms)
+[00:03:31] [Server thread/INFO] (Retromon) Retromon: agathas_room built (74 ms)
+[00:03:33] [Server thread/INFO] (Retromon) Retromon: lances_room built (38 ms)
+[00:03:33] [Server thread/INFO] (Retromon) Retromon: champions_room built (51 ms)
+[00:03:35] [Server thread/INFO] (Retromon) Retromon: hall_of_fame built (30 ms)
+[00:03:38] [Server thread/INFO] (Retromon) Retromon: celadon_mansion_2f built (65 ms)
+[00:03:38] [Render thread/INFO] (Retromon) Retromon music: celadon on UI at 100%
+[00:03:39] [Server thread/INFO] (Retromon) Retromon: celadon_mansion_1f built (26 ms)
+[00:03:41] [Server thread/INFO] (Retromon) Retromon: celadon_mansion_3f built (67 ms)
+[00:03:48] [Server thread/INFO] (Retromon) Retromon: celadon_mansion_roof built (65 ms)
+[00:03:54] [Server thread/INFO] (Retromon) Retromon: celadon_mansion_roof_house built (47 ms)
+[00:03:56] [Server thread/INFO] (Retromon) Retromon: celadon_hotel built (38 ms)
+[00:03:57] [Server thread/INFO] (Retromon) Retromon: celadon_chief_house built (62 ms)
+[00:03:59] [Server thread/INFO] (Retromon) Retromon: saffron_fan_club built (67 ms)
+[00:03:59] [Render thread/INFO] (Retromon) Retromon music: cities1 on UI at 100%
+[00:04:01] [Server thread/INFO] (Retromon) Retromon: rocket_hideout_b2f built (101 ms)
+[00:04:01] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2040ms or 40 ticks behind
+[00:04:01] [Render thread/INFO] (Retromon) Retromon music: rocket_hideout on UI at 100%
+[00:04:02] [Server thread/INFO] (Retromon) Retromon: rocket_hideout_b3f built (43 ms)
+[00:04:04] [Server thread/INFO] (Retromon) Retromon: rocket_hideout_b1f built (25 ms)
+[00:04:09] [Server thread/INFO] (Retromon) Retromon: rocket_hideout_elevator built (90 ms)
+[00:04:14] [Server thread/INFO] (Retromon) Retromon: rocket_hideout_b4f built (17 ms)
+[00:04:21] [Server thread/INFO] (Retromon) Retromon: pokemon_tower_1f built (37 ms)
+[00:04:21] [Render thread/INFO] (Retromon) Retromon music: pokemon_tower on UI at 100%
+[00:04:24] [Server thread/INFO] (Retromon) Retromon: pokemon_tower_2f built (56 ms)
+[00:04:26] [Server thread/INFO] (Retromon) Retromon: pokemon_tower_3f built (31 ms)
+[00:04:29] [Server thread/INFO] (Retromon) Retromon: pokemon_tower_4f built (49 ms)
+[00:04:30] [Server thread/INFO] (Retromon) Retromon: pokemon_tower_5f built (31 ms)
+[00:04:34] [Server thread/INFO] (Retromon) Retromon: pokemon_tower_6f built (41 ms)
+[00:04:36] [Server thread/INFO] (Retromon) Retromon: pokemon_tower_7f built (29 ms)
+[00:04:38] [Server thread/INFO] (Retromon) Retromon: ss_anne_2f built (68 ms)
+[00:04:38] [Render thread/INFO] (Retromon) Retromon music: ss_anne on UI at 100%
+[00:04:39] [Server thread/INFO] (Retromon) Retromon: ss_anne_1f built (26 ms)
+[00:04:42] [Server thread/INFO] (Retromon) Retromon: ss_anne_3f built (44 ms)
+[00:04:44] [Server thread/INFO] (Retromon) Retromon: ss_anne_captains_room built (105 ms)
+[00:04:47] [Server thread/INFO] (Retromon) Retromon: ss_anne_2f_room1 built (122 ms)
+[00:04:49] [Server thread/INFO] (Retromon) Retromon: ss_anne_2f_room2 built (44 ms)
+[00:04:52] [Server thread/INFO] (Retromon) Retromon: ss_anne_2f_room3 built (51 ms)
+[00:04:54] [Server thread/INFO] (Retromon) Retromon: ss_anne_2f_room4 built (52 ms)
+[00:04:57] [Server thread/INFO] (Retromon) Retromon: ss_anne_2f_room5 built (53 ms)
+[00:04:59] [Server thread/INFO] (Retromon) Retromon: ss_anne_2f_room6 built (46 ms)
+[00:05:01] [Server thread/INFO] (Retromon) Retromon: ss_anne_b1f built (10 ms)
+[00:05:04] [Server thread/INFO] (Retromon) Retromon: ss_anne_b1f_room1 built (62 ms)
+[00:05:07] [Server thread/INFO] (Retromon) Retromon: ss_anne_b1f_room2 built (53 ms)
+[00:05:09] [Server thread/INFO] (Retromon) Retromon: ss_anne_b1f_room3 built (56 ms)
+[00:05:12] [Server thread/INFO] (Retromon) Retromon: ss_anne_b1f_room4 built (57 ms)
+[00:05:14] [Server thread/INFO] (Retromon) Retromon: ss_anne_b1f_room5 built (56 ms)
+[00:05:19] [Server thread/INFO] (Retromon) Retromon: ss_anne_1f_room2 built (78 ms)
+[00:05:22] [Server thread/INFO] (Retromon) Retromon: ss_anne_1f_room4 built (53 ms)
+[00:05:24] [Server thread/INFO] (Retromon) Retromon: ss_anne_1f_room6 built (31 ms)
+[00:05:43] [Server thread/INFO] (Retromon) Retromon: route26_heal_house built (134 ms)
+[00:05:43] [Render thread/INFO] (Retromon) Retromon music: route_26 on UI at 100%
+[00:05:45] [Server thread/INFO] (Retromon) Retromon: route27_sandstorm_house built (63 ms)
+[00:05:47] [Server thread/INFO] (Retromon) Retromon: guide_gents_house built (90 ms)
+[00:05:47] [Render thread/INFO] (Retromon) Retromon music: cherrygrove_city on UI at 100%
+[00:05:49] [Server thread/INFO] (Retromon) Retromon: cherrygrove_evolution_house built (71 ms)
+[00:05:50] [Server thread/INFO] (Retromon) Retromon: mr_pokemons_house built (67 ms)
+[00:05:50] [Render thread/INFO] (Retromon) Retromon music: route_30 on UI at 100%
+[00:05:52] [Server thread/INFO] (Retromon) Retromon: violet_nickname_house built (68 ms)
+[00:05:52] [Render thread/INFO] (Retromon) Retromon music: violet_city on UI at 100%
+[00:05:54] [Server thread/INFO] (Retromon) Retromon: ruins_research_center built (96 ms)
+[00:05:54] [Render thread/INFO] (Retromon) Retromon music: union_cave on UI at 100%
+[00:05:54] [Render thread/INFO] (Retromon) Retromon music: johto_pokecenter on UI at 100%
+[00:05:56] [Render thread/INFO] (Retromon) Retromon music: union_cave on UI at 100%
+[00:05:57] [Server thread/INFO] (Retromon) Retromon: charcoal_kiln built (62 ms)
+[00:05:57] [Render thread/INFO] (Retromon) Retromon music: azalea_town on UI at 100%
+[00:05:59] [Server thread/INFO] (Retromon) Retromon: route34_day_care built (57 ms)
+[00:05:59] [Render thread/INFO] (Retromon) Retromon music: route_36 on UI at 100%
+[00:06:01] [Server thread/INFO] (Retromon) Retromon: goldenrod_flower_shop built (64 ms)
+[00:06:01] [Render thread/INFO] (Retromon) Retromon music: goldenrod_city on UI at 100%
+[00:06:02] [Server thread/INFO] (Retromon) Retromon: goldenrod_happiness_rater built (94 ms)
+[00:06:04] [Server thread/INFO] (Retromon) Retromon: goldenrod_bike_shop built (67 ms)
+[00:06:05] [Server thread/INFO] (Retromon) Retromon: goldenrod_pp_speech_house built (63 ms)
+[00:06:07] [Server thread/INFO] (Retromon) Retromon: goldenrod_dept_store_2f built (64 ms)
+[00:06:08] [Server thread/INFO] (Retromon) Retromon: goldenrod_dept_store_elevator built (111 ms)
+[00:06:11] [Server thread/INFO] (Retromon) Retromon: goldenrod_dept_store_3f built (41 ms)
+[00:06:13] [Server thread/INFO] (Retromon) Retromon: goldenrod_dept_store_1f built (15 ms)
+[00:06:15] [Server thread/INFO] (Retromon) Retromon: goldenrod_dept_store_4f built (21 ms)
+[00:06:18] [Server thread/INFO] (Retromon) Retromon: goldenrod_dept_store_5f built (12 ms)
+[00:06:23] [Server thread/INFO] (Retromon) Retromon: goldenrod_dept_store_6f built (10 ms)
+[00:06:28] [Server thread/INFO] (Retromon) Retromon: goldenrod_dept_store_b1f built (44 ms)
+[00:06:31] [Server thread/INFO] (Retromon) Retromon: goldenrod_underground_warehouse built (130 ms)
+[00:06:33] [Server thread/INFO] (Retromon) Retromon: radio_tower_2f built (55 ms)
+[00:06:34] [Server thread/INFO] (Retromon) Retromon: radio_tower_3f built (52 ms)
+[00:06:36] [Server thread/INFO] (Retromon) Retromon: radio_tower_1f built (12 ms)
+[00:06:38] [Server thread/INFO] (Retromon) Retromon: radio_tower_4f built (33 ms)
+[00:06:39] [Server thread/INFO] (Retromon) Retromon: radio_tower_5f built (45 ms)
+[00:06:48] [Server thread/INFO] (Retromon) Retromon: goldenrod_underground_north built (22 ms)
+[00:06:50] [Server thread/INFO] (Retromon) Retromon: goldenrod_underground built (91 ms)
+[00:06:56] [Server thread/INFO] (Retromon) Retromon: goldenrod_underground_south built (10 ms)
+[00:06:58] [Server thread/INFO] (Retromon) Retromon: goldenrod_underground_basement built (21 ms)
+[00:06:59] [Server thread/INFO] (Retromon) Retromon: goldenrod_underground_switch_room built (18 ms)
+[00:07:05] [Server thread/INFO] (Retromon) Retromon: burned_tower_1f built (46 ms)
+[00:07:05] [Render thread/INFO] (Retromon) Retromon music: ecruteak_city on UI at 100%
+[00:07:07] [Server thread/INFO] (Retromon) Retromon: burned_tower_b1f built (54 ms)
+[00:07:11] [Server thread/INFO] (Retromon) Retromon: dance_theater built (26 ms)
+[00:07:13] [Server thread/INFO] (Retromon) Retromon: ecruteak_lugia_house built (60 ms)
+[00:07:15] [Server thread/INFO] (Retromon) Retromon: tin_tower_1f built (68 ms)
+[00:07:17] [Server thread/INFO] (Retromon) Retromon: tin_tower_2f built (56 ms)
+[00:07:19] [Server thread/INFO] (Retromon) Retromon: tin_tower_3f built (31 ms)
+[00:07:22] [Server thread/INFO] (Retromon) Retromon: tin_tower_4f built (54 ms)
+[00:07:24] [Server thread/INFO] (Retromon) Retromon: tin_tower_5f built (33 ms)
+[00:07:25] [Server thread/INFO] (Retromon) Retromon: tin_tower_6f built (49 ms)
+[00:07:34] [Server thread/INFO] (Retromon) Retromon: tin_tower_7f built (38 ms)
+[00:07:34] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2043ms or 40 ticks behind
+[00:07:37] [Server thread/INFO] (Retromon) Retromon: tin_tower_8f built (65 ms)
+[00:07:45] [Server thread/INFO] (Retromon) Retromon: tin_tower_9f built (59 ms)
+[00:08:02] [Server thread/INFO] (Retromon) Retromon: route39_barn built (92 ms)
+[00:08:02] [Render thread/INFO] (Retromon) Retromon music: route_37 on UI at 100%
+[00:08:03] [Server thread/INFO] (Retromon) Retromon: olivine_good_rod_house built (62 ms)
+[00:08:03] [Render thread/INFO] (Retromon) Retromon music: violet_city on UI at 100%
+[00:08:05] [Server thread/INFO] (Retromon) Retromon: olivine_punishment_house built (57 ms)
+[00:08:07] [Server thread/INFO] (Retromon) Retromon: olivine_lighthouse_2f built (68 ms)
+[00:08:08] [Server thread/INFO] (Retromon) Retromon: olivine_lighthouse_1f built (18 ms)
+[00:08:10] [Server thread/INFO] (Retromon) Retromon: olivine_lighthouse_3f built (56 ms)
+[00:08:15] [Server thread/INFO] (Retromon) Retromon: olivine_lighthouse_4f built (66 ms)
+[00:08:20] [Server thread/INFO] (Retromon) Retromon: olivine_lighthouse_5f built (47 ms)
+[00:08:29] [Server thread/INFO] (Retromon) Retromon: olivine_lighthouse_6f built (38 ms)
+[00:08:35] [Server thread/INFO] (Retromon) Retromon: cianwood_gym built (54 ms)
+[00:08:35] [Render thread/INFO] (Retromon) Retromon music: ecruteak_city on UI at 100%
+[00:08:36] [Server thread/INFO] (Retromon) Retromon: manias_house built (60 ms)
+[00:08:38] [Server thread/INFO] (Retromon) Retromon: cianwood_north_house built (88 ms)
+[00:08:40] [Server thread/INFO] (Retromon) Retromon: team_rocket_base_b1f built (82 ms)
+[00:08:40] [Render thread/INFO] (Retromon) Retromon music: cherrygrove_city on UI at 100%
+[00:08:41] [Server thread/INFO] (Retromon) Retromon: mahogany_mart_1f built (15 ms)
+[00:08:43] [Server thread/INFO] (Retromon) Retromon: team_rocket_base_b2f built (47 ms)
+[00:08:47] [Server thread/INFO] (Retromon) Retromon: team_rocket_base_b3f built (54 ms)
+[00:08:58] [Server thread/INFO] (Retromon) Retromon: mahogany_gym built (49 ms)
+[00:08:59] [Server thread/INFO] (Retromon) Retromon: lake_magikarp_house built (95 ms)
+[00:08:59] [Render thread/INFO] (Retromon) Retromon music: lake_of_rage on UI at 100%
+[00:09:01] [Server thread/INFO] (Retromon) Retromon: blackthorn_gym_2f built (71 ms)
+[00:09:01] [Render thread/INFO] (Retromon) Retromon music: azalea_town on UI at 100%
+[00:09:02] [Server thread/INFO] (Retromon) Retromon: blackthorn_gym_1f built (18 ms)
+[00:09:12] [Server thread/INFO] (Retromon) Retromon: blackthorn_emys_house built (58 ms)
+[00:09:14] [Server thread/INFO] (Retromon) Retromon: goldenrod_magnet_train_station built (132 ms)
+[00:09:14] [Render thread/INFO] (Retromon) Retromon music: goldenrod_city on UI at 100%
+[00:09:16] [Server thread/INFO] (Retromon) Retromon: elms_lab built (124 ms)
+[00:09:16] [Render thread/INFO] (Retromon) Retromon music: new_bark_town on UI at 100%
+[00:09:16] [Render thread/INFO] (Retromon) Retromon music: johto_oaks_lab on UI at 100%
+[00:09:17] [Render thread/INFO] (Retromon) Retromon music: new_bark_town on UI at 100%
+[00:09:18] [Server thread/INFO] (Retromon) Retromon: nb_house1 built (66 ms)
+[00:09:20] [Server thread/INFO] (Retromon) Retromon: nb_house2 built (56 ms)
+[00:09:22] [Server thread/INFO] (Retromon) Retromon: nb_rival1 built (41 ms)
+[00:09:24] [Server thread/INFO] (Retromon) Retromon: nb_rival2 built (54 ms)
+[00:09:26] [Server thread/INFO] (Retromon) Retromon: johto_safari_gate built (113 ms)
+[00:09:26] [Render thread/INFO] (Retromon) Retromon music: safari_zone on UI at 100%
+[00:09:28] [Render thread/INFO] (Retromon) Retromon music: dungeon2 on UI at 100%
+[00:09:30] [Server thread/INFO] (Retromon) Retromon: gate_s built (173 ms)
+[00:09:30] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2030ms or 40 ticks behind
+[00:09:31] [Render thread/INFO] (Retromon) Retromon music: routes1 on UI at 100%
+[00:09:32] [Render thread/INFO] (Retromon) Retromon music: dungeon2 on UI at 100%
+[00:09:33] [Render thread/INFO] (Retromon) Retromon music: routes1 on UI at 100%
+[00:09:35] [Server thread/INFO] (Retromon) Retromon: digletts_b1f built (316836 blocks)
+[00:09:35] [Server thread/INFO] (Retromon) Retromon: digletts_b1f built (661 ms)
+[00:09:35] [Render thread/INFO] (Retromon) Retromon music: dungeon2 on UI at 100%
+[00:09:36] [Server thread/INFO] (Retromon) Retromon: digletts_n built (8004 blocks)
+[00:09:36] [Server thread/INFO] (Retromon) Retromon: digletts_n built (102 ms)
+[00:09:39] [Server thread/INFO] (Retromon) Retromon: digletts_s built (8004 blocks)
+[00:09:39] [Server thread/INFO] (Retromon) Retromon: digletts_s built (69 ms)
+[00:09:41] [Server thread/INFO] (Retromon) Retromon: mt_moon_1f built (54236 blocks)
+[00:09:41] [Server thread/INFO] (Retromon) Retromon: mt_moon_1f built (235 ms)
+[00:09:41] [Render thread/INFO] (Retromon) Retromon music: dungeon3 on UI at 100%
+[00:09:41] [Render thread/INFO] (Retromon) Retromon music: dungeon2 on UI at 100%
+[00:09:41] [Render thread/INFO] (Retromon) Retromon music: dungeon3 on UI at 100%
+[00:09:42] [Server thread/INFO] (Retromon) Retromon: mt_moon_b1f built (48524 blocks)
+[00:09:42] [Server thread/INFO] (Retromon) Retromon: mt_moon_b1f built (250 ms)
+[00:09:51] [Server thread/INFO] (Retromon) Retromon: mt_moon_b2f built (89866 blocks)
+[00:09:51] [Server thread/INFO] (Retromon) Retromon: mt_moon_b2f built (234 ms)
+[00:09:51] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2017ms or 40 ticks behind
+[00:10:01] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (29684 blocks)
+[00:10:01] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (178 ms)
+[00:10:01] [Render thread/INFO] (Retromon) Retromon music: dungeon2 on UI at 100%
+[00:10:02] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (29684 blocks)
+[00:10:02] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (116 ms)
+[00:10:02] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (27874 blocks)
+[00:10:02] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (126 ms)
+[00:10:04] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (29684 blocks)
+[00:10:04] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (77 ms)
+[00:10:05] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (27874 blocks)
+[00:10:05] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (85 ms)
+[00:10:07] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (29684 blocks)
+[00:10:07] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (74 ms)
+[00:10:08] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (27874 blocks)
+[00:10:08] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (68 ms)
+[00:10:10] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (29684 blocks)
+[00:10:10] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (76 ms)
+[00:10:11] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (27874 blocks)
+[00:10:11] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (74 ms)
+[00:10:13] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (29684 blocks)
+[00:10:13] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (76 ms)
+[00:10:14] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (27874 blocks)
+[00:10:14] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (69 ms)
+[00:10:16] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (29684 blocks)
+[00:10:16] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (73 ms)
+[00:10:18] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (29684 blocks)
+[00:10:18] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (74 ms)
+[00:10:19] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (26106 blocks)
+[00:10:19] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (96 ms)
+[00:10:20] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (26106 blocks)
+[00:10:20] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (64 ms)
+[00:10:20] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (27874 blocks)
+[00:10:20] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (78 ms)
+[00:10:22] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (26106 blocks)
+[00:10:22] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (65 ms)
+[00:10:23] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (27874 blocks)
+[00:10:23] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (80 ms)
+[00:10:25] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (26106 blocks)
+[00:10:25] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (66 ms)
+[00:10:25] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (27874 blocks)
+[00:10:25] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (71 ms)
+[00:10:27] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (26106 blocks)
+[00:10:27] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (64 ms)
+[00:10:27] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (27874 blocks)
+[00:10:27] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b1f built (73 ms)
+[00:10:29] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (26106 blocks)
+[00:10:29] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (64 ms)
+[00:10:30] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b3f built (35736 blocks)
+[00:10:30] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b3f built (114 ms)
+[00:10:32] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (26106 blocks)
+[00:10:32] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (65 ms)
+[00:10:35] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (26106 blocks)
+[00:10:35] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (66 ms)
+[00:10:38] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (26106 blocks)
+[00:10:38] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (76 ms)
+[00:10:40] [Render thread/INFO] (Minecraft) Loaded 12 advancements
+[00:10:41] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (26106 blocks)
+[00:10:41] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b2f built (66 ms)
+[00:10:44] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b4f built (33464 blocks)
+[00:10:44] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b4f built (117 ms)
+[00:10:44] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b4f built (33464 blocks)
+[00:10:44] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b4f built (99 ms)
+[00:10:46] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b4f built (33464 blocks)
+[00:10:46] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_b4f built (84 ms)
+[00:10:49] [Server thread/INFO] (Retromon) Retromon: rock_tunnel_b1f built (62413 blocks)
+[00:10:49] [Server thread/INFO] (Retromon) Retromon: rock_tunnel_b1f built (229 ms)
+[00:10:49] [Render thread/INFO] (Retromon) Retromon music: dungeon3 on UI at 100%
+[00:10:51] [Server thread/INFO] (Retromon) Retromon: rock_tunnel_1f built (68464 blocks)
+[00:10:51] [Server thread/INFO] (Retromon) Retromon: rock_tunnel_1f built (128 ms)
+[00:10:57] [Server thread/INFO] (Retromon) Retromon: cerulean_cave_1f built (107780 blocks)
+[00:10:57] [Server thread/INFO] (Retromon) Retromon: cerulean_cave_1f built (289 ms)
+[00:10:57] [Render thread/INFO] (Retromon) Retromon music: dungeon1 on UI at 100%
+[00:10:59] [Server thread/INFO] (Retromon) Retromon: cerulean_cave_2f built (88442 blocks)
+[00:10:59] [Server thread/INFO] (Retromon) Retromon: cerulean_cave_2f built (239 ms)
+[00:10:59] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2134ms or 42 ticks behind
+[00:11:14] [Server thread/INFO] (Retromon) Retromon: cerulean_cave_b1f built (102344 blocks)
+[00:11:14] [Server thread/INFO] (Retromon) Retromon: cerulean_cave_b1f built (322 ms)
+[00:11:20] [Server thread/INFO] (Retromon) Retromon: victory_road_2f built (116704 blocks)
+[00:11:20] [Server thread/INFO] (Retromon) Retromon: victory_road_2f built (270 ms)
+[00:11:20] [Render thread/INFO] (Retromon) Retromon music: dungeon3 on UI at 100%
+[00:11:21] [Server thread/INFO] (Retromon) Retromon: victory_road_1f built (75488 blocks)
+[00:11:21] [Server thread/INFO] (Retromon) Retromon: victory_road_1f built (177 ms)
+[00:11:24] [Server thread/INFO] (Retromon) Retromon: victory_road_3f built (104712 blocks)
+[00:11:24] [Server thread/INFO] (Retromon) Retromon: victory_road_3f built (262 ms)
+[00:11:35] [Server thread/INFO] (Retromon) Retromon: silver_cave_room_1 built (82802 blocks)
+[00:11:35] [Server thread/INFO] (Retromon) Retromon: silver_cave_room_1 built (179 ms)
+[00:11:35] [Render thread/INFO] (Retromon) Retromon music: lighthouse on UI at 100%
+[00:11:38] [Server thread/INFO] (Retromon) Retromon: silver_cave_room_2 built (175194 blocks)
+[00:11:38] [Server thread/INFO] (Retromon) Retromon: silver_cave_room_2 built (294 ms)
+[00:11:40] [Server thread/INFO] (Retromon) Retromon: silver_cave_room_3 built (75612 blocks)
+[00:11:40] [Server thread/INFO] (Retromon) Retromon: silver_cave_room_3 built (154 ms)
+[00:11:43] [Render thread/INFO] (Retromon) Retromon music: union_cave on UI at 100%
+[00:11:44] [Server thread/INFO] (Retromon) Retromon: jgate_alph built (110 ms)
+[00:11:44] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2025ms or 40 ticks behind
+[00:11:45] [Render thread/INFO] (Retromon) Retromon music: route_36 on UI at 100%
+[00:11:46] [Render thread/INFO] (Retromon) Retromon music: union_cave on UI at 100%
+[00:11:48] [Render thread/INFO] (Retromon) Retromon music: route_30 on UI at 100%
+[00:11:50] [Render thread/INFO] (Retromon) Retromon music: union_cave on UI at 100%
+[00:11:51] [Render thread/INFO] (Retromon) Retromon music: johto_pokecenter on UI at 100%
+[00:11:53] [Server thread/INFO] (Retromon) Retromon: dark_cave_blackthorn_entrance built (258141 blocks)
+[00:11:53] [Server thread/INFO] (Retromon) Retromon: dark_cave_blackthorn_entrance built (530 ms)
+[00:11:53] [Render thread/INFO] (Retromon) Retromon music: dark_cave on UI at 100%
+[00:11:54] [Server thread/INFO] (Retromon) Retromon: dark_cave_blackthorn_entrance built (258141 blocks)
+[00:11:54] [Server thread/INFO] (Retromon) Retromon: dark_cave_blackthorn_entrance built (563 ms)
+[00:11:59] [Server thread/INFO] (Retromon) Retromon: dark_cave_blackthorn_entrance built (258141 blocks)
+[00:11:59] [Server thread/INFO] (Retromon) Retromon: dark_cave_blackthorn_entrance built (549 ms)
+[00:12:02] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2524ms or 50 ticks behind
+[00:12:04] [Server thread/INFO] (Retromon) Retromon: dark_cave_blackthorn_entrance built (258141 blocks)
+[00:12:04] [Server thread/INFO] (Retromon) Retromon: dark_cave_blackthorn_entrance built (553 ms)
+[00:12:09] [Server thread/INFO] (Retromon) Retromon: dark_cave_blackthorn_entrance built (258141 blocks)
+[00:12:09] [Server thread/INFO] (Retromon) Retromon: dark_cave_blackthorn_entrance built (533 ms)
+[00:12:11] [Server thread/INFO] (Retromon) Retromon: dark_cave_violet_entrance built (299905 blocks)
+[00:12:11] [Server thread/INFO] (Retromon) Retromon: dark_cave_violet_entrance built (485 ms)
+[00:12:12] [Server thread/INFO] (Retromon) Retromon: dark_cave_blackthorn_entrance built (258141 blocks)
+[00:12:12] [Server thread/INFO] (Retromon) Retromon: dark_cave_blackthorn_entrance built (463 ms)
+[00:12:14] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (125162 blocks)
+[00:12:14] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (313 ms)
+[00:12:15] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (125162 blocks)
+[00:12:15] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (277 ms)
+[00:12:16] [Server thread/INFO] (Retromon) Retromon: ice_path_1f built (213650 blocks)
+[00:12:16] [Server thread/INFO] (Retromon) Retromon: ice_path_1f built (484 ms)
+[00:12:18] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (125162 blocks)
+[00:12:18] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (283 ms)
+[00:12:19] [Server thread/INFO] (Retromon) Retromon: ice_path_1f built (213650 blocks)
+[00:12:19] [Server thread/INFO] (Retromon) Retromon: ice_path_1f built (490 ms)
+[00:12:20] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 3534ms or 70 ticks behind
+[00:12:21] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (125162 blocks)
+[00:12:21] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (235 ms)
+[00:12:22] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_mahogany_side built (65760 blocks)
+[00:12:22] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_mahogany_side built (186 ms)
+[00:12:24] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (125162 blocks)
+[00:12:24] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (281 ms)
+[00:12:25] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_blackthorn_side built (70246 blocks)
+[00:12:25] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_blackthorn_side built (177 ms)
+[00:12:27] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (125162 blocks)
+[00:12:27] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (267 ms)
+[00:12:28] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_mahogany_side built (65760 blocks)
+[00:12:28] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_mahogany_side built (136 ms)
+[00:12:31] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (125162 blocks)
+[00:12:31] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (275 ms)
+[00:12:31] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_mahogany_side built (65760 blocks)
+[00:12:31] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_mahogany_side built (143 ms)
+[00:12:33] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (125162 blocks)
+[00:12:33] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (266 ms)
+[00:12:34] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_mahogany_side built (65760 blocks)
+[00:12:34] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_mahogany_side built (142 ms)
+[00:12:37] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (125162 blocks)
+[00:12:37] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (269 ms)
+[00:12:38] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_mahogany_side built (65760 blocks)
+[00:12:38] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_mahogany_side built (135 ms)
+[00:12:40] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_blackthorn_side built (70246 blocks)
+[00:12:40] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_blackthorn_side built (141 ms)
+[00:12:40] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2068ms or 41 ticks behind
+[00:12:40] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_blackthorn_side built (70246 blocks)
+[00:12:40] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_blackthorn_side built (156 ms)
+[00:12:40] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (125162 blocks)
+[00:12:40] [Server thread/INFO] (Retromon) Retromon: ice_path_b1f built (256 ms)
+[00:12:43] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_blackthorn_side built (70246 blocks)
+[00:12:43] [Server thread/INFO] (Retromon) Retromon: ice_path_b2f_blackthorn_side built (151 ms)
+[00:12:43] [Server thread/INFO] (Retromon) Retromon: ice_path_b3f built (61038 blocks)
+[00:12:43] [Server thread/INFO] (Retromon) Retromon: ice_path_b3f built (177 ms)
+[00:12:46] [Server thread/INFO] (Retromon) Retromon: magnet_train_ride built (194632 blocks)
+[00:12:46] [Server thread/INFO] (Retromon) Retromon: magnet_train_ride built (588 ms)
+[00:12:47] [Server thread/INFO] (Retromon) Retromon: tohjo_falls built (31200 blocks)
+[00:12:47] [Server thread/INFO] (Retromon) Retromon: tohjo_falls built (768 ms)
+[00:12:47] [Render thread/INFO] (Retromon) Retromon music: union_cave on UI at 100%
+[00:12:50] [Server thread/INFO] (Retromon) Retromon: cliff_cave built (36518 blocks)
+[00:12:50] [Server thread/INFO] (Retromon) Retromon: cliff_cave built (154 ms)
+[00:12:50] [Render thread/INFO] (Retromon) Retromon music: route_36 on UI at 100%
+[00:12:55] [Server thread/INFO] (Retromon) Retromon: whirl_island_cave built (53308 blocks)
+[00:12:55] [Server thread/INFO] (Retromon) Retromon: whirl_island_cave built (200 ms)
+[00:12:55] [Render thread/INFO] (Retromon) Retromon music: union_cave on UI at 100%
+[00:12:57] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2175ms or 43 ticks behind
+[00:13:01] [Server thread/INFO] (Retromon) Retromon: slowpoke_well_b1f built (22644 blocks)
+[00:13:01] [Server thread/INFO] (Retromon) Retromon: slowpoke_well_b1f built (137 ms)
+[00:13:01] [Render thread/INFO] (Retromon) Retromon music: dark_cave on UI at 100%
+[00:13:03] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[00:13:03] [Server thread/INFO] (Minecraft) Player0 left the game
+[00:13:03] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[00:13:03] [Server thread/INFO] (Minecraft) Stopping server
+[00:13:03] [Server thread/INFO] (Minecraft) Saving players
+[00:13:03] [Server thread/INFO] (Minecraft) Saving worlds
+[00:13:04] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[00:13:04] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[00:13:04] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[00:13:04] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/retromon:interiors
+[00:13:05] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/retromon:ride
+[00:13:05] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (New World): All chunks are saved
+[00:13:05] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[00:13:05] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[00:13:05] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (interiors): All chunks are saved
+[00:13:05] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (ride): All chunks are saved
+[00:13:05] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[00:13:05] [Render thread/ERROR] (Minecraft) ########## GL ERROR ##########
+[00:13:05] [Render thread/ERROR] (Minecraft) @ Render
+[00:13:05] [Render thread/ERROR] (Minecraft) 65547: X11: Standard cursor shape unavailable
+[00:13:05] [Render thread/INFO] (Minecraft) Stopping!
