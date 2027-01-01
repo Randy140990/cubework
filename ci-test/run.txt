@@ -1,0 +1,16 @@
+[00:00:16] [Test thread/INFO] (runthrough) [run] room 61 of 323, 45 ways tried, 0 to look at
+[00:02:35] [Test thread/INFO] (runthrough) [run] room 81 of 323, 113 ways tried, 0 to look at
+[00:04:38] [Test thread/INFO] (runthrough) [run] room 101 of 323, 162 ways tried, 0 to look at
+[00:05:30] [Test thread/INFO] (runthrough) [run] room 121 of 323, 192 ways tried, 0 to look at
+[00:06:06] [Test thread/INFO] (runthrough) [run] room 141 of 323, 210 ways tried, 0 to look at
+[00:07:11] [Test thread/INFO] (runthrough) [run] room 161 of 323, 239 ways tried, 0 to look at
+[00:07:33] [Test thread/INFO] (runthrough) [run] room 181 of 323, 249 ways tried, 0 to look at
+[00:07:48] [Test thread/INFO] (runthrough) [run] room 201 of 323, 259 ways tried, 0 to look at
+[00:08:34] [Test thread/INFO] (runthrough) [run] room 221 of 323, 281 ways tried, 0 to look at
+[00:09:58] [Test thread/INFO] (runthrough) [run] room 241 of 323, 319 ways tried, 0 to look at
+[00:10:41] [Test thread/INFO] (runthrough) [run] room 261 of 323, 341 ways tried, 0 to look at
+[00:11:15] [Test thread/INFO] (runthrough) [run] room 281 of 323, 354 ways tried, 0 to look at
+[00:13:28] [Test thread/INFO] (runthrough) [run] room 301 of 323, 407 ways tried, 0 to look at
+[00:14:59] [Test thread/INFO] (runthrough) [run] room 321 of 323, 433 ways tried, 0 to look at
+[00:14:59] [Test thread/INFO] (runthrough) [run] 433 ways tried at 8x
+[00:15:01] [Test thread/INFO] (runthrough) [run] RESULT ways 1 2 8: 433 passed, 0 to look at, 0 pictures, 16 minutes
