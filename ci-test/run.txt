@@ -1,0 +1,28 @@
+[00:00:00] [Test thread/INFO] (runthrough) [run] ferry-cinnabar-vermilion: tick 1 MAP_OUT in ferry_lounge, screen none
+[00:00:04] [Test thread/INFO] (runthrough) [run] ferry-cinnabar-vermilion: tick 65 ABOARD in ferry_lounge, screen DialogueScreen
+[00:00:12] [Test thread/INFO] (runthrough) [run] ferry-cinnabar-vermilion: tick 77 MAP_IN in ferry_lounge, screen none
+[00:00:16] [Test thread/INFO] (runthrough) [run] ferry-cinnabar-vermilion: tick 140 WAIT in ferry_lounge, screen none
+[00:00:17] [Test thread/INFO] (runthrough) [run] ferry-cinnabar-vermilion: tick 141 SHOT_IN in out, screen LevelLoadingScreen
+[00:00:24] [Test thread/INFO] (runthrough) [run] ferry-cinnabar-vermilion: tick 256 WAIT in out, screen none
+[00:00:25] [Test thread/INFO] (runthrough) [run] ferry-cinnabar-vermilion: tick 257 none in out, screen DialogueScreen
+[00:00:28] [Test thread/INFO] (runthrough) [run]       says: VERMILION CITY! Mind the step, and thank you for sailing with us.
+[00:00:28] [Test thread/INFO] (runthrough) [run] ok    ferry-cinnabar-vermilion at 1x: ashore, out @-351.5,-60.0,605.5 team meganium62 primeape59 tyranitar60 graveler57 gyarados59 crobat57
+[00:00:30] [Test thread/INFO] (runthrough) [run] train from goldenrod_magnet_train_station: tick 0 none in goldenrod_magnet_train_station, screen DialogueScreen
+[00:00:33] [Test thread/INFO] (runthrough) [run] train from goldenrod_magnet_train_station: tick 13 BOARD in goldenrod_magnet_train_station, screen none
+[00:00:35] [Test thread/INFO] (runthrough) [run] train from goldenrod_magnet_train_station: tick 38 DEPART in out, screen LevelLoadingScreen
+[00:00:44] [Test thread/INFO] (runthrough) [run] train from goldenrod_magnet_train_station: tick 165 RIDE in out, screen none
+[00:00:55] [Test thread/INFO] (runthrough) [run] train from goldenrod_magnet_train_station: tick 309 ARRIVE in out, screen LevelLoadingScreen
+[00:01:02] [Test thread/INFO] (runthrough) [run] train from goldenrod_magnet_train_station: tick 416 ALIGHT in saffron_magnet_train_station, screen none
+[00:01:04] [Test thread/INFO] (runthrough) [run] train from goldenrod_magnet_train_station: tick 433 GREET in saffron_magnet_train_station, screen none
+[00:01:05] [Test thread/INFO] (runthrough) [run] train from goldenrod_magnet_train_station: tick 434 none in saffron_magnet_train_station, screen DialogueScreen
+[00:01:08] [Test thread/INFO] (runthrough) [run] ok    train from goldenrod_magnet_train_station at 1x: saffron_magnet_train_station @10.0,0.0,10.2 team meganium62 primeape59 tyranitar60 graveler57 gyarados59 crobat57
+[00:01:10] [Test thread/INFO] (runthrough) [run] train from saffron_magnet_train_station: tick 0 none in saffron_magnet_train_station, screen DialogueScreen
+[00:01:12] [Test thread/INFO] (runthrough) [run] train from saffron_magnet_train_station: tick 13 BOARD in saffron_magnet_train_station, screen none
+[00:01:14] [Test thread/INFO] (runthrough) [run] train from saffron_magnet_train_station: tick 25 DEPART in out, screen LevelLoadingScreen
+[00:01:22] [Test thread/INFO] (runthrough) [run] train from saffron_magnet_train_station: tick 152 RIDE in out, screen LevelLoadingScreen
+[00:01:33] [Test thread/INFO] (runthrough) [run] train from saffron_magnet_train_station: tick 296 ARRIVE in out, screen LevelLoadingScreen
+[00:01:39] [Test thread/INFO] (runthrough) [run] train from saffron_magnet_train_station: tick 403 ALIGHT in goldenrod_magnet_train_station, screen LevelLoadingScreen
+[00:01:41] [Test thread/INFO] (runthrough) [run] train from saffron_magnet_train_station: tick 404 GREET in goldenrod_magnet_train_station, screen none
+[00:01:42] [Test thread/INFO] (runthrough) [run] train from saffron_magnet_train_station: tick 405 none in goldenrod_magnet_train_station, screen DialogueScreen
+[00:01:45] [Test thread/INFO] (runthrough) [run] ok    train from saffron_magnet_train_station at 8x: goldenrod_magnet_train_station @10.1,0.0,10.2 team meganium62 primeape59 tyranitar60 graveler57 gyarados59 crobat57
+[00:01:47] [Test thread/INFO] (runthrough) [run] RESULT travel: 7 passed, 0 to look at, 71 pictures, 3 minutes

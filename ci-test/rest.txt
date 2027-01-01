@@ -1,0 +1,37 @@
+[00:00:10] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 30822ms or 616 ticks behind
+[00:00:25] [Render thread/INFO] (Retromon) Retromon music: vermilion on UI at 100%
+[00:00:29] [Server thread/INFO] (Retromon) Retromon: goldenrod_magnet_train_station built (102 ms)
+[00:00:29] [Render thread/INFO] (Retromon) Retromon music: goldenrod_city on UI at 100%
+[00:00:35] [Render thread/INFO] (Retromon) Retromon music: magnet_train on UI at 100%
+[00:00:44] [Server thread/INFO] (Retromon) Retromon: magnet_train_ride built (194632 blocks)
+[00:00:44] [Server thread/INFO] (Retromon) Retromon: magnet_train_ride built (674 ms)
+[00:00:44] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2425ms or 48 ticks behind
+[00:01:01] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2223ms or 44 ticks behind
+[00:01:02] [Render thread/INFO] (Retromon) Retromon music: goldenrod_city on UI at 100%
+[00:01:02] [Server thread/INFO] (Retromon) Retromon: saffron_magnet_train_station built (33 ms)
+[00:01:02] [Render thread/INFO] (Retromon) Retromon music: cities1 on UI at 100%
+[00:01:14] [Render thread/INFO] (Retromon) Retromon music: magnet_train on UI at 100%
+[00:01:39] [Render thread/INFO] (Retromon) Retromon music: cities1 on UI at 100%
+[00:01:39] [Render thread/INFO] (Retromon) Retromon music: goldenrod_city on UI at 100%
+[00:01:45] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 33014ms or 5282 ticks behind
+[00:01:46] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[00:01:46] [Server thread/INFO] (Minecraft) Player0 left the game
+[00:01:46] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[00:01:46] [Server thread/INFO] (Minecraft) Stopping server
+[00:01:46] [Server thread/INFO] (Minecraft) Saving players
+[00:01:46] [Server thread/INFO] (Minecraft) Saving worlds
+[00:01:47] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[00:01:47] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[00:01:47] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/retromon:ride
+[00:01:47] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[00:01:47] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/retromon:interiors
+[00:01:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (New World): All chunks are saved
+[00:01:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[00:01:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (ride): All chunks are saved
+[00:01:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[00:01:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (interiors): All chunks are saved
+[00:01:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[00:01:47] [Render thread/ERROR] (Minecraft) ########## GL ERROR ##########
+[00:01:47] [Render thread/ERROR] (Minecraft) @ Render
+[00:01:47] [Render thread/ERROR] (Minecraft) 65547: X11: Standard cursor shape unavailable
+[00:01:47] [Render thread/INFO] (Minecraft) Stopping!
