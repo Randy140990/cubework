@@ -1,0 +1,63 @@
+[00:00:16] [Test thread/INFO] (runthrough) [run]       says: But... it did everything I said! It did EVERYTHING I said!
+[00:00:16] [Test thread/INFO] (runthrough) [run]       says: The ring round the RATTATA's neck clicked open and fell in the dust. / It blinked. It looked up at you. Then it was off, as fast as its legs would go,...
+[00:00:22] [Test thread/INFO] (runthrough) [run] ok    step 91 done: out @-1693.5,-60.0,765.5 team chikorita100 hoothoot100 | with MUM charizard68 vileplume62 magmar64 snorlax61 raticate61 exeggutor58
+[00:00:25] [Test thread/INFO] (runthrough) [run] step 92: room:sprout_tower_3f@9.5,7.5|sprout_tower -> [beat:ringer_2, beat:ringer_3, item:rare_candy:1, story:j:tower] | sprout_tower_3f @9.5,0.0,7.5 team chikorita6 hoothoot4 | with MUM charizard66 kadabra59 tauros58 marowak59 muk59 exeggutor61
+[00:00:27] [Test thread/INFO] (runthrough) [run]       says: Nearly done, grandad. One relay on your beam, and all of VIOLET CITY's on the LINK.
+[00:00:28] [Test thread/INFO] (runthrough) [run]       says: That pillar has swayed in every storm since this tower was built. It bends, and so it stands. / And you have bolted it still.
+[00:00:29] [Test thread/INFO] (runthrough) [run]       says: Swaying's bad for the signal. Hello, who's this? A customer!
+[00:00:29] [Test thread/INFO] (runthrough) [run]       battle: voltorb 8 rattata 8
+[00:01:00] [Test thread/INFO] (runthrough) [run]       says: Oh, let ME. It's a child with a pet!
+[00:01:00] [Test thread/INFO] (runthrough) [run]       battle: magnemite 9 ekans 9
+[00:01:30] [Test thread/INFO] (runthrough) [run]       says: Fine! Keep your wobbly tower!
+[00:01:33] [Test thread/INFO] (runthrough) [run]       says: You pulled the relay off the beam. / High up in the dark, the great pillar began to sway again.
+[00:01:34] [Test thread/INFO] (runthrough) [run]       says: Listen. It's breathing. / FALKNER is across the pond, looking at the sky. Go and show him what you've shown me.
+[00:01:36] [Test thread/INFO] (runthrough) [run]       says: SAM received RARE CANDY! / **{N}** put the **RARE CANDY** in the **ITEMS** pocket.
+[00:01:38] [Test thread/INFO] (runthrough) [run] ok    step 92 done: sprout_tower_3f @9.8,0.0,5.1 team chikorita100 hoothoot100 | with MUM charizard66 kadabra59 tauros58 marowak59 muk59 exeggutor61
+[00:01:40] [Test thread/INFO] (runthrough) [run] step 93: room:violet_gym|violet_gym -> [badge:ZEPHYRBADGE, beat:violet_gym_leader] | violet_gym @7.5,0.0,22.6 team chikorita6 geodude3 ledyba4 | with MUM charizard67 aerodactyl58 venomoth64 butterfree61 primeape63 seaking58
+[00:01:41] [Test thread/INFO] (runthrough) [run]       says: I'm FALKNER, the VIOLET CITY POKéMON GYM Leader! / People say you can clip Flying-type POKéMON's wings with a jolt of electricity... / I won't allow s...
+[00:01:43] [Test thread/INFO] (runthrough) [run]       battle: pidgey 7 pidgeotto 9
+[00:02:16] [Test thread/INFO] (runthrough) [run] ok    step 93 done: violet_gym @8.5,0.0,4.1 team chikorita100 geodude100 ledyba100 | with MUM charizard67 aerodactyl58 venomoth64 butterfree61 primeape63 seaking58
+[00:02:18] [Test thread/INFO] (runthrough) [run] step 94: room:slowpoke_well_b1f@27,33|slowpoke_well -> [beat:ringer_4, beat:fenn_1, story:j:well] | slowpoke_well_b1f @27.0,0.0,33.0 team chikorita13 butterfree12 geodude10 pidgey9 | with MUM charizard68 parasect62 growlithe61 graveler62 tentacruel62 kingler63
+[00:02:21] [Test thread/INFO] (runthrough) [run]       says: Subject nine, lift your left foot. Good. Subject ten, your left. Good. Forty SLOWPOKE, and one voice. Beautiful.
+[00:02:21] [Test thread/INFO] (runthrough) [run]       says: The SLOWPOKE stand in a row, as still as bottles. Not one of them is yawning.
+[00:02:22] [Test thread/INFO] (runthrough) [run]       says: Ah. A visitor. Don't shout, please, it spoils the reading. I am DR. OTHO FENN. I make the rings. / A bond takes years to grow, and then it dies with y...
+[00:02:24] [Test thread/INFO] (runthrough) [run]       says: Boss, isn't that the CHAMPION?
+[00:02:25] [Test thread/INFO] (runthrough) [run]       says: Is it? Oh, good. I do like data. You first.
+[00:02:26] [Test thread/INFO] (runthrough) [run]       says: Me? Right. Right! Mind the machine, boss!
+[00:02:26] [Test thread/INFO] (runthrough) [run]       battle: grimer 12 voltorb 12
+[00:02:56] [Test thread/INFO] (runthrough) [run]       says: Thank you, that was no use at all. Now, me. Do try not to drip on the instruments.
+[00:02:56] [Test thread/INFO] (runthrough) [run]       battle: magnemite 13 voltorb 14 porygon 15
+[00:03:37] [Test thread/INFO] (runthrough) [run]       says: Your partner moved before you spoke. Twice. How very untidy. / I shall have to think about that. Bring the machine. No, leave the machine, it's wet.
+[00:03:41] [Test thread/INFO] (runthrough) [run]       says: The machine ran down with a hiccup. / Somewhere in the dark a SLOWPOKE yawned. Then the next one did. Then all of them.
+[00:03:45] [Test thread/INFO] (runthrough) [run] ok    step 94 done: slowpoke_well_b1f @28.4,0.0,27.1 team chikorita100 butterfree100 geodude100 pidgey100 | with MUM charizard68 parasect62 growlithe61 graveler62 tentacruel62 kingler63
+[00:03:47] [Test thread/INFO] (runthrough) [run] step 95: room:azalea_gym|azalea_gym -> [badge:HIVEBADGE, beat:azalea_gym_leader] | azalea_gym @7.5,0.0,22.6 team chikorita14 beedrill12 rattata9 sentret12 | with MUM charizard68 primeape63 exeggutor59 parasect60 lapras58 raticate60
+[00:03:48] [Test thread/INFO] (runthrough) [run]       says: I'm BUGSY! I never lose when it comes to bug POKéMON. / My research is going to make me the authority on bug POKéMON! / Let me demonstrate what I've l...
+[00:03:49] [Test thread/INFO] (runthrough) [run]       battle: metapod 14 kakuna 14 scyther 16
+[00:04:35] [Test thread/INFO] (runthrough) [run] ok    step 95 done: azalea_gym @8.5,0.0,13.1 team chikorita100 beedrill100 rattata100 sentret100 | with MUM charizard68 primeape63 exeggutor59 parasect60 lapras58 raticate60
+[00:04:39] [Test thread/INFO] (runthrough) [run]       says: There you are! Dad says the masts are going up twice as fast as they planned. / I tried a ring on mine last night. Only for a minute. It went so quiet...
+[00:04:40] [Test thread/INFO] (runthrough) [run]       battle: mareep 14 hoothoot 14 quilava 16
+[00:04:49] [Test thread/INFO] (runthrough) [run] step 96: xz:-2031,866,90 -> [beat:wren_2, story:j:wren2] | out @-2030.5,-60.0,866.5 team bayleef100 hoothoot100 geodude100 zubat100 | with MUM charizard67 snorlax58 marowak58 dugtrio61 gyarados61 kadabra58
+[00:04:49] [Test thread/INFO] (runthrough) [run]       battle: mareep 14 hoothoot 14 quilava 16
+[00:05:20] [Test thread/INFO] (runthrough) [run]       says: AGAIN? You don't even shout at them! How do they KNOW? / ...I'm going through the forest. Don't follow me. Well, follow me, it's the only way to GOLDE...
+[00:05:24] [Test thread/INFO] (runthrough) [run] ok    step 96 done: out @-2030.5,-60.0,866.5 team bayleef100 hoothoot100 geodude100 zubat100 | with MUM charizard67 snorlax58 marowak58 dugtrio61 gyarados61 kadabra58
+[00:05:26] [Test thread/INFO] (runthrough) [run]       says: ...and so, from tonight, the RADIO TOWER carries the CORVANE LINK to every town in JOHTO. One voice, and everybody listening. / Ah. We have a real gue...
+[00:05:28] [Test thread/INFO] (runthrough) [run]       says: The DIRECTOR's busy. Upstairs is staff only. Off you pop, CHAMPION.
+[00:05:28] [Test thread/INFO] (runthrough) [run]       says: Be nice, VANCE. We'll meet again, SAM. I'd like you to be there when it works.
+[00:05:29] [Test thread/INFO] (runthrough) [run] step 97: room:radio_tower_1f|radio_tower_1f -> [story:j:ribbon] | radio_tower_1f @4.8,0.0,10.4 team bayleef18 hoppip15 zubat14 beedrill17 geodude15 | with MUM charizard66 seaking60 kingler61 flareon62 raticate59 pinsir64
+[00:05:31] [Test thread/INFO] (runthrough) [run] ok    step 97 done: radio_tower_1f @4.8,0.0,10.4 team bayleef18 hoppip15 zubat14 beedrill17 geodude15 | with MUM charizard66 seaking60 kingler61 flareon62 raticate59 pinsir64
+[00:05:34] [Test thread/INFO] (runthrough) [run] step 98: room:goldenrod_gym|goldenrod_gym -> [badge:PLAINBADGE, beat:goldenrod_gym_leader] | goldenrod_gym @4.5,0.0,25.6 team bayleef19 rattata16 geodude15 sandshrew17 zubat16 | with MUM charizard68 golduck60 vileplume58 onix61 kabutops62 cloyster63
+[00:05:35] [Test thread/INFO] (runthrough) [run]       says: Hi! I'm WHITNEY! / ...You! I saw you at the RADIO TOWER just now. / Everyone was into POKéMON, so I got into it, too! / POKéMON are super cute! / You ...
+[00:05:37] [Test thread/INFO] (runthrough) [run]       battle: clefairy 18 miltank 20
+[00:06:10] [Test thread/INFO] (runthrough) [run] ok    step 98 done: goldenrod_gym @12.5,0.0,7.1 team bayleef100 rattata100 geodude100 sandshrew100 zubat100 | with MUM charizard68 golduck60 vileplume58 onix61 kabutops62 cloyster63
+[00:06:12] [Test thread/INFO] (runthrough) [run] step 99: xz:-1974,516,90 -> [item:squirtbottle, static:gift:goldenrod_flower_shop_flower_shop_teacher] | out @-1973.5,-60.0,516.5 team bayleef22 nidoqueen21 bellsprout19 beedrill20 flaaffy19 | with MUM charizard67 kingler63 cloyster61 rapidash58 victreebel58 aerodactyl62
+[00:06:13] [Test thread/INFO] (runthrough) [run] ok    step 99 done: out @-1973.5,-60.0,516.5 team bayleef22 nidoqueen21 bellsprout19 beedrill20 flaaffy19 | with MUM charizard67 kingler63 cloyster61 rapidash58 victreebel58 aerodactyl62 | not got: [item:squirtbottle, static:gift:goldenrod_flower_shop_flower_shop_teacher]
+[00:06:15] [Test thread/INFO] (runthrough) [run]       says: Don't come any closer, the floor's rotten! ...Oh, it's you. All right, come closer. / There are three of them asleep down there, right under us. Put y...
+[00:06:16] [Test thread/INFO] (runthrough) [run]       says: Far off, something began to hum. It was too low to hear. You felt it in your teeth.
+[00:06:21] [Test thread/INFO] (runthrough) [run]       says: Under the floor, three voices cried out at once. The whole tower shook. / Then there was only the wind, and three sets of footprints in the ash, going...
+[00:06:22] [Test thread/INFO] (runthrough) [run]       says: They ran. They went straight through the wall! They were running away from the LINK... / No. No, the LINK's a GOOD thing! It is! Battle me!
+[00:06:23] [Test thread/INFO] (runthrough) [run]       battle: noctowl 20 flaaffy 21 furret 20 quilava 23
+[00:06:28] [Test thread/INFO] (runthrough) [run] step 100: room:burned_tower_1f@16,17|burned_tower_1f -> [beat:wren_3, story:j:ash] | burned_tower_1f @16.0,0.0,17.0 team bayleef100 rattata100 natu100 zubat100 beedrill100 | with MUM charizard68 persian63 nidoking60 gloom59 raticate63 poliwrath62
+[00:06:28] [Test thread/INFO] (runthrough) [run]       battle: noctowl 20 flaaffy 21 furret 20 quilava 23
+[00:07:18] [Test thread/INFO] (runthrough) [run]       says: I don't understand you. I don't understand ANY of it.
+[00:07:22] [Test thread/INFO] (runthrough) [run] ok    step 100 done: burned_tower_1f @16.0,0.0,17.0 team bayleef100 rattata100 natu100 zubat100 beedrill100 | with MUM charizard68 persian63 nidoking60 gloom59 raticate63 poliwrath62
+[00:07:25] [Test thread/INFO] (runthrough) [run] RESULT story 88 100: 13 passed, 0 to look at, 55 pictures, 9 minutes
