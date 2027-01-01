@@ -1,0 +1,67 @@
+[00:08:38] [Test thread/INFO] (runthrough) [run] part: story 101 111
+[00:08:57] [Test thread/INFO] (runthrough) [run] in: house2 @3.6,0.0,6.4 team, screen none
+[00:09:02] [Test thread/INFO] (runthrough) [run] step 101: room:ecruteak_gym|ecruteak_gym -> [badge:FOGBADGE, beat:ecruteak_gym_leader] | ecruteak_gym @6.8,0.0,25.6 team bayleef23 nidoking20 butterfree19 spinarak21 hoothoot18 skiploom19 | with MUM charizard67 onix59 dragonite59 scyther63 lapras58 tangela62
+[00:09:03] [Test thread/INFO] (runthrough) [run]       says: It's good of you to have come. / Here in ECRUTEAK, POKéMON have long been revered. / It's said that a rainbow-hued POKéMON will come down to appear be...
+[00:09:07] [Test thread/INFO] (runthrough) [run]       battle: gastly 21 haunter 21 gengar 25 haunter 23
+[00:10:07] [Test thread/INFO] (runthrough) [run] ok    step 101 done: ecruteak_gym @8.5,0.0,4.1 team bayleef100 nidoking100 butterfree100 spinarak100 hoothoot100 skiploom100 | with MUM charizard67 onix59 dragonite59 scyther63 lapras58 tangela62
+[00:10:10] [Test thread/INFO] (runthrough) [run] step 102: room:olivine_lighthouse_1f|olivine_lighthouse_1f -> [beat:mara_1, story:j:mara] | olivine_lighthouse_1f @15.8,0.0,25.6 team bayleef28 nidoqueen24 victreebel25 ariados22 wigglytuff23 sandslash22 | with MUM charizard68 nidoqueen61 nidoking61 seaking58 raticate59 snorlax62
+[00:10:12] [Test thread/INFO] (runthrough) [run]       says: Light's closed. CORVANE WORKS is taking over the lamp. The poor beast that runs it is worn out anyway.
+[00:10:13] [Test thread/INFO] (runthrough) [run]       says: Up the stairs, a long way off, something bleats. It doesn't sound worn out. It sounds ill.
+[00:10:15] [Test thread/INFO] (runthrough) [run]       says: I'm MARA LISK. I find things for the DIRECTOR. Rare things. / You're rather rare yourself, CHAMPION. Hold still. I want to see which way you jump.
+[00:10:16] [Test thread/INFO] (runthrough) [run]       battle: houndour 25 murkrow 25 sneasel 27
+[00:10:59] [Test thread/INFO] (runthrough) [run]       says: Good. I do like it when they've some run in them. / Keep your lamp. There's other ways to light up JOHTO.
+[00:11:05] [Test thread/INFO] (runthrough) [run] ok    step 102 done: olivine_lighthouse_1f @16.7,0.0,24.8 team bayleef100 nidoqueen100 victreebel100 ariados100 wigglytuff100 sandslash100 | with MUM charizard68 nidoqueen61 nidoking61 seaking58 raticate59 snorlax62
+[00:11:08] [Test thread/INFO] (runthrough) [run] step 103: room:cianwood_gym|cianwood_gym -> [badge:STORMBADGE, beat:cianwood_gym_leader, item:secretpotion, static:jasmine_explained, static:gift:cianwood_pharmacy_cianwood_pharmacist] | cianwood_gym @6.8,0.0,25.6 team bayleef28 butterfree25 arcanine25 noctowl25 fearow23 nidoking22 | with MUM charizard67 seaking59 hitmonchan63 poliwrath60 vulpix63 marowak58
+[00:11:09] [Test thread/INFO] (runthrough) [run]       says: WAHAHAH! / So you've come this far! / Let me tell you, I'm tough! / My POKéMON will crush stones and shatter bones! / Watch this! / Urggh! ... / Oooar...
+[00:11:13] [Test thread/INFO] (runthrough) [run]       battle: primeape 27 poliwrath 30
+[00:11:46] [Test thread/INFO] (runthrough) [run] ok    step 103 done: cianwood_gym @6.5,0.0,4.1 team bayleef100 butterfree100 arcanine100 noctowl100 fearow100 nidoking100 | with MUM charizard67 seaking59 hitmonchan63 poliwrath60 vulpix63 marowak58 | not got: [item:secretpotion, static:jasmine_explained, static:gift:cianwood_pharmacy_cianwood_pharmacist]
+[00:11:49] [Test thread/INFO] (runthrough) [run] step 104: room:olivine_lighthouse_6f|olivine_lighthouse_1f -> [static:amphy_healed, take:secretpotion] | olivine_lighthouse_6f @14.3,0.0,21.8 team meganium32 gyarados27 pidgeotto26 dunsparce26 weepinbell29 beedrill29 | with MUM charizard66 ditto60 vaporeon60 poliwrath63 omastar60 dragonite63
+[00:11:49] [Test thread/INFO] (runthrough) [run] ok    step 104 done: olivine_lighthouse_6f @14.3,0.0,21.8 team meganium32 gyarados27 pidgeotto26 dunsparce26 weepinbell29 beedrill29 | with MUM charizard66 ditto60 vaporeon60 poliwrath63 omastar60 dragonite63 | not got: [static:amphy_healed]
+[00:11:53] [Test thread/INFO] (runthrough) [run] step 105: room:olivine_gym|olivine_gym -> [badge:MINERALBADGE, beat:olivine_gym_leader] | olivine_gym @6.8,0.0,22.6 team meganium32 magnemite26 sunflora27 beedrill28 hypno29 crobat28 | with MUM charizard67 vileplume59 raticate64 kadabra58 parasect64 dragonite59
+[00:11:54] [Test thread/INFO] (runthrough) [run]       says: Thank you for your help at the LIGHTHOUSE... / But this is different. Please allow me to introduce myself. / I am JASMINE, a GYM LEADER. I use the...c...
+[00:11:57] [Test thread/INFO] (runthrough) [run]       battle: magnemite 30 magnemite 30 steelix 35
+[00:12:44] [Test thread/INFO] (runthrough) [run] ok    step 105 done: olivine_gym @8.5,0.0,7.1 team meganium100 magnemite100 sunflora100 beedrill100 hypno100 crobat100 | with MUM charizard67 vileplume59 raticate64 kadabra58 parasect64 dragonite59
+[00:12:48] [Test thread/INFO] (runthrough) [run]       says: SAM! Mind the edge, the whole lake's boiling. What was a MAGIKARP at breakfast is a GYARADOS by tea.
+[00:12:48] [Test thread/INFO] (runthrough) [run]       says: It's my mast. I'm ELIAS CORVANE, WREN's dad. I built it. They told me it was for telephones. / It doesn't carry calls. It sends one note, too low to h...
+[00:12:49] [Test thread/INFO] (runthrough) [run]       says: It's a ring with no ring. Everything that hears it stops choosing. Most go still. That one out there went RED. / Calm it down if you can. And then som...
+[00:12:50] [Test thread/INFO] (runthrough) [run]       says: Under MAHOGANY TOWN. I've seen the cable go down, behind the counter in the little shop. I wasn't meant to.
+[00:12:51] [Test thread/INFO] (runthrough) [run] step 106: xz:-1752,270,180 -> [story:j:lake] | out @-1751.5,-60.0,270.5 team meganium35 furret33 graveler32 butterfree33 slowpoke33 pidgeotto33 | with MUM charizard67 haunter63 snorlax61 seaking60 kabutops60 vaporeon59
+[00:12:53] [Test thread/INFO] (runthrough) [run] ok    step 106 done: out @-1751.5,-60.0,270.5 team meganium35 furret33 graveler32 butterfree33 slowpoke33 pidgeotto33 | with MUM charizard67 haunter63 snorlax61 seaking60 kabutops60 vaporeon59
+[00:12:56] [Test thread/INFO] (runthrough) [run] step 107: room:team_rocket_base_b3f@6,12|mahogany_mart_1f -> [beat:vance_1, story:j:depot] | team_rocket_base_b3f @6.0,0.0,12.0 team meganium35 tentacruel33 xatu29 victreebel32 poliwrath30 flareon30 | with MUM charizard66 kingler61 magneton61 muk63 pidgeot60 poliwrath59
+[00:12:59] [Test thread/INFO] (runthrough) [run]       says: TEAM ROCKET dug this place and never paid a penny for it. We rent it. Which makes you a burglar. / The DIRECTOR says I'm to be polite. I was polite la...
+[00:13:00] [Test thread/INFO] (runthrough) [run]       battle: arbok 30 golbat 31 muk 31 houndoom 33
+[00:13:54] [Test thread/INFO] (runthrough) [run]       says: Keep the depot. We only needed it for the practice. / The big one's on top of the RADIO TOWER. And your little friend's already there.
+[00:13:58] [Test thread/INFO] (runthrough) [run]       says: You pulled out every plug you could find. / The hum under your feet stopped. You hadn't noticed how loud it was.
+[00:14:01] [Test thread/INFO] (runthrough) [run] ok    step 107 done: team_rocket_base_b3f @10.7,0.0,10.9 team meganium100 tentacruel100 xatu100 victreebel100 poliwrath100 flareon100 | with MUM charizard66 kingler61 magneton61 muk63 pidgeot60 poliwrath59
+[00:14:04] [Test thread/INFO] (runthrough) [run] step 108: room:mahogany_gym|mahogany_gym -> [badge:GLACIERBADGE, beat:mahogany_gym_leader] | mahogany_gym @6.8,0.0,25.6 team meganium36 machoke29 beedrill30 raticate30 magneton33 pidgeotto30 | with MUM charizard68 dragonite64 clefable63 poliwrath64 cloyster61 fearow60
+[00:14:05] [Test thread/INFO] (runthrough) [run]       says: POKéMON have many experiences in their lives, just like we do. / I, too, have seen and suffered much in my life. / Since I am your elder, let me show ...
+[00:14:07] [Test thread/INFO] (runthrough) [run]       battle: seel 27 dewgong 29 piloswine 31
+[00:14:51] [Test thread/INFO] (runthrough) [run] ok    step 108 done: mahogany_gym @8.5,0.0,7.1 team meganium100 machoke100 beedrill100 raticate100 magneton100 pidgeotto100 | with MUM charizard68 dragonite64 clefable63 poliwrath64 cloyster61 fearow60
+[00:14:55] [Test thread/INFO] (runthrough) [run]       says: SAM! Thank goodness. WREN's gone to GOLDENROD. She's put one of their rings on her partner. / And my sister switches on the HUSH tonight, from the RAD...
+[00:15:00] [Test thread/INFO] (runthrough) [run] step 109: xz:-1773,421 -> [story:j:elias] | out @-1772.5,-60.0,421.5 team meganium38 jynx33 tentacruel32 noctowl34 pidgeotto33 nidoqueen35 | with MUM charizard67 ninetales58 kingler60 arbok63 seaking63 wigglytuff59
+[00:15:01] [Test thread/INFO] (runthrough) [run] ok    step 109 done: out @-1772.5,-60.0,421.5 team meganium38 jynx33 tentacruel32 noctowl34 pidgeotto33 nidoqueen35 | with MUM charizard67 ninetales58 kingler60 arbok63 seaking63 wigglytuff59
+[00:15:04] [Test thread/INFO] (runthrough) [run]       says: Don't look at it like that. It's never been stronger. It hasn't hesitated once.
+[00:15:04] [Test thread/INFO] (runthrough) [run]       says: WREN's partner stands quite still beside her. Its eyes are grey.
+[00:15:05] [Test thread/INFO] (runthrough) [run]       says: This is what I wanted. This IS what I wanted! Battle me, and I'll prove it!
+[00:15:05] [Test thread/INFO] (runthrough) [run]       battle: noctowl 34 furret 34 ampharos 36 typhlosion 38
+[00:15:18] [Test thread/INFO] (runthrough) [run] step 110: room:radio_tower_4f@7,10|radio_tower_1f -> [beat:wren_4, story:j:wren4] | radio_tower_4f @7.0,0.0,10.0 team meganium100 ariados100 pidgeot100 seaking100 ditto100 tentacruel100 | with MUM charizard68 hitmonlee62 pinsir60 magneton61 golduck64 cloyster64
+[00:15:18] [Test thread/INFO] (runthrough) [run]       battle: noctowl 34 furret 34 ampharos 36 typhlosion 38
+[00:15:59] [Test thread/INFO] (runthrough) [run]       says: WREN's partner fell. Then it got up again, because it had been told to.
+[00:16:01] [Test thread/INFO] (runthrough) [run]       says: Stop. That's enough, you can stop now. I said STOP! Why won't it stop? / ...It isn't listening to me. It never was. It's listening to the RING.
+[00:16:01] [Test thread/INFO] (runthrough) [run]       says: You and WREN got your fingers under the ring, and pulled. It came apart like ice. / Its eyes cleared. It looked at WREN for a long time. Then it leane...
+[00:16:02] [Test thread/INFO] (runthrough) [run]       says: I'm sorry. I'm sorry, I'm sorry. / ...She's on the top floor. Go on! We'll keep the stairs clear for you. Both of us.
+[00:16:05] [Test thread/INFO] (runthrough) [run] ok    step 110 done: radio_tower_4f @7.0,0.0,10.0 team meganium100 ariados100 pidgeot100 seaking100 ditto100 tentacruel100 | with MUM charizard68 hitmonlee62 pinsir60 magneton61 golduck64 cloyster64
+[00:16:06] [Test thread/INFO] (runthrough) [run]       says: You're in time. Good. It's better with a witness. / My great-grandfather made one POKéMON that would obey. The world called it a monster, and him a cr...
+[00:16:07] [Test thread/INFO] (runthrough) [run]       says: Two minutes to the HUSH, DIRECTOR. If I might have the CHAMPION for one of them?
+[00:16:08] [Test thread/INFO] (runthrough) [run]       battle: electrode 36 magneton 37 forretress 37 porygon2 38
+[00:16:20] [Test thread/INFO] (runthrough) [run] step 111: room:radio_tower_5f@17,10.5|radio_tower_1f -> [beat:fenn_2, beat:director_1, story:j:hush] | radio_tower_5f @17.0,0.0,10.5 team meganium100 piloswine100 vulpix100 espeon100 sandslash100 fearow100 | with MUM charizard68 dugtrio61 venomoth60 snorlax61 dodrio63 electrode60
+[00:16:20] [Test thread/INFO] (runthrough) [run]       battle: electrode 36 magneton 37 forretress 37 porygon2 38
+[00:17:02] [Test thread/INFO] (runthrough) [run]       says: Untidy. So very, very untidy.
+[00:17:03] [Test thread/INFO] (runthrough) [run]       says: Then I'll do it myself. I usually do.
+[00:17:03] [Test thread/INFO] (runthrough) [run]       battle: skarmory 39 misdreavus 39 alakazam 40 umbreon 40 steelix 42
+[00:18:08] [Test thread/INFO] (runthrough) [run]       says: The needle shook, and dropped. / All over JOHTO, POKéMON looked up. They looked at their people. And they went home for their tea.
+[00:18:09] [Test thread/INFO] (runthrough) [run]       says: You've pulled out one plug. Shall I tell you what I did with the two minutes? I copied you. / Every battle you ever won is in the HALL OF FAME's machi...
+[00:18:11] [Test thread/INFO] (runthrough) [run]       says: Gone, and standing, DIRECTOR. MT. SILVER has the best reception in two regions.
+[00:18:12] [Test thread/INFO] (runthrough) [run]       says: Finish collecting your badges. And then come up the mountain, and meet yourself.
+[00:18:16] [Test thread/INFO] (runthrough) [run] ok    step 111 done: radio_tower_5f @17.0,0.0,10.5 team meganium100 piloswine100 vulpix100 espeon100 sandslash100 fearow100 | with MUM charizard68 dugtrio61 venomoth60 snorlax61 dodrio63 electrode60
+[00:18:18] [Test thread/INFO] (runthrough) [run] RESULT story 101 111: 11 passed, 0 to look at, 38 pictures, 9 minutes

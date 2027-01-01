@@ -1,0 +1,17 @@
+61:[00:08:08] [Download-2/ERROR] (Minecraft) Failed to fetch user properties
+62:com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+63:	at knot//com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:59)
+70:Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+78:[00:08:14] [Render thread/ERROR] (Minecraft) Illegal option value 0 for Anisotropic Filtering
+82:[00:08:16] [Render thread/ERROR] (Minecraft) Error while loading the narrator
+83:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+111:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/cubework/cubework/build/classes/java/gametest:/home/runner/work/cubework/cubework/build/resources/gametest:/home/runner/.gradle/caches/fabric-loom/1.21.11/loom.mappings.1_21_11.layered+hash.2198-v2/mappings.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm
+116:[00:08:16] [Download-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+117:[00:08:16] [Download-1/ERROR] (Minecraft) Failed to fetch Realms feature flags
+118:com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC'
+148:[00:08:36] [IO-Worker-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+149:[00:08:36] [IO-Worker-1/ERROR] (Minecraft) Couldn't connect to realms
+150:com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC'
+438:[00:18:18] [Render thread/ERROR] (Minecraft) ########## GL ERROR ##########
+439:[00:18:18] [Render thread/ERROR] (Minecraft) @ Render
+440:[00:18:18] [Render thread/ERROR] (Minecraft) 65547: X11: Standard cursor shape unavailable
