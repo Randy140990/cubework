@@ -1,0 +1,15 @@
+[00:00:19] [Test thread/INFO] (runthrough) [run] room 80 of 323, 80 ways tried, 0 to look at
+[00:01:28] [Test thread/INFO] (runthrough) [run] room 100 of 323, 115 ways tried, 0 to look at
+[00:02:09] [Test thread/INFO] (runthrough) [run] room 120 of 323, 136 ways tried, 0 to look at
+[00:02:42] [Test thread/INFO] (runthrough) [run] room 140 of 323, 153 ways tried, 0 to look at
+[00:03:51] [Test thread/INFO] (runthrough) [run] room 160 of 323, 185 ways tried, 0 to look at
+[00:04:14] [Test thread/INFO] (runthrough) [run] room 180 of 323, 195 ways tried, 0 to look at
+[00:04:29] [Test thread/INFO] (runthrough) [run] room 200 of 323, 205 ways tried, 0 to look at
+[00:05:18] [Test thread/INFO] (runthrough) [run] room 220 of 323, 228 ways tried, 0 to look at
+[00:06:13] [Test thread/INFO] (runthrough) [run] room 240 of 323, 255 ways tried, 0 to look at
+[00:06:59] [Test thread/INFO] (runthrough) [run] room 260 of 323, 278 ways tried, 0 to look at
+[00:07:30] [Test thread/INFO] (runthrough) [run] room 280 of 323, 295 ways tried, 0 to look at
+[00:09:10] [Test thread/INFO] (runthrough) [run] room 300 of 323, 342 ways tried, 0 to look at
+[00:11:08] [Test thread/INFO] (runthrough) [run] room 320 of 323, 369 ways tried, 0 to look at
+[00:11:09] [Test thread/INFO] (runthrough) [run] 370 ways tried at 8x
+[00:11:10] [Test thread/INFO] (runthrough) [run] RESULT ways 0 2 8: 370 passed, 0 to look at, 0 pictures, 13 minutes
