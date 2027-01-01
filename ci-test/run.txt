@@ -1,0 +1,106 @@
+[00:00:18] [Test thread/INFO] (runthrough) [run] ok    step 51 done: celadon_gym @2.6,0.0,12.1 team ivysaur100 fearow100 golbat100 arbok100 sandslash100 parasect100
+[00:00:20] [Test thread/INFO] (runthrough) [run] step 52: room:pokemon_tower_6f -> [static:marowak_calmed] | pokemon_tower_6f @11.5,0.0,17.5 team venusaur35 venomoth32 magneton32 fearow29 nidoking30 jolteon32
+[00:00:20] [Test thread/INFO] (runthrough) [run] ok    step 52 done: pokemon_tower_6f @11.5,0.0,17.5 team venusaur35 venomoth32 magneton32 fearow29 nidoking30 jolteon32 | not got: [static:marowak_calmed]
+[00:00:23] [Test thread/INFO] (runthrough) [run] step 53: room:pokemon_tower_7f -> [beat:rocket_jj_tower,pokemon_tower_7f_fr_team_rocket_grunt_19,pokemon_tower_7f_fr_team_rocket_grunt_20,pokemon_tower_7f_fr_team_rocket_grunt_21, static:fuji_rescued] | pokemon_tower_7f @11.5,0.0,17.6 team venusaur34 arbok28 fearow31 golbat28 wigglytuff31 gyarados31
+[00:00:23] [Test thread/INFO] (runthrough) [run]       says: The twerp's come all the way to the top! / JESSIE: This tower's spooky enough without you, twerp! / Let's send this one packing!
+[00:00:24] [Test thread/INFO] (runthrough) [run]       battle: arbok 34 weezing 34
+[00:00:54] [Test thread/INFO] (runthrough) [run]       says: We're off! This place gives me the creeps!
+[00:00:56] [Test thread/INFO] (runthrough) [run]       says: What do you want? Why are you here?
+[00:00:56] [Test thread/INFO] (runthrough) [run]       battle: zubat 25 zubat 25 golbat 25
+[00:01:38] [Test thread/INFO] (runthrough) [run]       says: This old guy marched right up to our HIDEOUT. / Then, he starts ranting about how TEAM ROCKET's abusing POKéMON. / So, we're just talking it over as a...
+[00:01:39] [Test thread/INFO] (runthrough) [run]       battle: koffing 26 drowzee 26
+[00:02:11] [Test thread/INFO] (runthrough) [run]       says: You're not saving anyone, kid!
+[00:02:11] [Test thread/INFO] (runthrough) [run]       battle: zubat 23 rattata 23 raticate 23 zubat 23
+[00:03:04] [Test thread/INFO] (runthrough) [run] ok    step 53 done: pokemon_tower_7f @9.5,0.0,8.1 team venusaur100 arbok100 fearow100 golbat100 wigglytuff100 gyarados100 | not got: [static:fuji_rescued]
+[00:03:06] [Test thread/INFO] (runthrough) [run] step 54: room:lavender_volunteer_house -> [static:gift:mr_fujis_house:poke_flute, item:poke_flute] | lavender_volunteer_house @7.0,0.0,9.5 team venusaur34 magneton32 flareon30 fearow32 persian29 sandslash30
+[00:03:06] [Test thread/INFO] (runthrough) [run] ok    step 54 done: lavender_volunteer_house @7.0,0.0,9.5 team venusaur34 magneton32 flareon30 fearow32 persian29 sandslash30 | not got: [static:gift:mr_fujis_house:poke_flute, item:poke_flute]
+[00:03:09] [Test thread/INFO] (runthrough) [run] step 55: xz:-124,581 -> [static:snorlax_route_12, static:snorlax_route_16] | out @-123.5,-60.0,581.5 team venusaur34 nidorina28 dugtrio29 fearow29 raticate30 primeape29
+[00:03:09] [Test thread/INFO] (runthrough) [run] ok    step 55 done: out @-123.5,-60.0,581.5 team venusaur34 nidorina28 dugtrio29 fearow29 raticate30 primeape29 | not got: [static:snorlax_route_12, static:snorlax_route_16]
+[00:03:11] [Test thread/INFO] (runthrough) [run] step 56: room:route12_house -> [item:super_rod] | route12_house @6.0,0.0,9.5 team venusaur34 kingler32 gyarados31 persian30 machoke32 pidgeotto29
+[00:03:11] [Test thread/INFO] (runthrough) [run] ok    step 56 done: route12_house @6.0,0.0,9.5 team venusaur34 kingler32 gyarados31 persian30 machoke32 pidgeotto29 | not got: [item:super_rod]
+[00:03:14] [Test thread/INFO] (runthrough) [run] step 57: room:route16_house -> [static:gift:route_16_fly_house:hm_fly, item:hm_fly] | route16_house @6.0,0.0,9.5 team venusaur35 raticate30 persian30 venonat29 kadabra29 farfetch_d30
+[00:03:14] [Test thread/INFO] (runthrough) [run] ok    step 57 done: route16_house @6.0,0.0,9.5 team venusaur35 raticate30 persian30 venonat29 kadabra29 farfetch_d30 | not got: [static:gift:route_16_fly_house:hm_fly, item:hm_fly]
+[00:03:16] [Test thread/INFO] (runthrough) [run] step 58: room:gate_r16n|gate_r16n_a -> [] | gate_r16n @14.3,0.0,5.0 team venusaur34 pidgeotto32 fearow32 kadabra30 primeape29 arbok31
+[00:03:16] [Test thread/INFO] (runthrough) [run] ok    step 58 done: gate_r16n @14.3,0.0,5.0 team venusaur34 pidgeotto32 fearow32 kadabra30 primeape29 arbok31
+[00:03:19] [Test thread/INFO] (runthrough) [run] step 59: room:fuchsia_house4 -> [item:good_rod] | fuchsia_house4 @6.0,0.0,9.5 team venusaur34 nidorina32 porygon28 raticate29 gyarados29 pidgeotto31
+[00:03:19] [Test thread/INFO] (runthrough) [run] ok    step 59 done: fuchsia_house4 @6.0,0.0,9.5 team venusaur34 nidorina32 porygon28 raticate29 gyarados29 pidgeotto31 | not got: [item:good_rod]
+[00:03:21] [Test thread/INFO] (runthrough) [run] step 60: room:safari_gate -> [static:gift:safari_zone_secret_house:hm_surf, item:hm_surf, static:item:safari_zone_west_gold_teeth, static:item:safari_zone_west_i3, item:gold_teeth] | safari_gate @7.0,0.0,12.5 team venusaur35 butterfree30 persian32 golbat28 nidorina30 pidgeotto32
+[00:03:21] [Test thread/INFO] (runthrough) [run] ok    step 60 done: safari_gate @7.0,0.0,12.5 team venusaur35 butterfree30 persian32 golbat28 nidorina30 pidgeotto32 | not got: [static:gift:safari_zone_secret_house:hm_surf, item:hm_surf, static:item:safari_zone_west_gold_teeth, static:item:safari_zone_west_i3, item:gold_teeth]
+[00:03:24] [Test thread/INFO] (runthrough) [run] step 61: room:fuchsia_house3 -> [take:gold_teeth, static:gift:wardens_house:hm_strength, item:hm_strength] | fuchsia_house3 @6.0,0.0,9.5 team venusaur34 vulpix28 beedrill31 dragonair31 arbok32 pidgeotto30
+[00:03:24] [Test thread/INFO] (runthrough) [run] ok    step 61 done: fuchsia_house3 @6.0,0.0,9.5 team venusaur34 vulpix28 beedrill31 dragonair31 arbok32 pidgeotto30 | not got: [static:gift:wardens_house:hm_strength, item:hm_strength]
+[00:03:26] [Test thread/INFO] (runthrough) [run] step 62: room:fuchsia_gym -> [badge:SOULBADGE, beat:fuchsia_gym_0, static:gift:fuchsia_gym:tm_toxic, item:tm_toxic] | fuchsia_gym @6.0,0.0,15.5 team venusaur35 farfetch_d29 nidoking30 raticate30 dugtrio28 primeape31
+[00:03:27] [Test thread/INFO] (runthrough) [run]       says: Fwahahaha! / A mere child like you dares to challenge me? / Very well, I shall show you true terror as a ninja master! / You shall feel the despair of...
+[00:03:28] [Test thread/INFO] (runthrough) [run]       battle: koffing 37 muk 39 koffing 37 weezing 43
+[00:04:22] [Test thread/INFO] (runthrough) [run] ok    step 62 done: fuchsia_gym @6.5,0.3,11.1 team venusaur100 farfetch_d100 nidoking100 raticate100 dugtrio100 primeape100
+[00:04:25] [Test thread/INFO] (runthrough) [run] step 63: room:gate_r11_2f|gate_r11_a -> [static:gift:route_11_gate_2f:itemfinder, item:itemfinder, caught:30] | gate_r11_2f @13.5,0.0,2.9 team venusaur45 raticate37 tangela42 dragonair37 gyarados40 pidgeot40
+[00:04:25] [Test thread/INFO] (runthrough) [run] ok    step 63 done: gate_r11_2f @13.5,0.0,2.9 team venusaur45 raticate37 tangela42 dragonair37 gyarados40 pidgeot40 | not got: [static:gift:route_11_gate_2f:itemfinder, item:itemfinder]
+[00:04:27] [Test thread/INFO] (runthrough) [run] step 64: room:gate_r15_2f|gate_r15_a -> [static:gift:route_15_gate_2f:exp_share, item:exp_share, caught:50] | gate_r15_2f @13.5,0.0,2.9 team venusaur44 gyarados41 onix40 tangela38 nidoking40 fearow39
+[00:04:27] [Test thread/INFO] (runthrough) [run] ok    step 64 done: gate_r15_2f @13.5,0.0,2.9 team venusaur44 gyarados41 onix40 tangela38 nidoking40 fearow39 | not got: [static:gift:route_15_gate_2f:exp_share, item:exp_share]
+[00:04:30] [Test thread/INFO] (runthrough) [run] step 65: room:gate_r7|gate_r7_a -> [] | gate_r7 @1.6,0.0,5.0 team venusaur44 pinsir40 fearow37 seaking37 pidgeot41 jolteon41
+[00:04:30] [Test thread/INFO] (runthrough) [run] ok    step 65 done: gate_r7 @1.6,0.0,5.0 team venusaur44 pinsir40 fearow37 seaking37 pidgeot41 jolteon41
+[00:04:32] [Test thread/INFO] (runthrough) [run] step 66: room:silph_co_5f -> [static:item:silph_co_5f_i2, item:card_key] | silph_co_5f @28.5,0.0,3.6 team venusaur44 nidoking38 snorlax41 exeggutor41 seadra38 dodrio40
+[00:04:32] [Test thread/INFO] (runthrough) [run] ok    step 66 done: silph_co_5f @28.5,0.0,3.6 team venusaur44 nidoking38 snorlax41 exeggutor41 seadra38 dodrio40 | not got: [static:item:silph_co_5f_i2, item:card_key]
+[00:04:35] [Test thread/INFO] (runthrough) [run] step 67: room:silph_co_7f -> [beat:rival_silph, static:lapras_gift] | silph_co_7f @19.5,0.0,3.6 team venusaur44 vileplume39 wigglytuff41 kingler40 nidorina40 pidgeot37
+[00:04:35] [Test thread/INFO] (runthrough) [run]       says: What kept you, SAM? / Hahaha! I thought you'd turn up if I waited here! / I guess TEAM ROCKET slowed you down! Not that I care! / I saw you in SAFFRON...
+[00:04:37] [Test thread/INFO] (runthrough) [run]       battle: pidgeot 37 exeggcute 38 gyarados 35 alakazam 35 charizard 40
+[00:05:40] [Test thread/INFO] (runthrough) [run]       says: Well, SAM! / I'm moving on up and ahead! / By checking my POKéDEX, I'm starting to see what's strong and how they evolve! / I'm going to the POKéMON L...
+[00:05:44] [Test thread/INFO] (runthrough) [run] ok    step 67 done: silph_co_7f @2.5,0.0,8.1 team venusaur100 vileplume100 wigglytuff100 kingler100 nidorina100 pidgeot100 | not got: [static:lapras_gift]
+[00:05:46] [Test thread/INFO] (runthrough) [run] step 68: room:silph_co_11f -> [beat:rocket_jj_silph,silph_co_11f_0, static:gift:silph_co_11f:master_ball, item:master_ball] | silph_co_11f @7.5,0.0,3.7 team venusaur44 arbok37 seadra40 butterfree37 graveler38 pidgeot42
+[00:05:47] [Test thread/INFO] (runthrough) [run]       says: Hold it right there, brat! / JAMES: SILPH CO. belongs to TEAM ROCKET now! / And we're not letting you near the BOSS!
+[00:05:48] [Test thread/INFO] (runthrough) [run]       battle: arbok 36 weezing 36
+[00:06:17] [Test thread/INFO] (runthrough) [run]       says: Fine! Let the BOSS deal with you!
+[00:06:19] [Test thread/INFO] (runthrough) [run]       says: Ah, SAM! So we meet again! / The PRESIDENT and I are discussing a vital business proposition. / Keep your nose out of grown-up matters... / or, experi...
+[00:06:21] [Test thread/INFO] (runthrough) [run]       battle: nidorino 37 persian 35 rhyhorn 37 nidoqueen 41
+[00:07:14] [Test thread/INFO] (runthrough) [run] ok    step 68 done: silph_co_11f @6.5,0.0,13.1 team venusaur100 arbok100 seadra100 butterfree100 graveler100 pidgeot100 | not got: [static:gift:silph_co_11f:master_ball, item:master_ball]
+[00:07:16] [Test thread/INFO] (runthrough) [run] step 69: room:fighting_dojo -> [] | fighting_dojo @6.5,0.0,13.6 team venusaur44 seaking38 dodrio40 graveler39 pidgeot38 flareon40
+[00:07:16] [Test thread/INFO] (runthrough) [run] ok    step 69 done: fighting_dojo @6.5,0.0,13.6 team venusaur44 seaking38 dodrio40 graveler39 pidgeot38 flareon40
+[00:07:18] [Test thread/INFO] (runthrough) [run] step 70: room:mr_psychics_house -> [static:gift:mr_psychics_house:tm_psychic_m, item:tm_psychic_m] | mr_psychics_house @6.0,0.0,9.5 team venusaur44 kingler42 haunter39 tauros40 nidoqueen41 dodrio42
+[00:07:19] [Test thread/INFO] (runthrough) [run] ok    step 70 done: mr_psychics_house @6.0,0.0,9.5 team venusaur44 kingler42 haunter39 tauros40 nidoqueen41 dodrio42 | not got: [static:gift:mr_psychics_house:tm_psychic_m, item:tm_psychic_m]
+[00:07:21] [Test thread/INFO] (runthrough) [run] step 71: room:copycats_house_2f -> [] | copycats_house_2f @13.5,0.0,2.9 team venusaur44 dragonair37 sandslash41 parasect42 porygon40 fearow40
+[00:07:21] [Test thread/INFO] (runthrough) [run] ok    step 71 done: copycats_house_2f @13.5,0.0,2.9 team venusaur44 dragonair37 sandslash41 parasect42 porygon40 fearow40
+[00:07:23] [Test thread/INFO] (runthrough) [run] step 72: room:saffron_gym -> [badge:MARSHBADGE, beat:saffron_gym_0, static:gift:saffron_gym:tm_psywave, item:tm_psywave] | saffron_gym @14.5,0.0,22.5 team venusaur44 venomoth41 pidgeot39 arbok40 graveler37 dragonair37
+[00:07:24] [Test thread/INFO] (runthrough) [run]       says: I had a vision of your arrival! / I have had psychic powers since I was a child. / I first learned to bend spoons with my mind. / I dislike fight-ing,...
+[00:07:25] [Test thread/INFO] (runthrough) [run]       battle: abra 50 kadabra 50 alakazam 50
+[00:08:10] [Test thread/INFO] (runthrough) [run] ok    step 72 done: saffron_gym @14.5,0.0,13.1 team venusaur100 venomoth100 pidgeot100 arbok100 graveler100 dragonair100
+[00:08:12] [Test thread/INFO] (runthrough) [run] step 73: room:seafoam_islands_1f -> [] | seafoam_islands_1f @17.0,0.0,50.5 team venusaur51 beedrill48 exeggutor43 poliwrath46 golbat46 farfetch_d43
+[00:08:12] [Test thread/INFO] (runthrough) [run] ok    step 73 done: seafoam_islands_1f @17.0,0.0,50.5 team venusaur51 beedrill48 exeggutor43 poliwrath46 golbat46 farfetch_d43
+[00:08:15] [Test thread/INFO] (runthrough) [run] step 74: room:power_plant -> [] | power_plant @5.0,0.0,34.5 team venusaur50 slowbro44 gyarados47 golbat46 nidoking47 fearow44
+[00:08:15] [Test thread/INFO] (runthrough) [run] ok    step 74 done: power_plant @5.0,0.0,34.5 team venusaur50 slowbro44 gyarados47 golbat46 nidoking47 fearow44
+[00:08:17] [Test thread/INFO] (runthrough) [run] step 75: room:pokemon_mansion_1f -> [static:item:pokemon_mansion_b1f_i4, item:secret_key] | pokemon_mansion_1f @8.5,0.0,33.4 team venusaur50 kadabra43 dewgong45 haunter44 snorlax48 pidgeot46
+[00:08:17] [Test thread/INFO] (runthrough) [run] ok    step 75 done: pokemon_mansion_1f @8.5,0.0,33.4 team venusaur50 kadabra43 dewgong45 haunter44 snorlax48 pidgeot46 | not got: [static:item:pokemon_mansion_b1f_i4, item:secret_key]
+[00:08:20] [Test thread/INFO] (runthrough) [run] step 76: room:cinnabar_gym -> [badge:VOLCANOBADGE, beat:cinnabar_gym_0, static:gift:cinnabar_gym:tm_fire_blast, item:tm_fire_blast, static:door:cinnabar_gym] | cinnabar_gym @25.5,0.0,23.4 team venusaur50 lapras46 rapidash45 flareon46 dragonair46 fearow45
+[00:08:20] [Test thread/INFO] (runthrough) [run]       says: Hah! / I am BLAINE! I am the LEADER of CINNABAR GYM! / My fiery POKéMON will incinerate all challengers! / Hah! You better have BURN HEAL!
+[00:08:22] [Test thread/INFO] (runthrough) [run]       battle: ninetales 48 rapidash 50 arcanine 54
+[00:09:05] [Test thread/INFO] (runthrough) [run] ok    step 76 done: cinnabar_gym @5.5,0.0,6.1 team venusaur100 lapras100 rapidash100 flareon100 dragonair100 fearow100 | not got: [static:door:cinnabar_gym]
+[00:09:07] [Test thread/INFO] (runthrough) [run] step 77: room:cinnabar_lab_fossil_room|cinnabar_lab -> [] | cinnabar_lab_fossil_room @7.5,0.0,9.4 team venusaur54 golduck51 dragonair48 cloyster51 marowak50 dodrio47
+[00:09:07] [Test thread/INFO] (runthrough) [run] ok    step 77 done: cinnabar_lab_fossil_room @7.5,0.0,9.4 team venusaur54 golduck51 dragonair48 cloyster51 marowak50 dodrio47
+[00:09:09] [Test thread/INFO] (runthrough) [run] step 78: out:cinnabar_island_center -> [] | out @-789.5,0.2,928.6 team venusaur54 haunter51 gyarados52 poliwhirl52 wigglytuff52 pidgeot50
+[00:09:09] [Test thread/INFO] (runthrough) [run] ok    step 78 done: out @-789.5,-1.3,928.6 team venusaur54 haunter51 gyarados52 poliwhirl52 wigglytuff52 pidgeot50
+[00:09:12] [Test thread/INFO] (runthrough) [run] step 79: room:viridian_gym -> [badge:EARTHBADGE, beat:viridian_gym_0, static:gift:viridian_gym:tm_fissure, item:tm_fissure] | viridian_gym @17.5,0.0,22.5 team venusaur54 raticate51 beedrill48 seaking48 haunter48 pidgeot52
+[00:09:13] [Test thread/INFO] (runthrough) [run]       says: Fwahahaha! This is my hideout! / I planned to resurrect TEAM ROCKET here! / But, you have caught me again! So be it! This time, I'm not holding back! ...
+[00:09:14] [Test thread/INFO] (runthrough) [run]       battle: dugtrio 50 persian 53 nidoqueen 53 nidoking 55 rhydon 55
+[00:10:19] [Test thread/INFO] (runthrough) [run] ok    step 79 done: viridian_gym @10.5,0.0,12.1 team venusaur100 raticate100 beedrill100 seaking100 haunter100 pidgeot100
+[00:10:22] [Test thread/INFO] (runthrough) [run] step 80: xz:-864,535,90 -> [beat:rival_22b] | out @-863.5,-60.0,535.5 team venusaur57 sandslash51 cloyster54 gyarados55 hitmonchan55 fearow51
+[00:10:22] [Test thread/INFO] (runthrough) [run]       nobody here called rival_22b
+[00:10:22] [Test thread/INFO] (runthrough) [run] ok    step 80 done: out @-863.5,-60.0,535.5 team venusaur57 sandslash51 cloyster54 gyarados55 hitmonchan55 fearow51 | not got: [beat:rival_22b]
+[00:10:24] [Test thread/INFO] (runthrough) [run] step 81: out:league_n -> [] | out @-917.5,3.6,512.2 team venusaur58 haunter54 raticate51 ditto52 tentacruel52 dodrio53
+[00:10:24] [Test thread/INFO] (runthrough) [run] ok    step 81 done: out @-917.5,1.9,512.2 team venusaur58 haunter54 raticate51 ditto52 tentacruel52 dodrio53
+[00:10:27] [Test thread/INFO] (runthrough) [run] step 82: room:victory_road_1f -> [] | victory_road_1f @35.0,0.0,53.0 team venusaur58 gyarados52 golbat55 golduck52 persian51 pidgeot55
+[00:10:27] [Test thread/INFO] (runthrough) [run] ok    step 82 done: victory_road_1f @35.0,0.0,53.0 team venusaur58 gyarados52 golbat55 golduck52 persian51 pidgeot55
+[00:10:29] [Test thread/INFO] (runthrough) [run] step 83: room:loreleis_room|indigo_plateau -> [beat:loreleis_room_0,brunos_room_0,agathas_room_0,lances_room_0] | loreleis_room @6.5,0.0,10.5 team venusaur58 graveler50 rapidash52 starmie54 gyarados54 farfetch_d50
+[00:10:30] [Test thread/INFO] (runthrough) [run]       says: ELITE FOUR LORELEI wants to battle!
+[00:10:30] [Test thread/INFO] (runthrough) [run]       battle: dewgong 54 cloyster 53 slowbro 54 jynx 56 lapras 56
+[00:11:35] [Test thread/INFO] (runthrough) [run]       nobody here called brunos_room_0
+[00:11:35] [Test thread/INFO] (runthrough) [run]       nobody here called agathas_room_0
+[00:11:35] [Test thread/INFO] (runthrough) [run]       nobody here called lances_room_0
+[00:11:35] [Test thread/INFO] (runthrough) [run] ok    step 83 done: loreleis_room @6.5,0.0,7.1 team venusaur100 graveler100 rapidash100 starmie100 gyarados100 farfetch_d100 | not got: [beat:loreleis_room_0,brunos_room_0,agathas_room_0,lances_room_0]
+[00:11:37] [Test thread/INFO] (runthrough) [run] step 84: room:champions_room|indigo_plateau -> [beat:rival_champion, story:champion] | champions_room @6.5,0.0,18.3 team venusaur57 primeape50 dragonair53 vileplume55 pidgeot51 dodrio52
+[00:11:37] [Test thread/INFO] (runthrough) [run]       nobody here called rival_champion
+[00:11:37] [Test thread/INFO] (runthrough) [run] ok    step 84 done: champions_room @6.5,0.0,18.3 team venusaur57 primeape50 dragonair53 vileplume55 pidgeot51 dodrio52 | not got: [beat:rival_champion, story:champion]
+[00:11:39] [Test thread/INFO] (runthrough) [run] step 85: room:hall_of_fame|indigo_plateau -> [] | hall_of_fame @5.5,0.0,11.5 team venusaur66 nidoqueen59 tauros61 golbat60 kingler64 pidgeot63
+[00:11:39] [Test thread/INFO] (runthrough) [run] ok    step 85 done: hall_of_fame @5.5,0.0,11.5 team venusaur66 nidoqueen59 tauros61 golbat60 kingler64 pidgeot63
+[00:11:42] [Test thread/INFO] (runthrough) [run] step 86: room:cerulean_cave_1f -> [] | cerulean_cave_1f @79.0,0.0,55.0 team venusaur66 dragonite58 golbat63 slowbro63 seadra60 weepinbell58
+[00:11:42] [Test thread/INFO] (runthrough) [run] ok    step 86 done: cerulean_cave_1f @79.0,0.0,55.0 team venusaur66 dragonite58 golbat63 slowbro63 seadra60 weepinbell58
+[00:11:44] [Test thread/INFO] (runthrough) [run] step 87: out:cinnabar_island_center -> [] | out @-789.5,0.2,928.6 team venusaur66 kangaskhan61 fearow58 jynx63 slowbro62 golbat59
+[00:11:45] [Test thread/INFO] (runthrough) [run] ok    step 87 done: out @-789.5,-1.3,928.6 team venusaur66 kangaskhan61 fearow58 jynx63 slowbro62 golbat59
+[00:11:46] [Test thread/INFO] (runthrough) [run] RESULT story 45 87: 43 passed, 0 to look at, 77 pictures, 14 minutes

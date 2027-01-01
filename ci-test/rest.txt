@@ -1,0 +1,163 @@
+[00:00:11] [Render thread/INFO] (Retromon) Retromon music: defeated_gym_leader on UI at 100%
+[00:00:16] [Render thread/INFO] (Retromon) Retromon music: gym on UI at 100%
+[00:00:18] [Server thread/INFO] (Retromon) Retromon: pokemon_tower_6f built (93 ms)
+[00:00:18] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 52 (in it), stage 4
+[00:00:18] [Render thread/INFO] (Retromon) Retromon music: pokemon_tower on UI at 100%
+[00:00:20] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2040ms or 40 ticks behind
+[00:00:20] [Server thread/INFO] (Retromon) Retromon: pokemon_tower_7f built (67 ms)
+[00:00:20] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 53 (in it), stage 4
+[00:00:21] [Render thread/INFO] (Retromon) Retromon music: meet_evil_trainer on UI at 100%
+[00:00:23] [Render thread/INFO] (Retromon) Retromon music: pokemon_tower on UI at 100%
+[00:00:24] [Render thread/INFO] (Retromon) Retromon music: trainer_battle on UI at 100%
+[00:00:50] [Render thread/INFO] (Retromon) Retromon music: defeated_trainer on UI at 100%
+[00:00:53] [Render thread/INFO] (Retromon) Retromon music: pokemon_tower on UI at 100%
+[00:00:56] [Render thread/INFO] (Retromon) Retromon music: trainer_battle on UI at 100%
+[00:01:33] [Render thread/INFO] (Retromon) Retromon music: defeated_trainer on UI at 100%
+[00:01:36] [Render thread/INFO] (Retromon) Retromon music: pokemon_tower on UI at 100%
+[00:01:39] [Render thread/INFO] (Retromon) Retromon music: trainer_battle on UI at 100%
+[00:02:06] [Render thread/INFO] (Retromon) Retromon music: defeated_trainer on UI at 100%
+[00:02:09] [Render thread/INFO] (Retromon) Retromon music: pokemon_tower on UI at 100%
+[00:02:11] [Render thread/INFO] (Retromon) Retromon music: trainer_battle on UI at 100%
+[00:03:00] [Render thread/INFO] (Retromon) Retromon music: defeated_trainer on UI at 100%
+[00:03:02] [Render thread/INFO] (Retromon) Retromon music: pokemon_tower on UI at 100%
+[00:03:04] [Server thread/INFO] (Retromon) Retromon: lavender_volunteer_house built (103 ms)
+[00:03:04] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 54 (in it), stage 4
+[00:03:05] [Render thread/INFO] (Retromon) Retromon music: lavender on UI at 100%
+[00:03:07] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 55 (in it), stage 4
+[00:03:07] [Render thread/INFO] (Retromon) Retromon music: routes4 on UI at 100%
+[00:03:09] [Server thread/INFO] (Retromon) Retromon: route12_house built (104 ms)
+[00:03:09] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 56 (in it), stage 4
+[00:03:10] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2026ms or 40 ticks behind
+[00:03:12] [Server thread/INFO] (Retromon) Retromon: route16_house built (35 ms)
+[00:03:12] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 57 (in it), stage 4
+[00:03:12] [Render thread/INFO] (Retromon) Retromon music: routes3 on UI at 100%
+[00:03:14] [Server thread/INFO] (Retromon) Retromon: gate_r16n built (73 ms)
+[00:03:14] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 58 (in it), stage 4
+[00:03:17] [Server thread/INFO] (Retromon) Retromon: fuchsia_house4 built (95 ms)
+[00:03:17] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 59 (in it), stage 4
+[00:03:17] [Render thread/INFO] (Retromon) Retromon music: cities2 on UI at 100%
+[00:03:19] [Server thread/INFO] (Retromon) Retromon: safari_gate built (68 ms)
+[00:03:19] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 60 (in it), stage 4
+[00:03:21] [Server thread/INFO] (Retromon) Retromon: fuchsia_house3 built (6 ms)
+[00:03:21] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 61 (in it), stage 4
+[00:03:24] [Server thread/INFO] (Retromon) Retromon: fuchsia_gym built (7 ms)
+[00:03:24] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 62 (in it), stage 4
+[00:03:24] [Render thread/INFO] (Retromon) Retromon music: gym on UI at 100%
+[00:03:28] [Render thread/INFO] (Retromon) Retromon music: gym_leader_battle on UI at 100%
+[00:04:16] [Render thread/INFO] (Retromon) Retromon music: defeated_gym_leader on UI at 100%
+[00:04:21] [Render thread/INFO] (Retromon) Retromon music: gym on UI at 100%
+[00:04:23] [Server thread/INFO] (Retromon) Retromon: gate_r11_2f built (63 ms)
+[00:04:23] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 63 (in it), stage 5
+[00:04:23] [Render thread/INFO] (Retromon) Retromon music: routes4 on UI at 100%
+[00:04:25] [Server thread/INFO] (Retromon) Retromon: gate_r15_2f built (83 ms)
+[00:04:25] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 64 (in it), stage 5
+[00:04:27] [Server thread/INFO] (Retromon) Retromon: gate_r7 built (63 ms)
+[00:04:27] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 65 (in it), stage 5
+[00:04:28] [Render thread/INFO] (Retromon) Retromon music: routes3 on UI at 100%
+[00:04:30] [Server thread/INFO] (Retromon) Retromon: silph_co_5f built (105 ms)
+[00:04:30] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 66 (in it), stage 5
+[00:04:30] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2041ms or 40 ticks behind
+[00:04:31] [Render thread/INFO] (Retromon) Retromon music: silph_co on UI at 100%
+[00:04:32] [Server thread/INFO] (Retromon) Retromon: silph_co_7f built (68 ms)
+[00:04:32] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 67 (in it), stage 5
+[00:04:37] [Render thread/INFO] (Retromon) Retromon music: trainer_battle on UI at 100%
+[00:05:36] [Render thread/INFO] (Retromon) Retromon music: defeated_trainer on UI at 100%
+[00:05:40] [Render thread/INFO] (Retromon) Retromon music: silph_co on UI at 100%
+[00:05:44] [Server thread/INFO] (Retromon) Retromon: silph_co_11f built (37 ms)
+[00:05:44] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 68 (in it), stage 5
+[00:05:48] [Render thread/INFO] (Retromon) Retromon music: trainer_battle on UI at 100%
+[00:06:14] [Render thread/INFO] (Retromon) Retromon music: defeated_trainer on UI at 100%
+[00:06:16] [Render thread/INFO] (Retromon) Retromon music: silph_co on UI at 100%
+[00:06:21] [Render thread/INFO] (Retromon) Retromon music: gym_leader_battle on UI at 100%
+[00:07:09] [Render thread/INFO] (Retromon) Retromon music: defeated_gym_leader on UI at 100%
+[00:07:12] [Render thread/INFO] (Retromon) Retromon music: silph_co on UI at 100%
+[00:07:14] [Server thread/INFO] (Retromon) Retromon: fighting_dojo built (66 ms)
+[00:07:14] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 69 (in it), stage 5
+[00:07:15] [Render thread/INFO] (Retromon) Retromon music: gym on UI at 100%
+[00:07:16] [Server thread/INFO] (Retromon) Retromon: mr_psychics_house built (87 ms)
+[00:07:16] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 70 (in it), stage 5
+[00:07:17] [Render thread/INFO] (Retromon) Retromon music: cities1 on UI at 100%
+[00:07:19] [Server thread/INFO] (Retromon) Retromon: copycats_house_2f built (13 ms)
+[00:07:19] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 71 (in it), stage 5
+[00:07:21] [Server thread/INFO] (Retromon) Retromon: saffron_gym built (12 ms)
+[00:07:21] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 72 (in it), stage 5
+[00:07:22] [Render thread/INFO] (Retromon) Retromon music: gym on UI at 100%
+[00:07:23] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2049ms or 40 ticks behind
+[00:07:25] [Render thread/INFO] (Retromon) Retromon music: gym_leader_battle on UI at 100%
+[00:08:03] [Render thread/INFO] (Retromon) Retromon music: defeated_gym_leader on UI at 100%
+[00:08:08] [Render thread/INFO] (Retromon) Retromon music: gym on UI at 100%
+[00:08:10] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (29684 blocks)
+[00:08:10] [Server thread/INFO] (Retromon) Retromon: seafoam_islands_1f built (129 ms)
+[00:08:10] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 73 (in it), stage 6
+[00:08:11] [Render thread/INFO] (Retromon) Retromon music: dungeon2 on UI at 100%
+[00:08:12] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[00:08:13] [Server thread/INFO] (Retromon) Retromon: power_plant built (116 ms)
+[00:08:13] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 74 (in it), stage 6
+[00:08:13] [Render thread/INFO] (Retromon) Retromon music: dungeon1 on UI at 100%
+[00:08:15] [Server thread/INFO] (Retromon) Retromon: pokemon_mansion_1f built (124 ms)
+[00:08:15] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 75 (in it), stage 6
+[00:08:16] [Render thread/INFO] (Retromon) Retromon music: cinnabar_mansion on UI at 100%
+[00:08:18] [Server thread/INFO] (Retromon) Retromon: cinnabar_gym built (81 ms)
+[00:08:18] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 76 (in it), stage 6
+[00:08:18] [Render thread/INFO] (Retromon) Retromon music: gym on UI at 100%
+[00:08:22] [Render thread/INFO] (Retromon) Retromon music: gym_leader_battle on UI at 100%
+[00:08:59] [Render thread/INFO] (Retromon) Retromon music: defeated_gym_leader on UI at 100%
+[00:09:03] [Render thread/INFO] (Retromon) Retromon music: gym on UI at 100%
+[00:09:05] [Server thread/INFO] (Retromon) Retromon: cinnabar_lab_fossil_room built (5 ms)
+[00:09:05] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 77 (in it), stage 7
+[00:09:05] [Render thread/INFO] (Retromon) Retromon music: cinnabar on UI at 100%
+[00:09:05] [Render thread/INFO] (Retromon) Retromon music: oaks_lab on UI at 100%
+[00:09:07] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 78 (in it), stage 7
+[00:09:08] [Render thread/INFO] (Retromon) Retromon music: cinnabar on UI at 100%
+[00:09:10] [Server thread/INFO] (Retromon) Retromon: viridian_gym built (47 ms)
+[00:09:10] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 79 (in it), stage 7
+[00:09:10] [Render thread/INFO] (Retromon) Retromon music: gym on UI at 100%
+[00:09:10] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2005ms or 40 ticks behind
+[00:09:14] [Render thread/INFO] (Retromon) Retromon music: gym_leader_battle on UI at 100%
+[00:10:14] [Render thread/INFO] (Retromon) Retromon music: defeated_gym_leader on UI at 100%
+[00:10:18] [Render thread/INFO] (Retromon) Retromon music: gym on UI at 100%
+[00:10:20] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 80 (in it), stage 8
+[00:10:20] [Render thread/INFO] (Retromon) Retromon music: routes3 on UI at 100%
+[00:10:22] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 81 (in it), stage 8
+[00:10:24] [Server thread/INFO] (Retromon) Retromon: victory_road_1f built (75488 blocks)
+[00:10:24] [Server thread/INFO] (Retromon) Retromon: victory_road_1f built (157 ms)
+[00:10:24] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 82 (in it), stage 8
+[00:10:25] [Render thread/INFO] (Retromon) Retromon music: dungeon3 on UI at 100%
+[00:10:27] [Server thread/INFO] (Retromon) Retromon: loreleis_room built (82 ms)
+[00:10:27] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 83 (in it), stage 8
+[00:10:28] [Render thread/INFO] (Retromon) Retromon music: indigo_plateau on UI at 100%
+[00:10:30] [Render thread/INFO] (Retromon) Retromon music: final_battle on UI at 100%
+[00:11:30] [Render thread/INFO] (Retromon) Retromon music: defeated_gym_leader on UI at 100%
+[00:11:33] [Render thread/INFO] (Retromon) Retromon music: indigo_plateau on UI at 100%
+[00:11:35] [Server thread/INFO] (Retromon) Retromon: champions_room built (52 ms)
+[00:11:35] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 84 (in it), stage 8
+[00:11:37] [Server thread/INFO] (Retromon) Retromon: hall_of_fame built (41 ms)
+[00:11:37] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 85 (in it), stage 9
+[00:11:40] [Server thread/INFO] (Retromon) Retromon: cerulean_cave_1f built (107780 blocks)
+[00:11:40] [Server thread/INFO] (Retromon) Retromon: cerulean_cave_1f built (216 ms)
+[00:11:40] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 86 (in it), stage 9
+[00:11:41] [Render thread/INFO] (Retromon) Retromon music: dungeon1 on UI at 100%
+[00:11:42] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2002ms or 40 ticks behind
+[00:11:42] [Server thread/INFO] (Retromon) Retromon: EVENT PICKER to step 87 (in it), stage 9
+[00:11:43] [Render thread/INFO] (Retromon) Retromon music: cinnabar on UI at 100%
+[00:11:45] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[00:11:45] [Server thread/INFO] (Minecraft) Player0 left the game
+[00:11:45] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[00:11:45] [Server thread/INFO] (Minecraft) Stopping server
+[00:11:45] [Server thread/INFO] (Minecraft) Saving players
+[00:11:45] [Server thread/INFO] (Minecraft) Saving worlds
+[00:11:45] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[00:11:45] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/retromon:ride
+[00:11:45] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/retromon:interiors
+[00:11:46] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[00:11:46] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[00:11:46] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (New World): All chunks are saved
+[00:11:46] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (ride): All chunks are saved
+[00:11:46] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (interiors): All chunks are saved
+[00:11:46] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[00:11:46] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[00:11:46] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[00:11:46] [Render thread/ERROR] (Minecraft) ########## GL ERROR ##########
+[00:11:46] [Render thread/ERROR] (Minecraft) @ Render
+[00:11:46] [Render thread/ERROR] (Minecraft) 65547: X11: Standard cursor shape unavailable
+[00:11:46] [Render thread/INFO] (Minecraft) Stopping!
