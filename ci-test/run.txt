@@ -1,0 +1,61 @@
+[00:00:01] [Test thread/INFO] (runthrough) [run]       says: Child, stand back. This one has wire in her hands.
+[00:00:02] [Test thread/INFO] (runthrough) [run]       says: Twenty years I've hunted DRAGONs, and there's a little one here nobody's ever put a name to. It'd look very fine in a ring. / The DIRECTOR's stopped p...
+[00:00:03] [Test thread/INFO] (runthrough) [run]       battle: murkrow 42 sneasel 43 tyranitar 45 houndoom 44
+[00:00:56] [Test thread/INFO] (runthrough) [run]       says: ...It got behind you. In all that, it swam to get behind YOU. / I never once had one do that. Not in twenty years.
+[00:00:59] [Test thread/INFO] (runthrough) [run]       says: She'll think about that for a long while, that one. / The little one won't go back in the water. It's been watching you since you came in. Will you ha...
+[00:01:01] [Test thread/INFO] (runthrough) [run]       says: DRATINI chose you! / DRATINI was sent to BILL's PC.
+[00:01:03] [Test thread/INFO] (runthrough) [run] ok    step 114 done: dragons_den_b1f @31.2,0.0,24.2 team meganium100 quagsire100 raticate100 victreebel100 donphan100 xatu100 | with MUM charizard67 seaking59 onix59 magneton60 marowak61 hitmonchan64
+[00:01:06] [Test thread/INFO] (runthrough) [run] step 115: room:elms_lab|elms_lab -> [story:j:eight] | elms_lab @8.0,0.0,15.5 team meganium44 delibird41 graveler40 beedrill39 victreebel42 quagsire42 | with MUM charizard67 lapras58 tauros60 tentacruel59 parasect61 farfetch_d64
+[00:01:07] [Test thread/INFO] (runthrough) [run]       says: Eight badges! EIGHT! And you started with one of mine!
+[00:01:08] [Test thread/INFO] (runthrough) [run]       says: So. The same question as before. Did they win because you told them to, or because they wanted to?
+[00:01:09] [Test thread/INFO] (runthrough) [run]       says: Take your time.
+[00:01:10] [Test thread/INFO] (runthrough) [run]       says: Mm. That's what I hoped you'd say. I wonder if they'd say the same about you.
+[00:01:10] [Test thread/INFO] (runthrough) [run]       says: There's a letter from the LEAGUE. You're still their CHAMPION, you see. And somebody's beaten the ELITE FOUR, and wants your chair. / They'd like you ...
+[00:01:13] [Test thread/INFO] (runthrough) [run] ok    step 115 done: elms_lab @8.0,0.0,11.9 team meganium44 delibird41 graveler40 beedrill39 victreebel42 quagsire42 | with MUM charizard67 lapras58 tauros60 tentacruel59 parasect61 farfetch_d64
+[00:01:15] [Test thread/INFO] (runthrough) [run] step 116: room:loreleis_room|indigo_plateau -> [beat:loreleis_room_0b,brunos_room_0b,agathas_room_0b,lances_room_0b] | loreleis_room @6.5,0.0,10.5 team meganium45 furret41 fearow42 crobat42 ariados42 ledian41 | with MUM charizard68 hitmonlee64 cloyster60 hitmonchan62 slowbro64 graveler63
+[00:01:16] [Test thread/INFO] (runthrough) [run]       says: Back again, and with a team I don't know. How refreshing. / I've changed mine as well. It's no fun if you've read the answers. Shall we?
+[00:01:17] [Test thread/INFO] (runthrough) [run]       battle: dewgong 48 piloswine 48 lanturn 49 jynx 49 lapras 51
+[00:02:23] [Test thread/INFO] (runthrough) [run]       says: You again! Good! / A new team is like a new pair of boots. Let's see if yours are broken in!
+[00:02:23] [Test thread/INFO] (runthrough) [run]       battle: hitmontop 49 steelix 49 primeape 50 heracross 50 machamp 52
+[00:03:30] [Test thread/INFO] (runthrough) [run]       says: So you gave it all up and started from nothing. OAK would never have dared. / I like you better already. It won't help you.
+[00:03:30] [Test thread/INFO] (runthrough) [run]       battle: misdreavus 50 crobat 50 ariados 50 umbreon 51 gengar 53
+[00:04:36] [Test thread/INFO] (runthrough) [run]       says: CHAMPION. It's been strange, having your chair empty. / Somebody's been through here already today, going like the wind. I'd like to know if you've st...
+[00:04:37] [Test thread/INFO] (runthrough) [run]       battle: kingdra 52 aerodactyl 52 charizard 52 dragonite 53 dragonite 55
+[00:05:41] [Test thread/INFO] (runthrough) [run] ok    step 116 done: lances_room @6.5,0.0,10.1 team meganium100 furret100 fearow100 crobat100 ariados100 ledian100 | with MUM charizard68 hitmonlee64 cloyster60 hitmonchan62 slowbro64 graveler63
+[00:05:44] [Test thread/INFO] (runthrough) [run] step 117: room:champions_room|indigo_plateau -> [beat:wren_5, story:j:wren5] | champions_room @6.5,0.0,18.3 team meganium44 poliwrath40 butterfree39 nidoking40 xatu41 machoke42 | with MUM charizard66 dragonite58 venomoth61 raticate64 kangaskhan60 butterfree64
+[00:05:46] [Test thread/INFO] (runthrough) [run]       says: You came in by the wrong door. You're meant to be the one standing HERE. / I beat all four of them. With nobody wearing anything. You should have SEEN...
+[00:05:47] [Test thread/INFO] (runthrough) [run]       battle: noctowl 53 azumarill 53 donphan 54 espeon 54 ampharos 55 typhlosion 57
+[00:07:02] [Test thread/INFO] (runthrough) [run]       says: ...That was the best one. That was the best one EVER! / Go on through. They'll want to put you on the wall again.
+[00:07:04] [Test thread/INFO] (runthrough) [run] ok    step 117 done: champions_room @6.5,0.0,12.3 team meganium100 poliwrath100 butterfree100 nidoking100 xatu100 machoke100 | with MUM charizard66 dragonite58 venomoth61 raticate64 kangaskhan60 butterfree64
+[00:07:06] [Test thread/INFO] (runthrough) [run] step 118: room:hall_of_fame|indigo_plateau -> [story:j:hall2] | hall_of_fame @5.5,0.0,11.5 team meganium58 gligar51 tentacruel52 fearow53 arbok52 noctowl53 | with MUM charizard68 golbat63 sandslash64 vileplume60 dragonite62 victreebel59
+[00:07:07] [Test thread/INFO] (runthrough) [run]       says: Twice! I don't believe anyone's ever done it twice, with two different teams. Set them down, set them down.
+[00:07:12] [Test thread/INFO] (runthrough) [run]       says: The machine hummed, and stopped, and hummed again. Then it printed a second slip.
+[00:07:13] [Test thread/INFO] (runthrough) [run]       says: That's odd. It says you've already been in today. From MT. SILVER. With your KANTO team. / But your KANTO team's in your MUM's garden. ...Isn't it?
+[00:07:16] [Test thread/INFO] (runthrough) [run]       says: Oh, love. I was just going to ring you. / They all stood up at once last night, all of them, and looked at the mountain. And then they went. Right ove...
+[00:07:18] [Test thread/INFO] (runthrough) [run]       says: MT. SILVER is at the end of ROUTE 28, through the RECEPTION GATE.
+[00:07:20] [Test thread/INFO] (runthrough) [run] ok    step 118 done: house1 @7.0,0.0,9.5 team meganium58 gligar51 tentacruel52 fearow53 arbok52 noctowl53 | with MUM charizard68 golbat63 sandslash64 vileplume60 dragonite62 victreebel59
+[00:07:21] [Test thread/INFO] (runthrough) [run]       says: Oh, love. I was just going to ring you. / They all stood up at once last night, all of them, and looked at the mountain. And then they went. Right ove...
+[00:07:22] [Test thread/INFO] (runthrough) [run]       says: MT. SILVER is at the end of ROUTE 28, through the RECEPTION GATE.
+[00:07:23] [Test thread/INFO] (runthrough) [run] step 119: room:house1|home -> [story:j:garden] | house1 @7.0,0.0,11.5 team meganium57 ampharos53 jumpluff54 gyarados54 gligar55 pidgeot54 | with MUM charizard68 lapras61 pidgeot60 nidoqueen61 arbok63 haunter58
+[00:07:25] [Test thread/INFO] (runthrough) [run] ok    step 119 done: house1 @7.0,0.0,11.5 team meganium57 ampharos53 jumpluff54 gyarados54 gligar55 pidgeot54 | with MUM charizard68 lapras61 pidgeot60 nidoqueen61 arbok63 haunter58
+[00:07:28] [Test thread/INFO] (runthrough) [run] step 120: room:silver_cave_room_3@24,36|mt_silver -> [story:j:end] | silver_cave_room_3 @24.0,0.0,36.0 team meganium62 ledian60 graveler60 arbok58 stantler58 fearow60 | with MUM charizard67 raticate64 haunter58 machoke58 kadabra64 kingler59
+[00:07:32] [Test thread/INFO] (runthrough) [run]       says: You came up on foot. Of course you did. / This is the ECHO. Every choice you ever made, and none of the doubt. It has your face, because it had to hav...
+[00:07:33] [Test thread/INFO] (runthrough) [run]       says: There was one small... irregularity. We gave it a team made of light. Last night a real one walked up the mountain and stood behind it.
+[00:07:34] [Test thread/INFO] (runthrough) [run]       says: In the snow behind the ECHO stands your KANTO team. / They look at it. Then they look at you.
+[00:07:35] [Test thread/INFO] (runthrough) [run]       says: You see? Even they can't tell. Go on. Ask them to choose.
+[00:07:36] [Test thread/INFO] (runthrough) [run]       says: The ECHO lifts its head. It stands the way you stand. It's already reaching for the first ball.
+[00:07:36] [Test thread/INFO] (runthrough) [run]       battle: charizard 67 raticate 64 haunter 62 machoke 62 kadabra 64 kingler 62
+[00:08:52] [Test thread/INFO] (runthrough) [run]       says: The ECHO waited for its next order. There wasn't one. / It looked at you, with your own face, and it seemed about to ask you something. Then it was on...
+[00:08:54] [Test thread/INFO] (runthrough) [run]       says: They held back. At the very end. Did you see it? Every one of them held back.
+[00:08:55] [Test thread/INFO] (runthrough) [run]       says: Then they knew. They knew all along which one was you. / So why climb all this way to stand behind the wrong one?
+[00:09:00] [Test thread/INFO] (runthrough) [run]       says: Because they'd heard you were up here on your own.
+[00:09:00] [Test thread/INFO] (runthrough) [run]       says: Your first partner came across the snow, and sat down on your foot.
+[00:09:01] [Test thread/INFO] (runthrough) [run]       says: ...Nobody left behind. That's all he ever wanted. / Thirty years I've been holding the wrong end of it.
+[00:09:02] [Test thread/INFO] (runthrough) [run]       says: AUNT SERAPHINE? Come home. Please. Dad's made soup.
+[00:09:04] [Test thread/INFO] (runthrough) [run]       says: Everybody's here. Both your teams, all together, for the first time. / Who'll walk home beside you?
+[00:09:05] [Test thread/INFO] (runthrough) [run]       says: Your KANTO team is back with you! Your JOHTO team's in your PC's box, whenever you want them.
+[00:09:23] [Test thread/INFO] (runthrough) [run]       says: You're letting the cold in! ...ALL of you? / Right. I'll get the big pan.
+[00:09:25] [Test thread/INFO] (runthrough) [run] ok    step 120 done: house1 @7.0,0.0,9.5 team charizard67 raticate64 haunter58 machoke58 kadabra64 kingler59
+[00:09:28] [Test thread/INFO] (runthrough) [run] step 121: room:silver_cave_room_3@24,36|mt_silver -> [story:j:end] | silver_cave_room_3 @24.0,0.0,36.0 team meganium63 hypno60 arcanine58 magneton59 poliwrath56 xatu60
+[00:09:29] [Test thread/INFO] (runthrough) [run] ok    step 121 done: silver_cave_room_3 @24.0,0.0,36.0 team meganium63 hypno60 arcanine58 magneton59 poliwrath56 xatu60
+[00:09:30] [Test thread/INFO] (runthrough) [run] RESULT story 112 121: 10 passed, 0 to look at, 50 pictures, 10 minutes
