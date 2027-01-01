@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"minVersion": "0.8.7",
+	"package": "com.insidethecube.land.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": ["BlockGetterMixin", "BlockItemMixin", "BlockStateBaseMixin", "BoundTickingBlockEntityMixin", "FallSoundMixin", "HolderReferenceAccessor", "LevelChunkMixin", "LevelMixin",
+		"PathNavigationRegionMixin", "PlayerChunkSenderMixin", "ServerChunkCacheMixin", "ServerGamePacketListenerImplMixin", "ServerPlayerGameModeMixin", "StepSoundMixin", "TreeGrowerMixin"],
+	"client": ["client.ClientLevelMixin", "client.IndigoCracksMixin", "client.IndigoHiddenMixin", "client.IndigoRenderMixin", "client.LevelEventHandlerMixin", "client.LevelRendererMixin",
+		"client.MultiPlayerGameModeMixin"],
+	"injectors": {"defaultRequire": 1}
+}

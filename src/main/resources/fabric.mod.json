@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "layoftheland",
+	"version": "${version}",
+	"name": "Lay of the Land",
+	"description": "Every ground and building block in eight heights, any two slabs in one block, and anything at all able to stand on any surface.",
+	"authors": ["Inside the Cube"],
+	"license": "All Rights Reserved",
+	"icon": "assets/layoftheland/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.insidethecube.land.Land"],
+		"client": ["com.insidethecube.land.client.LandClient"]
+	},
+	"mixins": ["layoftheland.mixins.json", {"config": "layoftheland.sodium.mixins.json", "environment": "client"}],
+	"accessWidener": "layoftheland.accesswidener",
+	"depends": {
+		"fabricloader": ">=0.18.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

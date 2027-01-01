@@ -1,0 +1,10 @@
+{
+	"schemaVersion": 1,
+	"id": "layoftheland-gametest",
+	"version": "1.0.0",
+	"name": "Lay of the Land checks",
+	"environment": "client",
+	"entrypoints": {
+		"fabric-client-gametest": ["com.insidethecube.land.BuildTest"]
+	}
+}

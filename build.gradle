@@ -1,0 +1,129 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+version = "${project.mod_version}+${project.minecraft_version}"
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Modrinth'
+				url = 'https://api.modrinth.com/maven'
+			}
+		}
+		filter {
+			includeGroup 'maven.modrinth'
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	// Only to compile the part that draws lowered blocks with Sodium; never shipped, never needed.
+	modCompileOnly "maven.modrinth:sodium:${project.sodium_version}"
+}
+
+loom {
+	accessWidenerPath = file("src/main/resources/layoftheland.accesswidener")
+	mods {
+		"layoftheland" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+// A real client builds with the mod and takes pictures (./gradlew runClientGameTest). Never in the jar.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "layoftheland-gametest"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+loom {
+	runs {
+		clientGameTest {
+			property("fabric.client.gametest.disableNetworkSynchronizer", "true")
+			property("java.awt.headless", "true")
+			vmArg("-Xmx3G")
+		}
+	}
+}
+
+// With other mods: what's in ci-stage/ (mods, shaderpacks, config) is copied in before the game starts.
+tasks.register("stageTestMods", Copy) {
+	from("ci-stage")
+	into("build/run/clientGameTest")
+	mustRunAfter("deleteGameTestRunDir")
+	onlyIf { file("ci-stage").exists() }
+}
+tasks.matching { it.name == "runClientGameTest" }.configureEach {
+	dependsOn("stageTestMods")
+}
+
+remapJar {
+	archiveFileName = "LayOfTheLand-${project.mod_version}-for-MC${project.minecraft_version}.jar"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+	it.options.encoding = "UTF-8"
+	it.options.compilerArgs += ["-Xmaxerrs", "500"]
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.register('printClasspath') {
+	doLast {
+		file("classpath.txt").text = sourceSets.main.compileClasspath.asPath
+	}
+}
+
+// The finished jar in an ordinary game, not the build tools' one: ./gradlew runProductionClientGameTest
+tasks.register("gametestJar", Jar) {
+	from(sourceSets.gametest.output)
+	archiveClassifier = "gametest-dev"
+	destinationDirectory = layout.buildDirectory.dir("devlibs")
+}
+tasks.register("remapGametestJar", net.fabricmc.loom.task.RemapJarTask) {
+	inputFile = gametestJar.archiveFile
+	dependsOn(gametestJar)
+	classpath.from(sourceSets.gametest.compileClasspath)
+	archiveClassifier = "gametest"
+	destinationDirectory = layout.buildDirectory.dir("gametest")
+	addNestedDependencies = false
+}
+dependencies {
+	productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+tasks.register("runProductionClientGameTest", net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+	mods.from(remapGametestJar.archiveFile)
+	mods.from(fileTree("ci-stage/beside") { include "*.jar" })
+	dependsOn(remapGametestJar)
+	jvmArgs.addAll("-Xmx3G", "-Dfabric.client.gametest", "-Dfabric.client.gametest.disableNetworkSynchronizer=true", "-Djava.awt.headless=true")
+	useXVFB = true
+	runDir = layout.projectDirectory.dir("build/run/production")
+}

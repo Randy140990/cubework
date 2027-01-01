@@ -1,0 +1,13 @@
+{
+	"itemGroup.layoftheland": "Lay of the Land",
+	"block.layoftheland.layer": "%s Layer",
+	"block.layoftheland.shared": "Shared Block",
+	"item.layoftheland.layer.adds": "Right-click adds a layer",
+	"item.layoftheland.layer.takes": "Left-click takes one layer away",
+	"key.category.layoftheland.keys": "Lay of the Land",
+	"key.layoftheland.switch": "Switch between a block and its layers",
+	"message.layoftheland.layers": "%s: right-click adds a layer, left-click takes one away",
+	"message.layoftheland.block": "%s",
+	"message.layoftheland.no_layers": "%s doesn't come in layers",
+	"message.layoftheland.eight": "Eight layers make a block"
+}

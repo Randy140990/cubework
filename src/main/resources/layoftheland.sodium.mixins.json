@@ -1,0 +1,9 @@
+{
+	"required": false,
+	"minVersion": "0.8.7",
+	"package": "com.insidethecube.land.mixin.sodium",
+	"compatibilityLevel": "JAVA_21",
+	"plugin": "com.insidethecube.land.mixin.sodium.SodiumPlugin",
+	"client": ["IrisIdsMixin", "SodiumBlockRendererMixin", "SodiumHiddenMixin", "SodiumLightMixin"],
+	"injectors": {"defaultRequire": 1}
+}
